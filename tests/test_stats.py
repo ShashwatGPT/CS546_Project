@@ -78,8 +78,9 @@ class SweepStatsTest(unittest.TestCase):
     def test_plateaus_find_the_flat_stretches(self):
         rows = stats.sweep_table(ENTRIES, ATOMIZER, self.TAUS)
         flat = stats.plateaus(rows)
-        # Nothing changes from tau=1.0 down to 0.9: the enum values already remove the enum before the enum itself passes.
-        self.assertTrue(any(p["tau_from"] == 1.0 and p["tau_to"] == 0.9 and p["steps"] == 5 for p in flat), flat)
+        # Flat from 1.0 to 0.95 (two enum values go), then the enum itself passes at 0.92 and nothing changes down to 0.9.
+        self.assertTrue(any(p["tau_from"] == 1.0 and p["tau_to"] == 0.95 and p["steps"] == 3 for p in flat), flat)
+        self.assertTrue(any(p["tau_from"] == 0.92 and p["tau_to"] == 0.9 and p["steps"] == 2 for p in flat), flat)
         self.assertEqual(stats.plateaus([{"tau": 1, "chars_after": 5}, {"tau": 0, "chars_after": 4}]), [])
         self.assertEqual(stats.plateaus([]), [])
 

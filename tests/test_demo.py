@@ -51,11 +51,10 @@ class DemoPipelineTest(unittest.TestCase):
         self.assertNotIn(VIS_ENUM.path, kinds_paths(out[0.95][0]))
         self.assertTrue({VIS_DESC.path, VIS_ENUM.path} <= kinds_paths(out[0.9][0]))
 
-    @unittest.expectedFailure
-    def test_deleting_every_value_of_an_enum_requires_the_enum_itself_to_pass(self):
-        """Known issue: the values each pass at tau=0.95, but deleting all of them deletes the enum, which scores 0.92."""
+    def test_the_weakest_child_is_spared_when_every_value_passes_but_the_enum_does_not(self):
+        """The values each pass at tau=0.95 but the enum scores 0.92, so one value stays and the enum is not emptied."""
         compressed = run([0.95])[0][0.95][1].to_dict()
-        self.assertIn("enum", compressed["parameters"]["properties"]["visibility"])
+        self.assertEqual(compressed["parameters"]["properties"]["visibility"]["enum"], ["default"])
 
     def test_lower_tau_never_keeps_more(self):
         taus = [1.0, 0.9, 0.7, 0.4, 0.0]

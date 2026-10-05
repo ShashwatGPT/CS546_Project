@@ -19,7 +19,7 @@ from typing import Dict, Iterable, List, Sequence, Tuple
 
 from .atomizer import Atomizer
 from .config import HYPERPARAMETERS
-from .core import Atom, children_of, coarsest
+from .core import Atom, children_of, deletions_at
 from .schema import Schema
 
 Entry = Tuple[Schema, Dict[Atom, float]]
@@ -78,7 +78,8 @@ def histogram(entries: Iterable[Entry], bins: int = 10, kind: str | None = None)
 def parent_child(entries: Iterable[Entry], taus: Sequence[float] = HYPERPARAMETERS.stats_taus) -> List[Row]:
     """Per parent kind: parent score against the mean of its children, and how often every child passes while the parent fails.
 
-    That last count is the case where deleting all children removes the parent's content although the parent's own score failed.
+    That last count is where the pipeline spares the weakest child: deleting all children would remove the parent's content
+    although the parent's own score failed.
     """
     parents = defaultdict(list)
     for _, table in entries:
@@ -101,7 +102,7 @@ def parent_child(entries: Iterable[Entry], taus: Sequence[float] = HYPERPARAMETE
 # ---------------------------------------------------------------------------------------------------- RQ2
 
 def sweep_table(entries: Iterable[Entry], atomizer: Atomizer, taus: Sequence[float]) -> List[Row]:
-    """Per tau: atoms deleted (coarsest passing, as the pipeline's independent rule picks them), and size before and after.
+    """Per tau: atoms deleted (as the pipeline's independent rule picks them), and size before and after.
 
     Join each row with accuracy from the evaluation harness to draw accuracy against compression.
     """
@@ -112,7 +113,7 @@ def sweep_table(entries: Iterable[Entry], atomizer: Atomizer, taus: Sequence[flo
         by_kind = Counter()
         per_tool = []
         for schema, table in entries:
-            chosen = coarsest(a for a in table if table[a] >= tau)
+            chosen = deletions_at(table, tau)
             kept = len(atomizer.delete(schema, chosen).render())
             full = len(schema.render())
             before, after, deleted = before + full, after + kept, deleted + len(chosen)
@@ -148,7 +149,7 @@ def tool_table(entries: Iterable[Entry], atomizer: Atomizer, taus: Sequence[floa
         full = len(schema.render())
         saved = []
         for tau in taus:
-            chosen = coarsest(a for a in table if table[a] >= tau)
+            chosen = deletions_at(table, tau)
             saved.append(1 - len(atomizer.delete(schema, chosen).render()) / full)
         rows.append({"tool": schema.name, "atoms": len(table), "mean_score": fmean(table.values()) if table else 0.0,
                      **{f"saved@{tau}": s for tau, s in zip(taus, saved)}, "compressibility": fmean(saved)})

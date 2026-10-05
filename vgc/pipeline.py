@@ -11,7 +11,7 @@ from .cache import SchemaCache
 from .caller import ToolCaller
 from .compressor import Compressor
 from .config import HYPERPARAMETERS
-from .core import Atom, coarsest
+from .core import Atom, deletions_at
 from .judges import Judge
 from .schema import Schema
 
@@ -87,9 +87,9 @@ class Pipeline:
         if cached is not None:
             return CompressionResult(cached, atom_scores)
 
-        # Every atom is scored once so a tau sweep is free, but only the coarsest passing atoms are deleted: a passing
-        # parent covers its children, and a failing parent leaves its passing children as the finer cut.
-        candidates = coarsest(atom for atom in eligible if atom_scores[atom] >= tau)
+        # Every atom is scored once so a tau sweep is free. Only the coarsest passing atoms are deleted, and a parent whose
+        # children all pass while it fails keeps its weakest child.
+        candidates = deletions_at(atom_scores, tau, eligible)
         beam: list[tuple[frozenset[Atom], float]] = [(frozenset(), 1.0)]
         if not self.use_beam:
             # Independent rule: every coarsest atom that passes on its own is deleted, with no joint check.

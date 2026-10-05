@@ -7,7 +7,7 @@ The components preserve the intended flow:
 1. Atomize a schema into independently removable atoms.
 2. For each atom, hide only that atom, regenerate it from the remaining schema using a caller with tools and external retrieval disabled, and score its fidelity.
 3. Select candidate atoms independently of `τ`.
-4. Apply `τ` to the score table with the independent rule: delete every atom whose own score is at least `τ`, keeping only the coarsest passing atoms (a passing parent replaces its children, and a failing parent leaves its passing children as the finer cut). Every atom is scored once, so a `τ` sweep needs no extra model calls.
+4. Apply `τ` to the score table with the independent rule: delete every atom whose own score is at least `τ`, keeping only the coarsest passing atoms (a passing parent replaces its children, and a failing parent leaves its passing children as the finer cut). If every child of a parent passes but the parent does not, the lowest-scoring child is kept, so deleting the children never empties a parent whose own score failed. Every atom is scored once, so a `τ` sweep needs no extra model calls.
 
 An optional joint-safety beam search (`use_beam=True`, off by default) additionally requires the whole deletion set to pass a joint check. It adds one atom at a time, rechecks every atom already selected for deletion with all of them removed together, and keeps the sets that save the most characters, using joint fidelity to break ties. Joint interaction checks are cached by deletion set. `beam_width` controls how many candidates are kept at each step.
 
@@ -75,7 +75,7 @@ Functions over the per-atom score tables that `Pipeline.run_pipeline` returns (`
 | RQ1: which components are redundant | `kind_table` | per atom kind: count, mean, median, min, max score, share passing each `τ`, and mean size |
 | | `level_table` | the same per tree level |
 | | `histogram` | how scores spread over [0, 1], overall or for one kind |
-| | `parent_child` | parent score against the mean of its children, and the leak count: every child passes while the parent fails |
+| | `parent_child` | parent score against the mean of its children, and how often every child passes while the parent fails, which is where the weakest child is kept |
 | RQ2: accuracy against compression | `sweep_table` | per `τ`: atoms deleted by kind, characters before and after, fraction saved. Join with accuracy from the evaluation harness. |
 | | `plateaus` | the flat stretches of the sweep, where compression does not change |
 | RQ3: compressibility against name familiarity | `tool_table` | per tool: atom count, mean score, saving at each `τ`, and `compressibility`, the mean saving over the grid |
@@ -114,7 +114,7 @@ Tests are in `tests/`: `py -m unittest discover -s tests -t .`
 Limitations of the current design.
 
 - **The independent rule gives no joint guarantee.** Atoms are scored one at a time, so two atoms that are each recoverable only from the other can both be deleted. The accuracy curve over the `τ` sweep is what reveals this. If two such atoms tie on score, a finer `τ` grid cannot separate them.
-- **Deleting every child of a parent deletes the parent's content.** When all enum values pass `τ` but the enum as a whole scores lower, the independent rule still removes the whole enum. `tests/test_demo.py` records this as an expected failure.
+- **One child is always kept when a parent fails.** When every child passes but the parent does not, the weakest child stays, even where deleting all of them would have been harmless. For an optional property this keeps one piece of its content, such as the description, unless the property as a whole passes.
 - **Scores are specific to the model, judge and masked prompt they were computed with.** They do not transfer to another model without re-scoring.
 - **Savings are measured in characters, not model tokens,** until real LLM calls report token usage.
 - **The sentence splitter is rule-based.** It under-splits on endings such as `°F.` and a trailing `etc.`, so one atom can hold two claims.
@@ -126,7 +126,6 @@ Limitations of the current design.
 
 - Concrete `ToolCaller` for a real LLM, the exact, coverage and semantic judges, a `Compressor`, and a `SchemaCache`.
 - Evaluation harness: load MetaTool, BFCL and RoTBench, and measure tool-selection accuracy and token savings along the `τ` sweep.
-- Require the parent to pass whenever every one of its children is selected.
 - Atomize `examples` and constraints such as `maxLength` and `minimum` for schemas that have them.
 - Support MCP and Anthropic schema keys (`inputSchema`, `input_schema`).
 - Coarse-to-fine scoring to cut model calls.
