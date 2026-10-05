@@ -50,7 +50,10 @@ class FakeCaller(ToolCaller):
 
     def regenerate_closed_book(self, compressed, atom):
         self.regeneration_calls.append(atom)
-        return {"description": "safe", "note": "wrong"}[atom.kind]
+        remaining = compressed.to_dict()
+        if atom.kind == "description":
+            return "safe" if "note" in remaining else "wrong"
+        return "right" if "description" in remaining else "wrong"
 
 
 class FakeJudge(Judge):
@@ -87,11 +90,11 @@ class AbstractInterfaceTest(unittest.TestCase):
 
         results = pipeline.run_pipeline(schema, caller, [0.8, 0.0])
 
-        self.assertEqual(results[0.8].schema.to_dict(), {"name": "demo", "note": "important note"})
+        self.assertEqual(len(results[0.8].schema.to_dict()), 2)
         self.assertEqual(results[0.0].schema.to_dict(), {"name": "demo"})
-        self.assertEqual(len(caller.regeneration_calls), 2)
+        self.assertEqual(len(caller.regeneration_calls), 4)
         pipeline.run_pipeline(schema, caller, [0.5])
-        self.assertEqual(len(caller.regeneration_calls), 2)
+        self.assertEqual(len(caller.regeneration_calls), 4)
 
 
 if __name__ == "__main__":

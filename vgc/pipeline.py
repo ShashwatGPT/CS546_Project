@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from threading import Lock
 from typing import Iterable
 
 from .atomizer import Atomizer
@@ -24,17 +25,22 @@ class Pipeline:
     """Wire dataset-specific components into the shared compression algorithm."""
 
     def __init__(self, atomizer: Atomizer, compressor: Compressor, judge: Judge,
-                 cache: SchemaCache):
+                 cache: SchemaCache, beam_width: int = 4):
+        if beam_width < 1:
+            raise ValueError("beam_width must be at least 1")
         self.atomizer = atomizer
         self.compressor = compressor
         self.judge = judge
         self.cache = cache
+        self.beam_width = beam_width
         self._score_tables: dict[tuple[str, str], dict[Atom, float]] = {}
+        self._joint_scores: dict[tuple[str, str, frozenset[Atom]], float] = {}
+        self._joint_score_locks: dict[tuple[str, str, frozenset[Atom]], Lock] = {}
+        self._joint_score_locks_guard = Lock()
 
     def run_pipeline(self, schema: Schema, caller: ToolCaller, taus: Iterable[float],
                      max_workers: int | None = None) -> dict[float, CompressionResult]:
-        # TODO : Have a loop that repeats this multiple times (every time we can tune tau, and retain the top candidates from previous iterations) <- kinda a like beam search.
-        """Score each atom once, then remove eligible atoms meeting each tau."""
+        """Score atoms once, then use a joint-safety beam for each tau."""
         thresholds = list(taus)
         if any(not 0 <= tau <= 1 for tau in thresholds):
             raise ValueError("every tau must be between 0 and 1")
@@ -48,7 +54,8 @@ class Pipeline:
         else:
             atoms = list(atom_scores)
 
-        eligible = self.compressor.select(atoms, caller)
+        eligible = list(dict.fromkeys(atom for atom in self.compressor.select(atoms, caller)
+                                      if atom in atom_scores))
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             futures = [executor.submit(self._compress_at_tau, schema, caller, tau,
                                        atom_scores, eligible)
@@ -58,7 +65,13 @@ class Pipeline:
     def _score_atom(self, schema: Schema, atom: Atom, caller: ToolCaller) -> float:
         ablated = self.atomizer.delete(schema, [atom])
         regenerated = caller.regenerate_closed_book(ablated, atom)
-        return self.judge.score_atom(schema, regenerated, atom)
+        return self._checked_score(schema, regenerated, atom)
+
+    def _checked_score(self, schema: Schema, regenerated: object, atom: Atom) -> float:
+        score = self.judge.score_atom(schema, regenerated, atom)
+        if not 0 <= score <= 1:
+            raise ValueError(f"judge score for {atom} must be in [0, 1], got {score}")
+        return score
 
     def _compress_at_tau(self, original: Schema, caller: ToolCaller, tau: float,
                          atom_scores: dict[Atom, float], eligible: list[Atom]) -> CompressionResult:
@@ -66,8 +79,43 @@ class Pipeline:
         cached = self.cache.get(cache_key, original)
         if cached is not None:
             return CompressionResult(cached, atom_scores)
-        # TODO : Remove multiple deletion at a time (since u or v can have same info but deleting both at a time leads to error)
-        removed = [atom for atom in eligible if atom_scores[atom] >= tau] 
-        compressed = self.atomizer.delete(original, removed)
+
+        candidates = [atom for atom in eligible if atom_scores[atom] >= tau]
+        beam: list[tuple[frozenset[Atom], float]] = [(frozenset(), 1.0)]
+        for atom in candidates:
+            expanded = list(beam)
+            for removed, _ in beam:
+                proposal = removed | {atom}
+                score = self._joint_score(original, proposal, atom_scores, caller)
+                if score >= tau:
+                    expanded.append((proposal, score))
+            # Prefer more deletions; use joint fidelity to break ties.
+            best_by_set = {removed: score for removed, score in expanded}
+            beam = sorted(best_by_set.items(), key=lambda state: (len(state[0]), state[1]),
+                          reverse=True)[:self.beam_width]
+
+        best_removed = beam[0][0]
+        removed_atoms = [atom for atom in eligible if atom in best_removed]
+        compressed = self.atomizer.delete(original, removed_atoms)
         self.cache.put(cache_key, original, compressed)
         return CompressionResult(compressed, atom_scores)
+
+    def _joint_score(self, original: Schema, removed: frozenset[Atom],
+                     atom_scores: dict[Atom, float], caller: ToolCaller) -> float:
+        if len(removed) == 1:
+            return atom_scores[next(iter(removed))]
+
+        key = (caller.name, original.fingerprint(), removed)
+        with self._joint_score_locks_guard:
+            lock = self._joint_score_locks.setdefault(key, Lock())
+        with lock:
+            cached = self._joint_scores.get(key)
+            if cached is not None:
+                return cached
+
+            compressed = self.atomizer.delete(original, removed)
+            scores = [self._checked_score(original, caller.regenerate_closed_book(compressed, atom), atom)
+                      for atom in removed]
+            joint_score = min(scores, default=1.0)
+            self._joint_scores[key] = joint_score
+            return joint_score
