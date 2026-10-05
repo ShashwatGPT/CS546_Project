@@ -9,7 +9,7 @@ from .core import Atom
 
 class Compressor(ABC):
     def __init__(self, kinds: set[str]):
-        self.kinds = kinds  # atom kinds eligible for deletion, fixed before compression
+        self.kinds = kinds
 
     @abstractmethod
     def select(self, atoms: list[Atom], caller: ToolCaller) -> list[Atom]:
@@ -17,7 +17,7 @@ class Compressor(ABC):
 
 
 class KindCompressor(Compressor):
-    """Selects atoms whose kind is eligible."""
+    """Select all atoms whose kind is eligible."""
 
     def select(self, atoms: list[Atom], caller: ToolCaller) -> list[Atom]:
-        raise NotImplementedError
+        return [atom for atom in atoms if atom.kind in self.kinds]

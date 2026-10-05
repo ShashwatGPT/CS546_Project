@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from typing import Any
+import copy
+import hashlib
+import json
 
 
 class Schema(ABC):
@@ -28,21 +31,18 @@ class ToolSchema(Schema):
     """An MCP / function-calling tool schema."""
 
     def __init__(self, data: dict[str, Any]):
-        self.data = data
+        self.data = copy.deepcopy(data)
 
     @property
     def name(self) -> str:
-        # TODO
-        raise NotImplementedError
+        return self.data["name"]
 
     def to_dict(self) -> dict[str, Any]:
-        # TODO
-        raise NotImplementedError
+        return copy.deepcopy(self.data)
 
     def render(self) -> str:
-        # TODO
-        raise NotImplementedError
+        return json.dumps(self.data, ensure_ascii=False, indent=2)
 
     def fingerprint(self) -> str:
-        # TODO
-        raise NotImplementedError
+        canonical = json.dumps(self.data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

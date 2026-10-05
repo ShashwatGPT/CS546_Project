@@ -13,6 +13,6 @@ from .cache import InMemoryCache, SchemaCache
 from .caller import LLMToolCaller, ToolCaller
 from .compressor import Compressor, KindCompressor
 from .core import LLM, Atom, ToolCall
-from .judges import ArgumentJudge, ExactCallJudge, Judge
-from .pipeline import Pipeline
+from .judges import ArgumentJudge, ExactCallJudge, Judge, SchemaJudge
+from .pipeline import CompressionResult, Pipeline
 from .schema import Schema, ToolSchema
