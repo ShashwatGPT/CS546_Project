@@ -5,7 +5,7 @@ The schema, atomizer, compressor, model caller, judge, and cache are abstract in
 The interfaces preserve the intended flow:
 
 1. Atomize a schema into independently removable atoms.
-2. For each atom, hide only that atom, regenerate it from the remaining schema, and score its fidelity.
+2. For each atom, hide only that atom, regenerate it from the remaining schema using a caller with tools and external retrieval disabled, and score its fidelity.
 3. Select candidate atoms independently of `τ`.
 4. Apply `τ` to the score table to produce a compressed schema; sweeping thresholds should reuse those scores.
 

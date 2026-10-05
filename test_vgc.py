@@ -48,7 +48,7 @@ class FakeCaller(ToolCaller):
     def call(self, schema, query):
         return {}
 
-    def regenerate(self, compressed, atom):
+    def regenerate_closed_book(self, compressed, atom):
         self.regeneration_calls.append(atom)
         return {"description": "safe", "note": "wrong"}[atom.kind]
 

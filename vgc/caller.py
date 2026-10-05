@@ -19,5 +19,9 @@ class ToolCaller(ABC):
         """Return the model's tool call for a query and schema."""
 
     @abstractmethod
-    def regenerate(self, compressed: Schema, atom: Atom) -> Any:
-        """Regenerate one hidden atom from the schema that remains."""
+    def regenerate_closed_book(self, compressed: Schema, atom: Atom) -> Any:
+        """Regenerate one atom with tools and external retrieval disabled.
+
+        Implementations must make this request without exposing callable tools,
+        browsing, retrieval, or other external information sources to the model.
+        """

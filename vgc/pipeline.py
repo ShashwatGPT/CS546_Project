@@ -56,8 +56,7 @@ class Pipeline:
 
     def _score_atom(self, schema: Schema, atom: Atom, caller: ToolCaller) -> float:
         ablated = self.atomizer.delete(schema, [atom])
-        # TODO: enforce closed-book generation with no tool or external access.
-        regenerated = caller.regenerate(ablated, atom)
+        regenerated = caller.regenerate_closed_book(ablated, atom)
         return self.judge.score_atom(schema, regenerated, atom)
 
     def _compress_at_tau(self, original: Schema, caller: ToolCaller, tau: float,
