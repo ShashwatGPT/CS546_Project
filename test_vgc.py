@@ -61,15 +61,23 @@ class FakeCaller(ToolCaller):
         self.schemas.append(schema)
         return {"name": schema.name, "arguments": {"title": query, "invite": "note" not in schema.to_dict()}}
 
+    def regenerate(self, compressed):
+        return compressed
+
 
 class SameCall(Judge):
     def score(self, original, compressed):
         return float(original == compressed)
 
 
+class PreservesNote(Judge):
+    def score(self, original, regenerated):
+        return float("note" in regenerated.to_dict())
+
+
 def make(kinds):
     atomizer = FakeAtomizer()
-    return Pipeline(atomizer, ByKind(kinds), SameCall(), InMemoryCache()), atomizer
+    return Pipeline(atomizer, ByKind(kinds), PreservesNote(), InMemoryCache()), atomizer
 
 
 class PipelineTest(unittest.TestCase):
@@ -78,27 +86,29 @@ class PipelineTest(unittest.TestCase):
             with self.assertRaises(TypeError):
                 base() if base is not Compressor else base(set())
 
-    def test_compress_deletes_selected_kinds_only(self):
+    def test_run_pipeline_accepts_safe_compression(self):
         pipe, _ = make({"description"})
-        compressed = pipe.compress(SCHEMA, FakeCaller("m"))
-        self.assertEqual(compressed.to_dict(), {"name": "create_event", "note": "Does not send invites."})
+        results = pipe.run_pipeline(SCHEMA, FakeCaller("m"), [0.8])
+        result = results[0.8]
+        self.assertTrue(result.accepted)
+        self.assertEqual(result.schema.to_dict(), {"name": "create_event", "note": "Does not send invites."})
 
-    def test_cached_per_model(self):
+    def test_tau_runs_have_independent_cache_entries(self):
         pipe, atomizer = make({"description"})
-        a, b = FakeCaller("model-a"), FakeCaller("model-b")
-        pipe.compress(SCHEMA, a)
-        pipe.compress(SCHEMA, a)
-        self.assertEqual(atomizer.calls, 1)  # second call is a cache hit
-        pipe.compress(SCHEMA, b)
-        self.assertEqual(atomizer.calls, 2)  # another model gets its own entry
+        caller = FakeCaller("model-a")
+        pipe.run_pipeline(SCHEMA, caller, [0.8])
+        self.assertEqual(atomizer.calls, 2)  # compressed schema has no further eligible atoms
+        pipe.run_pipeline(SCHEMA, caller, [0.8])
+        self.assertEqual(atomizer.calls, 2)  # cache hit skips the compression loop
+        pipe.run_pipeline(SCHEMA, caller, [0.2])
+        self.assertEqual(atomizer.calls, 4)  # distinct thresholds have distinct cache entries
 
-    def test_evaluate_compares_against_original_call(self):
-        caller = FakeCaller("m")
-        safe, _ = make({"description"})
-        self.assertEqual(safe.evaluate(SCHEMA, caller, "standup"), 1.0)
-        self.assertIs(caller.schemas[0], SCHEMA)  # reference call sees the original schema
-        harmful, _ = make({"note"})  # deleting the note changes the call
-        self.assertEqual(harmful.evaluate(SCHEMA, caller, "standup"), 0.0)
+    def test_failed_candidate_returns_last_accepted_schema(self):
+        pipe, _ = make({"note"})
+        result = pipe.run_pipeline(SCHEMA, FakeCaller("m"), [0.8])[0.8]
+        self.assertFalse(result.accepted)
+        self.assertEqual(result.score, 0.0)
+        self.assertEqual(result.schema.to_dict(), SCHEMA.to_dict())
 
 
 @TODO

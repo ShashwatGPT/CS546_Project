@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+import json
+import re
 
 from .core import LLM, ToolCall
 from .schema import Schema, ToolSchema
-import json
-import re
 
 
 class ToolCaller(ABC):
@@ -15,6 +15,10 @@ class ToolCaller(ABC):
     @abstractmethod
     def call(self, schema: Schema, query: str) -> ToolCall:
         """The tool call the model makes for `query` when shown `schema`."""
+
+    @abstractmethod
+    def regenerate(self, compressed: Schema) -> Schema:
+        """Regenerate a schema from the atom-removed schema."""
 
 
 class LLMToolCaller(ToolCaller):
@@ -35,7 +39,8 @@ class LLMToolCaller(ToolCaller):
                 value = json.loads(match.group(0)) if match else None
             except json.JSONDecodeError:
                 value = None
-        if isinstance(value, dict) and isinstance(value.get("name"), str) and isinstance(value.get("arguments"), dict):
+        if (isinstance(value, dict) and isinstance(value.get("name"), str)
+                and isinstance(value.get("arguments"), dict)):
             return {"name": value["name"], "arguments": value["arguments"]}
         return {"name": None, "arguments": {}}
 

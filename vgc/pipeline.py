@@ -62,7 +62,7 @@ class Pipeline:
                 break
 
             compressed = self.atomizer.delete(current, selected)
-            regenerated = caller.regenerate(compressed) if hasattr(caller, "regenerate") else compressed
+            regenerated = caller.regenerate(compressed)
             last_score = self.judge.score(original, regenerated)
             iterations += 1
             if last_score < tau:
