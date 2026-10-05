@@ -1,4 +1,4 @@
-"""Compression: choose which atoms to delete for a given model."""
+"""Abstract interface for choosing candidate atoms independently of tau."""
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -8,16 +8,6 @@ from .core import Atom
 
 
 class Compressor(ABC):
-    def __init__(self, kinds: set[str]):
-        self.kinds = kinds
-
     @abstractmethod
     def select(self, atoms: list[Atom], caller: ToolCaller) -> list[Atom]:
-        """Atoms to delete for this model; may depend on its pre-training bias."""
-
-
-class KindCompressor(Compressor):
-    """Select all atoms whose kind is eligible."""
-
-    def select(self, atoms: list[Atom], caller: ToolCaller) -> list[Atom]:
-        return [atom for atom in atoms if atom.kind in self.kinds]
+        """Choose candidate atoms without using the tau threshold."""
