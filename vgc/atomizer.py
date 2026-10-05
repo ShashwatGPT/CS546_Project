@@ -54,7 +54,7 @@ class ToolSchemaAtomizer(Atomizer):
         grouped: dict[tuple, list[int]] = {}
         for atom in atoms:
             if len(atom.path) >= 2 and atom.path[-2] == "description" and isinstance(atom.path[-1], int):
-                grouped.setdefault(atom.path[:-1], []).append(atom.path[-1])
+                grouped.setdefault(atom.path[:-2], []).append(atom.path[-1])
             else:
                 self._remove(result, atom.path)
         for path, indexes in grouped.items():
@@ -68,7 +68,7 @@ class ToolSchemaAtomizer(Atomizer):
                 parent["description"] = remaining
             else:
                 parent.pop("description", None)
-        return type(schema)(result) if type(schema).__name__ == "ToolSchema" else schema.__class__(result)
+        return type(schema)(result)
 
     @staticmethod
     def _get(data, path):

@@ -1,15 +1,23 @@
-"""Judging: compare the tool call made with the compressed schema to the original one."""
+"""Judge tool-call agreement and reconstructed schema atoms."""
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+import re
 
-from .core import ToolCall
+from .core import Atom, ToolCall
 
 
 class Judge(ABC):
     @abstractmethod
     def score(self, original: ToolCall, compressed: ToolCall) -> float:
         """Agreement of the two tool calls, in [0, 1]."""
+
+    def score_atom(self, original, regenerated, atom: Atom) -> float:
+        """Score one atom's reconstruction; judges may specialize the comparison."""
+        expected = _atom_value(original.to_dict(), atom)
+        if expected is _MISSING:
+            return 0.0
+        return float(expected == regenerated)
 
 
 class ExactCallJudge(Judge):
@@ -39,6 +47,39 @@ class SchemaJudge(Judge):
         left = original.to_dict() if hasattr(original, "to_dict") else original
         right = compressed.to_dict() if hasattr(compressed, "to_dict") else compressed
         return _similarity(left, right)
+
+    def score_atom(self, original, regenerated, atom: Atom) -> float:
+        expected = _atom_value(original.to_dict(), atom)
+        if expected is _MISSING:
+            return 0.0
+        return _similarity(expected, regenerated)
+
+
+_MISSING = object()
+
+
+def _atom_value(schema: dict, atom: Atom):
+    path = atom.path
+    if (atom.kind == "description_sentence" and len(path) >= 2
+            and path[-2] == "description" and isinstance(path[-1], int)):
+        try:
+            parent = schema
+            for part in path[:-2]:
+                parent = parent[part]
+            text = parent["description"]
+        except (KeyError, TypeError):
+            return _MISSING
+        sentences = [match.group(0).strip() for match in re.finditer(r"[^.!?]+(?:[.!?]+|$)", text)
+                     if match.group(0).strip()]
+        index = path[-1]
+        return sentences[index] if 0 <= index < len(sentences) else _MISSING
+    value = schema
+    try:
+        for part in path:
+            value = value[part]
+    except (KeyError, IndexError, TypeError):
+        return _MISSING
+    return value
 
 
 def _similarity(left, right) -> float:

@@ -6,7 +6,7 @@ The component specs are skipped until the concrete classes are implemented.
 import json
 import unittest
 
-from vgc import Atom, Atomizer, Compressor, InMemoryCache, Judge, Pipeline, Schema, SchemaCache, ToolCaller
+from vgc import Atom, Atomizer, Compressor, InMemoryCache, Judge, Pipeline, Schema, SchemaCache, SchemaJudge, ToolCaller, ToolSchema, ToolSchemaAtomizer
 
 TODO = unittest.skip("not implemented yet")
 
@@ -54,15 +54,18 @@ class ByKind(Compressor):
 
 class FakeCaller(ToolCaller):
     """Sends invites unless the schema says it cannot."""
-    def __init__(self, name):
+    def __init__(self, name, reconstructions=None):
         self.name, self.schemas = name, []
+        self.reconstructions = reconstructions or {}
+        self.regeneration_calls = []
 
     def call(self, schema, query):
         self.schemas.append(schema)
         return {"name": schema.name, "arguments": {"title": query, "invite": "note" not in schema.to_dict()}}
 
-    def regenerate(self, compressed):
-        return compressed
+    def regenerate(self, compressed, atom):
+        self.regeneration_calls.append(atom)
+        return self.reconstructions.get(atom.path)
 
 
 class SameCall(Judge):
@@ -70,14 +73,9 @@ class SameCall(Judge):
         return float(original == compressed)
 
 
-class PreservesNote(Judge):
-    def score(self, original, regenerated):
-        return float("note" in regenerated.to_dict())
-
-
 def make(kinds):
     atomizer = FakeAtomizer()
-    return Pipeline(atomizer, ByKind(kinds), PreservesNote(), InMemoryCache()), atomizer
+    return Pipeline(atomizer, ByKind(kinds), SchemaJudge(), InMemoryCache()), atomizer
 
 
 class PipelineTest(unittest.TestCase):
@@ -86,29 +84,28 @@ class PipelineTest(unittest.TestCase):
             with self.assertRaises(TypeError):
                 base() if base is not Compressor else base(set())
 
-    def test_run_pipeline_accepts_safe_compression(self):
-        pipe, _ = make({"description"})
-        results = pipe.run_pipeline(SCHEMA, FakeCaller("m"), [0.8])
-        result = results[0.8]
-        self.assertTrue(result.accepted)
-        self.assertEqual(result.schema.to_dict(), {"name": "create_event", "note": "Does not send invites."})
+    def test_single_sentence_ablation_removes_only_that_sentence(self):
+        schema = ToolSchema({"name": "demo", "description": "First sentence. Second sentence."})
+        atomizer = ToolSchemaAtomizer()
+        atoms = atomizer.atomize(schema)
+        ablated = atomizer.delete(schema, [atoms[0]])
+        self.assertEqual(ablated.to_dict()["description"], "Second sentence.")
 
-    def test_tau_runs_have_independent_cache_entries(self):
-        pipe, atomizer = make({"description"})
-        caller = FakeCaller("model-a")
-        pipe.run_pipeline(SCHEMA, caller, [0.8])
-        self.assertEqual(atomizer.calls, 2)  # compressed schema has no further eligible atoms
-        pipe.run_pipeline(SCHEMA, caller, [0.8])
-        self.assertEqual(atomizer.calls, 2)  # cache hit skips the compression loop
-        pipe.run_pipeline(SCHEMA, caller, [0.2])
-        self.assertEqual(atomizer.calls, 4)  # distinct thresholds have distinct cache entries
-
-    def test_failed_candidate_returns_last_accepted_schema(self):
-        pipe, _ = make({"note"})
-        result = pipe.run_pipeline(SCHEMA, FakeCaller("m"), [0.8])[0.8]
-        self.assertFalse(result.accepted)
-        self.assertEqual(result.score, 0.0)
-        self.assertEqual(result.schema.to_dict(), SCHEMA.to_dict())
+    def test_scores_atoms_once_then_rethresholds_for_each_tau(self):
+        pipe, _ = make({"description", "note"})
+        caller = FakeCaller("model-a", {
+            ("description",): "Creates an event.",
+            ("note",): "Does not send invites",  # punctuation difference receives no exact text credit
+        })
+        results = pipe.run_pipeline(SCHEMA, caller, [0.8, 0.0])
+        self.assertEqual(len(caller.regeneration_calls), 2)
+        self.assertEqual(len(results[0.8].atom_scores), 2)
+        self.assertEqual(results[0.8].schema.to_dict(), {
+            "name": "create_event", "note": "Does not send invites."
+        })
+        self.assertEqual(results[0.0].schema.to_dict(), {"name": "create_event"})
+        pipe.run_pipeline(SCHEMA, caller, [0.5])
+        self.assertEqual(len(caller.regeneration_calls), 2)
 
 
 @TODO

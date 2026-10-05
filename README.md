@@ -4,10 +4,9 @@ Tool-Schema:
 
 1. Type-Inferred (implement per popular Schema by inferring type, e.g. OpenAI, Anthropic, MCP) → a `Schema` subclass.
 2. Atomize depending on custom Atomizer (we subclass per Schema) → atoms `u ∈ U_k`; the call contract (name, keys, types, required) is never an atom.
-3. Depending on the scores/information/rules saved (Information), we select atoms of the pre-fixed kinds to delete for the given model (`Compressor`), since what a model can recover depends on its pre-training (We update the information a we go along in Compressor Async)
-4. `Pipeline.run_pipeline()` runs one independent compression loop per `τ` concurrently.
-5. Each loop deletes selected atoms, asks the LLM to regenerate from the compressed schema, and compares the generated schema with the original using `Judge`.
-6. If the score meets `τ`, that schema becomes the current state and the loop repeats. If it fails, the last accepted state is returned. Results are cached per `(model, schema, τ)`.
+3. `Compressor` selects candidate atoms independently of `τ`.
+4. For every atom, remove only that atom, ask the model to regenerate it from the remaining schema, and have `Judge` score the reconstruction. Scores are cached per model and schema.
+5. `Pipeline.run_pipeline()` sweeps `τ` concurrently. Each threshold removes compressor-selected atoms whose individual score is at least `τ`; thresholding the score table makes no additional model calls.
 
 # Components
 
@@ -30,5 +29,5 @@ results = pipe.run_pipeline(ToolSchema(json_schema), LLMToolCaller("qwen2.5-7b",
 # Open
 
 - The "Information" in step 3 (per-atom scores from `Workflow.png`, or saved rules) is not yet an input to `Compressor.select`.
-- Each τ loop is bounded by `max_iterations`.
+- The caller's regeneration path still needs enforcement that no tools or external sources are available.
 - No factory infers the schema type in step 1 yet.

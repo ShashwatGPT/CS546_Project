@@ -4,9 +4,10 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 import json
 import re
+from typing import Any
 
-from .core import LLM, ToolCall
-from .schema import Schema, ToolSchema
+from .core import Atom, LLM, ToolCall
+from .schema import Schema
 
 
 class ToolCaller(ABC):
@@ -17,8 +18,8 @@ class ToolCaller(ABC):
         """The tool call the model makes for `query` when shown `schema`."""
 
     @abstractmethod
-    def regenerate(self, compressed: Schema) -> Schema:
-        """Regenerate a schema from the atom-removed schema."""
+    def regenerate(self, compressed: Schema, atom: Atom) -> Any:
+        """Regenerate one hidden atom from the schema that remains."""
 
 
 class LLMToolCaller(ToolCaller):
@@ -44,18 +45,18 @@ class LLMToolCaller(ToolCaller):
             return {"name": value["name"], "arguments": value["arguments"]}
         return {"name": None, "arguments": {}}
 
-    def regenerate(self, compressed: Schema) -> Schema:
-        """Regenerate a full schema using only the schema that remains after atom removal."""
-        prompt = ("Reconstruct a complete, valid tool schema from the compressed schema below. "
-                  "Preserve its tool name and contract, and infer any omitted descriptive details. "
-                  "Return only the complete JSON schema object.\nCompressed schema:\n" + compressed.render())
+    def regenerate(self, compressed: Schema, atom: Atom) -> Any:
+        """Regenerate one removed atom from the remaining schema."""
+        prompt = ("Reconstruct only the hidden schema atom described below, using the remaining "
+                  "schema as context. Return only the atom value as JSON or plain text.\n"
+                  f"Atom kind: {atom.kind}\nAtom path: {atom.path}\n"
+                  "Remaining schema:\n" + compressed.render())
         raw = self.model(prompt)
         try:
-            data = json.loads(raw)
+            return json.loads(raw)
         except (TypeError, json.JSONDecodeError):
             match = re.search(r"\{.*\}", str(raw), re.DOTALL)
             try:
-                data = json.loads(match.group(0)) if match else None
+                return json.loads(match.group(0)) if match else str(raw).strip()
             except json.JSONDecodeError:
-                data = None
-        return ToolSchema(data) if isinstance(data, dict) and data.get("name") == compressed.name else compressed
+                return str(raw).strip()
