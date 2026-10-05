@@ -16,3 +16,10 @@ class Atomizer(ABC):
     @abstractmethod
     def delete(self, schema: Schema, atoms: Iterable[Atom]) -> Schema:
         """Return a schema with the specified atoms removed."""
+
+    def mask(self, schema: Schema, atoms: Iterable[Atom]) -> Schema:
+        """Return the schema shown to the model for closed-book regeneration: the atoms removed, each leaving a marker.
+
+        Defaults to `delete` for atomizers with no marker.
+        """
+        return self.delete(schema, atoms)

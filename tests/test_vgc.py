@@ -79,8 +79,50 @@ class AbstractInterfaceTest(unittest.TestCase):
             with self.subTest(interface=interface.__name__), self.assertRaises(TypeError):
                 interface()
 
-    def test_pipeline_runs_a_threshold_sweep_using_shared_scores(self):
+    def test_mask_defaults_to_delete_for_atomizers_without_a_marker(self):
+        schema = FakeSchema({"name": "demo", "description": "description text", "note": "important note"})
+        atomizer = FakeAtomizer()
+        atoms = atomizer.atomize(schema)
+        self.assertEqual(atomizer.mask(schema, atoms).to_dict(), atomizer.delete(schema, atoms).to_dict())
+
+    def test_pipeline_scores_atoms_on_the_masked_schema(self):
+        masked = []
+
+        class MaskingAtomizer(FakeAtomizer):
+            def mask(self, schema, atoms):
+                masked.append([atom.path for atom in atoms])
+                return super().mask(schema, atoms)
+
+        pipeline = Pipeline(MaskingAtomizer(), FakeCompressor(), FakeJudge(), FakeCache())
+        pipeline.run_pipeline(FakeSchema({"name": "demo", "description": "d", "note": "n"}), FakeCaller(), [0.5], max_workers=1)
+        self.assertEqual(masked[:2], [[("description",)], [("note",)]])  # one atom at a time, while scoring
+
+    def test_independent_rule_is_the_default_and_deletes_every_passing_atom(self):
         pipeline = Pipeline(FakeAtomizer(), FakeCompressor(), FakeJudge(), FakeCache())
+        caller = FakeCaller()
+        schema = FakeSchema({"name": "demo", "description": "description text", "note": "important note"})
+
+        results = pipeline.run_pipeline(schema, caller, [0.8])
+
+        self.assertFalse(pipeline.use_beam)
+        self.assertEqual(results[0.8].schema.to_dict(), {"name": "demo"})  # each passes alone, so both go
+        self.assertEqual(len(caller.regeneration_calls), 2)  # one per atom, no joint re-checks
+
+    def test_joint_beam_is_opt_in_and_keeps_one_of_two_dependent_atoms(self):
+        pipeline = Pipeline(FakeAtomizer(), FakeCompressor(), FakeJudge(), FakeCache(), use_beam=True)
+        caller = FakeCaller()
+        schema = FakeSchema({"name": "demo", "description": "description text", "note": "important note"})
+
+        results = pipeline.run_pipeline(schema, caller, [0.8, 0.0])
+
+        self.assertEqual(len(results[0.8].schema.to_dict()), 2)
+        self.assertEqual(results[0.0].schema.to_dict(), {"name": "demo"})
+        self.assertEqual(len(caller.regeneration_calls), 4)
+        pipeline.run_pipeline(schema, caller, [0.5])
+        self.assertEqual(len(caller.regeneration_calls), 4)
+
+    def test_pipeline_runs_a_threshold_sweep_using_shared_scores(self):
+        pipeline = Pipeline(FakeAtomizer(), FakeCompressor(), FakeJudge(), FakeCache(), use_beam=True)
         caller = FakeCaller()
         schema = FakeSchema({
             "name": "demo",
