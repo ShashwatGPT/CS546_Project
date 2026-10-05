@@ -1,6 +1,6 @@
 # Verifier-Gated Tool-Schema Compression
 
-This repository currently defines abstract interfaces only. Concrete schemas, atomizers, compressors, model callers, judges, caches, and pipeline implementations are intentionally deferred.
+The schema, atomizer, compressor, model caller, judge, and cache are abstract interfaces. The reusable `Pipeline` implementation wires them together; dataset-specific behavior belongs in subclasses of those interfaces or of `Pipeline`.
 
 The interfaces preserve the intended flow:
 
@@ -9,4 +9,4 @@ The interfaces preserve the intended flow:
 3. Select candidate atoms independently of `τ`.
 4. Apply `τ` to the score table to produce a compressed schema; sweeping thresholds should reuse those scores.
 
-`Pipeline.run_pipeline()` is the abstract orchestration entry point. Implement components by subclassing `Schema`, `Atomizer`, `Compressor`, `ToolCaller`, `Judge`, and `SchemaCache`, then implement `Pipeline`.
+`Pipeline.run_pipeline()` is the orchestration entry point. Implement the dataset-specific components by subclassing `Schema`, `Atomizer`, `Compressor`, `ToolCaller`, `Judge`, and `SchemaCache`; subclass `Pipeline` when a dataset needs custom orchestration.
