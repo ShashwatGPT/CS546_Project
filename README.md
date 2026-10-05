@@ -60,6 +60,29 @@ masked = atomizer.mask(schema, [atoms[3]])        # the same removal, with a mar
 | Enum, default | the key with `[MASK:enum]` as its value | the key is gone |
 | Optional property | its key and `type`, with `[MASK:optional_property]` as the description | its key and `type`, nothing else |
 
+## Closed-book regeneration prompt (`vgc/prompts.py`)
+
+`closed_book_prompt(masked_schema, atom, marker)` builds the prompt that asks an LLM to rebuild one removed piece. It shows the masked schema as JSON, names the piece by a readable location (`parameters.properties.visibility.enum[1]` or `description (sentence 2)`), says what kind of piece it is, states that no tools or retrieval are available, and fixes the reply format for the kind: plain text for descriptions and sentences, a JSON list for an enum, a single JSON value for an enum value or default, and a JSON object for an optional property. Text atoms keep a few leading words before the marker, and the prompt asks for the complete piece including them. When several pieces are masked at once, the location says which one to rebuild. `parse_regeneration(reply, atom)` turns the reply into the value the judge compares; a reply that should be JSON but is not comes back as plain text and scores low. `py examples/demo_prompt.py` prints the full prompts.
+
+**Marker choice.** The marker is a string inside the JSON, so the masked schema stays valid JSON and models read it as a placeholder. What makes a placeholder work is mostly that the prompt names it and says what to do with it, so the exact characters matter less than that. `[MASK]` is familiar from cloze-style text, and `___` blanks and `<missing>` are alternatives. None has been measured here. Native fill-in-the-middle tokens only help models trained with them, which are code models; the planned models (Qwen2.5-7B, Llama-3.1-8B, GPT-4.1-mini) are general chat models. The marker text is set by `mask_marker` and `mask_kind_marker`, and `mask_with_kind` turns the kind off.
+
+## Statistics (`vgc/stats.py`)
+
+Functions over the per-atom score tables that `Pipeline.run_pipeline` returns (`result.atom_scores`), organised by the research questions. Each returns flat rows that print with `render_table` and export with `to_csv`; `report(entries, atomizer, taus)` prints everything. An entry is `(schema, scores)`. Sizes are characters until real LLM calls report token usage, and `stats_taus` in the config sets the thresholds for the pass rates.
+
+| Question | Function | What it gives |
+| -------- | -------- | ------------- |
+| RQ1: which components are redundant | `kind_table` | per atom kind: count, mean, median, min, max score, share passing each `τ`, and mean size |
+| | `level_table` | the same per tree level |
+| | `histogram` | how scores spread over [0, 1], overall or for one kind |
+| | `parent_child` | parent score against the mean of its children, and the leak count: every child passes while the parent fails |
+| RQ2: accuracy against compression | `sweep_table` | per `τ`: atoms deleted by kind, characters before and after, fraction saved. Join with accuracy from the evaluation harness. |
+| | `plateaus` | the flat stretches of the sweep, where compression does not change |
+| RQ3: compressibility against name familiarity | `tool_table` | per tool: atom count, mean score, saving at each `τ`, and `compressibility`, the mean saving over the grid |
+| | `spearman` | rank correlation, for `compressibility` against peakedness |
+
+`sweep_table` reproduces exactly what the pipeline deletes under the independent rule; a test checks the two agree. `atoms_deleted` can fall as `τ` falls, because a coarse atom that starts passing replaces its several children. `py examples/demo_stats.py` prints the report on synthetic scores, to show the format.
+
 ## Why the independent rule is the default
 
 **Independent rule.** An atom is deleted when its own score is at least `τ`. Scores are computed once, so as `τ` falls atoms drop out one at a time in order of score. Compression never falls as `τ` falls, and the curve is as fine as the `τ` grid.
@@ -78,6 +101,8 @@ All tunable values live in one file, `vgc/config.py` (`HYPERPARAMETERS`): the de
 
 - `py examples/demo_atomizer.py` prints a schema and several ablated versions.
 - `py examples/demo_mask.py` shows `mask` and `delete` side by side for each kind of atom.
+- `py examples/demo_prompt.py` prints the closed-book regeneration prompt for a few atoms and parses a sample reply.
+- `py examples/demo_stats.py` prints the statistics report on synthetic scores.
 - `py examples/demo_pipeline.py` runs the real `Pipeline` with a toy model and judge and prints which atoms are deleted at each `τ`.
 
 ## Tests
@@ -105,6 +130,10 @@ Limitations of the current design.
 - Atomize `examples` and constraints such as `maxLength` and `minimum` for schemas that have them.
 - Support MCP and Anthropic schema keys (`inputSchema`, `input_schema`).
 - Coarse-to-fine scoring to cut model calls.
+- Use `closed_book_prompt` and `parse_regeneration` in a concrete `ToolCaller`.
+- Compute per-kind accuracy once the evaluation harness exists.
+- Compute tool-name peakedness (needed for RQ3, not available yet) and join it with `tool_table`.
+- Compare marker styles (`[MASK:kind]`, `[MASK]`, `___`, `<missing>`) on regeneration fidelity with the target models.
 - Take token counts from the LLM API's usage data when real calls are made, and use them in place of the character count for savings.
 - Compare the sentence splitter with pySBD.
 - Read the peakedness, model and dataset entries from the config.

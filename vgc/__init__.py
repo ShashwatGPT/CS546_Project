@@ -7,6 +7,8 @@ from .config import HYPERPARAMETERS, Hyperparameters, tau_grid
 from .core import LLM, Atom, ToolCall, children_of, coarsest, roots
 from .judges import Judge
 from .pipeline import CompressionResult, Pipeline
+from .prompts import closed_book_prompt, parse_regeneration
 from .schema import Schema
+from . import stats
 from .tool_atomizer import ToolSchemaAtomizer, head, split_sentences
 from .tool_schema import ToolSchema

@@ -45,6 +45,9 @@ class Hyperparameters:
     mask_marker: str = "[MASK]"
     mask_kind_marker: str = "[MASK:{kind}]"  # {kind}: description_sentence, enum_value, ...
 
+    # --- Statistics (vgc/stats.py) ---
+    stats_taus: Tuple[float, ...] = (0.95, 0.9, 0.8, 0.5)  # taus for the per-component pass rates and per-tool savings
+
     # --- Peakedness of the tool name (paper, Appendix A; Lee et al. 2026 values, unchanged) ---
     peakedness_samples: int = 32     # N: repeated generations
     peakedness_temperature: float = 0.4  # t
