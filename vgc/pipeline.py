@@ -33,6 +33,7 @@ class Pipeline:
 
     def run_pipeline(self, schema: Schema, caller: ToolCaller, taus: Iterable[float],
                      max_workers: int | None = None) -> dict[float, CompressionResult]:
+        # TODO : Have a loop that repeats this multiple times (every time we can tune tau, and retain the top candidates from previous iterations) <- kinda a like beam search.
         """Score each atom once, then remove eligible atoms meeting each tau."""
         thresholds = list(taus)
         if any(not 0 <= tau <= 1 for tau in thresholds):
@@ -65,8 +66,8 @@ class Pipeline:
         cached = self.cache.get(cache_key, original)
         if cached is not None:
             return CompressionResult(cached, atom_scores)
-
-        removed = [atom for atom in eligible if atom_scores[atom] >= tau]
+        # TODO : Remove multiple deletion at a time (since u or v can have same info but deleting both at a time leads to error)
+        removed = [atom for atom in eligible if atom_scores[atom] >= tau] 
         compressed = self.atomizer.delete(original, removed)
         self.cache.put(cache_key, original, compressed)
         return CompressionResult(compressed, atom_scores)
