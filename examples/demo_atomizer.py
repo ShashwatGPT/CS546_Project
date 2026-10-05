@@ -1,4 +1,4 @@
-"""Print a tool schema and several ablated versions of it.
+"""Print a tool schema and several versions of it with atoms deleted, as the compressed schema would be.
 
 Run from the repo root: py examples/demo_atomizer.py
 """
@@ -40,19 +40,25 @@ def show(title, s):
     print(json.dumps(s.to_dict(), indent=2))
 
 
+ids = {a.path: i for i, a in enumerate(atoms)}
 print("ATOMS (id, level, kind, path)")
 for i, a in enumerate(atoms):
     print(f"  a{i:<2} L{a.level} {a.kind:<27} {'/'.join(map(str, a.path))}")
 
 show("ORIGINAL", schema)
+
+# Each run deletes the listed atoms; the label names them by id, so it cannot drift from what is deleted.
 runs = [
-    ("ABLATE a1: description sentence 'Does not send invites.'", [atoms[2]]),
-    ("ABLATE enum value 'public'", [by_path[V + ("enum", 1)]]),
-    ("ABLATE visibility param description (whole)", [by_path[V + ("description",)]]),
-    ("ABLATE default", [by_path[V + ("default",)]]),
-    ("ABLATE optional property 'visibility' (whole subtree)", [by_path[V]]),
-    ("ABLATE jointly: sentence 'Does not send invites.' + enum + default",
-     [atoms[2], by_path[V + ("enum",)], by_path[V + ("default",)]]),
+    [("description", 1)],
+    [V + ("enum", 1)],
+    [V + ("description",)],
+    [V + ("default",)],
+    [V],
+    [("description", 1), V + ("enum",), V + ("default",)],
 ]
-for label, chosen in runs:
-    show(label, atomizer.delete(schema, chosen))
+for paths in runs:
+    chosen = [by_path[p] for p in paths]
+    names = ", ".join(f"a{ids[p]} {by_path[p].kind}" for p in paths)
+    show(f"DELETE {names}", atomizer.delete(schema, chosen))
+print("\nDeleting an optional property (a5) keeps its key and type and removes the rest; every other atom is removed wholly.")
+print("For the masked view the model sees when it regenerates an atom, run examples/demo_mask.py.")

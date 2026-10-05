@@ -99,7 +99,7 @@ All tunable values live in one file, `vgc/config.py` (`HYPERPARAMETERS`): the de
 
 ## Demos
 
-- `py examples/demo_atomizer.py` prints a schema and several ablated versions.
+- `py examples/demo_atomizer.py` prints a schema and several versions with atoms deleted, as the compressed schema would be.
 - `py examples/demo_mask.py` shows `mask` and `delete` side by side for each kind of atom.
 - `py examples/demo_prompt.py` prints the closed-book regeneration prompt for a few atoms and parses a sample reply.
 - `py examples/demo_stats.py` prints the statistics report on synthetic scores.
