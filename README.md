@@ -97,6 +97,47 @@ Functions over the per-atom score tables that `Pipeline.run_pipeline` returns (`
 
 All tunable values live in one file, `vgc/config.py` (`HYPERPARAMETERS`): the default `τ` sweep grid (`tau_sweep`; `τ` is swept at test time, not fixed, and `tau_grid(start, stop, step)` builds or refines a grid), `use_beam` and `beam_width`, `max_workers`, the sentence-splitter abbreviations, `keep_fraction`, `mask_with_kind` and the mask markers, the peakedness settings, and the models and datasets to evaluate. `Pipeline` and `ToolSchemaAtomizer` read their defaults from it; override per run with `dataclasses.replace(HYPERPARAMETERS, beam_width=8)` or constructor arguments such as `ToolSchemaAtomizer(keep_fraction=0.2, mask_with_kind=False)`. The sweep step is a placeholder, and the peakedness, model and dataset entries are not consumed by code yet.
 
+## Local model + MetaTool experiment
+
+The new runner, `examples/run_metatool.py`, uses a local OpenAI-compatible chat endpoint. It requires no additional Python packages. Preview the bundled sample without inference:
+
+```sh
+python3 examples/run_metatool.py --dry-run
+```
+
+With an [Ollama-compatible server](https://docs.ollama.com/api/openai-compatibility) running, for example:
+
+```sh
+ollama pull qwen2.5:7b
+ollama pull qwen3.5:4b
+python3 examples/run_metatool.py --model qwen2.5:7b --limit 3 --taus 0.95 0.9 0.8 --output results/smoke.json
+```
+
+Reconstruction uses `--model`; the default judge is **Qwen3.5-4B** (`qwen3.5:4b`). Override it with `--judge-model`. `--base-url` defaults to `http://localhost:11434/v1`; `--judge-base-url` can target a separate server. `VGC_MODEL`, `VGC_BASE_URL`, and `VGC_JUDGE_MODEL` provide environment defaults. The runner prints and records both model names.
+
+Optional authentication uses `VGC_API_KEY` and `VGC_JUDGE_API_KEY`. The judge inherits the reconstruction key only when both configured endpoint URLs match after removing trailing slashes. HTTP redirects are rejected, and credentials are omitted from request records.
+
+The judge defaults to `--judge-reasoning-effort none`, requesting disabled thinking through Ollama's compatibility API. Use `default` to omit the field for a server that does not support it. Reconstruction does not send a reasoning-effort override. `--max-tokens` and `--timeout` apply to both clients.
+
+The bundled sample has 25 unmodified descriptions from a pinned [MetaTool catalog](https://github.com/HowieHwong/MetaTool/blob/35e81bb7576826e980c80fed8f8c0a2b4a1e6fbb/dataset/plugin_des.json). `data/metatool/provenance.json` records source revision, hashes, and sampling; the upstream license is included. `load_metatool(path, limit=25, seed=0)` validates the catalog and samples sorted names reproducibly. `limit=None` loads all tools through the Python API. Use `--data` for another native catalog. Queries and accuracy labels are not loaded.
+
+The additions are:
+
+- `LocalChatClient`: stateless text requests, with raw prompts, replies, completion status, and server-reported usage retained for inspection. Failed, malformed, truncated, and empty responses stop the run.
+- `LocalToolCaller`: existing closed-book prompts using the atomizer's marker, plus strict JSON validation for structured reconstructions. Its separate `call()` method checks the tool name and arguments-object shape; it does not validate parameter values, perform multi-tool selection, or execute calls.
+- `ExactJudge`: JSON-aware literal equality and unordered enum membership.
+- `CoverageJudge`: optional-property field/value coverage, excluding visible `type` and penalizing missing, incorrect, and extra fields.
+- `SemanticJudge`: model-based text fidelity scoring, with finite-score validation and recorded explanations. Exact matches skip judge inference. `FidelityJudge` dispatches by atom kind.
+- A runner-local all-atoms compressor and in-memory schema cache, used with the existing pipeline.
+
+Reports include originals, compressed schemas, per-atom scores, reconstructions, explanations, request traces, settings, and input/source hashes. The output destination is checked before inference and atomically replaced after each tool. Failures save partial results when possible and exit nonzero. Existing reports require `--overwrite` or a new path. These artifacts are not resumable runs or persistent score caches. `results/` is ignored by Git.
+
+Token totals remain unknown when any request omits that field; `reported_*` fields retain available subtotals. Inference usage measures reconstruction and judging costs, while schema savings remain character counts. Record server versions and exact model digests separately for reproducibility.
+
+The local-client and runner checks are in `tests/test_local.py`, `tests/test_judges.py`, and `tests/test_metatool.py`. Run them with `python3 -W error -m unittest tests.test_local tests.test_judges tests.test_metatool`.
+
+Separate generator/judge models do not establish judge reliability. Explanations can contain factual mistakes; human calibration and downstream tool-selection evaluation are still needed before treating these scores as evidence of safe deletion.
+
 ## Demos
 
 - `py examples/demo_atomizer.py` prints a schema and several versions with atoms deleted, as the compressed schema would be.

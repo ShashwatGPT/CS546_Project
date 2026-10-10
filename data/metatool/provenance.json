@@ -1,0 +1,11 @@
+{
+  "dataset": "MetaTool",
+  "revision": "35e81bb7576826e980c80fed8f8c0a2b4a1e6fbb",
+  "source_url": "https://raw.githubusercontent.com/HowieHwong/MetaTool/35e81bb7576826e980c80fed8f8c0a2b4a1e6fbb/dataset/plugin_des.json",
+  "source_sha256": "c446ade5acfb8e16c477124250665021e63b11bf6cb232db04fc9ba6bed0389a",
+  "source_tools": 199,
+  "sample_tools": 25,
+  "seed": 0,
+  "sampling": "sorted(random.Random(seed).sample(sorted(catalog), 25))",
+  "sample_sha256": "6b39c50cb321770c6d31202babe9fc0e7ffbe1080b741eb3b4ad5c26b9b0b190"
+}
