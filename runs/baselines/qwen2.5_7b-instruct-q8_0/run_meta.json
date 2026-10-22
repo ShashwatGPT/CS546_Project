@@ -1,0 +1,127 @@
+{
+  "runs": [
+    {
+      "dataset": "metatool",
+      "condition": "none",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 195.8,
+      "finished": "2026-10-22T21:56:16.262369+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.75",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 271.1,
+      "finished": "2026-10-22T22:00:47.371846+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 205.7,
+      "finished": "2026-10-22T22:04:13.045441+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.25",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 165.1,
+      "finished": "2026-10-22T22:06:58.136280+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.75",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 289.1,
+      "finished": "2026-10-22T22:11:47.275415+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 350.9,
+      "finished": "2026-10-22T22:17:38.184212+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.25",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 160.2,
+      "finished": "2026-10-22T22:20:18.429976+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "llmlingua2@0.75",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 172.5,
+      "finished": "2026-10-22T22:23:10.967966+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "llmlingua2@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 169.3,
+      "finished": "2026-10-22T22:26:00.231452+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "llmlingua2@0.25",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 148.0,
+      "finished": "2026-10-22T22:28:28.279850+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "no_desc",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 71.4,
+      "finished": "2026-10-22T22:29:39.645397+00:00"
+    }
+  ],
+  "server": {
+    "ollama_version": "0.40.8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "digest": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q8_0"
+    },
+    "machine": {
+      "platform": "macOS-26.6.1-arm64-arm-64bit",
+      "cpu": "Apple M5 Pro",
+      "memory_bytes": "25769803776"
+    },
+    "git_commit": "bbd7c95942f9504f867c9f79b054801daae079eb",
+    "git_dirty": false
+  },
+  "settings": {
+    "temperature": 0.0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "max_tokens": {
+      "metatool": 64,
+      "bfcl": 512,
+      "rotbench": 512
+    },
+    "workers": 4,
+    "tokenizer": "qwen2.5",
+    "server_settings": "ollama 0.x serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 KV cache f16"
+  }
+}
