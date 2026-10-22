@@ -58,6 +58,21 @@ class Hyperparameters:
     metatool_sample_size: int = 25
     metatool_sample_seed: int = 0
 
+    # --- Baselines and downstream evaluation (vgc/baselines.py, vgc/benchmarks.py, examples/run_baselines.py) ---
+    # Share of each description's tokens kept by the first-k, last-k and LLMLingua-2 baselines.
+    baseline_ratios: Tuple[float, ...] = (0.75, 0.5, 0.25)
+    # Truncation counts tokens with this tokenizer for every target model, so all models see the same compressed schemas.
+    truncation_tokenizer: str = "Qwen/Qwen2.5-7B-Instruct"
+    llmlingua2_model: str = "microsoft/llmlingua-2-xlm-roberta-large-meetingbank"
+    # Tokenizers that count schema tokens per target model (Llama from an ungated mirror of the same tokenizer).
+    count_tokenizers: Tuple[Tuple[str, str], ...] = (("qwen2.5", "Qwen/Qwen2.5-7B-Instruct"),
+                                                     ("llama3.1", "unsloth/Meta-Llama-3.1-8B-Instruct"))
+    eval_num_ctx: int = 8192         # Ollama context window; every prompt is checked to fit
+    eval_seed: int = 0
+    eval_workers: int = 4            # concurrent requests; match OLLAMA_NUM_PARALLEL
+    eval_max_tokens: Tuple[Tuple[str, int], ...] = (("metatool", 64), ("bfcl", 512), ("rotbench", 512))
+    bootstrap_samples: int = 2000    # resamples for 95% confidence intervals
+
     # --- Peakedness of the tool name (paper, Appendix A; Lee et al. 2026 values, unchanged) ---
     peakedness_samples: int = 32     # N: repeated generations
     peakedness_temperature: float = 0.4  # t

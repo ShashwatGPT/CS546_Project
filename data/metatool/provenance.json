@@ -7,5 +7,16 @@
   "sample_tools": 25,
   "seed": 0,
   "sampling": "sorted(random.Random(seed).sample(sorted(catalog), 25))",
-  "sample_sha256": "6b39c50cb321770c6d31202babe9fc0e7ffbe1080b741eb3b4ad5c26b9b0b190"
+  "sample_sha256": "6b39c50cb321770c6d31202babe9fc0e7ffbe1080b741eb3b4ad5c26b9b0b190",
+  "queries": {
+    "source_url": "https://raw.githubusercontent.com/HowieHwong/MetaTool/35e81bb7576826e980c80fed8f8c0a2b4a1e6fbb/dataset/data/all_clean_data.csv",
+    "source_sha256": "cf2eb0474396677530931def51012da4e88f9f34f655332f04177b2054101baf",
+    "catalog_file": "plugin_des.json",
+    "catalog_sha256": "c446ade5acfb8e16c477124250665021e63b11bf6cb232db04fc9ba6bed0389a",
+    "source_rows": 20614,
+    "sample": 300,
+    "seed": 0,
+    "sampling": "sorted(random.Random(seed).sample(range(rows), n)) over rows whose tool is in the catalog",
+    "sample_sha256": "793a71af1e7c7cc2c6c6b006a62970c9ddc5dbd68cb102740f5bd2de6a7b4d6d"
+  }
 }

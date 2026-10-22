@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "metatool_2",
+    "query": "Can I generate bibtex bibliographies?",
+    "tool": "ResearchHelper"
+  },
+  {
+    "id": "metatool_37",
+    "query": "Can you provide summaries of scholarly documents?",
+    "tool": "ResearchFinder"
+  },
+  {
+    "id": "metatool_49",
+    "query": "How can I generate a seed map for a specific article?",
+    "tool": "ResearchHelper"
+  },
+  {
+    "id": "metatool_77",
+    "query": "Is there an ecommerce tool that can help me write posts?",
+    "tool": "SEOTool"
+  },
+  {
+    "id": "metatool_111",
+    "query": "I want to increase the visibility and reach of my website through various online marketing strategies and techniques in order to attract more visitors, generate higher traffic, and ultimately improve my online presence.",
+    "tool": "SEOTool"
+  },
+  {
+    "id": "metatool_407",
+    "query": "Hi Chatbot! I'm looking for scholarly articles about the potential benefits of meditation on mental health. Can you provide me with some useful resources?",
+    "tool": "ResearchFinder"
+  },
+  {
+    "id": "metatool_432",
+    "query": "I'm writing a product description for my online store. Can you suggest some keywords to improve its visibility on search engines?",
+    "tool": "SEOTool"
+  },
+  {
+    "id": "metatool_460",
+    "query": "I run an online business and I want to improve my website's visibility on search engines. Can you provide me with some guidance on writing effective SEO blogs?",
+    "tool": "SEOTool"
+  },
+  {
+    "id": "metatool_468",
+    "query": "Can you provide me with a report on my website's domain visibility in search engines?",
+    "tool": "SEOTool"
+  },
+  {
+    "id": "metatool_482",
+    "query": "I need information about the correlation between climate change and extreme weather events.",
+    "tool": "ResearchFinder"
+  },
+  {
+    "id": "metatool_531",
+    "query": "I'm interested in reading about the effects of COVID-19 on mental health, can you provide some scientific papers?",
+    "tool": "ResearchHelper"
+  },
+  {
+    "id": "metatool_608",
+    "query": "I need a paper that explains the concept of deep learning in computer vision.",
+    "tool": "ResearchFinder"
+  },
+  {
+    "id": "metatool_708",
+    "query": "Can you search for studies on the effects of vaccinations?",
+    "tool": "ResearchHelper"
+  },
+  {
+    "id": "metatool_715",
+    "query": "I want to know the legal implications of cryptocurrency, including the regulatory framework governing its use and taxation, potential legal hurdles and risks associated with transactions, and the legal implications of its status as a digital asset in different jurisdictions.",
+    "tool": "ResearchFinder"
+  },
+  {
+    "id": "metatool_746",
+    "query": "Can you provide a comprehensive overview, including recent scientific studies and findings, of the extensive research on the detrimental effects of sleep deprivation on various aspects of cognitive function such as memory, attention, problem-solving, decision-making, and overall productivity in individuals across different age groups and occupations?",
+    "tool": "ResearchFinder"
+  },
+  {
+    "id": "metatool_874",
+    "query": "Users can request to access research papers on various topics, such as cancer treatments, in order to acquire in-depth information and understanding.",
+    "tool": "ResearchHelper"
+  },
+  {
+    "id": "metatool_1033",
+    "query": "Find me houses for sale in Ottawa with a minimum of three bedrooms and a garage.",
+    "tool": "HousePurchasingTool"
+  },
+  {
+    "id": "metatool_1080",
+    "query": "I'm searching for specific off-the-plan properties in the Gold Coast area that offer amenities like swimming pools and gyms.",
+    "tool": "HousePurchasingTool"
+  },
+  {
+    "id": "metatool_1192",
+    "query": "Can you find any affordable sushi restaurants in Tokyo that are highly rated and offer a wide variety of sushi options, including traditional and innovative rolls, nigiri, and sashimi, while also considering factors such as the proximity to popular tourist attractions and the availability of vegetarian and gluten-free options for those with dietary restrictions?",
+    "tool": "RestaurantBookingTool"
+  },
+  {
+    "id": "metatool_1266",
+    "query": "I need immediate assistance in finding a pet-friendly apartment in the bustling city of Chicago, as I am currently in search of a suitable living space that allows me to accommodate my beloved furry companion.",
+    "tool": "HouseRentingTool"
+  },
+  {
+    "id": "metatool_1275",
+    "query": "Please search and provide me with a list of recently sold homes in San Francisco that exhibit similar characteristics and features as my property located on 123 Main Street.",
+    "tool": "HousePurchasingTool"
+  },
+  {
+    "id": "metatool_1290",
+    "query": "Can you please provide me with specific details about the current condition of your property, such as the overall state of the house, its structural integrity, and any potential maintenance issues? Additionally, I would appreciate some information regarding any recent upgrades or renovations that have been undertaken on the property to get a better understanding of its overall value and desirability.",
+    "tool": "HouseRentingTool"
+  },
+  {
+    "id": "metatool_1326",
+    "query": "I'm a vegetarian and I would like to request information or recommendations on vegetarian-friendly restaurants or recipes.",
+    "tool": "RestaurantBookingTool"
+  },
+  {
+    "id": "metatool_1332",
+    "query": "I'm planning to move to Japan and I need assistance in finding a rental property with nearby amenities. Can you help me out?",
+    "tool": "HouseRentingTool"
+  },
+  {
+    "id": "metatool_1386",
+    "query": "I need a three-bedroom house in Vancouver with at least two bathrooms and a backyard, my budget is $3000 per month.",
+    "tool": "HouseRentingTool"
+  },
+  {
+    "id": "metatool_1482",
+    "query": "I'm looking for an apartment within my budget.",
+    "tool": "HouseRentingTool"
+  },
+  {
+    "id": "metatool_1497",
+    "query": "What kind of data can help me research real estate?",
+    "tool": "HousePurchasingTool"
+  },
+  {
+    "id": "metatool_1532",
+    "query": "Do you have any startups for sale in the e-commerce sector?",
+    "tool": "ProductSearch"
+  },
+  {
+    "id": "metatool_1633",
+    "query": "I need to buy some office supplies for my home office. Can you find me any coupons to help me save money?",
+    "tool": "Discount"
+  },
+  {
+    "id": "metatool_1902",
+    "query": "I need a tablet with a large display and good battery life. Can you help me find one on Kakaku.com?",
+    "tool": "ProductSearch"
+  },
+  {
+    "id": "metatool_2000",
+    "query": "I'm specifically looking for a pair of headphones with a specific brand name from a Japanese store.",
+    "tool": "ProductSearch"
+  },
+  {
+    "id": "metatool_2001",
+    "query": "Can you please provide me with more details and specifications about the popular sneakers that users are requesting in Japan?",
+    "tool": "ProductSearch"
+  },
+  {
+    "id": "metatool_2037",
+    "query": "Can you search online and provide me with the current price and availability of a Raspberry Pi 4 in various stores and websites?",
+    "tool": "ProductSearch"
+  },
+  {
+    "id": "metatool_2040",
+    "query": "I'm looking for a reliable and established supplier who can provide me with a large quantity of high-quality resistors in bulk.",
+    "tool": "ProductSearch"
+  },
+  {
+    "id": "metatool_2063",
+    "query": "I want to compare the prices of different smart TVs. Can you help me with that?",
+    "tool": "ProductSearch"
+  },
+  {
+    "id": "metatool_2093",
+    "query": "Can you suggest a high-quality noise-canceling headphones, preferably over-ear, with exceptional sound isolation and long battery life, specifically designed for travel purposes, such as reducing ambient noise during flights or on trains?",
+    "tool": "ProductSearch"
+  },
+  {
+    "id": "metatool_2263",
+    "query": "Can you help me find the best laptop on Amazon?",
+    "tool": "Review"
+  },
+  {
+    "id": "metatool_2293",
+    "query": "I'm searching for a portable Bluetooth speaker with long battery life that can provide hours of uninterrupted playback without needing frequent recharging.",
+    "tool": "Review"
+  },
+  {
+    "id": "metatool_2358",
+    "query": "Why is it so complicated to share my cart with others? This app is a disaster!",
+    "tool": "ShoppingAssistant"
+  },
+  {
+    "id": "metatool_2416",
+    "query": "I am looking for a good gift idea for my friend.",
+    "tool": "GiftTool"
+  },
+  {
+    "id": "metatool_2424",
+    "query": "Are there any news or fundamentals for options?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_2591",
+    "query": "Can you show me a graph of the price changes of Ethereum over the past month?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_2629",
+    "query": "Could you help me find information from a link?",
+    "tool": "PDF&URLTool"
+  },
+  {
+    "id": "metatool_2636",
+    "query": "Could you provide some insight into the option chain?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_2645",
+    "query": "Do you have any activity recommendations for me?",
+    "tool": "TripAdviceTool"
+  },
+  {
+    "id": "metatool_2665",
+    "query": "Find podcasts related to a certain topic.",
+    "tool": "PodcastTool"
+  },
+  {
+    "id": "metatool_2699",
+    "query": "How can I make this document publically available?",
+    "tool": "PDF&URLTool"
+  },
+  {
+    "id": "metatool_2735",
+    "query": "How much is 200 Japanese Yen in US Dollars?",
+    "tool": "ExchangeTool"
+  },
+  {
+    "id": "metatool_2943",
+    "query": "What is the latest information about earthquakes?",
+    "tool": "EarthquakeTool"
+  },
+  {
+    "id": "metatool_2988",
+    "query": "What kind of tours are available in this area?",
+    "tool": "TripTool"
+  },
+  {
+    "id": "metatool_2999",
+    "query": "What quantitative methods can I use to analyze global stocks?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_3002",
+    "query": "What seismic data is available for the Philippines?",
+    "tool": "EarthquakeTool"
+  },
+  {
+    "id": "metatool_3056",
+    "query": "Could you please provide more specific information about your requirements in terms of budget, preferred location, and any specific amenities or features you are looking for in the accommodations in Singapore?",
+    "tool": "TripAdviceTool"
+  },
+  {
+    "id": "metatool_3107",
+    "query": "I'm specifically interested in understanding the technical aspects and mechanics of electric cars, including details about the battery technology, charging infrastructure, and the conversion of electric energy to mechanical power for propulsion.",
+    "tool": "ChartTool"
+  },
+  {
+    "id": "metatool_3204",
+    "query": "I would like the AI-generated text to have a more casual tone as it currently sounds too formal for my audience, which could potentially alienate them.",
+    "tool": "PolishTool"
+  },
+  {
+    "id": "metatool_3236",
+    "query": "Please provide me with a list of the top 5 DeFi protocols ranked by the highest Total Value Locked (TVL) at the present moment.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_3282",
+    "query": "Can you assist me in paraphrasing my resume to emphasize my specific skills, achievements, and capabilities more effectively?",
+    "tool": "PolishTool"
+  },
+  {
+    "id": "metatool_3296",
+    "query": "I'm traveling to Bali and I would like some specific suggestions for relaxing activities such as spa retreats.",
+    "tool": "TripAdviceTool"
+  },
+  {
+    "id": "metatool_3299",
+    "query": "What are some specific activities, attractions, or experiences that you would recommend for a solo traveler to enjoy in Amsterdam?",
+    "tool": "TripAdviceTool"
+  },
+  {
+    "id": "metatool_3306",
+    "query": "Please provide the distribution of Bitcoin holdings, specifically among the top 100 addresses, displaying the percentage or quantity held by each address.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_3325",
+    "query": "I want to merge multiple images of different sizes and formats into one high-resolution panoramic image with customizable layouts and transitions, while also preserving the original quality and color tones of each individual image.",
+    "tool": "MediaModifyTool"
+  },
+  {
+    "id": "metatool_3573",
+    "query": "Can you please provide me with the full postal address, including street name, number, city, and postal code, along with the names and contact details of the directors of British American Tobacco?",
+    "tool": "CompanyInfoTool"
+  },
+  {
+    "id": "metatool_3771",
+    "query": "I'm looking for the specific workflow diagram outlining the step-by-step process involved in our content creation, including planning, creation, editing, and publishing. Could you kindly assist me in locating this diagram?",
+    "tool": "DataRetrievalTool"
+  },
+  {
+    "id": "metatool_3779",
+    "query": "Could you please utilize a stacked area chart to effectively visualize and showcase the trend of coronavirus cases across various countries?",
+    "tool": "ChartTool"
+  },
+  {
+    "id": "metatool_3793",
+    "query": "Could you please use the URL abc.com to retrieve and provide me with the complete content of a particular news article from BBC News?",
+    "tool": "NewsTool"
+  },
+  {
+    "id": "metatool_3802",
+    "query": "I want to know the latest news and updates about a specific game, such as new features, patch notes, upcoming events, bug fixes, balance changes, community interactions, and any significant developments that may impact gameplay or overall experience.",
+    "tool": "GameTool"
+  },
+  {
+    "id": "metatool_3838",
+    "query": "I would like to know the Sharpe ratio for Bitcoin, which is a measure used to assess the risk-adjusted performance of an investment by comparing its return to its volatility.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_3840",
+    "query": "Please find and provide the complete historical performance data (returns, volatility, and other relevant statistics) of the Vanguard 500 Index Fund.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_3896",
+    "query": "I'm interested in knowing the price change percentage of Cardano, a cryptocurrency, in the last 24 hours.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_3922",
+    "query": "Could you please provide me with a comprehensive list of action-adventure games that are currently available on PlayStation?",
+    "tool": "GameTool"
+  },
+  {
+    "id": "metatool_4059",
+    "query": "I want to learn more about climate change specifically focusing on the underlying scientific principles, causes, impacts, and potential solutions.",
+    "tool": "CourseTool"
+  },
+  {
+    "id": "metatool_4077",
+    "query": "I'm interested in psychology and would like to learn more about the various theories, research studies, and practical applications in the field. Additionally, I am eager to explore different subfields such as cognitive psychology, abnormal psychology, and social psychology, in order to gain a comprehensive understanding of how the mind works and how it influences human behavior.",
+    "tool": "CourseTool"
+  },
+  {
+    "id": "metatool_4089",
+    "query": "Can you suggest a reputable, well-established nonprofit organization that primarily focuses on providing immediate assistance, long-term relief, and comprehensive recovery efforts in the aftermath of natural or man-made disasters?",
+    "tool": "CharityTool"
+  },
+  {
+    "id": "metatool_4267",
+    "query": "Can you provide me with a comprehensive update regarding the most recent legislative activity in Congress that pertains to gun control measures?",
+    "tool": "NewsTool"
+  },
+  {
+    "id": "metatool_4276",
+    "query": "I would like to request your assistance in finding a rental car in Sydney, as I am currently in need of one.",
+    "tool": "TripAdviceTool"
+  },
+  {
+    "id": "metatool_4336",
+    "query": "California has specific laws related to medical malpractice, primarily outlined in the California Medical Injury Compensation Reform Act (MICRA). This legislation imposes limitations on malpractice damages and sets a statute of limitations for filing claims. It's essential to thoroughly review the relevant sections of MICRA to understand the specific provisions and requirements in cases of medical malpractice.",
+    "tool": "LawTool"
+  },
+  {
+    "id": "metatool_4371",
+    "query": "Which news articles are trending in the United States right now?",
+    "tool": "NewsTool"
+  },
+  {
+    "id": "metatool_4418",
+    "query": "Hi there! I need a playlist that's perfect for a relaxing spa day. Can you assist me?",
+    "tool": "MusicTool"
+  },
+  {
+    "id": "metatool_4563",
+    "query": "Is there a plugin available that can help me manage my to-do list?",
+    "tool": "NotesTool"
+  },
+  {
+    "id": "metatool_4579",
+    "query": "I want to create a website for my new startup. Can AI help with that?",
+    "tool": "WebsiteTool"
+  },
+  {
+    "id": "metatool_4669",
+    "query": "I need help finding a gift for my boss. Any ideas?",
+    "tool": "GiftTool"
+  },
+  {
+    "id": "metatool_4795",
+    "query": "I can't believe this YouTube video is so long! I need a quick summary. ",
+    "tool": "VideoSummarizeTool"
+  },
+  {
+    "id": "metatool_4815",
+    "query": "I can't decide what to do on my trip. Can you help me find some fun activities?",
+    "tool": "TripAdviceTool"
+  },
+  {
+    "id": "metatool_4900",
+    "query": "I can't believe how expensive things are in this country. Can you give me the exchange rate for USD to EUR?",
+    "tool": "ExchangeTool"
+  },
+  {
+    "id": "metatool_5027",
+    "query": "This is outrageous! Tell me how much 50 pounds is in yen.",
+    "tool": "ExchangeTool"
+  },
+  {
+    "id": "metatool_5060",
+    "query": "This so-called \"decentralized audio content discovery\" is a joke! Give me something worth listening to!",
+    "tool": "PodcastTool"
+  },
+  {
+    "id": "metatool_5167",
+    "query": "Describe the process of photosynthesis with a diagram.",
+    "tool": "ChartTool"
+  },
+  {
+    "id": "metatool_5184",
+    "query": "Can you provide me with market insights for bitcoin and litecoin?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_5245",
+    "query": "I'm looking for a brandable .com domain name for my startup.",
+    "tool": "URLTool"
+  },
+  {
+    "id": "metatool_5306",
+    "query": "I'm planning a trip to Paris. Could you give me a list of the top-rated hotels in the city? ",
+    "tool": "PDF&URLTool"
+  },
+  {
+    "id": "metatool_5428",
+    "query": "I want to know the real-time price and any news updates for Bitcoin.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_5551",
+    "query": "Can you please add some text to this image to make it more informative and engaging?",
+    "tool": "MediaModifyTool"
+  },
+  {
+    "id": "metatool_5586",
+    "query": "Can you suggest any popular podcasts to listen to during my commute?",
+    "tool": "MediaTool"
+  },
+  {
+    "id": "metatool_5728",
+    "query": "I'm a fan of science podcasts. Can you recommend some educational podcasts in that genre? ",
+    "tool": "PodcastTool"
+  },
+  {
+    "id": "metatool_5908",
+    "query": "I need a place to stay in New York City for a weekend getaway. Can you find me a hotel with the best rates?",
+    "tool": "TripTool"
+  },
+  {
+    "id": "metatool_5971",
+    "query": "I'm curious about the nutritional value of the sushi I had for lunch today. Can you help me calculate it?\" ",
+    "tool": "DietTool"
+  },
+  {
+    "id": "metatool_6025",
+    "query": "Hello! I'm looking for cozy and budget-friendly accommodation options in Singapore. Any recommendations?",
+    "tool": "TripAdviceTool"
+  },
+  {
+    "id": "metatool_6061",
+    "query": "I'm designing a new website and I need to create a sitemap. How can I do that?",
+    "tool": "ChartTool"
+  },
+  {
+    "id": "metatool_6118",
+    "query": "What are the top DeFi protocols by users?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_6160",
+    "query": "I want to resize an image, can you assist me with that? ",
+    "tool": "MediaModifyTool"
+  },
+  {
+    "id": "metatool_6177",
+    "query": "Hi ChatGPT! I need to get insights and key points from a lengthy report. Can you suggest a tool that can help me with this task?",
+    "tool": "PDF&URLTool"
+  },
+  {
+    "id": "metatool_6205",
+    "query": "I want to know the current happenings in Italy.",
+    "tool": "NewsTool"
+  },
+  {
+    "id": "metatool_6238",
+    "query": "How can I check the current price of Ethereum?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_6240",
+    "query": "How can I create a new account on Ethereum?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_6260",
+    "query": "I'm having a beach party next week and I need a playlist to set the mood. Can you suggest some songs? ",
+    "tool": "MusicTool"
+  },
+  {
+    "id": "metatool_6301",
+    "query": "I am organizing a hiking event in the Rocky Mountains, can you generate a map image with a path showing our hiking trail in outdoors style?",
+    "tool": "MapTool"
+  },
+  {
+    "id": "metatool_6376",
+    "query": "Can you assist me in generating a line graph to track the temperature variations in my city over the past month?",
+    "tool": "ChartTool"
+  },
+  {
+    "id": "metatool_6504",
+    "query": "I'm curious about the latest market data and news for EUR/USD forex pair.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_6532",
+    "query": "I want to improve my programming skills. Are there any coding courses you can suggest?",
+    "tool": "CourseTool"
+  },
+  {
+    "id": "metatool_6658",
+    "query": "I want to see pictures of the solar system, can you provide me with some?",
+    "tool": "NASATool"
+  },
+  {
+    "id": "metatool_6665",
+    "query": "I'm studying a complex algorithm and need a visual representation to understand it better. Can you generate a diagram from the algorithm's pseudocode?",
+    "tool": "ChartTool"
+  },
+  {
+    "id": "metatool_6700",
+    "query": "Save this recipe for chocolate chip cookies and remind me how to bake them.",
+    "tool": "DataRetrievalTool"
+  },
+  {
+    "id": "metatool_6741",
+    "query": "I'm having trouble understanding quantum physics. Can you paraphrase the basics for me?",
+    "tool": "PolishTool"
+  },
+  {
+    "id": "metatool_6900",
+    "query": "I'm looking for a ryokan (traditional inn) in Hakone.",
+    "tool": "TripTool"
+  },
+  {
+    "id": "metatool_6996",
+    "query": "I need a lesson plan for teaching high school students about global warming.",
+    "tool": "CourseTool"
+  },
+  {
+    "id": "metatool_7051",
+    "query": "How can I buy Ethereum using my local currency?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_7157",
+    "query": "I need a meme related to cats and pizza. Can you create one?",
+    "tool": "MemeTool"
+  },
+  {
+    "id": "metatool_7168",
+    "query": "Can you generate a map image of the Grand Canyon with paths indicating the hiking trails?",
+    "tool": "MapTool"
+  },
+  {
+    "id": "metatool_7224",
+    "query": "Can you tell me the temperature in London tomorrow?",
+    "tool": "WeatherTool"
+  },
+  {
+    "id": "metatool_7236",
+    "query": "Do you have any picture books with princesses and fairies?",
+    "tool": "BookTool"
+  },
+  {
+    "id": "metatool_7264",
+    "query": "What is the main purpose of this website?",
+    "tool": "PDF&URLTool"
+  },
+  {
+    "id": "metatool_7310",
+    "query": "Is there a way to quickly access the top NFT news stories of the day? Can you generate a clickable link roundup for me?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_7716",
+    "query": "I'm looking for a domain with the name \"techblog.org\". Can you check if it's available and give me a link to purchase it at the best price?",
+    "tool": "URLTool"
+  },
+  {
+    "id": "metatool_7818",
+    "query": "I want to listen to some French songs. Can you suggest any popular French artists or playlists?",
+    "tool": "MusicTool"
+  },
+  {
+    "id": "metatool_7845",
+    "query": "I have an upcoming event, and I want to create a website to provide information and updates about it. How can I deploy it to Netlify after building it?",
+    "tool": "WebsiteTool"
+  },
+  {
+    "id": "metatool_7868",
+    "query": "What are the top attractions in Rome?",
+    "tool": "TripAdviceTool"
+  },
+  {
+    "id": "metatool_7933",
+    "query": "Can you provide me with detailed information on the legal rights and responsibilities of tenants in the state of California, pertaining to rental agreements, eviction processes, security deposits, maintenance obligations, and lease termination?",
+    "tool": "LawTool"
+  },
+  {
+    "id": "metatool_7963",
+    "query": "Can you find any high-resolution pictures of the Martian landscape captured by the Curiosity Rover during its exploration mission on Mars?",
+    "tool": "NASATool"
+  },
+  {
+    "id": "metatool_7992",
+    "query": "I would like to plan a ferry trip from Dublin, Ireland to Liverpool, United Kingdom. Could you kindly provide me with detailed recommendations regarding the best ferry options, departure and arrival times, ticket prices, and any additional information I should know?",
+    "tool": "TripTool"
+  },
+  {
+    "id": "metatool_8208",
+    "query": "I'm interested in investing a significant amount of capital in Apple, with the objective of yielding substantial returns over a long-term period.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_8214",
+    "query": "Could you please provide me with the up-to-date information on Netflix stock, including its current market capitalization and beta value?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_8222",
+    "query": "My brother, who has an undeniable passion for music, actively seeks out and deeply appreciates various genres and artists, often engaging in conversations about their work and staying up to date with the latest releases and trends in the music industry.",
+    "tool": "GiftTool"
+  },
+  {
+    "id": "metatool_8404",
+    "query": "I need a hilarious meme that combines the adorable nature of cats and the mouthwatering delight of pizza, preferably with witty captions or playful imagery, to instantly brighten up my day and share with my friends online.",
+    "tool": "MemeTool"
+  },
+  {
+    "id": "metatool_8484",
+    "query": "Could you please provide me with the up-to-date price of Bitcoin, as reported in the latest news?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_8494",
+    "query": "Can you recommend a highly experienced and qualified language tutor, preferably with a master's degree in Spanish, who specializes in exam preparation for advanced levels of Spanish proficiency and has a track record of helping students achieve outstanding results in language examinations such as DELE or SIELE?",
+    "tool": "CourseTool"
+  },
+  {
+    "id": "metatool_8508",
+    "query": "Can you show me some customer testimonials or reviews on this website that specifically highlight their experiences with the product or service they received, how satisfied they were with it, and any notable features or aspects they appreciated?",
+    "tool": "PDF&URLTool"
+  },
+  {
+    "id": "metatool_8517",
+    "query": "Can you please provide practical tips and specific strategies that I can employ when writing a compelling summary statement for my resume as a project manager, taking into account industry standards and current trends?",
+    "tool": "ResumeTool"
+  },
+  {
+    "id": "metatool_8521",
+    "query": "Could you please provide a few examples of impactful action verbs that I can incorporate into my resume to make it more impressive to potential employers?",
+    "tool": "ResumeTool"
+  },
+  {
+    "id": "metatool_8524",
+    "query": "Can you recommend any comprehensive, beginner-level online classes specifically designed for self-paced learning of the Spanish language?",
+    "tool": "CourseTool"
+  },
+  {
+    "id": "metatool_8535",
+    "query": "Can you assist me in the process of creating a detailed blog post on my Wordpress website by incorporating all the ideas and concepts that we deliberated upon during our conversation?",
+    "tool": "WebsiteTool"
+  },
+  {
+    "id": "metatool_8881",
+    "query": "I'm looking for well-established and reputable nonprofits that actively work towards making a positive and significant impact on various social, environmental, and humanitarian issues.",
+    "tool": "CharityTool"
+  },
+  {
+    "id": "metatool_9001",
+    "query": "Can you help me track my meals, including breakfast, lunch, and dinner, as well as snacks, and provide comprehensive nutrition information such as calories, macronutrients (protein, carbohydrates, and fat), vitamins, and minerals?",
+    "tool": "DietTool"
+  },
+  {
+    "id": "metatool_9018",
+    "query": "I want to know if there's a specific video available on Daily Motion, a video-sharing platform, which provides an in-depth discussion on the various benefits associated with the practice of meditation.",
+    "tool": "VideoSummarizeTool"
+  },
+  {
+    "id": "metatool_9031",
+    "query": "I want to buy a special and thoughtful present that will truly show my love and appreciation for my mom on the occasion of Mother's Day.",
+    "tool": "GiftTool"
+  },
+  {
+    "id": "metatool_9122",
+    "query": "I need immediate and personalized assistance in searching and finding part-time job opportunities that are located in close proximity to my current location.",
+    "tool": "JobTool"
+  },
+  {
+    "id": "metatool_9174",
+    "query": "Sure! Here is an example of a Java class that calculates the factorial of a given number:",
+    "tool": "RepoTool"
+  },
+  {
+    "id": "metatool_9203",
+    "query": "This job search is useless! Show me jobs for English teachers in Yokohama.",
+    "tool": "JobTool"
+  },
+  {
+    "id": "metatool_9235",
+    "query": "What are the top Python libraries for data visualization?",
+    "tool": "RepoTool"
+  },
+  {
+    "id": "metatool_9425",
+    "query": "Hello, I'm feeling conflicted and uncertain about which specific career path to pursue, as I am currently in a state of confusion and indecision regarding my future professional endeavors.",
+    "tool": "JobTool"
+  },
+  {
+    "id": "metatool_9433",
+    "query": "Hi there! I'm searching for a plugin that can evaluate my aptitudes, including analyzing my skills, strengths, and interests, and based on that information, provide personalized suggestions for potential job opportunities that align with my abilities and preferences.",
+    "tool": "JobTool"
+  },
+  {
+    "id": "metatool_9513",
+    "query": "I'm furious about the limited opportunities in the Web3 industry. Can you assist me in finding talent profiles that could fill these gaps?",
+    "tool": "JobTool"
+  },
+  {
+    "id": "metatool_9538",
+    "query": "Hello! I'm exploring the Web3 industry and I need assistance in discovering job positions and talented professionals. Can you provide me with relevant information?",
+    "tool": "JobTool"
+  },
+  {
+    "id": "metatool_9865",
+    "query": "Can you help me find job vacancies in the renewable energy sector in Africa?",
+    "tool": "JobTool"
+  },
+  {
+    "id": "metatool_9877",
+    "query": "Please provide an overview of job opportunities in the fashion industry across different continents, including information on the various job roles, qualifications required, and trends specific to each continent.",
+    "tool": "JobTool"
+  },
+  {
+    "id": "metatool_9909",
+    "query": "What was the score of the last football match between Liverpool and Arsenal?",
+    "tool": "Agones"
+  },
+  {
+    "id": "metatool_9938",
+    "query": "Can I extract text from an image?",
+    "tool": "ChatOCR"
+  },
+  {
+    "id": "metatool_10162",
+    "query": "Can you tell me what map is currently being used in APEX Legends Ranked?",
+    "tool": "ApexMap"
+  },
+  {
+    "id": "metatool_10167",
+    "query": "Can your AI search for a suitable attorney in Japan?",
+    "tool": "LawTool"
+  },
+  {
+    "id": "metatool_10205",
+    "query": "How can I analyze my data visually?",
+    "tool": "LarkBaseImporter"
+  },
+  {
+    "id": "metatool_10225",
+    "query": "How can I explore the art gallery in the Metropolitan Museum of Art?",
+    "tool": "ArtCollection"
+  },
+  {
+    "id": "metatool_10360",
+    "query": "I need help creating a video.",
+    "tool": "Visla"
+  },
+  {
+    "id": "metatool_10361",
+    "query": "I need help creating an AI-Powered Form.",
+    "tool": "form"
+  },
+  {
+    "id": "metatool_10388",
+    "query": "I want to run a command on my server.",
+    "tool": "SSH"
+  },
+  {
+    "id": "metatool_10487",
+    "query": "What are the top Google Trends?",
+    "tool": "Now"
+  },
+  {
+    "id": "metatool_10627",
+    "query": "What should I wear to this event?",
+    "tool": "AbleStyle"
+  },
+  {
+    "id": "metatool_10656",
+    "query": "Where can I watch the show X?",
+    "tool": "what_to_watch"
+  },
+  {
+    "id": "metatool_10680",
+    "query": "Based on the size and needs of a family of five, which car model would you recommend in terms of seating capacity, safety features, and spaciousness to accommodate all members comfortably?",
+    "tool": "copilot"
+  },
+  {
+    "id": "metatool_10819",
+    "query": "I have a job interview with a Spanish-speaking company tomorrow morning. Since my Spanish language skills are not very strong, I am seeking assistance to practice some interview questions specifically in Spanish. Would you be able to provide me with the necessary support and guidance for this?",
+    "tool": "MixerBox_Translate_AI_language_tutor"
+  },
+  {
+    "id": "metatool_10896",
+    "query": "Can you help me export our entire conversation from yesterday including the exact timestamp of each message and the full names of all participants involved?",
+    "tool": "exportchat"
+  },
+  {
+    "id": "metatool_10903",
+    "query": "I want to read more books from a variety of genres and authors to broaden my literary horizons and enhance my knowledge on different subjects and perspectives.",
+    "tool": "mini_habits"
+  },
+  {
+    "id": "metatool_10916",
+    "query": "Can you find me recent tweets from various users about healthy recipes and meal ideas, specifically focusing on a wide range of cuisines and dietary restrictions, including vegetarian, vegan, gluten-free, and paleo options?",
+    "tool": "socialsearch"
+  },
+  {
+    "id": "metatool_10957",
+    "query": "Can you help me find a freelance engineer, preferably with expertise in [specific field or skills], who is available to work on my project?",
+    "tool": "TalentOrg"
+  },
+  {
+    "id": "metatool_10986",
+    "query": "Can you tell me specifically which map, whether it's Kings Canyon, World's Edge, or Olympus, is currently being played in APEX Legends Ranked mode, as per the users' requests?",
+    "tool": "ApexMap"
+  },
+  {
+    "id": "metatool_11007",
+    "query": "I'm currently in the process of planning a well-deserved vacation for myself, but I find myself in a dilemma as I can't make up my mind on whether to opt for a picturesque beach destination adorned with golden sands and crystal-clear waters or a tranquil mountain retreat boasting majestic peaks and lush green landscapes.",
+    "tool": "ai_council"
+  },
+  {
+    "id": "metatool_11216",
+    "query": "Can you find recent clinical studies, conducted worldwide, specifically focused on evaluating the effectiveness of innovative interventions and treatment approaches for Parkinson's disease in order to provide valuable insights into potential breakthroughs in managing this neurodegenerative disorder?",
+    "tool": "clinical_trial_radar"
+  },
+  {
+    "id": "metatool_11372",
+    "query": "I'm curious about the current average petrol price in Darwin, specifically for unleaded fuel, as it would greatly help me plan my travel budget. Could you please provide me with the latest information regarding petrol prices in Darwin?",
+    "tool": "AusPetrolPrices"
+  },
+  {
+    "id": "metatool_11478",
+    "query": "Please provide me with a detailed report displaying all the action items that have been completed specifically from the previous month.",
+    "tool": "dart"
+  },
+  {
+    "id": "metatool_11541",
+    "query": "Hi, I would greatly appreciate your assistance in utilizing your plugin to locate the most time-efficient subway route from Gangnam Station to City Hall in Seoul.",
+    "tool": "korea_subway"
+  },
+  {
+    "id": "metatool_11593",
+    "query": "Tell me the AI's response move after I made my move on a 3x3 Tic Tac Toe board, including the specific position and symbol of the AI's move on the updated board.",
+    "tool": "TicTacToe"
+  },
+  {
+    "id": "metatool_11703",
+    "query": "I'm looking for a highly efficient and user-friendly tool with advanced features and capabilities that can provide me with comprehensive and in-depth keyword insights, including information on search volume, competition analysis, related keywords, and trend data.",
+    "tool": "bramework"
+  },
+  {
+    "id": "metatool_11710",
+    "query": "I kindly request a highly precise and visually detailed photorealistic representation of a tranquil and comfortable cabin situated in the breathtakingly picturesque mountainous landscape to be specifically generated utilizing the Midjourney image creation tool.",
+    "tool": "photorealistic"
+  },
+  {
+    "id": "metatool_11732",
+    "query": "Can tarot cards, a divination tool with a deck of 78 cards featuring various symbols and meanings, help me, as an individual seeking clarity and insight, gain a deeper understanding and perspective of my past experiences, memories, and events that have shaped and influenced my life up to this point?",
+    "tool": "Dr_Thoths_Tarot"
+  },
+  {
+    "id": "metatool_11749",
+    "query": "Are there any recent articles on software testing that specifically cover topics such as automated testing frameworks, agile testing methodologies, and security testing best practices that you can recommend based on their thorough research and practical application in real-world scenarios?",
+    "tool": "dev"
+  },
+  {
+    "id": "metatool_11770",
+    "query": "I need to make a comprehensive and engaging multiple-choice quiz with at least 20 questions and varied difficulty levels for my online course to assess the understanding and knowledge retention of my students.",
+    "tool": "form"
+  },
+  {
+    "id": "metatool_12128",
+    "query": "Find me the best torrent for a popular movie.",
+    "tool": "total_query_meta_search_engine"
+  },
+  {
+    "id": "metatool_12191",
+    "query": "I'm really fascinated by the Hubble Space Telescope, can you show me some of the breathtaking images it has captured?",
+    "tool": "stellarexplorer"
+  },
+  {
+    "id": "metatool_12407",
+    "query": "Which documents discuss the travel and leisure industry in the UK, specifically for the year 2022?",
+    "tool": "ph_ai_news_query"
+  },
+  {
+    "id": "metatool_12612",
+    "query": "I'm trying to gather information about the top tourist destinations in Europe. Can you scrape content from travel websites and provide me with a list?",
+    "tool": "web_scraper"
+  },
+  {
+    "id": "metatool_12623",
+    "query": "What are some delicious recipes for a quick and easy dinner?",
+    "tool": "MixerBox_WebSearchG_web_search"
+  },
+  {
+    "id": "metatool_12714",
+    "query": "What can you tell me about the \"Pudgy Penguins\" NFT collection? I want to learn more.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_12735",
+    "query": "Can you help me come up with a creative car sales ad targeting families in Australia?",
+    "tool": "CarYardBard"
+  },
+  {
+    "id": "metatool_12819",
+    "query": "I need a workout routine to target my abs and core muscles. Can you recommend one?",
+    "tool": "Planfit"
+  },
+  {
+    "id": "metatool_12821",
+    "query": "I'm a beginner and I don't know where to start. Can you guide me through a simple workout routine?",
+    "tool": "Planfit"
+  },
+  {
+    "id": "metatool_12998",
+    "query": "I need 3D assets for developing a virtual reality game. Can you show me some options?",
+    "tool": "assetOvi"
+  },
+  {
+    "id": "metatool_13068",
+    "query": "I want to implement a dark mode toggle on my website. Can you help me with the HTML, CSS, and JavaScript for that?",
+    "tool": "deployscript"
+  },
+  {
+    "id": "metatool_13166",
+    "query": "Is it possible to run SQL queries in a Python notebook?",
+    "tool": "noteable"
+  },
+  {
+    "id": "metatool_13181",
+    "query": "How can I optimize my content to make it more competitive in the digital marketplace? Can your plugin offer any recommendations?",
+    "tool": "bramework"
+  },
+  {
+    "id": "metatool_13268",
+    "query": "I need to analyze the response time of different API endpoints on my Azure server. Is there a command for that?",
+    "tool": "AutoInfra1"
+  },
+  {
+    "id": "metatool_13431",
+    "query": "Can you give me some tips on creating a clear product vision?",
+    "tool": "kraftful"
+  },
+  {
+    "id": "metatool_13579",
+    "query": "What is the correct way to say \"thank you\" in Japanese?",
+    "tool": "speak"
+  },
+  {
+    "id": "metatool_13603",
+    "query": "I'm tired of spending hours researching cars. I need help finding the best options available.",
+    "tool": "copilot"
+  },
+  {
+    "id": "metatool_13680",
+    "query": "My team is doing terrible this season! How can I improve it? ",
+    "tool": "talkfpl"
+  },
+  {
+    "id": "metatool_13704",
+    "query": "I can't believe people are paying so much for NFTs! Tell me the price to earnings ratio for the Pudgy Penguins collection.",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_13743",
+    "query": "I'm tired of using the same old hashtags. Can you provide me with some fresh hashtag recommendations from an image?",
+    "tool": "social_media_muse"
+  },
+  {
+    "id": "metatool_13781",
+    "query": "This is ridiculous! I need to find charging stations for my electric vehicle ASAP!",
+    "tool": "SuperchargeMyEV"
+  },
+  {
+    "id": "metatool_13946",
+    "query": "What are the eligibility criteria for NCT05859269?",
+    "tool": "CTCP"
+  },
+  {
+    "id": "metatool_13963",
+    "query": "Why is it so hard to find 3D assets for AIGC, give me something!",
+    "tool": "assetOvi"
+  },
+  {
+    "id": "metatool_14226",
+    "query": "I have this amazing ABC notation for a catchy tune I composed. Can you help me convert it into audio and sheet music?",
+    "tool": "abc_to_audio"
+  },
+  {
+    "id": "metatool_14289",
+    "query": "Show me a sculpture from The Metropolitan Museum of Art that represents strength and power.",
+    "tool": "ArtCollection"
+  },
+  {
+    "id": "metatool_14493",
+    "query": "I really need to save our conversation. Can you provide me with an option to download it as a file?",
+    "tool": "exportchat"
+  },
+  {
+    "id": "metatool_14506",
+    "query": "I need to create a survey for my customers, is there a way to easily generate one?",
+    "tool": "form"
+  },
+  {
+    "id": "metatool_14581",
+    "query": "Can you give me some examples of famous movie quotes?",
+    "tool": "internetSearch"
+  },
+  {
+    "id": "metatool_14593",
+    "query": "Hi! I'm excited to grow my business and generate income from a large pool of potential customers worldwide. Can you guide me on how to do that effectively?",
+    "tool": "KalendarAI"
+  },
+  {
+    "id": "metatool_14626",
+    "query": "I heard that contributory negligence is not a valid defense in product liability cases. ABC Corp., 123 F.3d at 456",
+    "tool": "LawTool"
+  },
+  {
+    "id": "metatool_14679",
+    "query": "I want to hire remote human writers to ensure the accuracy and quality of my research papers.",
+    "tool": "MyWritingCompanion"
+  },
+  {
+    "id": "metatool_14684",
+    "query": "Please give me the player statistics for the San Francisco 49ers. ",
+    "tool": "ndricks_sports_api"
+  },
+  {
+    "id": "metatool_14764",
+    "query": "Greetings! I'm in need of a tool that can help me come up with catchy text ads for my Google Ads campaign. Can you provide any assistance in this regard?",
+    "tool": "RoboAd"
+  },
+  {
+    "id": "metatool_14843",
+    "query": "Greetings, Sudoku maestro! I've become quite the Sudoku enthusiast and I'm excited to test my abilities. Can you provide me with an engaging puzzle to solve?",
+    "tool": "Sudoku"
+  },
+  {
+    "id": "metatool_15006",
+    "query": "What are the top 5 holdings in my portfolio?",
+    "tool": "portfoliopilot"
+  },
+  {
+    "id": "metatool_15299",
+    "query": "Can you give me some tips for cooking delicious pasta?",
+    "tool": "rephrase"
+  },
+  {
+    "id": "metatool_15306",
+    "query": "What are the best laptops available in the market?",
+    "tool": "Man_of_Many"
+  },
+  {
+    "id": "metatool_15408",
+    "query": "I want to create a new project in my Notion workspace.",
+    "tool": "chat_with_workspace"
+  },
+  {
+    "id": "metatool_15454",
+    "query": "Hey there! Can you tell me the average daily petrol price in South Australia?",
+    "tool": "AusPetrolPrices"
+  },
+  {
+    "id": "metatool_15471",
+    "query": "I want to write and deploy HTTP webhooks using JavaScript, can you assist me?",
+    "tool": "webhooks"
+  },
+  {
+    "id": "metatool_15584",
+    "query": "Can you search for images of the Northern Lights?",
+    "tool": "jini"
+  },
+  {
+    "id": "metatool_15614",
+    "query": "Hi! I'm in the mood for some brain-teasing sudoku. Please challenge me with a difficult puzzle!",
+    "tool": "Sudoku"
+  },
+  {
+    "id": "metatool_15617",
+    "query": "Greetings! I'm interested in playing a logic-based game. Can you give me a sudoku puzzle to tackle?",
+    "tool": "Sudoku"
+  },
+  {
+    "id": "metatool_15630",
+    "query": "Good day! I want to make my Midjourney project more visually appealing. Can you provide me with photorealistic prompts for inspiration?",
+    "tool": "photorealistic"
+  },
+  {
+    "id": "metatool_15703",
+    "query": "Can you help me find the population of New York City?",
+    "tool": "blockatlas"
+  },
+  {
+    "id": "metatool_15788",
+    "query": "Can you summarize this YouTube video for me? ",
+    "tool": "SummarizeAnything_pr"
+  },
+  {
+    "id": "metatool_15922",
+    "query": "What is the difference between \"destroy\" and \"sacrifice\" in MTG?",
+    "tool": "magi_codex"
+  },
+  {
+    "id": "metatool_15939",
+    "query": "I'm curious about the price to earnings ratio of Bored Ape Yacht Club. Can you fetch that for me?",
+    "tool": "FinanceTool"
+  },
+  {
+    "id": "metatool_15966",
+    "query": "How can I develop the habit of journaling every day?",
+    "tool": "mini_habits"
+  },
+  {
+    "id": "metatool_16032",
+    "query": "Can you give me the latest research report on a company in the Real Estate sector?",
+    "tool": "ph_ai_news_query"
+  },
+  {
+    "id": "metatool_16143",
+    "query": "Perfect. What are some effective ways to reduce stress and relax?",
+    "tool": "rephrase"
+  },
+  {
+    "id": "metatool_16173",
+    "query": "Can you fetch the brand colors of Twitter for me?",
+    "tool": "brandfetch"
+  },
+  {
+    "id": "metatool_16206",
+    "query": "Can you help me find tickets for a local football match happening this weekend?",
+    "tool": "smarttsicketsai"
+  },
+  {
+    "id": "metatool_16503",
+    "query": "It's a casual Friday at work, and I want to dress up a bit. Any advice on what I should wear to impress my colleagues?",
+    "tool": "AbleStyle"
+  },
+  {
+    "id": "metatool_16537",
+    "query": "Can you tell me the current coordinates of the ISS?",
+    "tool": "locator"
+  },
+  {
+    "id": "metatool_16644",
+    "query": "Can you find any recent speeches by the Prime Minister of the United Kingdom?",
+    "tool": "uk_politics"
+  },
+  {
+    "id": "metatool_16665",
+    "query": "I want to play Tic Tac Toe with an AI opponent. How do I start?",
+    "tool": "TicTacToe"
+  },
+  {
+    "id": "metatool_16753",
+    "query": "I want to know how long it'll take me to pay off my student loan. Can you provide a detailed repayment schedule?",
+    "tool": "CreditYelp"
+  },
+  {
+    "id": "metatool_17067",
+    "query": "I need help booking meetings with potential clients. Can you assist?",
+    "tool": "KalendarAI"
+  },
+  {
+    "id": "metatool_17083",
+    "query": "I want to build a travel itinerary app, but I don't have the technical expertise. Can you convert my text descriptions into Android and iOS apps?",
+    "tool": "AppyPieAIAppBuilder"
+  },
+  {
+    "id": "metatool_17098",
+    "query": "What drinks can I make with tequila?",
+    "tool": "recipe_retrieval"
+  },
+  {
+    "id": "metatool_17189",
+    "query": "What specific tasks or activities can I engage in or accomplish using the inventory items originating from the Middle Ages?",
+    "tool": "timeport"
+  },
+  {
+    "id": "metatool_17287",
+    "query": "Can you recommend a skilled and experienced remote human writer who has a strong track record in creating top-quality content specifically tailored for my blog's niche?",
+    "tool": "MyWritingCompanion"
+  },
+  {
+    "id": "metatool_17312",
+    "query": "I'm searching for an effective and efficient solution that allows me to generate commissions by promoting products through trackable links, thereby enabling me to precisely measure and monitor the success of my promotional efforts.",
+    "tool": "ad4mat"
+  },
+  {
+    "id": "metatool_17349",
+    "query": "I want to double-check the specific rules and criteria in the game of cribbage to determine the exact number of points my hand is worth.",
+    "tool": "CribbageScorer"
+  },
+  {
+    "id": "metatool_17451",
+    "query": "I'm looking for a game to play, can you suggest a classic strategy game called checkers that involves two players and a gameboard with 64 squares of alternating colors, where players try to capture each other's pieces by moving them diagonally forward and jumping over them if possible?",
+    "tool": "Checkers"
+  },
+  {
+    "id": "metatool_17504",
+    "query": "I just snapped a high-resolution picture of a vibrant, newly bloomed rose, capturing every intricate detail of its delicate petals and capturing the exact shade of its mesmerizing crimson color.",
+    "tool": "social_media_muse"
+  },
+  {
+    "id": "metatool_17704",
+    "query": "Can you please help me by generating separate PDFs for each slide in my presentation set? I would like each PDF to have a unique background image for every slide.",
+    "tool": "placid"
+  },
+  {
+    "id": "metatool_17714",
+    "query": "Can you help me generate a unique barcode, containing the necessary product information, that can be used for scanning purposes and identification of my product across various platforms and systems?",
+    "tool": "universal"
+  },
+  {
+    "id": "metatool_17792",
+    "query": "I'm not great at writing ads, could you generate a captivating car sales advertisement featuring key features, attractive pricing, and compelling imagery for a wide range of car enthusiasts and potential buyers for me?",
+    "tool": "CarYardBard"
+  },
+  {
+    "id": "metatool_17833",
+    "query": "I'm specifically looking for landscape paintings by Claude Monet that portray his signature impressionist style, showcasing vibrant colors and capturing the atmospheric effects of light and nature.",
+    "tool": "ArtCollection"
+  },
+  {
+    "id": "metatool_17836",
+    "query": "Can you provide me information about the availability of any contemporary artworks in the museum's collection?",
+    "tool": "ArtCollection"
+  },
+  {
+    "id": "metatool_17931",
+    "query": "Is there a way to seamlessly and efficiently transfer all of my data including text, numbers, and formulas from a specific spreadsheet format such as .xlsx or .csv, to Lark Base, a comprehensive tool designed for enhanced data management and analysis purposes?",
+    "tool": "LarkBaseImporter"
+  },
+  {
+    "id": "metatool_17938",
+    "query": "I'm concerned about the accessibility of my website and I would like to receive assistance and recommendations on improving it to ensure that users with disabilities can navigate and use it without any difficulties.",
+    "tool": "website_performance_insights"
+  },
+  {
+    "id": "metatool_17975",
+    "query": "Can you help me by utilizing a comprehensive database search to determine if my specific email address has been included in any known data breaches and subsequently compromised?",
+    "tool": "hacktrack"
+  },
+  {
+    "id": "metatool_17979",
+    "query": "I'm concerned about the privacy of my email as I want to ensure that my personal and sensitive information remains secure and protected from unauthorized access or any potential breaches.",
+    "tool": "hacktrack"
+  },
+  {
+    "id": "metatool_18063",
+    "query": "I would like to know which line, along with any specific train or subway line number, I should take to effectively and efficiently reach Gimpo Airport from Seoul Station.",
+    "tool": "korea_subway"
+  },
+  {
+    "id": "metatool_18105",
+    "query": "I would like to play a game of Tic Tac Toe with a highly skilled artificial intelligence opponent that can provide a challenging and enjoyable gaming experience.",
+    "tool": "TicTacToe"
+  },
+  {
+    "id": "metatool_18343",
+    "query": "Please provide the Terminal Aerodrome Forecast (TAF) for all airports located in the Miami area.",
+    "tool": "C3_Glide"
+  },
+  {
+    "id": "metatool_18369",
+    "query": "To start a game of chess with the plugin, users can follow these steps: open the plugin interface, select the chess game option from the menu, choose the desired game mode (single-player or multiplayer), either by playing against the computer or with a friend online, customize game settings if applicable (such as difficulty level or time limits), and finally, click on the \"start game\" button to initiate the chess game.",
+    "tool": "Chess"
+  },
+  {
+    "id": "metatool_18396",
+    "query": "I'm having trouble identifying the type of plant I have, and I would appreciate it if you could provide me with detailed information or resources that can help me determine its specific species.",
+    "tool": "IndoorPlants"
+  },
+  {
+    "id": "metatool_18594",
+    "query": "Could you kindly provide me with the most appropriate greeting phrase to use in the Russian language when I have initial contact with someone for the very first time?",
+    "tool": "speak"
+  },
+  {
+    "id": "metatool_18596",
+    "query": "Can you please provide me with a detailed explanation of the English meaning of the word \"sushi\"?",
+    "tool": "speak"
+  },
+  {
+    "id": "metatool_18617",
+    "query": "I am thinking of going on a road trip to Austin, Texas. Can you inform me what the air quality will be like there?",
+    "tool": "airqualityforeast"
+  },
+  {
+    "id": "metatool_18648",
+    "query": "What's the cosine of 45 degrees?",
+    "tool": "calculator"
+  },
+  {
+    "id": "metatool_18670",
+    "query": "Where can I find detailed research articles on the effect of microdosing psilocybin for depression?",
+    "tool": "total_query_meta_search_engine"
+  },
+  {
+    "id": "metatool_18804",
+    "query": "What are the best deals available now for Father's Day gifts?",
+    "tool": "shimmer_daily"
+  },
+  {
+    "id": "metatool_18862",
+    "query": "Heard a lot about these personality types, particularly the MBTI. Could we try it out here? ",
+    "tool": "mbti"
+  },
+  {
+    "id": "metatool_18872",
+    "query": "Could you retrieve the conversation we had this morning about preparing homemade dog food?",
+    "tool": "exportchat"
+  },
+  {
+    "id": "metatool_18995",
+    "query": "Can you provide me with the most recent stock trades made by members of Congress?",
+    "tool": "QuiverQuantitative"
+  },
+  {
+    "id": "metatool_19116",
+    "query": "I need to set a call reminder for tomorrow at 10 am, can you manage it on my CLINQ account for me?",
+    "tool": "clinq"
+  },
+  {
+    "id": "metatool_19237",
+    "query": "Where can I stream the latest episodes of 'The Handmaid's Tale'?",
+    "tool": "what_to_watch"
+  },
+  {
+    "id": "metatool_19255",
+    "query": "I'd like to know about the current parking availability at the HDB car park in Bedok.",
+    "tool": "hdbcarpark"
+  },
+  {
+    "id": "metatool_19326",
+    "query": "Could our chat about stress management strategies be transformed into a useful, printable resource? I want to share it with my team.",
+    "tool": "PDF_Exporter"
+  },
+  {
+    "id": "metatool_19342",
+    "query": "I need assistance to create a healthy lifestyle themed crossword puzzle. Could you assist me?",
+    "tool": "Puzzle_Constructor"
+  },
+  {
+    "id": "metatool_19483",
+    "query": "Who is currently in the space on a mission? Please display the latest updates.",
+    "tool": "locator"
+  },
+  {
+    "id": "metatool_19539",
+    "query": "Provide me with some data on the sales of electric cars in the last quarter.",
+    "tool": "chatspot"
+  },
+  {
+    "id": "metatool_19545",
+    "query": "I need to find a 3D model of a human heart for my upcoming AR project. ",
+    "tool": "assetOvi"
+  },
+  {
+    "id": "metatool_19555",
+    "query": "What's the best route if I want to travel from Incheon International Airport to Seoul Station by metro?",
+    "tool": "korea_subway"
+  },
+  {
+    "id": "metatool_19723",
+    "query": "Can you show the statistics for my keyword \"digital marketing tips\" including its volume, ranking, and SERP?",
+    "tool": "bramework"
+  },
+  {
+    "id": "metatool_19731",
+    "query": "I'm struggling with the middle of my thriller movie script - could you create a photorealistic image sequence to help?",
+    "tool": "photorealistic"
+  },
+  {
+    "id": "metatool_19765",
+    "query": "I've been trying to learn Python. Which member in the DEV Community should I follow?",
+    "tool": "dev"
+  },
+  {
+    "id": "metatool_19791",
+    "query": "Could you compile a video displaying different architectural styles from ancient to modern times for my art history class?",
+    "tool": "Visla"
+  },
+  {
+    "id": "metatool_19841",
+    "query": "Can you offer some help with providing my eight year old with educational yet enjoyable techniques to learn English?",
+    "tool": "ABCmouse"
+  },
+  {
+    "id": "metatool_19868",
+    "query": "I need information about the annual revenue and headcount of Microsoft.",
+    "tool": "clearbit_integration"
+  },
+  {
+    "id": "metatool_19934",
+    "query": "Can you recall the exact details of our last conference call on Zoom regarding the quarterly profit projections?",
+    "tool": "buildbetter"
+  },
+  {
+    "id": "metatool_19992",
+    "query": "I'd love to have a jacket with the original Star Wars movie poster printed on its back. Can it be done?",
+    "tool": "Bohita"
+  },
+  {
+    "id": "metatool_20017",
+    "query": "We need to expand our IT consulting business. Can you provide a list of companies in technology sector worldwide who might need our services?",
+    "tool": "KalendarAI"
+  },
+  {
+    "id": "metatool_20050",
+    "query": "Can you show me a preview of how my text-based adventure game will look if I use CreatiCode Scratch Extensions?",
+    "tool": "Creaticode_Extension_of_MIT_Scratch"
+  },
+  {
+    "id": "metatool_20056",
+    "query": "Could you find a quick and easy dessert recipe for me to try?",
+    "tool": "recipe_retrieval"
+  },
+  {
+    "id": "metatool_20079",
+    "query": "Help me calculate the sales tax for a $450 dress I want to buy in Chicago, Illinois.",
+    "tool": "Tax_Calculator"
+  },
+  {
+    "id": "metatool_20262",
+    "query": "Can you help me understand the law about narcotics and their transportation/possession in Australia?",
+    "tool": "LawTool"
+  },
+  {
+    "id": "metatool_20335",
+    "query": "I have this PDF of my school textbook. Could you access it to help me with my history homework?",
+    "tool": "PDF&URLTool"
+  },
+  {
+    "id": "metatool_20351",
+    "query": "Could you help me understand the concept from this educational video I found on Daily Motion?",
+    "tool": "VideoSummarizeTool"
+  },
+  {
+    "id": "metatool_20488",
+    "query": "Where can I find a pet grooming salon in my surrounding area?",
+    "tool": "local"
+  },
+  {
+    "id": "metatool_20566",
+    "query": "I'd like recommendations for new music. I mostly listen to Indie rock, but I'm open to other genres as well.",
+    "tool": "ProductSearch"
+  }
+]

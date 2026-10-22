@@ -160,3 +160,61 @@ class LocalToolCaller(ToolCaller):
             self.regenerations.append({"path": atom.path, "kind": atom.kind,
                                        "masked_schema": compressed.to_dict(), "regenerated": value})
         return value
+
+
+class OllamaChatClient(LocalChatClient):
+    """Ollama's native /api/chat, which also reports token counts and timings for every request.
+
+    `base_url` is the server root (http://localhost:11434), not the /v1 compatibility path. Records keep a hash of the
+    prompt instead of the prompt itself, since evaluation prompts repeat large tool inventories.
+    """
+
+    def __init__(self, model: str, base_url: str = "http://localhost:11434", *, num_ctx: int = HYPERPARAMETERS.eval_num_ctx,
+                 seed: int = HYPERPARAMETERS.eval_seed, **kwargs):
+        super().__init__(model, base_url, **kwargs)
+        self.num_ctx = positive_integer(num_ctx, "num_ctx")
+        self.seed = seed
+
+    @property
+    def name(self) -> str:
+        settings = json.dumps([self.base_url, self.model, self.temperature, self.max_tokens, self.num_ctx, self.seed])
+        return f"{self.model}@{hashlib.sha256(settings.encode()).hexdigest()[:16]}"
+
+    def complete(self, prompt: str, *, purpose: str = "completion", system: str = "", max_tokens: int | None = None) -> str:
+        messages = ([{"role": "system", "content": system}] if system else [])
+        messages.append({"role": "user", "content": prompt})
+        payload = {"model": self.model, "messages": messages, "stream": False,
+                   "options": {"temperature": self.temperature, "seed": self.seed, "num_ctx": self.num_ctx,
+                               "num_predict": max_tokens or self.max_tokens}}
+        request = Request(self.base_url + "/api/chat", data=json.dumps(payload, allow_nan=False).encode("utf-8"),
+                          headers={"Content-Type": "application/json"})
+        record = {"purpose": purpose, "model": self.model,
+                  "prompt_sha256": hashlib.sha256(json.dumps(messages).encode("utf-8")).hexdigest(),
+                  "reply": None, "finish_reason": None, "usage": None, "timing": None, "status": "failed"}
+        try:
+            try:
+                with urlopen(request, timeout=self.timeout) as response:
+                    data = strict_json_loads(response.read())
+            except HTTPError as exc:
+                if exc.fp is not None:
+                    exc.close()
+                raise RuntimeError(f"Ollama returned HTTP {exc.code}; check the server and model name") from exc
+            except (URLError, OSError, HTTPException) as exc:
+                raise RuntimeError(f"Cannot reach Ollama at {self.base_url}; start `ollama serve`") from exc
+            except ValueError as exc:
+                raise RuntimeError("Ollama returned invalid JSON") from exc
+            text = (data.get("message") or {}).get("content")
+            record.update(reply=text, finish_reason=data.get("done_reason"),
+                          usage={"prompt_tokens": data.get("prompt_eval_count"), "completion_tokens": data.get("eval_count")},
+                          timing={k: data.get(k) for k in ("total_duration", "load_duration", "prompt_eval_duration",
+                                                           "eval_duration")})
+            if not isinstance(text, str):
+                raise RuntimeError("Ollama returned no message content")
+            record["status"] = "complete" if data.get("done_reason") == "stop" else "truncated"
+            return text
+        except RuntimeError as exc:
+            record["error"] = str(exc)
+            raise
+        finally:
+            with self._lock:
+                self.records.append(record)

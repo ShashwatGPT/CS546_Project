@@ -1,0 +1,126 @@
+"""Baseline compressors from the paper (Section 5): truncation to the first or last k tokens, and LLMLingua-2.
+
+Every baseline edits the same free text: the tool description and each parameter description, recursively. The call
+contract (name, property keys, types, required, enums, defaults) is never touched, so baselines and VGC compete on the
+same deletable content and every compressed schema still describes the same valid calls. `ratio` is the share of
+tokens kept in each field; a field compressed to nothing loses its `description` key.
+
+Conditions are named `none`, `first@r`, `last@r`, `llmlingua2@r` and `no_desc` (every description removed, the lower
+bound of description compression). Truncation counts tokens with an injected tokenizer; LLMLingua-2 is injected as a
+`text, ratio -> text` function, so this module needs no third-party packages.
+"""
+from __future__ import annotations
+
+import copy
+from typing import Callable, Dict, Iterable, List, Protocol, Sequence
+
+from .config import HYPERPARAMETERS
+
+TextMap = Callable[[str], str]
+
+
+class Tokenizer(Protocol):
+    def encode(self, text: str) -> List[int]: ...
+    def decode(self, ids: Sequence[int]) -> str: ...
+
+
+def conditions(ratios: Iterable[float] = HYPERPARAMETERS.baseline_ratios) -> List[str]:
+    """Every baseline condition, from no compression to no descriptions."""
+    ratios = list(ratios)
+    return (["none"] + [f"{method}@{r:g}" for method in ("first", "last", "llmlingua2") for r in ratios] + ["no_desc"])
+
+
+def parse_condition(name: str):
+    """`first@0.5` -> ("first", 0.5); `none` and `no_desc` carry ratio 1 and 0."""
+    if name == "none":
+        return "none", 1.0
+    if name == "no_desc":
+        return "no_desc", 0.0
+    method, _, ratio = name.partition("@")
+    if method not in {"first", "last", "llmlingua2"} or not ratio:
+        raise ValueError(f"Unknown baseline condition: {name!r}")
+    value = float(ratio)
+    if not 0 < value < 1:
+        raise ValueError("a baseline ratio must be between 0 and 1, exclusive")
+    return method, value
+
+
+def kept_tokens(n: int, ratio: float) -> int:
+    """Tokens a truncation keeps: round(ratio * n), and at least one of a nonempty field."""
+    return 0 if n == 0 else max(1, round(ratio * n))
+
+
+def truncate(text: str, ratio: float, tokenizer: Tokenizer, keep: str = "first") -> str:
+    """Keep the first or last share `ratio` of the tokens of `text`."""
+    ids = tokenizer.encode(text)
+    k = kept_tokens(len(ids), ratio)
+    if k >= len(ids):
+        return text
+    return tokenizer.decode(ids[:k] if keep == "first" else ids[len(ids) - k:]).strip()
+
+
+def descriptions(tool: dict) -> List[str]:
+    """Every description string in a tool, in document order: the tool's own, then each property's, recursively."""
+    found = []
+    map_descriptions(tool, lambda text: found.append(text) or text)
+    return found
+
+
+def map_descriptions(tool: dict, fn: TextMap) -> dict:
+    """A copy of `tool` with every description replaced by `fn(description)`; an empty result drops the key."""
+    tool = copy.deepcopy(tool)
+
+    def edit(node: dict) -> None:
+        if isinstance(node.get("description"), str):
+            text = fn(node["description"]).strip()
+            if text:
+                node["description"] = text
+            else:
+                del node["description"]
+
+    def visit_property(prop) -> None:
+        if not isinstance(prop, dict):
+            return
+        edit(prop)
+        for child in (prop.get("properties") or {}).values():
+            visit_property(child)
+        if isinstance(prop.get("items"), dict):
+            visit_property(prop["items"])
+
+    edit(tool)
+    params = tool.get("parameters")
+    if isinstance(params, dict):
+        for prop in (params.get("properties") or {}).values():
+            visit_property(prop)
+    return tool
+
+
+def compressor_for(condition: str, tokenizer: Tokenizer | None = None,
+                   lingua: Callable[[str, float], str] | None = None) -> TextMap:
+    """The per-field text function for a condition."""
+    method, ratio = parse_condition(condition)
+    if method == "none":
+        return lambda text: text
+    if method == "no_desc":
+        return lambda text: ""
+    if method in {"first", "last"}:
+        if tokenizer is None:
+            raise ValueError("truncation needs a tokenizer")
+        return lambda text: truncate(text, ratio, tokenizer, method)
+    if lingua is None:
+        raise ValueError("llmlingua2 needs a compressor function")
+    return lambda text: lingua(text, ratio)
+
+
+def apply_table(tool: dict, condition: str, table: Dict[str, Dict[str, str]]) -> dict:
+    """Compress `tool` from a precomputed `{condition: {original text: compressed text}}` table.
+
+    The table is what `examples/build_baselines.py` writes, so runs need neither a tokenizer nor LLMLingua-2.
+    """
+    method, _ = parse_condition(condition)
+    if method == "none":
+        return copy.deepcopy(tool)
+    if method == "no_desc":
+        return map_descriptions(tool, lambda text: "")
+    texts = table[condition]
+    return map_descriptions(tool, lambda text: texts[text])

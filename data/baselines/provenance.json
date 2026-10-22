@@ -1,0 +1,82 @@
+{
+  "truncation_tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+  "llmlingua2_model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+  "count_tokenizers": {
+    "qwen2.5": "Qwen/Qwen2.5-7B-Instruct",
+    "llama3.1": "unsloth/Meta-Llama-3.1-8B-Instruct"
+  },
+  "ratios": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "conditions": [
+    "none",
+    "first@0.75",
+    "first@0.5",
+    "first@0.25",
+    "last@0.75",
+    "last@0.5",
+    "last@0.25",
+    "llmlingua2@0.75",
+    "llmlingua2@0.5",
+    "llmlingua2@0.25",
+    "no_desc"
+  ],
+  "distinct_texts": 2726,
+  "timing": {
+    "first@0.75": {
+      "seconds": 0.10727816703729331,
+      "texts": 2726
+    },
+    "first@0.5": {
+      "seconds": 0.07905145798576996,
+      "texts": 2726
+    },
+    "first@0.25": {
+      "seconds": 0.0670190830132924,
+      "texts": 2726
+    },
+    "last@0.75": {
+      "seconds": 0.09219304099678993,
+      "texts": 2726
+    },
+    "last@0.5": {
+      "seconds": 0.08135787496576086,
+      "texts": 2726
+    },
+    "last@0.25": {
+      "seconds": 0.06921308301389217,
+      "texts": 2726
+    },
+    "llmlingua2@0.75": {
+      "seconds": 199.3787070410326,
+      "texts": 2726
+    },
+    "llmlingua2@0.5": {
+      "seconds": 199.80673995800316,
+      "texts": 2726
+    },
+    "llmlingua2@0.25": {
+      "seconds": 201.91734612500295,
+      "texts": 2726
+    }
+  },
+  "longest_prompt_tokens": {
+    "qwen2.5/metatool": 6280,
+    "qwen2.5/bfcl": 1025,
+    "qwen2.5/rotbench": 4323,
+    "llama3.1/metatool": 6268,
+    "llama3.1/bfcl": 1021,
+    "llama3.1/rotbench": 4167
+  },
+  "llmlingua2_fallbacks": [],
+  "device": "mps",
+  "versions": {
+    "python": "3.12.15",
+    "torch": "2.14.1",
+    "transformers": "4.49.0",
+    "llmlingua": "0.2.2"
+  },
+  "machine": "macOS-26.6.1-arm64-arm-64bit"
+}

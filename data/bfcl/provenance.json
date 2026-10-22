@@ -1,0 +1,22 @@
+{
+  "dataset": "BFCL v3",
+  "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+  "source_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+  "sources": {
+    "simple": {
+      "questions_sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158",
+      "answers_sha256": "2911a2bc00df82c4f999ffa64fedb0164cb88e96212ffa5972087eb91fd496ee",
+      "source_items": 400
+    },
+    "multiple": {
+      "questions_sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+      "answers_sha256": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+      "source_items": 200
+    }
+  },
+  "per_category": 150,
+  "seed": 0,
+  "sampling": "random.Random(seed).sample(items, n) per category, sorted by id",
+  "sample_sha256": "ab0e02dc52396dddb94321284e7cad3e4cea27e87d722904a670bd0b0d9e2e03",
+  "license": "Apache-2.0 (gorilla repository LICENSE)"
+}

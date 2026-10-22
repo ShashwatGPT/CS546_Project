@@ -1,0 +1,144 @@
+"""Evaluate the paper's baselines (no compression, first-k and last-k truncation, LLMLingua-2) with a local Ollama model.
+
+Standard library only; the compressed descriptions and token counts come from examples/build_baselines.py. Each
+(model, dataset, condition) is written to runs/baselines/<model>/<dataset>/<condition>.jsonl with one row per task:
+the metrics, the reply, server token counts and timings, and the schema tokens. Finished files are skipped, so an
+interrupted run resumes where it stopped. Summarize with examples/summarize_baselines.py.
+"""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from vgc import HYPERPARAMETERS, OllamaChatClient
+from vgc.baselines import apply_table, conditions
+from vgc.benchmarks import DATASETS, load_tasks, messages, score
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def slug(model: str) -> str:
+    return model.replace(":", "_").replace("/", "_")
+
+
+def tokenizer_label(model: str) -> str:
+    return "llama3.1" if "llama" in model.lower() else "qwen2.5"
+
+
+def server_info(base_url: str, model: str) -> dict:
+    """Ollama version, the model's digest and quantization, the machine and the repo commit, for reproducibility."""
+    def get(path, body=None):
+        data = None if body is None else json.dumps(body).encode()
+        with urlopen(base_url + path, data=data, timeout=30) as response:
+            return json.loads(response.read())
+    tags = {m["name"]: m for m in get("/api/tags")["models"]}
+    show = get("/api/show", {"model": model})
+    def sh(*cmd):
+        try:
+            return subprocess.run(cmd, capture_output=True, text=True, check=True, cwd=ROOT).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            return None
+    return {"ollama_version": get("/api/version").get("version"), "model": model,
+            "digest": tags.get(model, {}).get("digest"), "details": show.get("details"),
+            "machine": {"platform": platform.platform(), "cpu": sh("sysctl", "-n", "machdep.cpu.brand_string"),
+                        "memory_bytes": sh("sysctl", "-n", "hw.memsize")},
+            "git_commit": sh("git", "rev-parse", "HEAD"), "git_dirty": bool(sh("git", "status", "--porcelain", "--", "vgc", "examples"))}
+
+
+def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str, table, counts, workers: int):
+    budget = dict(HYPERPARAMETERS.eval_max_tokens)[dataset]
+
+    def one(task):
+        tools = [apply_table(tool, condition, table) for tool in task.tools]
+        system, user = messages(task, tools)
+        purpose = f"{dataset}/{condition}/{task.id}"
+        start = time.perf_counter()
+        error, reply = None, ""
+        try:
+            reply = client.complete(user, purpose=purpose, system=system, max_tokens=budget)
+        except RuntimeError as exc:
+            error = str(exc)
+        wall = time.perf_counter() - start
+        with client._lock:
+            record = next(r for r in reversed(client.records) if r["purpose"] == purpose)
+            client.records.remove(record)
+        timing = record.get("timing") or {}
+        schema_tokens, prompt_tokens = counts[task.id]
+        return {"id": task.id, "category": task.category, **score(task, reply), "reply": reply,
+                "status": record["status"], "error": error, "wall_s": round(wall, 4),
+                "server_prompt_tokens": (record.get("usage") or {}).get("prompt_tokens"),
+                "completion_tokens": (record.get("usage") or {}).get("completion_tokens"),
+                **{f"{k}_ms": round(v / 1e6, 2) if isinstance(v, int) else None for k, v in timing.items()},
+                "schema_tokens": schema_tokens, "prompt_tokens": prompt_tokens}
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        return list(executor.map(one, tasks))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True, help="Ollama model tag, e.g. qwen2.5:7b-instruct-q8_0")
+    parser.add_argument("--base-url", default="http://localhost:11434")
+    parser.add_argument("--datasets", nargs="+", default=list(DATASETS), choices=DATASETS)
+    parser.add_argument("--conditions", nargs="+", default=conditions())
+    parser.add_argument("--limit", type=int, help="First N tasks per dataset (for smoke tests)")
+    parser.add_argument("--workers", type=int, default=HYPERPARAMETERS.eval_workers)
+    parser.add_argument("--timeout", type=float, default=600.0)
+    parser.add_argument("--out", type=Path, default=ROOT / "runs/baselines")
+    parser.add_argument("--server-settings", default=os.environ.get("VGC_OLLAMA_SETTINGS"),
+                        help="How `ollama serve` was started (its environment is not visible to this client)")
+    args = parser.parse_args(argv)
+    baselines = ROOT / "data/baselines"
+    table = json.loads((baselines / "compressed_text.json").read_text(encoding="utf-8"))
+    counts = json.loads((baselines / "token_counts.json").read_text())[tokenizer_label(args.model)]
+    client = OllamaChatClient(args.model, args.base_url, timeout=args.timeout, max_tokens=512)
+    out = args.out / slug(args.model)
+    out.mkdir(parents=True, exist_ok=True)
+    meta_path = out / "run_meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {"runs": []}
+    meta["server"] = server_info(args.base_url, args.model)
+    meta["settings"] = {"temperature": client.temperature, "seed": client.seed, "num_ctx": client.num_ctx,
+                        "max_tokens": dict(HYPERPARAMETERS.eval_max_tokens), "workers": args.workers,
+                        "tokenizer": tokenizer_label(args.model),
+                        "server_settings": args.server_settings}
+    for dataset in args.datasets:
+        tasks = load_tasks(dataset, ROOT / "data", args.limit)
+        for condition in args.conditions:
+            path = out / dataset / f"{condition}.jsonl"
+            if path.exists() and sum(1 for _ in path.open()) == len(tasks):
+                print(f"skip {dataset}/{condition} (done)", flush=True)
+                continue
+            start = time.perf_counter()
+            rows = run_condition(client, tasks, dataset, condition, table, counts[dataset][condition], args.workers)
+            seconds = time.perf_counter() - start
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = path.with_suffix(".tmp")
+            temporary.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+            temporary.replace(path)
+            errors = sum(r["error"] is not None for r in rows)
+            main_metric = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf"}[dataset]
+            accuracy = sum(r[main_metric] for r in rows) / len(rows)
+            print(f"{args.model} {dataset}/{condition}: {main_metric}={accuracy:.3f} errors={errors} "
+                  f"{seconds:.0f}s", flush=True)
+            meta["runs"].append({"dataset": dataset, "condition": condition, "tasks": len(rows), "errors": errors,
+                                 "seconds": round(seconds, 1), "finished": datetime.now(timezone.utc).isoformat()})
+            meta_path.write_text(json.dumps(meta, indent=2) + "\n")
+            if errors == len(rows):
+                raise SystemExit(f"every request failed: {rows[0]['error']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

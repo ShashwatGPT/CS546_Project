@@ -13,6 +13,8 @@ Sizes are characters of the rendered schema until real LLM calls report token co
 from __future__ import annotations
 
 import csv
+import math
+import random
 from collections import Counter, defaultdict
 from statistics import fmean, median
 from typing import Dict, Iterable, List, Sequence, Tuple
@@ -177,7 +179,43 @@ def spearman(xs: Sequence[float], ys: Sequence[float]) -> float:
     return 0.0 if not dx or not dy else sum((a - mx) * (b - my) for a, b in zip(rx, ry)) / (dx * dy)
 
 
+# ---------------------------------------------------------------------------------------------------- downstream accuracy
+
+def bootstrap_ci(values: Sequence[float], samples: int = HYPERPARAMETERS.bootstrap_samples, seed: int = 0,
+                 level: float = 0.95) -> Tuple[float, float]:
+    """Percentile bootstrap interval for the mean of `values` (per-task 0/1 outcomes give an accuracy interval)."""
+    values = list(values)
+    if not values:
+        raise ValueError("need at least one value")
+    rng = random.Random(seed)
+    n = len(values)
+    means = sorted(fmean(rng.choices(values, k=n)) for _ in range(samples))
+    lo = means[int((1 - level) / 2 * samples)]
+    hi = means[min(samples - 1, int((1 + level) / 2 * samples))]
+    return lo, hi
+
+
+def mcnemar(gained: int, lost: int) -> float:
+    """Exact two-sided McNemar p-value for paired outcomes: `gained` tasks flip wrong to right, `lost` right to wrong."""
+    n = gained + lost
+    if n == 0:
+        return 1.0
+    k = min(gained, lost)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
+
+
 # ---------------------------------------------------------------------------------------------------- output
+
+def to_markdown(rows: Sequence[Row], digits: int = 3) -> str:
+    """Rows as a Markdown table."""
+    if not rows:
+        return "(no rows)"
+    headers = list(rows[0])
+    cell = lambda v: f"{v:.{digits}f}" if isinstance(v, float) else ("" if v is None else str(v))
+    lines = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
+    lines += ["| " + " | ".join(cell(r.get(h)) for h in headers) + " |" for r in rows]
+    return "\n".join(lines)
 
 def render_table(rows: Sequence[Row], digits: int = 2) -> str:
     """Rows as an aligned text table."""

@@ -1,0 +1,10 @@
+{
+  "dataset": "RoTBench",
+  "revision": "637e43ae9a978036774c92bb2ab11a83609e304b",
+  "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/First_Turn/clean.json",
+  "source_sha256": "a367dc165c0bb09f4002c89ab9a6884ef2383547d8e6d21511c7c0153e7ff1cd",
+  "items": 105,
+  "sampling": "all Clean first-turn items",
+  "sample_sha256": "6bb49fca7db30ca9e8732ea67b531fcef233935264b6436a2397721cc7ae6f93",
+  "license": "Apache-2.0"
+}
