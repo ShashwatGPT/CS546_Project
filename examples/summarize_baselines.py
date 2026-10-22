@@ -19,7 +19,7 @@ if __package__ in (None, ""):
 
 from vgc import stats
 from vgc.baselines import conditions, parse_condition
-from vgc.benchmarks import DATASETS, METRICS
+from vgc.benchmarks import DATASETS, METRICS, load_tasks, score
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf"}
@@ -98,6 +98,20 @@ def categories(runs):
     return out
 
 
+def bfcl_errors(runs):
+    """BFCL failures by kind per (model, condition), re-scored from the stored replies with the current scorer."""
+    tasks = {t.id: t for t in load_tasks("bfcl", ROOT / "data")}
+    kinds = ("wrong_function", "call_count", "unexpected_param", "missing_param", "wrong_value", "unparsed")
+    order = {c: i for i, c in enumerate(conditions())}
+    out = []
+    for model, datasets in sorted(runs.items()):
+        for condition, rows in sorted(datasets.get("bfcl", {}).items(), key=lambda kv: order.get(kv[0], 99)):
+            errors = [score(tasks[r["id"]], r["reply"])["arg_error"] for r in rows]
+            out.append({"model": model, "condition": condition, "failures": sum(e is not None for e in errors),
+                        **{k: errors.count(k) for k in kinds}})
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs/baselines")
@@ -132,6 +146,10 @@ def main(argv=None):
             table = [{"condition": r["condition"], **mc, **{c: r[c] for c in detail_cols[1:]}} for r, mc in zip(subset, metric_cols)]
             parts += [f"## {model} · {dataset}", "", stats.to_markdown(table), ""]
     parts += ["## Main metric by category (no compression)", "", stats.to_markdown(categories(runs)), ""]
+    if any("bfcl" in d for d in runs.values()):
+        parts += ["## BFCL failures by kind", "",
+                  "Checked in order: wrong function, wrong number of calls, an unexpected parameter, a missing "
+                  "required parameter, a wrong value.", "", stats.to_markdown(bfcl_errors(runs)), ""]
     (args.runs / "summary.md").write_text("\n".join(parts), encoding="utf-8")
     print(stats.to_markdown(headline(rows)))
     print(f"Wrote {args.runs / 'summary.md'}, summary.csv and summary.json")

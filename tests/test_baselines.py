@@ -101,6 +101,18 @@ class ScoringTest(unittest.TestCase):
                                     gold, functions)["arguments"])
         self.assertFalse(score_bfcl("no call", gold, functions)["parsed"])
 
+    def test_bfcl_failures_are_classified(self):
+        gold = [{"f": {"x": [1], "y": ["", 2]}}]
+        functions = [{"name": "f", "parameters": {"properties": {"x": {"type": "integer"}}}}, {"name": "g"}]
+        kind = lambda reply: score_bfcl(reply, gold, functions)["arg_error"]
+        self.assertIsNone(kind('[{"name": "f", "arguments": {"x": 1}}]'))
+        self.assertEqual(kind('[{"name": "g", "arguments": {}}]'), "wrong_function")
+        self.assertEqual(kind('[{"name": "f", "arguments": {"x": 1}}, {"name": "f", "arguments": {"x": 1}}]'), "call_count")
+        self.assertEqual(kind('[{"name": "f", "arguments": {"x": 1, "z": 0}}]'), "unexpected_param")
+        self.assertEqual(kind('[{"name": "f", "arguments": {"y": 2}}]'), "missing_param")
+        self.assertEqual(kind('[{"name": "f", "arguments": {"x": 1, "y": 3}}]'), "wrong_value")
+        self.assertEqual(kind("nothing"), "unparsed")
+
     def test_rotbench_follows_the_official_rules(self):
         answers = ['Thought:\nAction: search\nAction Input: {"q": "cats", "n": "None"}',
                    'Thought:\nAction: lookup\nAction Input: {"term": "cats"}']

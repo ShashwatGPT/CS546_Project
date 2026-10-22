@@ -87,6 +87,94 @@
       "errors": 0,
       "seconds": 71.4,
       "finished": "2026-10-22T22:29:39.645397+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "none",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 227.3,
+      "finished": "2026-10-22T22:33:26.977775+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.75",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 230.8,
+      "finished": "2026-10-22T22:37:17.764908+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 227.4,
+      "finished": "2026-10-22T22:41:05.158875+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.25",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 222.2,
+      "finished": "2026-10-22T22:44:47.340406+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.75",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 233.2,
+      "finished": "2026-10-22T22:48:40.505610+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 235.3,
+      "finished": "2026-10-22T22:52:35.835328+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.25",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 221.9,
+      "finished": "2026-10-22T22:56:17.721137+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.75",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 227.4,
+      "finished": "2026-10-22T23:00:05.176149+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 224.8,
+      "finished": "2026-10-22T23:03:49.976712+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.25",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 220.6,
+      "finished": "2026-10-22T23:07:30.563404+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "no_desc",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 202.8,
+      "finished": "2026-10-22T23:10:53.382711+00:00"
     }
   ],
   "server": {

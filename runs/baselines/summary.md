@@ -4,17 +4,17 @@ Main metric per dataset (change against no compression) and the share of schema 
 
 | model | condition | metatool | metatool_saved | bfcl | bfcl_saved | rotbench | rotbench_saved |
 |---|---|---|---|---|---|---|---|
-| qwen2.5_7b-instruct-q8_0 | none | 0.537 (+0.000) | 0% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | first@0.75 | 0.540 (+0.003) | 14% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | first@0.5 | 0.543 (+0.007) | 29% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | first@0.25 | 0.470 (-0.067) | 43% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | last@0.75 | 0.533 (-0.003) | 14% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | last@0.5 | 0.523 (-0.013) | 29% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | last@0.25 | 0.497 (-0.040) | 43% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.75 | 0.533 (-0.003) | 18% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.5 | 0.540 (+0.003) | 32% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.25 | 0.503 (-0.033) | 45% |  |  |  |  |
-| qwen2.5_7b-instruct-q8_0 | no_desc | 0.393 (-0.143) | 74% |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | none | 0.537 (+0.000) | 0% | 0.960 (+0.000) | 0% |  |  |
+| qwen2.5_7b-instruct-q8_0 | first@0.75 | 0.540 (+0.003) | 14% | 0.887 (-0.073) | 5% |  |  |
+| qwen2.5_7b-instruct-q8_0 | first@0.5 | 0.543 (+0.007) | 29% | 0.860 (-0.100) | 11% |  |  |
+| qwen2.5_7b-instruct-q8_0 | first@0.25 | 0.470 (-0.067) | 43% | 0.813 (-0.147) | 18% |  |  |
+| qwen2.5_7b-instruct-q8_0 | last@0.75 | 0.533 (-0.003) | 14% | 0.950 (-0.010) | 7% |  |  |
+| qwen2.5_7b-instruct-q8_0 | last@0.5 | 0.523 (-0.013) | 29% | 0.947 (-0.013) | 13% |  |  |
+| qwen2.5_7b-instruct-q8_0 | last@0.25 | 0.497 (-0.040) | 43% | 0.863 (-0.097) | 19% |  |  |
+| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.75 | 0.533 (-0.003) | 18% | 0.953 (-0.007) | 7% |  |  |
+| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.5 | 0.540 (+0.003) | 32% | 0.920 (-0.040) | 13% |  |  |
+| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.25 | 0.503 (-0.033) | 45% | 0.790 (-0.170) | 19% |  |  |
+| qwen2.5_7b-instruct-q8_0 | no_desc | 0.393 (-0.143) | 74% | 0.823 (-0.137) | 38% |  |  |
 
 ## qwen2.5_7b-instruct-q8_0 · metatool
 
@@ -32,8 +32,44 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llmlingua2@0.25 | 0.503 [0.447, 0.560] | 300 | 3381.000 | 0.450 | 1.000 | 0.043 | 0.000 | 1.644 | 3.443 | 8.684 | -0.033 | 25 | 35 | 0.245 |
 | no_desc | 0.393 [0.337, 0.447] | 300 | 1621.000 | 0.736 | 1.000 | 0.100 | 0.000 | 0.776 | 1.584 | 15.801 | -0.143 | 21 | 64 | 0.000 |
 
+## qwen2.5_7b-instruct-q8_0 · bfcl
+
+| condition | selection | arguments | n | schema_tokens | schema_saved | parsed | hallucinated | truncated | latency_p50_s | latency_p95_s | gen_tok_per_s | delta_main | gained | lost | mcnemar_p |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 1.000 [1.000, 1.000] | 0.960 [0.937, 0.980] | 300 | 314.510 | 0.000 | 1.000 | 0.000 | 0.000 | 2.886 | 4.764 | 15.314 | 0.000 | 0 | 0 | 1.000 |
+| first@0.75 | 1.000 [1.000, 1.000] | 0.887 [0.853, 0.923] | 300 | 299.247 | 0.049 | 1.000 | 0.000 | 0.000 | 2.937 | 4.823 | 15.153 | -0.073 | 2 | 24 | 0.000 |
+| first@0.5 | 0.997 [0.990, 1.000] | 0.860 [0.820, 0.900] | 300 | 278.930 | 0.113 | 1.000 | 0.003 | 0.000 | 2.847 | 4.934 | 15.448 | -0.100 | 4 | 34 | 0.000 |
+| first@0.25 | 0.993 [0.983, 1.000] | 0.813 [0.767, 0.857] | 300 | 258.790 | 0.177 | 0.993 | 0.003 | 0.000 | 2.794 | 4.473 | 16.141 | -0.147 | 3 | 47 | 0.000 |
+| last@0.75 | 1.000 [1.000, 1.000] | 0.950 [0.927, 0.973] | 300 | 293.863 | 0.066 | 1.000 | 0.000 | 0.000 | 2.942 | 4.749 | 14.929 | -0.010 | 2 | 5 | 0.453 |
+| last@0.5 | 0.997 [0.990, 1.000] | 0.947 [0.920, 0.970] | 300 | 273.143 | 0.132 | 0.997 | 0.000 | 0.003 | 2.805 | 4.705 | 15.869 | -0.013 | 3 | 7 | 0.344 |
+| last@0.25 | 0.990 [0.977, 1.000] | 0.863 [0.827, 0.900] | 300 | 253.273 | 0.195 | 0.990 | 0.000 | 0.000 | 2.847 | 4.483 | 16.084 | -0.097 | 4 | 33 | 0.000 |
+| llmlingua2@0.75 | 1.000 [1.000, 1.000] | 0.953 [0.930, 0.977] | 300 | 291.940 | 0.072 | 1.000 | 0.000 | 0.000 | 2.849 | 4.735 | 15.454 | -0.007 | 2 | 4 | 0.688 |
+| llmlingua2@0.5 | 1.000 [1.000, 1.000] | 0.920 [0.890, 0.950] | 300 | 273.343 | 0.131 | 1.000 | 0.000 | 0.000 | 2.850 | 4.369 | 15.638 | -0.040 | 3 | 15 | 0.008 |
+| llmlingua2@0.25 | 0.993 [0.983, 1.000] | 0.790 [0.743, 0.837] | 300 | 255.350 | 0.188 | 0.993 | 0.000 | 0.000 | 2.760 | 4.226 | 16.304 | -0.170 | 3 | 54 | 0.000 |
+| no_desc | 0.993 [0.983, 1.000] | 0.823 [0.777, 0.867] | 300 | 194.540 | 0.381 | 0.997 | 0.007 | 0.000 | 2.576 | 3.991 | 17.189 | -0.137 | 4 | 45 | 0.000 |
+
 ## Main metric by category (no compression)
 
 | model | dataset | category | n | metric | accuracy |
 |---|---|---|---|---|---|
+| qwen2.5_7b-instruct-q8_0 | bfcl | multiple | 150 | arguments | 0.953 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | simple | 150 | arguments | 0.967 |
 | qwen2.5_7b-instruct-q8_0 | metatool | single_tool | 300 | selection | 0.537 |
+
+## BFCL failures by kind
+
+Checked in order: wrong function, wrong number of calls, an unexpected parameter, a missing required parameter, a wrong value.
+
+| model | condition | failures | wrong_function | call_count | unexpected_param | missing_param | wrong_value | unparsed |
+|---|---|---|---|---|---|---|---|---|
+| qwen2.5_7b-instruct-q8_0 | none | 12 | 0 | 1 | 0 | 0 | 11 | 0 |
+| qwen2.5_7b-instruct-q8_0 | first@0.75 | 34 | 0 | 2 | 0 | 0 | 32 | 0 |
+| qwen2.5_7b-instruct-q8_0 | first@0.5 | 42 | 1 | 1 | 0 | 0 | 40 | 0 |
+| qwen2.5_7b-instruct-q8_0 | first@0.25 | 56 | 0 | 2 | 0 | 0 | 52 | 2 |
+| qwen2.5_7b-instruct-q8_0 | last@0.75 | 15 | 0 | 1 | 0 | 0 | 14 | 0 |
+| qwen2.5_7b-instruct-q8_0 | last@0.5 | 16 | 0 | 1 | 0 | 0 | 14 | 1 |
+| qwen2.5_7b-instruct-q8_0 | last@0.25 | 41 | 0 | 2 | 0 | 0 | 36 | 3 |
+| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.75 | 14 | 0 | 2 | 0 | 0 | 12 | 0 |
+| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.5 | 24 | 0 | 2 | 0 | 0 | 22 | 0 |
+| qwen2.5_7b-instruct-q8_0 | llmlingua2@0.25 | 63 | 0 | 3 | 0 | 0 | 58 | 2 |
+| qwen2.5_7b-instruct-q8_0 | no_desc | 53 | 1 | 2 | 0 | 0 | 49 | 1 |

@@ -172,6 +172,15 @@ def bfcl_arguments(arguments: dict, expected: dict, properties: dict) -> bool:
     return True
 
 
+def bfcl_error(arguments: dict, expected: dict, properties: dict) -> str | None:
+    """Why `bfcl_arguments` fails, checked in this order: an unexpected parameter, a missing required one, a value."""
+    if any(key not in expected for key in arguments):
+        return "unexpected_param"
+    if any(key not in arguments and "" not in allowed for key, allowed in expected.items()):
+        return "missing_param"
+    return None if bfcl_arguments(arguments, expected, properties) else "wrong_value"
+
+
 def score_bfcl(reply: str, gold: List[dict], functions: Sequence[dict]) -> Dict[str, Any]:
     value = extract_json(reply)
     calls = [value] if isinstance(value, dict) else value
@@ -179,15 +188,21 @@ def score_bfcl(reply: str, gold: List[dict], functions: Sequence[dict]) -> Dict[
                                                                and isinstance(c.get("arguments", c.get("parameters", {})), dict)
                                                                for c in calls))
     if not parsed:
-        return {"selection": False, "arguments": False, "parsed": False, "hallucinated": False, "selected": None}
+        return {"selection": False, "arguments": False, "parsed": False, "hallucinated": False, "selected": None,
+                "arg_error": "unparsed"}
     names = {f["name"]: f for f in functions}
     gold_name, expected = next(iter(gold[0].items()))
     selected = calls[0]["name"]
     arguments = calls[0].get("arguments", calls[0].get("parameters", {}))
     properties = names.get(gold_name, {}).get("parameters", {}).get("properties", {})
-    correct = selected == gold_name and len(calls) == len(gold) and bfcl_arguments(arguments, expected, properties)
-    return {"selection": selected == gold_name, "arguments": correct, "parsed": True,
-            "hallucinated": any(c["name"] not in names for c in calls), "selected": selected}
+    if selected != gold_name:
+        error = "wrong_function"
+    elif len(calls) != len(gold):
+        error = "call_count"
+    else:
+        error = bfcl_error(arguments, expected, properties)
+    return {"selection": selected == gold_name, "arguments": error is None, "parsed": True,
+            "hallucinated": any(c["name"] not in names for c in calls), "selected": selected, "arg_error": error}
 
 
 # ---------------------------------------------------------------------------------------------------- RoTBench

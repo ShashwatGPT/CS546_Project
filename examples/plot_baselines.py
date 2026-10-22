@@ -15,6 +15,7 @@ MAIN = {"metatool": ("selection", "MetaTool · selection"), "bfcl": ("arguments"
         "rotbench": ("cf", "RoTBench · content filling")}
 METHODS = {"first": ("first-k tokens", "#2a78d6"), "last": ("last-k tokens", "#eb6834"),
            "llmlingua2": ("LLMLingua-2", "#1baf7a")}
+MODELS = {"qwen2.5_7b-instruct-q8_0": "Qwen2.5-7B", "llama3.1_8b-instruct-q8_0": "Llama-3.1-8B"}
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 
 
@@ -50,30 +51,25 @@ def main(argv=None):
                 ys = [r[metric] for r in points]
                 ax.plot(xs, ys, color=color, linewidth=2, marker="o", markersize=5,
                         markeredgecolor=SURFACE, markeredgewidth=1.5, label=label, zorder=3)
-                ax.annotate(label, (xs[-1], ys[-1]), xytext=(4, 0), textcoords="offset points", fontsize=7.5,
-                            color=MUTED, va="center")
             for method, marker in (("none", "s"), ("no_desc", "D")):
                 if method in ref:
                     r = ref[method]
                     ax.errorbar(100 * r["schema_saved"], r[metric], yerr=[[r[metric] - r[f"{metric}_lo"]],
                                 [r[f"{metric}_hi"] - r[metric]]], fmt=marker, color=MUTED, markersize=6,
-                                elinewidth=1, capsize=2, zorder=4)
-                    ax.annotate("no compression" if method == "none" else "no descriptions",
-                                (100 * r["schema_saved"], r[metric]), xytext=(4, -10), textcoords="offset points",
-                                fontsize=7.5, color=MUTED)
+                                elinewidth=1, capsize=2, zorder=4,
+                                label="no compression (95% CI)" if method == "none" else "no descriptions (95% CI)")
             ax.grid(color=GRID, linewidth=0.6)
             ax.set_axisbelow(True)
             for side in ("top", "right"):
                 ax.spines[side].set_visible(False)
             ax.set_xlim(-3, 100 * max(r["schema_saved"] for r in subset) * 1.35 + 3)
-            if i == 0:
-                ax.set_title(title, fontsize=10, color=INK, loc="left")
+            ax.set_title(f"{MODELS.get(model, model)} · {title}", fontsize=9.5, color=INK, loc="left")
             if j == 0:
-                ax.set_ylabel(f"{model}\naccuracy")
+                ax.set_ylabel("accuracy")
             if i == len(models) - 1:
                 ax.set_xlabel("schema tokens saved (%)")
     handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.02))
+    fig.legend(handles, labels, loc="upper center", ncol=5, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.02))
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     out = args.runs / "accuracy_vs_savings.png"
     fig.savefig(out, dpi=160, facecolor=SURFACE, bbox_inches="tight")
