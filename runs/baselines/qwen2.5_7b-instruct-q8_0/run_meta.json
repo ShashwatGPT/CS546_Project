@@ -175,6 +175,94 @@
       "errors": 0,
       "seconds": 202.8,
       "finished": "2026-10-22T23:10:53.382711+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "none",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 167.8,
+      "finished": "2026-10-22T23:13:41.163533+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "first@0.75",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 161.0,
+      "finished": "2026-10-22T23:16:22.194882+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "first@0.5",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 150.8,
+      "finished": "2026-10-22T23:18:52.991414+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "first@0.25",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 145.7,
+      "finished": "2026-10-22T23:21:18.679623+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "last@0.75",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 167.6,
+      "finished": "2026-10-22T23:24:06.244085+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "last@0.5",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 152.9,
+      "finished": "2026-10-22T23:26:39.188604+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "last@0.25",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 149.6,
+      "finished": "2026-10-22T23:29:08.775542+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "llmlingua2@0.75",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 169.2,
+      "finished": "2026-10-22T23:31:58.030738+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "llmlingua2@0.5",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 156.3,
+      "finished": "2026-10-22T23:34:34.345072+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "llmlingua2@0.25",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 148.2,
+      "finished": "2026-10-22T23:37:02.532475+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "no_desc",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 122.8,
+      "finished": "2026-10-22T23:39:05.368631+00:00"
     }
   ],
   "server": {
