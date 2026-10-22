@@ -10,7 +10,8 @@ from .atomizer import Atomizer
 from .cache import SchemaCache
 from .caller import ToolCaller
 from .compressor import Compressor
-from .core import Atom
+from .config import HYPERPARAMETERS
+from .core import Atom, deletions_at
 from .judges import Judge
 from .schema import Schema
 
@@ -25,7 +26,8 @@ class Pipeline:
     """Wire dataset-specific components into the shared compression algorithm."""
 
     def __init__(self, atomizer: Atomizer, compressor: Compressor, judge: Judge,
-                 cache: SchemaCache, beam_width: int = 4):
+                 cache: SchemaCache, beam_width: int = HYPERPARAMETERS.beam_width,
+                 use_beam: bool = HYPERPARAMETERS.use_beam):
         if beam_width < 1:
             raise ValueError("beam_width must be at least 1")
         self.atomizer = atomizer
@@ -33,6 +35,7 @@ class Pipeline:
         self.judge = judge
         self.cache = cache
         self.beam_width = beam_width
+        self.use_beam = use_beam
         self._score_tables: dict[tuple[str, str], dict[Atom, float]] = {}
         self._joint_scores: dict[tuple[str, str, frozenset[Atom]], float] = {}
         self._joint_score_locks: dict[tuple[str, str, frozenset[Atom]], Lock] = {}
@@ -40,7 +43,11 @@ class Pipeline:
 
     def run_pipeline(self, schema: Schema, caller: ToolCaller, taus: Iterable[float],
                      max_workers: int | None = None) -> dict[float, CompressionResult]:
-        """Score atoms once, then use a joint-safety beam for each tau."""
+        """Score every atom once, then pick the atoms to delete for each tau.
+
+        By default the independent rule: delete the coarsest atoms whose own score is at least tau. With `use_beam`,
+        a beam search also requires the whole set to pass a joint check.
+        """
         thresholds = list(taus)
         if any(not 0 <= tau <= 1 for tau in thresholds):
             raise ValueError("every tau must be between 0 and 1")
@@ -63,7 +70,7 @@ class Pipeline:
             return {tau: future.result() for tau, future in zip(thresholds, futures)}
 
     def _score_atom(self, schema: Schema, atom: Atom, caller: ToolCaller) -> float:
-        ablated = self.atomizer.delete(schema, [atom])
+        ablated = self.atomizer.mask(schema, [atom])
         regenerated = caller.regenerate_closed_book(ablated, atom)
         return self._checked_score(schema, regenerated, atom)
 
@@ -75,30 +82,40 @@ class Pipeline:
 
     def _compress_at_tau(self, original: Schema, caller: ToolCaller, tau: float,
                          atom_scores: dict[Atom, float], eligible: list[Atom]) -> CompressionResult:
-        cache_key = f"{caller.name}@tau={tau:.8g}"
+        cache_key = f"{caller.name}@tau={tau:.8g}@{'beam' if self.use_beam else 'independent'}"
         cached = self.cache.get(cache_key, original)
         if cached is not None:
             return CompressionResult(cached, atom_scores)
 
-        candidates = [atom for atom in eligible if atom_scores[atom] >= tau]
+        # Every atom is scored once so a tau sweep is free. Only the coarsest passing atoms are deleted, and a parent whose
+        # children all pass while it fails keeps its weakest child.
+        candidates = deletions_at(atom_scores, tau, eligible)
         beam: list[tuple[frozenset[Atom], float]] = [(frozenset(), 1.0)]
-        for atom in candidates:
-            expanded = list(beam)
-            for removed, _ in beam:
-                proposal = removed | {atom}
-                score = self._joint_score(original, proposal, atom_scores, caller)
-                if score >= tau:
-                    expanded.append((proposal, score))
-            # Prefer more deletions; use joint fidelity to break ties.
-            best_by_set = {removed: score for removed, score in expanded}
-            beam = sorted(best_by_set.items(), key=lambda state: (len(state[0]), state[1]),
-                          reverse=True)[:self.beam_width]
+        if not self.use_beam:
+            # Independent rule: every coarsest atom that passes on its own is deleted, with no joint check.
+            beam = [(frozenset(candidates), 1.0)]
+        else:
+            for atom in candidates:
+                expanded = list(beam)
+                for removed, _ in beam:
+                    proposal = removed | {atom}
+                    score = self._joint_score(original, proposal, atom_scores, caller)
+                    if score >= tau:
+                        expanded.append((proposal, score))
+                # Prefer the deletion that saves the most; use joint fidelity to break ties.
+                best_by_set = {removed: score for removed, score in expanded}
+                beam = sorted(best_by_set.items(), key=lambda state: (self._saved(original, state[0]), state[1]),
+                              reverse=True)[:self.beam_width]
 
         best_removed = beam[0][0]
         removed_atoms = [atom for atom in eligible if atom in best_removed]
         compressed = self.atomizer.delete(original, removed_atoms)
         self.cache.put(cache_key, original, compressed)
         return CompressionResult(compressed, atom_scores)
+
+    def _saved(self, original: Schema, removed: frozenset[Atom]) -> int:
+        """Characters of the rendered schema the deletion removes; what the beam maximizes (atoms count for nothing)."""
+        return len(original.render()) - len(self.atomizer.delete(original, removed).render())
 
     def _joint_score(self, original: Schema, removed: frozenset[Atom],
                      atom_scores: dict[Atom, float], caller: ToolCaller) -> float:
@@ -113,8 +130,8 @@ class Pipeline:
             if cached is not None:
                 return cached
 
-            compressed = self.atomizer.delete(original, removed)
-            scores = [self._checked_score(original, caller.regenerate_closed_book(compressed, atom), atom)
+            masked = self.atomizer.mask(original, removed)
+            scores = [self._checked_score(original, caller.regenerate_closed_book(masked, atom), atom)
                       for atom in removed]
             joint_score = min(scores, default=1.0)
             self._joint_scores[key] = joint_score
