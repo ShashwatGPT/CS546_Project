@@ -48,6 +48,16 @@ class Hyperparameters:
     # --- Statistics (vgc/stats.py) ---
     stats_taus: Tuple[float, ...] = (0.95, 0.9, 0.8, 0.5)  # taus for the per-component pass rates and per-tool savings
 
+    # --- Local inference and the first MetaTool experiment ---
+    local_base_url: str = "http://localhost:11434/v1"
+    local_temperature: float = 0.0
+    local_max_tokens: int = 2048
+    local_timeout: float = 180.0
+    local_judge_model: str = "qwen3.5:4b"
+    local_judge_reasoning_effort: str = "none"  # direct JSON scoring; use "default" for server-default thinking
+    metatool_sample_size: int = 25
+    metatool_sample_seed: int = 0
+
     # --- Peakedness of the tool name (paper, Appendix A; Lee et al. 2026 values, unchanged) ---
     peakedness_samples: int = 32     # N: repeated generations
     peakedness_temperature: float = 0.4  # t
