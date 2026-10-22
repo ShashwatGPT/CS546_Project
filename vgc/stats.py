@@ -229,11 +229,11 @@ def render_table(rows: Sequence[Row], digits: int = 2) -> str:
 
 
 def to_csv(rows: Sequence[Row], path: str) -> None:
-    """Write rows to a CSV file."""
+    """Write rows to a CSV file; columns are the union of the rows' keys, in first-seen order."""
     if not rows:
         return
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
         writer.writeheader()
         writer.writerows(rows)
 

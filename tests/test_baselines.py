@@ -1,0 +1,197 @@
+"""Baseline compressors, benchmark scoring, the Ollama client and the runner, without a server or model download."""
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from examples.run_baselines import ROOT, main as run_main
+from examples.summarize_baselines import main as summarize_main
+from vgc import OllamaChatClient, stats
+from vgc.baselines import apply_table, conditions, descriptions, map_descriptions, parse_condition, truncate
+from vgc.benchmarks import (bfcl_arguments, load_tasks, messages, rotbench_action, score_bfcl, score_metatool,
+                            score_rotbench, tool_block)
+
+TOOL = {"name": "create_event", "description": "Creates an event. Does not send invites.",
+        "parameters": {"type": "object", "required": ["title"], "properties": {
+            "title": {"type": "string", "description": "Event title."},
+            "where": {"type": "object", "description": "Place.",
+                      "properties": {"city": {"type": "string", "description": "City name."}}},
+            "tags": {"type": "array", "items": {"type": "string", "description": "One tag."}},
+            "visibility": {"type": "string", "enum": ["public", "private"], "default": "public"}}}}
+
+
+class WordTokenizer:
+    def encode(self, text):
+        self.words = text.split()
+        return list(range(len(self.words)))
+
+    def decode(self, ids):
+        return " ".join(self.words[i] for i in ids)
+
+
+def ollama(text="ok", done="stop"):
+    return io.BytesIO(json.dumps({"message": {"content": text}, "done_reason": done, "prompt_eval_count": 40,
+                                  "eval_count": 5, "total_duration": 9_000_000, "load_duration": 0,
+                                  "prompt_eval_duration": 4_000_000, "eval_duration": 5_000_000}).encode())
+
+
+class BaselineTest(unittest.TestCase):
+    def test_conditions_parse_and_reject_unknown(self):
+        self.assertEqual(conditions((0.5,)), ["none", "first@0.5", "last@0.5", "llmlingua2@0.5", "no_desc"])
+        self.assertEqual(parse_condition("last@0.25"), ("last", 0.25))
+        for bad in ("first", "middle@0.5", "first@1", "first@0"):
+            with self.assertRaises(ValueError):
+                parse_condition(bad)
+
+    def test_truncation_keeps_first_or_last_share_and_at_least_one_token(self):
+        tokenizer = WordTokenizer()
+        text = "one two three four"
+        self.assertEqual(truncate(text, 0.5, tokenizer, "first"), "one two")
+        self.assertEqual(truncate(text, 0.5, tokenizer, "last"), "three four")
+        self.assertEqual(truncate("single", 0.25, tokenizer), "single")
+
+    def test_every_description_is_mapped_and_the_contract_is_untouched(self):
+        self.assertEqual(descriptions(TOOL), ["Creates an event. Does not send invites.", "Event title.", "Place.",
+                                              "City name.", "One tag."])
+        out = map_descriptions(TOOL, lambda text: "")
+        self.assertNotIn("description", json.dumps(out))
+        self.assertEqual(out["parameters"]["required"], ["title"])
+        self.assertEqual(out["parameters"]["properties"]["visibility"], TOOL["parameters"]["properties"]["visibility"])
+        self.assertIn("description", TOOL)  # the input is not modified
+
+    def test_precomputed_table_drives_compression(self):
+        table = {"first@0.5": {t: t.upper() for t in descriptions(TOOL)}}
+        self.assertEqual(apply_table(TOOL, "first@0.5", table)["description"], TOOL["description"].upper())
+        self.assertEqual(apply_table(TOOL, "none", table), TOOL)
+        self.assertNotIn("description", apply_table(TOOL, "no_desc", table))
+
+
+class ScoringTest(unittest.TestCase):
+    def test_metatool_accepts_json_or_bare_name_and_flags_unknown_tools(self):
+        names = {"A", "B"}
+        self.assertTrue(score_metatool('```json\n{"tool": "A"}\n```', "A", names)["selection"])
+        bare = score_metatool("A", "A", names)
+        self.assertTrue(bare["selection"])
+        self.assertFalse(bare["parsed"])
+        self.assertTrue(score_metatool('{"tool": "C"}', "A", names)["hallucinated"])
+
+    def test_bfcl_ast_rules(self):
+        expected = {"base": [10], "unit": ["units", ""], "name": ["New York"], "rate": [0.5]}
+        props = {"base": {"type": "integer"}, "rate": {"type": "float"}}
+        self.assertTrue(bfcl_arguments({"base": 10, "name": "new york", "rate": 0.5}, expected, props))
+        self.assertTrue(bfcl_arguments({"base": 10, "name": "NewYork", "rate": 0.5, "unit": "Units"}, expected, props))
+        self.assertFalse(bfcl_arguments({"base": 10.0, "name": "New York", "rate": 0.5}, expected, props))
+        self.assertFalse(bfcl_arguments({"base": 10, "rate": 0.5}, expected, props))  # required value missing
+        self.assertFalse(bfcl_arguments({"base": 10, "name": "New York", "rate": 0.5, "x": 1}, expected, props))
+        self.assertFalse(bfcl_arguments({"base": True, "name": "New York", "rate": 0.5}, expected, props))
+        nested = {"conditions": [[{"field": ["age"], "value": ["25"]}]]}
+        self.assertTrue(bfcl_arguments({"conditions": [{"field": "age", "value": "25"}]}, nested, {}))
+
+    def test_bfcl_selection_and_arguments_are_separate(self):
+        gold = [{"f": {"x": [1]}}]
+        functions = [{"name": "f", "parameters": {"properties": {"x": {"type": "integer"}}}}, {"name": "g"}]
+        right = score_bfcl('[{"name": "f", "arguments": {"x": 1}}]', gold, functions)
+        self.assertTrue(right["selection"] and right["arguments"])
+        wrong_args = score_bfcl('{"name": "f", "arguments": {"x": 2}}', gold, functions)
+        self.assertTrue(wrong_args["selection"])
+        self.assertFalse(wrong_args["arguments"])
+        self.assertFalse(score_bfcl('[{"name": "f", "arguments": {"x": 1}}, {"name": "g", "arguments": {}}]',
+                                    gold, functions)["arguments"])
+        self.assertFalse(score_bfcl("no call", gold, functions)["parsed"])
+
+    def test_rotbench_follows_the_official_rules(self):
+        answers = ['Thought:\nAction: search\nAction Input: {"q": "cats", "n": "None"}',
+                   'Thought:\nAction: lookup\nAction Input: {"term": "cats"}']
+        names = {"search", "lookup", "finish", "ask_to_user"}
+        full = score_rotbench('Thought: go\nAction: search\nAction Input: {"q": "cats", "n": "5"} trailing', answers, names)
+        self.assertEqual((full["ts"], full["pi"], full["cf"]), (True, True, True))
+        keys = score_rotbench('Action: search\nAction Input: {"q": "dogs", "n": "5"}', answers, names)
+        self.assertEqual((keys["ts"], keys["pi"], keys["cf"]), (True, True, False))
+        empty = score_rotbench("Action: search\nAction Input: {}", answers, names)
+        self.assertEqual((empty["ts"], empty["pi"], empty["cf"]), (False, False, False))
+        finish = score_rotbench('Action: finish\nAction Input: {"answer": "anything"}',
+                                ['Action: finish\nAction Input: {"answer": "x"}'], names)
+        self.assertTrue(finish["cf"])
+        self.assertEqual(rotbench_action("no action"), (None, None))
+
+
+class DataTest(unittest.TestCase):
+    def test_committed_samples_load_and_rotbench_prompts_are_rebuilt_exactly(self):
+        data = ROOT / "data"
+        self.assertEqual(len(load_tasks("metatool", data)), 300)
+        self.assertEqual(len(load_tasks("bfcl", data)), 300)
+        raw = json.loads((data / "rotbench/first_turn_clean.json").read_text())
+        tasks = load_tasks("rotbench", data)
+        self.assertEqual(len(tasks), len(raw))
+        for task, item in zip(tasks, raw):
+            self.assertEqual(messages(task, task.tools)[0], item["conversations"][0]["value"])
+
+    def test_precomputed_tables_cover_every_description(self):
+        table = json.loads((ROOT / "data/baselines/compressed_text.json").read_text())
+        for dataset in ("metatool", "bfcl", "rotbench"):
+            for task in load_tasks(dataset, ROOT / "data", limit=20):
+                for condition in conditions():
+                    tools = [apply_table(t, condition, table) for t in task.tools]
+                    self.assertLessEqual(len(tool_block(task, tools)), len(tool_block(task, task.tools)))
+
+
+class OllamaClientTest(unittest.TestCase):
+    @patch("vgc.local.urlopen")
+    def test_native_request_options_usage_and_timing(self, request):
+        request.return_value = ollama("hello")
+        client = OllamaChatClient("m", "http://localhost:11434", num_ctx=4096, seed=3)
+        self.assertEqual(client.complete("hi", system="sys", max_tokens=7), "hello")
+        sent = request.call_args.args[0]
+        payload = json.loads(sent.data)
+        self.assertEqual(sent.full_url, "http://localhost:11434/api/chat")
+        self.assertEqual(payload["options"], {"temperature": 0.0, "seed": 3, "num_ctx": 4096, "num_predict": 7})
+        record = client.records[0]
+        self.assertEqual(record["usage"], {"prompt_tokens": 40, "completion_tokens": 5})
+        self.assertEqual(record["status"], "complete")
+        self.assertNotIn("messages", record)
+
+    @patch("vgc.local.urlopen")
+    def test_truncated_reply_is_returned_and_marked(self, request):
+        request.return_value = ollama("partial", done="length")
+        client = OllamaChatClient("m")
+        self.assertEqual(client.complete("hi"), "partial")
+        self.assertEqual(client.records[0]["status"], "truncated")
+
+
+class RunnerTest(unittest.TestCase):
+    @patch("examples.run_baselines.server_info", return_value={})
+    @patch("vgc.local.urlopen")
+    def test_runner_writes_rows_resumes_and_summarizes(self, request, _info):
+        request.side_effect = lambda *a, **k: ollama('{"tool": "ResearchHelper"}')
+        with tempfile.TemporaryDirectory() as folder:
+            argv = ["--model", "qwen-test", "--datasets", "metatool", "--conditions", "none", "no_desc",
+                    "--limit", "3", "--workers", "2", "--out", folder]
+            with patch("sys.stdout", io.StringIO()):
+                self.assertEqual(run_main(argv), 0)
+                calls = request.call_count
+                self.assertEqual(run_main(argv), 0)  # finished files are skipped
+                self.assertEqual(request.call_count, calls)
+                self.assertEqual(summarize_main(["--runs", folder]), 0)
+            rows = [json.loads(l) for l in (Path(folder) / "qwen-test/metatool/none.jsonl").read_text().splitlines()]
+            self.assertEqual([r["id"] for r in rows], [t.id for t in load_tasks("metatool", ROOT / "data", 3)])
+            self.assertEqual(rows[0]["server_prompt_tokens"], 40)
+            summary = json.loads((Path(folder) / "summary.json").read_text())
+            no_desc = next(r for r in summary if r["condition"] == "no_desc")
+            self.assertGreater(no_desc["schema_saved"], 0.5)
+
+
+class AccuracyStatsTest(unittest.TestCase):
+    def test_bootstrap_and_mcnemar(self):
+        lo, hi = stats.bootstrap_ci([1.0] * 50 + [0.0] * 50)
+        self.assertLess(lo, 0.5)
+        self.assertGreater(hi, 0.5)
+        self.assertEqual(stats.bootstrap_ci([1.0, 1.0]), (1.0, 1.0))
+        self.assertEqual(stats.mcnemar(0, 0), 1.0)
+        self.assertAlmostEqual(stats.mcnemar(0, 6), 2 / 64)
+        self.assertIn("| a | b |", stats.to_markdown([{"a": 1, "b": 0.5}]))
+
+
+if __name__ == "__main__":
+    unittest.main()

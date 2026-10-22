@@ -117,7 +117,7 @@ def main(argv=None):
         tasks = load_tasks(dataset, ROOT / "data", args.limit)
         for condition in args.conditions:
             path = out / dataset / f"{condition}.jsonl"
-            if path.exists() and sum(1 for _ in path.open()) == len(tasks):
+            if path.exists() and len(path.read_text(encoding="utf-8").splitlines()) == len(tasks):
                 print(f"skip {dataset}/{condition} (done)", flush=True)
                 continue
             start = time.perf_counter()

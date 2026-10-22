@@ -1,0 +1,158 @@
+# Code overview
+
+A map of the repository: what each part does, how data flows through it, and how to run every piece. The README
+explains the method and records results; this file is the guide to the code.
+
+## The idea in one paragraph
+
+Agents resend every tool's JSON schema with every request. Verifier-gated compression (VGC) deletes a piece of a schema
+only if the model can put it back: each deletable piece (an *atom*) is hidden, the model regenerates it closed-book
+from the rest of the schema, a judge scores the reconstruction in [0, 1], and every atom whose score is at least the
+aggression threshold `τ` is deleted. Scores are computed once, so sweeping `τ` is free. The paper compares VGC against
+no compression, truncation (first k and last k tokens) and LLMLingua-2 on MetaTool, BFCL and RoTBench.
+
+## Layout
+
+```
+vgc/                     the library (standard library only)
+  core.py                Atom, the atom tree helpers, deletions_at (the independent τ rule)
+  schema.py atomizer.py caller.py judges.py compressor.py cache.py
+                         abstract interfaces: Schema, Atomizer, ToolCaller, Judge, Compressor, SchemaCache
+  tool_schema.py         ToolSchema: the BFCL/RoTBench function schema (and MetaTool name + description)
+  tool_atomizer.py       ToolSchemaAtomizer: atomize, mask (for regeneration), delete (for the final schema)
+  prompts.py             closed-book regeneration prompt and reply parsing
+  pipeline.py            Pipeline.run_pipeline: score every atom once, compress at every τ (optional joint beam)
+  judges.py              ExactJudge, CoverageJudge, SemanticJudge (LLM), FidelityJudge (dispatch by atom kind)
+  local.py               LocalChatClient (OpenAI-compatible), LocalToolCaller, OllamaChatClient (native, with timings)
+  datasets.py            MetaTool catalog loader for the VGC runner
+  baselines.py           first-k / last-k truncation and LLMLingua-2 applied to description text
+  benchmarks.py          MetaTool / BFCL / RoTBench tasks, prompts and scorers
+  stats.py               RQ1–RQ3 tables over atom scores; bootstrap CI, McNemar, Markdown/CSV output
+  config.py              every hyperparameter (HYPERPARAMETERS)
+  validation.py          strict JSON and number checks
+examples/
+  demo_*.py              offline demos of atomizing, masking, prompts, stats and the pipeline
+  run_metatool.py        VGC scoring of MetaTool schemas with a local model and judge
+  fetch_benchmarks.py    download pinned benchmark files and write the seeded samples in data/
+  build_baselines.py     precompute baseline-compressed descriptions and token counts (needs transformers, llmlingua)
+  run_baselines.py       evaluate the baselines with an Ollama model; resumable
+  summarize_baselines.py accuracy, compression and cost tables from runs/baselines
+data/
+  metatool/              199-tool catalog, 25-tool schema sample (VGC), 300 seeded queries, provenance
+  bfcl/                  150 simple + 150 multiple BFCL v3 items with ground truth, provenance
+  rotbench/              all 105 Clean first-turn RoTBench items, provenance
+  baselines/             compressed_text.json, token_counts.json, provenance.json (from build_baselines.py)
+runs/baselines/          per-task results (<model>/<dataset>/<condition>.jsonl), run_meta.json, summary.*
+tests/                   unittest suite; no server or model download needed
+```
+
+## Two flows
+
+**VGC scoring (the method).** `ToolSchema` → `ToolSchemaAtomizer.atomize` gives a tree of atoms (description →
+sentences, parameter description → sentences, enum → values, default, optional property). The call contract (name,
+property keys, types, `required`) is never an atom. For each atom, `mask` hides it and leaves a `[MASK:kind]`
+marker plus the first 15% of its words; `LocalToolCaller.regenerate_closed_book` asks the model to rebuild it with no
+tools or retrieval; `FidelityJudge` scores it (exact for enums and defaults, coverage for optional properties, an LLM
+judge for text). `deletions_at(scores, τ)` keeps the coarsest passing atoms and spares the weakest child of a failing
+parent; `delete` builds the compressed schema. `examples/run_metatool.py` runs this end to end.
+
+**Baselines (the comparison).** `fetch_benchmarks.py` writes pinned samples → `build_baselines.py` compresses every
+description under each condition and counts schema tokens with each model's tokenizer → `run_baselines.py` builds
+each task's prompt with the compressed tools, queries Ollama, and scores the reply → `summarize_baselines.py` writes
+the tables. Baselines touch only description text (tool and parameter descriptions, recursively), the same content
+VGC may delete, and never the call contract, so every compressed schema still describes the same valid calls.
+
+## Conditions
+
+| Condition | What happens to each description |
+| --------- | -------------------------------- |
+| `none` | unchanged |
+| `first@r` | keep the first `r` share of its tokens (Qwen2.5 tokenizer for every model, so all models see the same schemas) |
+| `last@r` | keep the last `r` share |
+| `llmlingua2@r` | LLMLingua-2 (`xlm-roberta-large-meetingbank`) at rate `r` |
+| `no_desc` | removed entirely: names and the call contract only, the floor of description compression |
+
+`r` ∈ {0.75, 0.5, 0.25} (`baseline_ratios` in `vgc/config.py`). A truncation keeps at least one token of a nonempty
+field.
+
+## Benchmarks and metrics
+
+| Dataset | Tasks | Prompt | Metrics |
+| ------- | ----- | ------ | ------- |
+| MetaTool | 300 seeded single-tool queries | all 199 tools, one JSON per line; reply `{"tool": name}` | selection accuracy |
+| BFCL v3 | 150 `simple` + 150 `multiple` | BFCL-style function list; reply a JSON list of calls | selection (function name), arguments (BFCL AST rules) |
+| RoTBench | 105 Clean first-turn | RoTBench's own system prompt with the tool list replaced | TS, PI, CF (official rules) |
+
+- **BFCL arguments** follow BFCL's AST checker: every ground-truth parameter matches one allowed value or is
+  legitimately omitted (`""` allowed); no unknown parameter; strings compare case-insensitively ignoring ` ,./-_*^`;
+  an integer parameter rejects floats; a float parameter accepts integers; nested dicts and lists recurse; the call
+  count must match.
+- **RoTBench** mirrors `Code/Evaluation/evaluate.py`: any listed answer may match; an empty action input scores
+  nothing (8 Clean items have `{}` as gold, so the ceiling is 97/105); answer values `"None"` are ignored for CF;
+  `finish`/`ask_to_user` need no content match. The only leniency: text after the action-input JSON is ignored.
+
+**Meta-metrics** recorded per task and summarized per condition:
+
+- schema tokens (the tool block, with the target model's tokenizer) and the share saved against `none`; full prompt
+  tokens and the server-reported prompt token count
+- `parsed` (reply had the required shape), `hallucinated` (named a tool not offered), `truncated` (hit the token limit)
+- wall-clock latency p50/p95, prompt-eval and generation durations, generation tokens/s
+- paired change in the main metric against `none`, tasks gained and lost, exact McNemar p-value
+- 95% percentile-bootstrap intervals for every accuracy
+- reproducibility: Ollama version, model digest and quantization, machine, git commit, dataset hashes, LLMLingua-2
+  compression time per condition
+
+Latency and generation speed come from a run with 4 concurrent requests and a warm prompt cache (MetaTool's
+inventory is the same in every prompt), so they describe throughput on this setup, not single-user latency.
+
+## Running
+
+```sh
+python3 -m unittest discover -s tests -t .          # everything offline
+python3 examples/demo_pipeline.py                   # the method on a toy model and judge
+```
+
+Baselines, from scratch (macOS, Apple Silicon):
+
+```sh
+brew install ollama uv
+OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 ollama serve   # own terminal
+ollama pull qwen2.5:7b-instruct-q8_0
+ollama pull llama3.1:8b-instruct-q8_0
+
+python3 examples/fetch_benchmarks.py                # only to regenerate data/ (already committed)
+
+uv venv --python 3.12 .venv-baselines               # only to regenerate data/baselines (already committed)
+uv pip install --python .venv-baselines/bin/python "llmlingua==0.2.2" "transformers>=4.44,<4.50" torch
+.venv-baselines/bin/python examples/build_baselines.py
+
+python3 examples/run_baselines.py --model qwen2.5:7b-instruct-q8_0 --limit 8   # smoke test
+python3 examples/run_baselines.py --model qwen2.5:7b-instruct-q8_0             # full run, resumable
+python3 examples/run_baselines.py --model llama3.1:8b-instruct-q8_0
+python3 examples/summarize_baselines.py             # runs/baselines/summary.md, .csv, .json
+```
+
+`--datasets`, `--conditions` and `--limit` narrow a run. A finished `<condition>.jsonl` is skipped, so rerunning
+after an interruption continues. `OllamaChatClient` points at any Ollama server (`--base-url`); `LocalChatClient`
+covers OpenAI-compatible servers.
+
+## Models on a Mac
+
+| Model (paper) | Local? | How it runs here |
+| ------------- | ------ | ---------------- |
+| Qwen2.5-7B-Instruct | yes | Ollama `qwen2.5:7b-instruct-q8_0` (8-bit, ~8 GB) |
+| Llama-3.1-8B-Instruct | yes | Ollama `llama3.1:8b-instruct-q8_0` (8-bit, ~8.5 GB) |
+| GPT-4.1-mini | no (closed weights) | API only; not run yet. Needs an OpenAI key; `LocalChatClient` already speaks the OpenAI protocol, but the baseline runner uses Ollama's native API, so a small OpenAI client for the runner is the remaining step |
+| LLMLingua-2 (baseline compressor) | yes | `xlm-roberta-large` on MPS, offline in `build_baselines.py` |
+| Qwen3.5-4B judge (VGC) | yes | Ollama |
+
+8-bit weights are close to the paper's full-precision models; fp16 (~15–16 GB) also fits in 24 GB of memory but
+runs at about half the speed. Numbers from quantized models should be labelled as such.
+
+## Not yet implemented
+
+- VGC compression on BFCL and RoTBench schemas and its accuracy along the `τ` sweep (the baselines' counterpart)
+- GPT-4.1-mini runs
+- Peakedness of tool names (RQ3)
+- RoTBench noise levels other than Clean, and later turns
+- The open issues listed in the README (joint guarantees, coarse optional-property atoms, rule-based sentence splitter)
