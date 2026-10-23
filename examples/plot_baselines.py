@@ -1,4 +1,4 @@
-"""Plot accuracy against schema tokens saved for every baseline: runs/baselines/accuracy_vs_savings.png.
+"""Plot accuracy against schema tokens saved for every baseline and VGC: runs/baselines/accuracy_vs_savings.png.
 
 Needs matplotlib (the .venv-baselines environment). Rows are models, columns datasets; each method is a line over its
 kept ratios, and `none` and `no_desc` are gray reference points. Reads runs/baselines/summary.json.
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAIN = {"metatool": ("selection", "MetaTool · selection"), "bfcl": ("arguments", "BFCL · arguments (AST)"),
         "rotbench": ("cf", "RoTBench · content filling")}
 METHODS = {"first": ("first-k tokens", "#2a78d6"), "last": ("last-k tokens", "#eb6834"),
-           "llmlingua2": ("LLMLingua-2", "#1baf7a")}
+           "llmlingua2": ("LLMLingua-2", "#1baf7a"), "vgc": ("VGC (ours, τ sweep)", "#eda100")}
 MODELS = {"qwen2.5_7b-instruct-q8_0": "Qwen2.5-7B", "llama3.1_8b-instruct-q8_0": "Llama-3.1-8B"}
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 
@@ -69,7 +69,7 @@ def main(argv=None):
             if i == len(models) - 1:
                 ax.set_xlabel("schema tokens saved (%)")
     handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=5, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.02))
+    fig.legend(handles, labels, loc="upper center", ncol=6, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.02))
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     out = args.runs / "accuracy_vs_savings.png"
     fig.savefig(out, dpi=160, facecolor=SURFACE, bbox_inches="tight")

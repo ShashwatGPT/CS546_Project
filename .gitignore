@@ -5,3 +5,4 @@ results/
 .env
 .venv-baselines/
 runs/**/*.tmp
+runs/logs/

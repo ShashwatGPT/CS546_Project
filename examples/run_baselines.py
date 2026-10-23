@@ -3,7 +3,8 @@
 Standard library only; the compressed descriptions and token counts come from examples/build_baselines.py. Each
 (model, dataset, condition) is written to runs/baselines/<model>/<dataset>/<condition>.jsonl with one row per task:
 the metrics, the reply, server token counts and timings, and the schema tokens. Finished files are skipped, so an
-interrupted run resumes where it stopped. Summarize with examples/summarize_baselines.py.
+interrupted run resumes where it stopped. Summarize with examples/summarize_baselines.py. `--conditions vgc@0.8 ...`
+evaluates VGC's compressed schemas (runs/vgc/<model>/) through exactly the same prompts and scorers.
 """
 from __future__ import annotations
 
@@ -103,7 +104,14 @@ def main(argv=None):
     baselines = ROOT / "data/baselines"
     table = json.loads((baselines / "compressed_text.json").read_text(encoding="utf-8"))
     counts = json.loads((baselines / "token_counts.json").read_text())[tokenizer_label(args.model)]
-    client = OllamaChatClient(args.model, args.base_url, timeout=args.timeout, max_tokens=512)
+    if any(c.startswith("vgc@") for c in args.conditions):
+        # VGC's schemas are scored with this model, so they live with its scores (examples/score_vgc.py,
+        # examples/build_vgc.py) rather than in data/baselines.
+        vgc_dir = ROOT / "runs/vgc" / slug(args.model)
+        table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+        for dataset, by_condition in json.loads((vgc_dir / "token_counts.json").read_text()).items():
+            counts[dataset].update(by_condition)
+    client =OllamaChatClient(args.model, args.base_url, timeout=args.timeout, max_tokens=512)
     out = args.out / slug(args.model)
     out.mkdir(parents=True, exist_ok=True)
     meta_path = out / "run_meta.json"

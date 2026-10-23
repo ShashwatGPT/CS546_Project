@@ -6,7 +6,8 @@ same deletable content and every compressed schema still describes the same vali
 tokens kept in each field; a field compressed to nothing loses its `description` key.
 
 Conditions are named `none`, `first@r`, `last@r`, `llmlingua2@r` and `no_desc` (every description removed, the lower
-bound of description compression). Truncation counts tokens with an injected tokenizer; LLMLingua-2 is injected as a
+bound of description compression). `vgc@τ` is the method itself, evaluated through the same runner: its compressed
+schemas come from examples/score_vgc.py, keyed by the original schema's fingerprint. Truncation counts tokens with an injected tokenizer; LLMLingua-2 is injected as a
 `text, ratio -> text` function, so this module needs no third-party packages.
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ import copy
 from typing import Callable, Dict, Iterable, List, Protocol, Sequence
 
 from .config import HYPERPARAMETERS
+from .tool_schema import ToolSchema
 
 TextMap = Callable[[str], str]
 
@@ -30,13 +32,23 @@ def conditions(ratios: Iterable[float] = HYPERPARAMETERS.baseline_ratios) -> Lis
     return (["none"] + [f"{method}@{r:g}" for method in ("first", "last", "llmlingua2") for r in ratios] + ["no_desc"])
 
 
+def vgc_conditions(taus: Iterable[float] = HYPERPARAMETERS.vgc_eval_taus) -> List[str]:
+    """VGC at each threshold, from conservative to aggressive."""
+    return [f"vgc@{tau:g}" for tau in taus]
+
+
 def parse_condition(name: str):
-    """`first@0.5` -> ("first", 0.5); `none` and `no_desc` carry ratio 1 and 0."""
+    """`first@0.5` -> ("first", 0.5); `none` and `no_desc` carry ratio 1 and 0; `vgc@0.8` carries its threshold."""
     if name == "none":
         return "none", 1.0
     if name == "no_desc":
         return "no_desc", 0.0
     method, _, ratio = name.partition("@")
+    if method == "vgc" and ratio:
+        tau = float(ratio)
+        if not 0 <= tau <= 1:
+            raise ValueError("a VGC threshold must be in [0, 1]")
+        return "vgc", tau
     if method not in {"first", "last", "llmlingua2"} or not ratio:
         raise ValueError(f"Unknown baseline condition: {name!r}")
     value = float(ratio)
@@ -115,12 +127,15 @@ def compressor_for(condition: str, tokenizer: Tokenizer | None = None,
 def apply_table(tool: dict, condition: str, table: Dict[str, Dict[str, str]]) -> dict:
     """Compress `tool` from a precomputed `{condition: {original text: compressed text}}` table.
 
-    The table is what `examples/build_baselines.py` writes, so runs need neither a tokenizer nor LLMLingua-2.
+    The table is what `examples/build_baselines.py` writes, so runs need neither a tokenizer nor LLMLingua-2. For
+    `vgc@τ` the table is `{condition: {schema fingerprint: compressed schema}}` from examples/score_vgc.py.
     """
     method, _ = parse_condition(condition)
     if method == "none":
         return copy.deepcopy(tool)
     if method == "no_desc":
         return map_descriptions(tool, lambda text: "")
+    if method == "vgc":
+        return copy.deepcopy(table[condition][ToolSchema(tool).fingerprint()])
     texts = table[condition]
     return map_descriptions(tool, lambda text: texts[text])

@@ -18,7 +18,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from vgc import stats
-from vgc.baselines import conditions, parse_condition
+from vgc.baselines import conditions, parse_condition, vgc_conditions
 from vgc.benchmarks import DATASETS, METRICS, load_tasks, score
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -77,7 +77,7 @@ def headline(rows):
         cell = table[(r["model"], r["condition"])]
         cell[f"{r['dataset']}"] = f"{r[MAIN[r['dataset']]]:.3f} ({r['delta_main']:+.3f})"
         cell[f"{r['dataset']}_saved"] = f"{r['schema_saved']:.0%}"
-    order = {c: i for i, c in enumerate(conditions())}
+    order = {c: i for i, c in enumerate(conditions() + vgc_conditions())}
     out = []
     for (model, condition), cell in sorted(table.items(), key=lambda kv: (kv[0][0], order.get(kv[0][1], 99))):
         out.append({"model": model, "condition": condition,
@@ -121,7 +121,7 @@ def bfcl_errors(runs):
     """BFCL failures by kind per (model, condition), re-scored from the stored replies with the current scorer."""
     tasks = {t.id: t for t in load_tasks("bfcl", ROOT / "data")}
     kinds = ("wrong_function", "call_count", "unexpected_param", "missing_param", "wrong_value", "unparsed")
-    order = {c: i for i, c in enumerate(conditions())}
+    order = {c: i for i, c in enumerate(conditions() + vgc_conditions())}
     out = []
     for model, datasets in sorted(runs.items()):
         for condition, rows in sorted(datasets.get("bfcl", {}).items(), key=lambda kv: order.get(kv[0], 99)):
@@ -136,7 +136,7 @@ def main(argv=None):
     parser.add_argument("--runs", type=Path, default=ROOT / "runs/baselines")
     args = parser.parse_args(argv)
     runs = load(args.runs)
-    order = {c: i for i, c in enumerate(conditions())}
+    order = {c: i for i, c in enumerate(conditions() + vgc_conditions())}
     rows = []
     for model in sorted(runs):
         for dataset in DATASETS:

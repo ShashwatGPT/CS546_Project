@@ -170,22 +170,28 @@ class OllamaChatClient(LocalChatClient):
     """
 
     def __init__(self, model: str, base_url: str = "http://localhost:11434", *, num_ctx: int = HYPERPARAMETERS.eval_num_ctx,
-                 seed: int = HYPERPARAMETERS.eval_seed, **kwargs):
+                 seed: int = HYPERPARAMETERS.eval_seed, think: bool | None = None, **kwargs):
         super().__init__(model, base_url, **kwargs)
         self.num_ctx = positive_integer(num_ctx, "num_ctx")
         self.seed = seed
+        self.think = think  # False disables a thinking model's reasoning; None leaves the model default
 
     @property
     def name(self) -> str:
         settings = json.dumps([self.base_url, self.model, self.temperature, self.max_tokens, self.num_ctx, self.seed])
         return f"{self.model}@{hashlib.sha256(settings.encode()).hexdigest()[:16]}"
 
-    def complete(self, prompt: str, *, purpose: str = "completion", system: str = "", max_tokens: int | None = None) -> str:
+    def complete(self, prompt: str, *, purpose: str = "completion", system: str = "", max_tokens: int | None = None,
+                 temperature: float | None = None, seed: int | None = None) -> str:
+        """`temperature` and `seed` override the client's for one request, as repeated sampling needs."""
         messages = ([{"role": "system", "content": system}] if system else [])
         messages.append({"role": "user", "content": prompt})
         payload = {"model": self.model, "messages": messages, "stream": False,
-                   "options": {"temperature": self.temperature, "seed": self.seed, "num_ctx": self.num_ctx,
+                   "options": {"temperature": self.temperature if temperature is None else temperature,
+                               "seed": self.seed if seed is None else seed, "num_ctx": self.num_ctx,
                                "num_predict": max_tokens or self.max_tokens}}
+        if self.think is not None:
+            payload["think"] = self.think
         request = Request(self.base_url + "/api/chat", data=json.dumps(payload, allow_nan=False).encode("utf-8"),
                           headers={"Content-Type": "application/json"})
         record = {"purpose": purpose, "model": self.model,

@@ -1,0 +1,129 @@
+"""Summarize VGC's own metrics: scoring cost, RQ1 redundancy by component, and RQ3 peakedness against compressibility.
+
+Reads runs/vgc/<model>/scores.jsonl and regenerations.jsonl (examples/score_vgc.py) and runs/peakedness/<model>.jsonl
+(examples/run_peakedness.py); writes runs/vgc/summary.md and runs/vgc/rq3_tools.csv. Downstream accuracy for VGC is in
+runs/baselines/summary.md next to the baselines. Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+from statistics import fmean
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from examples.score_vgc import atom_from, read_lines, unique_tools
+from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, stats
+from vgc.benchmarks import DATASETS
+
+ROOT = Path(__file__).resolve().parent.parent
+PEAK = ("peakedness", "name_agreement", "exact_name")
+
+
+def cost(model, regenerations, scores):
+    atoms = sum(len(r["atoms"]) for r in regenerations)
+    g = lambda rows, k: sum(r["usage"][k] for r in rows)
+    return {"model": model, "tools": len(scores), "atoms": atoms,
+            "regeneration_requests": g(regenerations, "requests"), "judge_requests": g(scores, "requests"),
+            "regeneration_failure_rate": sum(r["regeneration_failures"] for r in regenerations) / max(atoms, 1),
+            "judge_failure_rate": sum(r["judge_failures"] for r in scores) / max(atoms, 1),
+            "prompt_tokens": g(regenerations, "prompt_tokens") + g(scores, "prompt_tokens"),
+            "completion_tokens": g(regenerations, "completion_tokens") + g(scores, "completion_tokens"),
+            "tool_seconds_regenerate": sum(r["seconds"] for r in regenerations),
+            "tool_seconds_judge": sum(r["seconds"] for r in scores)}
+
+
+def correlations(model, rows):
+    out = []
+    for dataset in ("all",) + DATASETS:
+        subset = [r for r in rows if dataset == "all" or dataset in r["datasets"]]
+        if len(subset) < 3:
+            continue
+        row = {"model": model, "dataset": dataset, "tools": len(subset)}
+        for p in PEAK:
+            row[f"mean_{p}"] = fmean(r[p] for r in subset)
+        for p in ("peakedness", "name_agreement"):
+            row[f"spearman_{p}_vs_compressibility"] = stats.spearman([r[p] for r in subset],
+                                                                     [r["compressibility"] for r in subset])
+            row[f"spearman_{p}_vs_mean_score"] = stats.spearman([r[p] for r in subset], [r["mean_score"] for r in subset])
+        out.append(row)
+    return out
+
+
+def terciles(model, rows, key="peakedness"):
+    """Tools split into thirds by peakedness: mean compressibility and saving at each evaluated τ."""
+    ordered = sorted(rows, key=lambda r: r[key])
+    n = len(ordered)
+    out = []
+    for i, label in enumerate(("low", "middle", "high")):
+        part = ordered[i * n // 3:(i + 1) * n // 3]
+        if part:
+            out.append({"model": model, "tercile": label, "tools": len(part),
+                        f"{key}_range": f"{part[0][key]:.2f}–{part[-1][key]:.2f}",
+                        "mean_score": fmean(r["mean_score"] for r in part),
+                        "compressibility": fmean(r["compressibility"] for r in part),
+                        **{f"saved@{t}": fmean(r[f"saved@{t}"] for r in part) for t in HYPERPARAMETERS.vgc_eval_taus}})
+    return out
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
+    args = parser.parse_args(argv)
+    atomizer = ToolSchemaAtomizer()
+    tools = unique_tools()
+    grid = sorted(set(HYPERPARAMETERS.tau_sweep) | set(HYPERPARAMETERS.vgc_eval_taus), reverse=True)
+    costs, kinds, corr, thirds, per_tool = [], [], [], [], []
+    for folder in sorted(p for p in (args.runs / "vgc").iterdir() if p.is_dir()):
+        model = folder.name
+        scores = read_lines(folder / "scores.jsonl")
+        if not scores:
+            continue
+        costs.append(cost(model, read_lines(folder / "regenerations.jsonl"), scores))
+        entries = {d: [] for d in DATASETS}
+        tables = {}
+        for row in scores:
+            tool, datasets = tools[row["fingerprint"]]
+            table = {atom_from(s["atom"]): s["score"] for s in row["scores"]}
+            tables[row["fingerprint"]] = (ToolSchema(tool), table, datasets)
+            for d in datasets:
+                entries[d].append((ToolSchema(tool), table))
+        for d, items in entries.items():
+            kinds += [{"model": model, "dataset": d, **r} for r in stats.kind_table(items, atomizer)]
+        peaks = {r["fingerprint"]: r for r in read_lines(args.runs / "peakedness" / f"{model}.jsonl")}
+        rows = []
+        for key, (schema, table, datasets) in tables.items():
+            if key not in peaks or not table:
+                continue
+            t = stats.tool_table([(schema, table)], atomizer, grid)[0]
+            rows.append({"model": model, "tool": schema.name, "datasets": datasets, "atoms": t["atoms"],
+                         "mean_score": t["mean_score"], "compressibility": t["compressibility"],
+                         **{f"saved@{tau}": t[f"saved@{tau}"] for tau in HYPERPARAMETERS.vgc_eval_taus},
+                         **{p: peaks[key][p] for p in PEAK}, "distinct_names": peaks[key]["distinct_names"]})
+        if rows:
+            corr += correlations(model, rows)
+            thirds += terciles(model, rows)
+            per_tool += rows
+    out = args.runs / "vgc"
+    if per_tool:
+        stats.to_csv([{**r, "datasets": "+".join(r["datasets"])} for r in per_tool], str(out / "rq3_tools.csv"))
+    parts = ["# VGC results", "",
+             "Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the baselines.", "",
+             "## Scoring cost and failures", "", stats.to_markdown(costs), "",
+             "## RQ1: redundancy by component (per-atom fidelity scores)", "",
+             "`pass@τ` is the share of atoms of that kind whose reconstruction scored at least τ.", "",
+             stats.to_markdown(kinds), "",
+             "## RQ3: name peakedness against compressibility", "",
+             "Peakedness (N=32, t=0.4, α=0.2): share of sampled names within normalized edit distance α of the greedy "
+             "name. Name agreement: share within α of the actual name. Compressibility: mean share of the schema "
+             "deleted over the τ grid. Spearman ρ per dataset.", "", stats.to_markdown(corr), "",
+             "### By peakedness tercile", "", stats.to_markdown(thirds), ""]
+    (out / "summary.md").write_text("\n".join(parts), encoding="utf-8")
+    print(f"Wrote {out / 'summary.md'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

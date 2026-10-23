@@ -1,5 +1,6 @@
 """Baseline compressors, benchmark scoring, the Ollama client and the runner, without a server or model download."""
 import io
+import itertools
 import json
 from pathlib import Path
 import tempfile
@@ -207,3 +208,50 @@ class AccuracyStatsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PeakednessTest(unittest.TestCase):
+    def test_statistics(self):
+        from vgc.peakedness import close, edit_distance, name_prompt, normalize, peakedness
+        self.assertEqual(edit_distance("kitten", "sitting"), 3)
+        self.assertEqual(normalize("`Get_Weather`\nbecause..."), "getweather")
+        self.assertTrue(close("getweather", "getweathers", 0.2))
+        self.assertFalse(close("getweather", "fetchnews", 0.2))
+        out = peakedness(["get_weather", "getWeather", "fetch_news", "weather"], "get_weather", "get_weather")
+        self.assertEqual(out["peakedness"], 0.5)
+        self.assertEqual(out["exact_name"], 0.5)
+        self.assertEqual(out["distinct_names"], 3)
+        self.assertNotIn("create_event", name_prompt(TOOL))
+
+
+class VGCConditionTest(unittest.TestCase):
+    def test_vgc_conditions_use_fingerprint_tables(self):
+        from vgc import ToolSchema
+        from vgc.baselines import vgc_conditions
+        self.assertEqual(parse_condition("vgc@0.8"), ("vgc", 0.8))
+        self.assertEqual(parse_condition("vgc@0"), ("vgc", 0.0))
+        self.assertIn("vgc@0.8", vgc_conditions((0.8,)))
+        table = {"vgc@0.8": {ToolSchema(TOOL).fingerprint(): {"name": "create_event"}}}
+        self.assertEqual(apply_table(TOOL, "vgc@0.8", table), {"name": "create_event"})
+
+    @patch("vgc.local.urlopen")
+    def test_regenerate_and_judge_phases(self, request):
+        from argparse import Namespace
+        from examples.score_vgc import atom_from, judge, regenerate
+        from vgc import ToolSchema, ToolSchemaAtomizer
+        tool = {"name": "f", "description": "Adds numbers.", "parameters": {"type": "object", "properties": {
+            "mode": {"type": "string", "enum": ["fast", "exact"]}}, "required": ["mode"]}}
+        atomizer = ToolSchemaAtomizer()
+        replies = itertools.chain(['Adds numbers.'], itertools.repeat('not json'))
+        request.side_effect = lambda *a, **k: ollama(next(replies))
+        args = Namespace(model="m", judge_model="j", base_url="http://localhost:11434", max_tokens=64, timeout=5)
+        regenerated = regenerate(tool, atomizer, args)
+        values = [a["regenerated"] for a in regenerated["atoms"]]
+        self.assertEqual(values[0], "Adds numbers.")
+        self.assertTrue(len(values) > 1 and all(v is None for v in values[1:]))
+        self.assertEqual(regenerated["regeneration_failures"], len(values) - 1)
+        for row, atom in zip(regenerated["atoms"], atomizer.atomize(ToolSchema(tool))):
+            self.assertEqual(atom_from(json.loads(json.dumps(row["atom"]))), atom)
+        scored = judge(tool, json.loads(json.dumps(regenerated)), args)  # exact text match and unparsed enum: no judge call
+        self.assertEqual([s["score"] for s in scored["scores"]], [1.0] + [0.0] * (len(values) - 1))
+        self.assertEqual(scored["usage"]["requests"], 0)

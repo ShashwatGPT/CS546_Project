@@ -72,6 +72,7 @@ class Hyperparameters:
     eval_workers: int = 4            # concurrent requests; match OLLAMA_NUM_PARALLEL
     eval_max_tokens: Tuple[Tuple[str, int], ...] = (("metatool", 64), ("bfcl", 512), ("rotbench", 512))
     bootstrap_samples: int = 2000    # resamples for 95% confidence intervals
+    vgc_eval_taus: Tuple[float, ...] = (0.95, 0.9, 0.8, 0.7, 0.5)  # thresholds evaluated downstream for VGC
 
     # --- Peakedness of the tool name (paper, Appendix A; Lee et al. 2026 values, unchanged) ---
     peakedness_samples: int = 32     # N: repeated generations
