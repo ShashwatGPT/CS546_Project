@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MAIN = {"metatool": ("selection", "MetaTool · selection"), "bfcl": ("arguments", "BFCL · arguments (AST)"),
         "rotbench": ("cf", "RoTBench · content filling")}
 METHODS = {"first": ("first-k tokens", "#2a78d6"), "last": ("last-k tokens", "#eb6834"),
-           "llmlingua2": ("LLMLingua-2", "#1baf7a"), "vgc": ("VGC (ours, τ sweep)", "#eda100")}
+           "llmlingua2": ("LLMLingua-2", "#1baf7a"), "vgc": ("VGC (ours, τ sweep)", "#eda100"),
+           "vgc_text": ("VGC, text only (ours)", "#8f5bd6")}
 MODELS = {"qwen2.5_7b-instruct-q8_0": "Qwen2.5-7B", "llama3.1_8b-instruct-q8_0": "Llama-3.1-8B"}
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 

@@ -7,7 +7,8 @@ tokens kept in each field; a field compressed to nothing loses its `description`
 
 Conditions are named `none`, `first@r`, `last@r`, `llmlingua2@r` and `no_desc` (every description removed, the lower
 bound of description compression). `vgc@τ` is the method itself, evaluated through the same runner: its compressed
-schemas come from examples/score_vgc.py, keyed by the original schema's fingerprint. Truncation counts tokens with an injected tokenizer; LLMLingua-2 is injected as a
+schemas come from examples/score_vgc.py, keyed by the original schema's fingerprint. `vgc_text@τ` is VGC restricted to
+the free text the baselines edit (`VGC_TEXT_KINDS`), so it leaves enums, defaults and optional properties intact. Truncation counts tokens with an injected tokenizer; LLMLingua-2 is injected as a
 `text, ratio -> text` function, so this module needs no third-party packages.
 """
 from __future__ import annotations
@@ -19,6 +20,8 @@ from .config import HYPERPARAMETERS
 from .tool_schema import ToolSchema
 
 TextMap = Callable[[str], str]
+VGC_METHODS = ("vgc", "vgc_text")
+VGC_TEXT_KINDS = frozenset({"description", "description_sentence", "param_description", "param_description_sentence"})
 
 
 class Tokenizer(Protocol):
@@ -32,9 +35,10 @@ def conditions(ratios: Iterable[float] = HYPERPARAMETERS.baseline_ratios) -> Lis
     return (["none"] + [f"{method}@{r:g}" for method in ("first", "last", "llmlingua2") for r in ratios] + ["no_desc"])
 
 
-def vgc_conditions(taus: Iterable[float] = HYPERPARAMETERS.vgc_eval_taus) -> List[str]:
-    """VGC at each threshold, from conservative to aggressive."""
-    return [f"vgc@{tau:g}" for tau in taus]
+def vgc_conditions(taus: Iterable[float] = HYPERPARAMETERS.vgc_eval_taus, methods: Iterable[str] = VGC_METHODS) -> List[str]:
+    """VGC (and its text-only variant) at each threshold, from conservative to aggressive."""
+    taus = list(taus)
+    return [f"{method}@{tau:g}" for method in methods for tau in taus]
 
 
 def parse_condition(name: str):
@@ -44,11 +48,11 @@ def parse_condition(name: str):
     if name == "no_desc":
         return "no_desc", 0.0
     method, _, ratio = name.partition("@")
-    if method == "vgc" and ratio:
+    if method in VGC_METHODS and ratio:
         tau = float(ratio)
         if not 0 <= tau <= 1:
             raise ValueError("a VGC threshold must be in [0, 1]")
-        return "vgc", tau
+        return method, tau
     if method not in {"first", "last", "llmlingua2"} or not ratio:
         raise ValueError(f"Unknown baseline condition: {name!r}")
     value = float(ratio)
@@ -135,7 +139,7 @@ def apply_table(tool: dict, condition: str, table: Dict[str, Dict[str, str]]) ->
         return copy.deepcopy(tool)
     if method == "no_desc":
         return map_descriptions(tool, lambda text: "")
-    if method == "vgc":
+    if method in VGC_METHODS:
         return copy.deepcopy(table[condition][ToolSchema(tool).fingerprint()])
     texts = table[condition]
     return map_descriptions(tool, lambda text: texts[text])

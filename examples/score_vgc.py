@@ -9,6 +9,9 @@ share GPU memory:
     --phase judge        judge scores every stored rebuild     -> runs/vgc/<model>/scores.jsonl
     --phase compress     independent τ rule, no model calls    -> runs/vgc/<model>/compressed_tools.json + atom reports
 
+compressed_tools.json holds `vgc@τ` (every atom kind may be deleted) and `vgc_text@τ` (only description text, the
+content the baselines compress, so enums, defaults and optional properties stay).
+
 Scores are specific to the model that regenerated them, so each target model has its own folder. Both model phases
 append one tool per line and skip tools already done, so an interrupted run resumes. A reconstruction that cannot be
 parsed, or a judge reply that cannot be scored, scores 0: the atom is kept, the conservative outcome, and the failure
@@ -30,6 +33,7 @@ if __package__ in (None, ""):
 
 from vgc import (Atom, FidelityJudge, HYPERPARAMETERS, LocalToolCaller, OllamaChatClient, SemanticJudge, ToolSchema,
                  ToolSchemaAtomizer, deletions_at, stats)
+from vgc.baselines import VGC_TEXT_KINDS
 from vgc.benchmarks import DATASETS, load_tasks
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -156,9 +160,11 @@ def compress(out: Path, atomizer):
         scores = {atom_from(s["atom"]): s["score"] for s in row["scores"]}
         for dataset in datasets:
             entries[dataset].append((schema, scores))
+        text = [a for a in scores if a.kind in VGC_TEXT_KINDS]
         for tau in HYPERPARAMETERS.vgc_eval_taus:
-            compressed = atomizer.delete(schema, deletions_at(scores, tau)).to_dict()
-            table.setdefault(f"vgc@{tau:g}", {})[row["fingerprint"]] = compressed
+            for method, eligible in (("vgc", None), ("vgc_text", text)):
+                compressed = atomizer.delete(schema, deletions_at(scores, tau, eligible)).to_dict()
+                table.setdefault(f"{method}@{tau:g}", {})[row["fingerprint"]] = compressed
     (out / "compressed_tools.json").write_text(json.dumps(table, ensure_ascii=False) + "\n", encoding="utf-8")
     grid = HYPERPARAMETERS.tau_sweep
     for dataset, items in entries.items():

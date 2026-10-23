@@ -231,6 +231,8 @@ class VGCConditionTest(unittest.TestCase):
         self.assertEqual(parse_condition("vgc@0.8"), ("vgc", 0.8))
         self.assertEqual(parse_condition("vgc@0"), ("vgc", 0.0))
         self.assertIn("vgc@0.8", vgc_conditions((0.8,)))
+        self.assertEqual(parse_condition("vgc_text@0.9"), ("vgc_text", 0.9))
+        self.assertEqual(vgc_conditions((0.8,)), ["vgc@0.8", "vgc_text@0.8"])
         table = {"vgc@0.8": {ToolSchema(TOOL).fingerprint(): {"name": "create_event"}}}
         self.assertEqual(apply_table(TOOL, "vgc@0.8", table), {"name": "create_event"})
 
@@ -255,3 +257,18 @@ class VGCConditionTest(unittest.TestCase):
         scored = judge(tool, json.loads(json.dumps(regenerated)), args)  # exact text match and unparsed enum: no judge call
         self.assertEqual([s["score"] for s in scored["scores"]], [1.0] + [0.0] * (len(values) - 1))
         self.assertEqual(scored["usage"]["requests"], 0)
+
+    def test_text_only_variant_keeps_the_call_contract(self):
+        from vgc import ToolSchema, ToolSchemaAtomizer, deletions_at
+        from vgc.baselines import VGC_TEXT_KINDS
+        tool = {"name": "f", "description": "Adds numbers.", "parameters": {"type": "object", "properties": {
+            "mode": {"type": "string", "description": "How to add.", "enum": ["fast", "exact"]}}, "required": ["mode"]}}
+        atomizer = ToolSchemaAtomizer()
+        schema = ToolSchema(tool)
+        scores = {atom: 1.0 for atom in atomizer.atomize(schema)}
+        text = [a for a in scores if a.kind in VGC_TEXT_KINDS]
+        full = atomizer.delete(schema, deletions_at(scores, 0.9)).to_dict()
+        kept = atomizer.delete(schema, deletions_at(scores, 0.9, text)).to_dict()
+        self.assertNotIn("description", kept)
+        self.assertEqual(kept["parameters"]["properties"]["mode"], {"type": "string", "enum": ["fast", "exact"]})
+        self.assertNotEqual(full, kept)
