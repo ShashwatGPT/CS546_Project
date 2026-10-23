@@ -1,0 +1,133 @@
+# Metrics
+
+The proposal (Section 5) names three measurements: **selection accuracy, argument correctness and token savings**,
+swept over `τ` and compared with no compression, first-k and last-k truncation, and LLMLingua-2. This file defines
+those precisely, plus the supporting metrics the repo computes, and says where each is computed and which research
+question it answers.
+
+Notation: a task `i` has a query, a tool inventory `T_i` and a gold answer. A *condition* `c` is a compression setting
+(a baseline at a kept ratio `r`, or VGC at a threshold `τ`). `ŷ_i(c)` is the model's reply under `c`. `none` is the
+uncompressed schema. Every accuracy below is a mean of per-task 0/1 outcomes.
+
+## 1. Task metrics (downstream accuracy)
+
+Computed in `vgc/benchmarks.py` (`score_*`) per task; averaged in `examples/summarize_baselines.py`.
+
+| Metric | Dataset | Definition |
+| ------ | ------- | ---------- |
+| **Selection accuracy** | MetaTool | the selected tool name equals the gold tool, over all 199 tools in the prompt |
+| **Selection accuracy** | BFCL | the first call's function name equals the gold function |
+| **Argument accuracy** (argument correctness) | BFCL | the whole call is right under BFCL's AST rules (below) |
+| **TS** (tool selection) | RoTBench | the action matches the action of any listed gold answer |
+| **PI** (parameter identification) | RoTBench | TS, and the action input has exactly that answer's parameter keys |
+| **CF** (content filling) | RoTBench | PI, and every value equals the answer's value |
+
+The **main metric** per dataset, used for headline tables and paired tests, is MetaTool selection, BFCL arguments and
+RoTBench CF: the strictest metric each benchmark offers.
+
+**BFCL argument rules** (`bfcl_arguments`, following BFCL's AST checker):
+- the number of calls equals the number of gold calls (1 for `simple` and `multiple`)
+- no parameter outside the gold set; every gold parameter is present unless its allowed list contains `""` (optional)
+- each value matches one allowed value: strings compare case-insensitively after removing ` ,./-_*^`; an
+  `integer` parameter rejects floats, a `float` parameter accepts integers; booleans never equal numbers; lists compare
+  element-wise in order; nested dicts recurse with the same rules
+
+**RoTBench rules** (mirroring `Code/Evaluation/evaluate.py` at the pinned revision):
+- an empty or unparsable action input scores 0 on all three (so 8 Clean items whose gold input is `{}` cap the score at
+  97/105 = 0.924)
+- gold values `"None"` are ignored for CF
+- `finish` and `ask_to_user` count as CF once PI holds
+- values compare exactly as parsed JSON (`"5"` ≠ `5`)
+- one leniency: text after the action-input JSON is ignored
+
+## 2. Compression metrics (token savings)
+
+| Metric | Definition | Where |
+| ------ | ---------- | ----- |
+| **Schema tokens** `S_i(c)` | tokens of the tool block exactly as it appears in the prompt, counted with the target model's tokenizer (Qwen2.5 or Llama-3.1) | `build_baselines.py` → `data/baselines/token_counts.json` |
+| **Schema tokens saved** | `1 − Σ_i S_i(c) / Σ_i S_i(none)`, a ratio of totals over the task set | `summarize_baselines.py` (`schema_saved`) |
+| **Prompt tokens** and **prompt saved** | the same over the full system + user prompt (no chat template) | `prompt_tokens`, `prompt_saved` |
+| **Server prompt tokens** | tokens the server reports evaluating (includes the chat template; with a warm prefix cache only the uncached part is counted) | `server_prompt_tokens` per task |
+| **Characters saved** | VGC side: characters of the rendered schema, before real token counts exist | `vgc/stats.py` (`sweep_table`, `tool_table`) |
+
+Savings are reported against the full schema, so the floor `no_desc` (every description removed, call contract kept)
+shows how much of a schema is compressible at all: 74% on MetaTool, 38% on BFCL and 58% on RoTBench.
+
+## 3. Paired comparison against no compression
+
+Every condition is run on the same tasks as `none`, so differences are paired.
+
+| Metric | Definition |
+| ------ | ---------- |
+| **Δ main metric** | `acc(c) − acc(none)` |
+| **gained / lost** | tasks wrong under `none` and right under `c`, and the reverse |
+| **McNemar p** | exact two-sided binomial test on gained vs lost (`stats.mcnemar`); p < 0.05 means the change is unlikely to be noise |
+| **95% CI** | percentile bootstrap over tasks, 2000 resamples, seed 0 (`stats.bootstrap_ci`), for every accuracy |
+
+Report the CI with every accuracy. With 105 RoTBench items, an interval is about ±0.08 wide, so most RoTBench
+differences are not significant.
+
+## 4. Reply quality and failure analysis
+
+| Metric | Definition |
+| ------ | ---------- |
+| **parsed** | the reply had the required shape (MetaTool `{"tool": …}`, BFCL a list of `{name, arguments}`, RoTBench `Action:` + a dict `Action Input:`) |
+| **hallucinated** | the reply names a tool that is not in the inventory |
+| **truncated** | the reply hit the generation limit (64 tokens MetaTool, 512 BFCL and RoTBench) |
+| **errors** | requests that failed at the server (expected 0) |
+| **BFCL failure kind** | first failing check, in order: `wrong_function`, `call_count`, `unexpected_param`, `missing_param`, `wrong_value`, `unparsed` (`bfcl_error`; re-scored from stored replies) |
+| **Main metric by category** | BFCL `simple` vs `multiple`; RoTBench scenario (TG, RS, DU, PL, AM, IR, FT) |
+
+Hallucination rate matters for compression in particular: shortening descriptions can push a model to invent a more
+fitting tool name.
+
+## 5. Cost and efficiency (meta-metrics)
+
+| Metric | Definition |
+| ------ | ---------- |
+| **Latency p50 / p95** | wall-clock seconds per request at the client |
+| **Prompt-eval / generation duration** | server-reported milliseconds per request (`prompt_eval_duration_ms`, `eval_duration_ms`) |
+| **Generation tokens/s** | `Σ completion tokens / Σ generation seconds` |
+| **Completion tokens** | mean generated tokens per request |
+| **Compression overhead** | time to compress every description once per condition (LLMLingua-2 ≈ 73 ms per description on MPS; truncation < 0.1 ms) — `data/baselines/provenance.json` |
+| **VGC scoring cost** | model calls (one regeneration per atom, plus up to one judge call) and server token usage — `run_metatool.py` report `usage` |
+
+The main run issues 4 requests concurrently and MetaTool's 199-tool inventory sits in the server's prefix cache, so
+latency and tokens/s describe throughput on this machine, not single-user latency. Compare conditions with each other,
+not with published numbers.
+
+## 6. VGC-side metrics (atom scores; RQ1–RQ3)
+
+Computed in `vgc/stats.py` from the per-atom score table `s(u)` that `Pipeline.run_pipeline` returns.
+
+| Metric | Function | Answers |
+| ------ | -------- | ------- |
+| per atom kind: count, mean / median / min / max `s(u)`, pass rate at each `τ`, mean size | `kind_table` | RQ1: which components are redundant |
+| the same per tree level | `level_table` | RQ1 |
+| score histogram | `histogram` | RQ1 |
+| parent vs children scores; how often all children pass while the parent fails | `parent_child` | RQ1, and the joint-deletion caveat |
+| per `τ`: atoms deleted by kind, characters before/after, fraction saved | `sweep_table` | RQ2: join with downstream accuracy at the same `τ` |
+| flat stretches of the sweep | `plateaus` | RQ2 |
+| per tool: saving at each `τ`, `compressibility` (mean saving over the grid) | `tool_table` | RQ3 |
+| Spearman correlation of `compressibility` with name peakedness | `spearman` | RQ3 (peakedness not computed yet) |
+
+**Judge metrics** (Appendix C), per atom: `J_exact` ∈ {0, 1} for enums and defaults; `J_cov` (field coverage) for
+optional properties; `J_sem` ∈ [0, 1] from the LLM judge for text. The planned calibration adds judge agreement with
+human labels and the rate at which human-rejected reconstructions pass each `τ`; neither is computed yet.
+
+## 7. How the metrics answer the research questions
+
+- **RQ1 (redundancy).** `kind_table` pass rates show which components the model can rebuild. Downstream, the
+  accuracy change when only that component is compressed confirms it.
+- **RQ2 (accuracy vs compression).** Plot the main metric (with its CI) against schema tokens saved, one point per
+  `τ` for VGC and per ratio for each baseline (`runs/baselines/accuracy_vs_savings.png`). A method dominates when it
+  saves more at the same accuracy. Proposed summary number: the largest saving at which the paired change is not significant
+  (McNemar p ≥ 0.05) and the drop stays within one point of `none`.
+- **RQ3 (familiarity).** For a fixed accuracy level, take each tool's achievable saving and correlate it with the
+  peakedness of its name (Spearman).
+
+## 8. Recorded for reproducibility (not metrics)
+
+Ollama version, model tag, digest and quantization, machine, repo commit and dirty flag, temperature 0, seed, context
+size, generation limits and concurrency (`runs/baselines/<model>/run_meta.json`); dataset revisions and SHA-256 hashes
+(`data/*/provenance.json`); tokenizer names, LLMLingua-2 model and library versions (`data/baselines/provenance.json`).
