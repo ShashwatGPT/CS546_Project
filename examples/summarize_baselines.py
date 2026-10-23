@@ -98,6 +98,25 @@ def categories(runs):
     return out
 
 
+def iso_accuracy(rows, max_drop: float = 0.01, alpha: float = 0.05):
+    """Per (model, dataset, method): the largest schema saving whose main metric is not significantly below `none`.
+
+    A condition qualifies when its drop is at most `max_drop` or the paired McNemar test does not reject at `alpha`;
+    the strict variant requires both. This is the baseline side of "token savings at a fixed accuracy" (RQ3).
+    """
+    out = []
+    keys = sorted({(r["model"], r["dataset"], r["method"]) for r in rows if r["method"] not in {"none", "no_desc"}})
+    for model, dataset, method in keys:
+        group = [r for r in rows if (r["model"], r["dataset"], r["method"]) == (model, dataset, method)]
+        best = lambda ok: max((r for r in group if ok(r)), key=lambda r: r["schema_saved"], default=None)
+        loose = best(lambda r: r["delta_main"] >= -max_drop or r["mcnemar_p"] >= alpha)
+        strict = best(lambda r: r["delta_main"] >= -max_drop and r["mcnemar_p"] >= alpha)
+        out.append({"model": model, "dataset": dataset, "method": method,
+                    "max_saved_no_sig_loss": f"{loose['schema_saved']:.0%} ({loose['condition']})" if loose else "none",
+                    "max_saved_within_1pt": f"{strict['schema_saved']:.0%} ({strict['condition']})" if strict else "none"})
+    return out
+
+
 def bfcl_errors(runs):
     """BFCL failures by kind per (model, condition), re-scored from the stored replies with the current scorer."""
     tasks = {t.id: t for t in load_tasks("bfcl", ROOT / "data")}
@@ -137,6 +156,10 @@ def main(argv=None):
              "Main metric per dataset (change against no compression) and the share of schema tokens saved. "
              "MetaTool: selection accuracy; BFCL: argument (AST) accuracy; RoTBench: content filling (CF).", "",
              stats.to_markdown(headline(rows)), ""]
+    parts += ["## Savings at no significant accuracy loss", "",
+              "Largest schema-token saving per method whose main metric is not significantly below no compression "
+              "(paired McNemar p ≥ 0.05, or a drop of at most 0.01), and the stricter version requiring both.", "",
+              stats.to_markdown(iso_accuracy(rows)), ""]
     for model in sorted(runs):
         for dataset in DATASETS:
             subset = [r for r in rows if r["model"] == model and r["dataset"] == dataset]

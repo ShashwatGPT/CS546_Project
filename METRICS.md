@@ -67,6 +67,10 @@ Every condition is run on the same tasks as `none`, so differences are paired.
 Report the CI with every accuracy. With 105 RoTBench items, an interval is about ±0.08 wide, so most RoTBench
 differences are not significant.
 
+**Savings at no significant loss** (`iso_accuracy` in `summarize_baselines.py`), the baseline side of the
+proposal's "token savings for a fixed accuracy level": per method, the largest schema saving whose main metric is not
+significantly below `none` (McNemar p ≥ 0.05, or a drop of at most 0.01), and a strict version that requires both.
+
 ## 4. Reply quality and failure analysis
 
 | Metric | Definition |
