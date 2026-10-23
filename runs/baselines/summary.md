@@ -4,6 +4,13 @@ Main metric per dataset (change against no compression) and the share of schema 
 
 | model | condition | metatool | metatool_saved | bfcl | bfcl_saved | rotbench | rotbench_saved |
 |---|---|---|---|---|---|---|---|
+| llama3.1_8b-instruct-q8_0 | none | 0.557 (+0.000) | 0% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | first@0.75 | 0.530 (-0.027) | 14% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | first@0.5 | 0.493 (-0.063) | 29% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | first@0.25 | 0.403 (-0.153) | 43% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | last@0.75 | 0.560 (+0.003) | 14% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | last@0.5 | 0.507 (-0.050) | 29% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | last@0.25 | 0.453 (-0.103) | 43% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | none | 0.537 (+0.000) | 0% | 0.960 (+0.000) | 0% | 0.200 (+0.000) | 0% |
 | qwen2.5_7b-instruct-q8_0 | first@0.75 | 0.540 (+0.003) | 14% | 0.887 (-0.073) | 5% | 0.210 (+0.010) | 10% |
 | qwen2.5_7b-instruct-q8_0 | first@0.5 | 0.543 (+0.007) | 29% | 0.860 (-0.100) | 11% | 0.219 (+0.019) | 22% |
@@ -15,6 +22,36 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | llmlingua2@0.5 | 0.540 (+0.003) | 32% | 0.920 (-0.040) | 13% | 0.210 (+0.010) | 23% |
 | qwen2.5_7b-instruct-q8_0 | llmlingua2@0.25 | 0.503 (-0.033) | 45% | 0.790 (-0.170) | 19% | 0.152 (-0.048) | 35% |
 | qwen2.5_7b-instruct-q8_0 | no_desc | 0.393 (-0.143) | 74% | 0.823 (-0.137) | 38% | 0.133 (-0.067) | 58% |
+
+## Savings at no significant accuracy loss
+
+Largest schema-token saving per method whose main metric is not significantly below no compression (paired McNemar p ≥ 0.05, or a drop of at most 0.01), and the stricter version requiring both.
+
+| model | dataset | method | max_saved_no_sig_loss | max_saved_within_1pt |
+|---|---|---|---|---|
+| llama3.1_8b-instruct-q8_0 | metatool | first | 14% (first@0.75) | none |
+| llama3.1_8b-instruct-q8_0 | metatool | last | 29% (last@0.5) | 14% (last@0.75) |
+| qwen2.5_7b-instruct-q8_0 | bfcl | first | none | none |
+| qwen2.5_7b-instruct-q8_0 | bfcl | last | 13% (last@0.5) | none |
+| qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2 | 7% (llmlingua2@0.75) | 7% (llmlingua2@0.75) |
+| qwen2.5_7b-instruct-q8_0 | metatool | first | 29% (first@0.5) | 29% (first@0.5) |
+| qwen2.5_7b-instruct-q8_0 | metatool | last | 43% (last@0.25) | 14% (last@0.75) |
+| qwen2.5_7b-instruct-q8_0 | metatool | llmlingua2 | 45% (llmlingua2@0.25) | 32% (llmlingua2@0.5) |
+| qwen2.5_7b-instruct-q8_0 | rotbench | first | 32% (first@0.25) | 22% (first@0.5) |
+| qwen2.5_7b-instruct-q8_0 | rotbench | last | 23% (last@0.5) | 23% (last@0.5) |
+| qwen2.5_7b-instruct-q8_0 | rotbench | llmlingua2 | 35% (llmlingua2@0.25) | 23% (llmlingua2@0.5) |
+
+## llama3.1_8b-instruct-q8_0 · metatool
+
+| condition | selection | n | schema_tokens | schema_saved | parsed | hallucinated | truncated | latency_p50_s | latency_p95_s | gen_tok_per_s | delta_main | gained | lost | mcnemar_p |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 0.557 [0.497, 0.613] | 300 | 6132.000 | 0.000 | 0.990 | 0.067 | 0.003 | 5.814 | 14.641 | 3.811 | 0.000 | 0 | 0 | 1.000 |
+| first@0.75 | 0.530 [0.470, 0.587] | 300 | 5260.000 | 0.142 | 0.997 | 0.080 | 0.000 | 5.398 | 14.746 | 3.678 | -0.027 | 7 | 15 | 0.134 |
+| first@0.5 | 0.493 [0.437, 0.550] | 300 | 4370.000 | 0.287 | 0.997 | 0.110 | 0.003 | 5.065 | 11.551 | 3.838 | -0.063 | 14 | 33 | 0.008 |
+| first@0.25 | 0.403 [0.347, 0.457] | 300 | 3491.000 | 0.431 | 0.980 | 0.200 | 0.010 | 3.284 | 7.986 | 5.388 | -0.153 | 7 | 53 | 0.000 |
+| last@0.75 | 0.560 [0.500, 0.613] | 300 | 5266.000 | 0.141 | 0.990 | 0.090 | 0.000 | 4.957 | 14.839 | 4.862 | 0.003 | 17 | 16 | 1.000 |
+| last@0.5 | 0.507 [0.447, 0.563] | 300 | 4361.000 | 0.289 | 0.997 | 0.080 | 0.000 | 4.049 | 10.859 | 4.305 | -0.050 | 22 | 37 | 0.067 |
+| last@0.25 | 0.453 [0.397, 0.510] | 300 | 3490.000 | 0.431 | 0.990 | 0.127 | 0.003 | 3.597 | 8.664 | 4.973 | -0.103 | 16 | 47 | 0.000 |
 
 ## qwen2.5_7b-instruct-q8_0 · metatool
 
@@ -68,6 +105,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 
 | model | dataset | category | n | metric | accuracy |
 |---|---|---|---|---|---|
+| llama3.1_8b-instruct-q8_0 | metatool | single_tool | 300 | selection | 0.557 |
 | qwen2.5_7b-instruct-q8_0 | bfcl | multiple | 150 | arguments | 0.953 |
 | qwen2.5_7b-instruct-q8_0 | bfcl | simple | 150 | arguments | 0.967 |
 | qwen2.5_7b-instruct-q8_0 | metatool | single_tool | 300 | selection | 0.537 |

@@ -1,0 +1,95 @@
+{
+  "runs": [
+    {
+      "dataset": "metatool",
+      "condition": "none",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 495.3,
+      "finished": "2026-10-22T23:47:21.057173+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.75",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 545.5,
+      "finished": "2026-10-22T23:56:26.965773+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 461.4,
+      "finished": "2026-10-23T00:04:08.453818+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.25",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 270.0,
+      "finished": "2026-10-23T00:08:38.499980+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.75",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 472.3,
+      "finished": "2026-10-23T00:16:30.829180+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 386.2,
+      "finished": "2026-10-23T00:22:57.062193+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.25",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 319.6,
+      "finished": "2026-10-23T00:28:16.660416+00:00"
+    }
+  ],
+  "server": {
+    "ollama_version": "0.40.8",
+    "model": "llama3.1:8b-instruct-q8_0",
+    "digest": "b158ded76fa05be6bce8a682099ce5df8c5571340a04cf63a2923464679db576",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "8.0B",
+      "quantization_level": "Q8_0"
+    },
+    "machine": {
+      "platform": "macOS-26.6.1-arm64-arm-64bit",
+      "cpu": "Apple M5 Pro",
+      "memory_bytes": "25769803776"
+    },
+    "git_commit": "d01440f4bbe26e7dc4e64cd96981fa441ff22b5e",
+    "git_dirty": false
+  },
+  "settings": {
+    "temperature": 0.0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "max_tokens": {
+      "metatool": 64,
+      "bfcl": 512,
+      "rotbench": 512
+    },
+    "workers": 4,
+    "tokenizer": "llama3.1",
+    "server_settings": "ollama 0.x serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 KV cache f16"
+  }
+}
