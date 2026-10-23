@@ -1,0 +1,41 @@
+# VGC results
+
+Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the baselines.
+
+## Scoring cost and failures
+
+| model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen2.5_7b-instruct-q8_0 | 1008 | 6647 | 6647 | 4722 | 0.027 | 0.000 | 4006860 | 464415 | 14308.140 | 21692.980 |
+
+## RQ1: redundancy by component (per-atom fidelity scores)
+
+`pass@τ` is the share of atoms of that kind whose reconstruction scored at least τ.
+
+| model | dataset | kind | n | mean | median | min | max | pass@0.95 | pass@0.9 | pass@0.8 | pass@0.5 | mean_chars |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| qwen2.5_7b-instruct-q8_0 | metatool | description | 199 | 0.428 | 0.500 | 0.000 | 1.000 | 0.025 | 0.025 | 0.126 | 0.573 | 110.221 |
+| qwen2.5_7b-instruct-q8_0 | metatool | description_sentence | 92 | 0.420 | 0.500 | 0.000 | 1.000 | 0.011 | 0.011 | 0.109 | 0.630 | 55.413 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | default | 85 | 0.506 | 1.000 | 0.000 | 1.000 | 0.506 | 0.506 | 0.506 | 0.506 | 17.965 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | description | 491 | 0.826 | 0.850 | 0.300 | 1.000 | 0.432 | 0.436 | 0.780 | 0.974 | 94.157 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | description_sentence | 17 | 0.634 | 0.667 | 0.000 | 1.000 | 0.176 | 0.176 | 0.471 | 0.824 | 69.118 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | enum | 78 | 0.218 | 0.000 | 0.000 | 1.000 | 0.218 | 0.218 | 0.218 | 0.218 | 53.679 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | enum_value | 284 | 0.127 | 0.000 | 0.000 | 1.000 | 0.127 | 0.127 | 0.127 | 0.127 | 11.996 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | optional_property | 338 | 0.079 | 0.000 | 0.000 | 1.000 | 0.036 | 0.036 | 0.036 | 0.095 | 105.314 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | param_description | 1387 | 0.705 | 0.800 | 0.000 | 1.000 | 0.421 | 0.424 | 0.517 | 0.908 | 66.727 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | param_description_sentence | 608 | 0.604 | 0.500 | 0.000 | 1.000 | 0.230 | 0.230 | 0.347 | 0.883 | 35.434 |
+| qwen2.5_7b-instruct-q8_0 | rotbench | description | 305 | 0.595 | 0.500 | 0.000 | 1.000 | 0.180 | 0.180 | 0.315 | 0.833 | 93.249 |
+| qwen2.5_7b-instruct-q8_0 | rotbench | description_sentence | 132 | 0.489 | 0.500 | 0.000 | 1.000 | 0.053 | 0.053 | 0.129 | 0.795 | 64.000 |
+| qwen2.5_7b-instruct-q8_0 | rotbench | optional_property | 868 | 0.072 | 0.000 | 0.000 | 1.000 | 0.068 | 0.068 | 0.068 | 0.074 | 87.583 |
+| qwen2.5_7b-instruct-q8_0 | rotbench | param_description | 1187 | 0.563 | 0.500 | 0.000 | 1.000 | 0.250 | 0.250 | 0.310 | 0.794 | 86.966 |
+| qwen2.5_7b-instruct-q8_0 | rotbench | param_description_sentence | 576 | 0.466 | 0.500 | 0.000 | 1.000 | 0.094 | 0.094 | 0.179 | 0.729 | 63.778 |
+
+## RQ3: name peakedness against compressibility
+
+Peakedness (N=32, t=0.4, α=0.2): share of sampled names within normalized edit distance α of the greedy name. Name agreement: share within α of the actual name. Compressibility: mean share of the schema deleted over the τ grid. Spearman ρ per dataset.
+
+(no rows)
+
+### By peakedness tercile
+
+(no rows)
