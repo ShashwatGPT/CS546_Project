@@ -263,6 +263,30 @@
       "errors": 0,
       "seconds": 311.1,
       "finished": "2026-10-23T11:18:00.609048+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.95",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 600.4,
+      "finished": "2026-10-23T20:55:30.319391+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.9",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 452.0,
+      "finished": "2026-10-23T21:03:02.308481+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.8",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 445.8,
+      "finished": "2026-10-23T21:10:28.126453+00:00"
     }
   ],
   "server": {
@@ -284,7 +308,7 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "27fd05d2c56f7e3ca63914f5b421f9bdca21dedb",
+    "git_commit": "d2b9238b57db819d060dd5abb43af4034918b508",
     "git_dirty": false
   },
   "settings": {
@@ -298,6 +322,6 @@
     },
     "workers": 4,
     "tokenizer": "llama3.1",
-    "server_settings": "ollama 0.40.8 serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache"
   }
 }

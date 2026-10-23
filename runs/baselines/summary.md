@@ -15,6 +15,9 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | llmlingua2@0.5 | 0.517 (-0.040) | 32% | 0.830 (-0.047) | 13% | 0.124 (-0.019) | 23% |
 | llama3.1_8b-instruct-q8_0 | llmlingua2@0.25 | 0.480 (-0.077) | 45% | 0.723 (-0.153) | 19% | 0.095 (-0.048) | 35% |
 | llama3.1_8b-instruct-q8_0 | no_desc | 0.313 (-0.243) | 74% | 0.707 (-0.170) | 38% | 0.076 (-0.067) | 58% |
+| llama3.1_8b-instruct-q8_0 | vgc@0.95 | 0.557 (+0.000) | 2% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | vgc@0.9 | 0.557 (+0.000) | 2% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | vgc@0.8 | 0.537 (-0.020) | 5% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | none | 0.537 (+0.000) | 0% | 0.960 (+0.000) | 0% | 0.200 (+0.000) | 0% |
 | qwen2.5_7b-instruct-q8_0 | first@0.75 | 0.540 (+0.003) | 14% | 0.887 (-0.073) | 5% | 0.210 (+0.010) | 10% |
 | qwen2.5_7b-instruct-q8_0 | first@0.5 | 0.543 (+0.007) | 29% | 0.860 (-0.100) | 11% | 0.219 (+0.019) | 22% |
@@ -44,6 +47,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | llama3.1_8b-instruct-q8_0 | metatool | first | 14% (first@0.75) | none |
 | llama3.1_8b-instruct-q8_0 | metatool | last | 29% (last@0.5) | 14% (last@0.75) |
 | llama3.1_8b-instruct-q8_0 | metatool | llmlingua2 | 32% (llmlingua2@0.5) | none |
+| llama3.1_8b-instruct-q8_0 | metatool | vgc | 5% (vgc@0.8) | 2% (vgc@0.95) |
 | llama3.1_8b-instruct-q8_0 | rotbench | first | 32% (first@0.25) | none |
 | llama3.1_8b-instruct-q8_0 | rotbench | last | 34% (last@0.25) | 12% (last@0.75) |
 | llama3.1_8b-instruct-q8_0 | rotbench | llmlingua2 | 35% (llmlingua2@0.25) | none |
@@ -75,6 +79,9 @@ Largest schema-token saving per method whose main metric is not significantly be
 | llmlingua2@0.5 | 0.517 [0.457, 0.573] | 300 | 4160.000 | 0.322 | 0.973 | 0.073 | 0.010 | 2.623 | 13.407 | 6.148 | -0.040 | 14 | 26 | 0.081 |
 | llmlingua2@0.25 | 0.480 [0.420, 0.537] | 300 | 3374.000 | 0.450 | 0.973 | 0.100 | 0.007 | 1.282 | 7.973 | 7.386 | -0.077 | 12 | 35 | 0.001 |
 | no_desc | 0.313 [0.260, 0.363] | 300 | 1621.000 | 0.736 | 0.997 | 0.280 | 0.000 | 1.138 | 3.989 | 9.758 | -0.243 | 11 | 84 | 0.000 |
+| vgc@0.95 | 0.557 [0.497, 0.613] | 300 | 6015.000 | 0.019 | 0.993 | 0.077 | 0.000 | 6.818 | 16.738 | 3.186 | 0.000 | 5 | 5 | 1.000 |
+| vgc@0.9 | 0.557 [0.497, 0.613] | 300 | 6015.000 | 0.019 | 0.993 | 0.077 | 0.000 | 5.161 | 13.820 | 5.083 | 0.000 | 5 | 5 | 1.000 |
+| vgc@0.8 | 0.537 [0.477, 0.597] | 300 | 5823.000 | 0.050 | 0.997 | 0.090 | 0.000 | 5.226 | 12.477 | 4.051 | -0.020 | 8 | 14 | 0.286 |
 
 ## llama3.1_8b-instruct-q8_0 · bfcl
 
