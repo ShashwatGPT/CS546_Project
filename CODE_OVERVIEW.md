@@ -25,7 +25,8 @@ vgc/                     the library (standard library only)
   judges.py              ExactJudge, CoverageJudge, SemanticJudge (LLM), FidelityJudge (dispatch by atom kind)
   local.py               LocalChatClient (OpenAI-compatible), LocalToolCaller, OllamaChatClient (native, with timings)
   datasets.py            MetaTool catalog loader for the VGC runner
-  baselines.py           first-k / last-k truncation and LLMLingua-2 applied to description text
+  baselines.py           first-k / last-k truncation and LLMLingua-2 applied to description text; vgc@τ conditions
+  peakedness.py          tool-name peakedness, name agreement and exact-name rate (RQ3)
   benchmarks.py          MetaTool / BFCL / RoTBench tasks, prompts and scorers
   stats.py               RQ1–RQ3 tables over atom scores; bootstrap CI, McNemar, Markdown/CSV output
   config.py              every hyperparameter (HYPERPARAMETERS)
@@ -36,13 +37,21 @@ examples/
   fetch_benchmarks.py    download pinned benchmark files and write the seeded samples in data/
   build_baselines.py     precompute baseline-compressed descriptions and token counts (needs transformers, llmlingua)
   run_baselines.py       evaluate the baselines with an Ollama model; resumable
-  summarize_baselines.py accuracy, compression and cost tables from runs/baselines
+  summarize_baselines.py accuracy, compression and cost tables from runs/baselines (baselines and vgc@τ)
+  plot_baselines.py      accuracy against schema tokens saved (needs matplotlib)
+  score_vgc.py           VGC on every benchmark schema: regenerate, judge, compress (two phases, resumable)
+  build_vgc.py           token counts for VGC's compressed schemas (needs transformers)
+  run_peakedness.py      name peakedness for every benchmark tool (N=32, t=0.4, α=0.2)
+  summarize_vgc.py       VGC scoring cost, RQ1 redundancy by component, RQ3 correlations
+  run_all.sh             every remaining step in order; resumable; commits and pushes results
 data/
   metatool/              199-tool catalog, 25-tool schema sample (VGC), 300 seeded queries, provenance
   bfcl/                  150 simple + 150 multiple BFCL v3 items with ground truth, provenance
   rotbench/              all 105 Clean first-turn RoTBench items, provenance
   baselines/             compressed_text.json, token_counts.json, provenance.json (from build_baselines.py)
-runs/baselines/          per-task results (<model>/<dataset>/<condition>.jsonl), run_meta.json, summary.*
+runs/baselines/          per-task results (<model>/<dataset>/<condition>.jsonl) for baselines and vgc@τ, summary.*
+runs/vgc/<model>/        regenerations.jsonl, scores.jsonl, compressed_tools.json, token_counts.json, atom_* tables
+runs/vgc/summary.md      VGC cost, RQ1 and RQ3 tables;  runs/peakedness/<model>.jsonl  per-tool name samples
 tests/                   unittest suite; no server or model download needed
 ```
 
@@ -62,6 +71,13 @@ each task's prompt with the compressed tools, queries Ollama, and scores the rep
 the tables. Baselines touch only description text (tool and parameter descriptions, recursively), the same content
 VGC may delete, and never the call contract, so every compressed schema still describes the same valid calls.
 
+**VGC on the benchmarks.** `score_vgc.py --phase regenerate` has the target model rebuild every masked atom of every
+unique schema (1,008 schemas, about 6,650 atoms); `--phase judge` scores the stored rebuilds with `FidelityJudge`
+(judge `qwen3.5:4b`, thinking off); `--phase compress` applies `deletions_at` at each `vgc_eval_taus` and writes
+`compressed_tools.json`. These are the steps of `Pipeline._score_atom` split in two so the target and the judge never
+share GPU memory. `build_vgc.py` counts tokens, and `run_baselines.py --conditions vgc@0.8 ...` evaluates them. Scores
+belong to the model that regenerated them, so each target model has its own folder.
+
 ## Conditions
 
 | Condition | What happens to each description |
@@ -71,6 +87,7 @@ VGC may delete, and never the call contract, so every compressed schema still de
 | `last@r` | keep the last `r` share |
 | `llmlingua2@r` | LLMLingua-2 (`xlm-roberta-large-meetingbank`) at rate `r` |
 | `no_desc` | removed entirely: names and the call contract only, the floor of description compression |
+| `vgc@τ` | VGC: every atom whose reconstruction scored at least τ is deleted (descriptions, sentences, enums, defaults, optional-property content); τ ∈ {0.95, 0.9, 0.8, 0.7, 0.5} |
 
 `r` ∈ {0.75, 0.5, 0.25} (`baseline_ratios` in `vgc/config.py`). A truncation keeps at least one token of a nonempty
 field.
@@ -132,6 +149,22 @@ python3 examples/run_baselines.py --model llama3.1:8b-instruct-q8_0
 python3 examples/summarize_baselines.py             # runs/baselines/summary.md, .csv, .json
 ```
 
+VGC and peakedness, per model (or all of it, detached: `nohup zsh examples/run_all.sh > runs/logs/run_all.log 2>&1 &`):
+
+```sh
+ollama pull qwen3.5:4b                                                   # the semantic judge
+python3 examples/score_vgc.py --phase regenerate --model qwen2.5:7b-instruct-q8_0
+python3 examples/score_vgc.py --phase judge      --model qwen2.5:7b-instruct-q8_0
+python3 examples/score_vgc.py --phase compress   --model qwen2.5:7b-instruct-q8_0
+.venv-baselines/bin/python examples/build_vgc.py --model qwen2.5:7b-instruct-q8_0
+python3 examples/run_baselines.py --model qwen2.5:7b-instruct-q8_0 --conditions none vgc@0.95 vgc@0.9 vgc@0.8 vgc@0.7 vgc@0.5
+python3 examples/run_peakedness.py --model qwen2.5:7b-instruct-q8_0
+python3 examples/summarize_vgc.py                   # runs/vgc/summary.md, runs/vgc/rq3_tools.csv
+```
+
+Start `ollama serve` with `OLLAMA_MAX_LOADED_MODELS=2` and run it (and long jobs) under `nohup`: a job started from
+an interactive tool session is killed when that session ends.
+
 `--datasets`, `--conditions` and `--limit` narrow a run. A finished `<condition>.jsonl` is skipped, so rerunning
 after an interruption continues. `OllamaChatClient` points at any Ollama server (`--base-url`); `LocalChatClient`
 covers OpenAI-compatible servers.
@@ -151,8 +184,8 @@ runs at about half the speed. Numbers from quantized models should be labelled a
 
 ## Not yet implemented
 
-- VGC compression on BFCL and RoTBench schemas and its accuracy along the `τ` sweep (the baselines' counterpart)
-- GPT-4.1-mini runs
-- Peakedness of tool names (RQ3)
+- GPT-4.1-mini runs (waiting for the go-ahead and an API key)
+- Judge calibration against human labels (Appendix C.4)
+- Joint (beam) compression downstream; only the independent rule is evaluated
 - RoTBench noise levels other than Clean, and later turns
 - The open issues listed in the README (joint guarantees, coarse optional-property atoms, rule-based sentence splitter)

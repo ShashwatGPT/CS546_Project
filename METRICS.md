@@ -113,11 +113,37 @@ Computed in `vgc/stats.py` from the per-atom score table `s(u)` that `Pipeline.r
 | per `τ`: atoms deleted by kind, characters before/after, fraction saved | `sweep_table` | RQ2: join with downstream accuracy at the same `τ` |
 | flat stretches of the sweep | `plateaus` | RQ2 |
 | per tool: saving at each `τ`, `compressibility` (mean saving over the grid) | `tool_table` | RQ3 |
-| Spearman correlation of `compressibility` with name peakedness | `spearman` | RQ3 (peakedness not computed yet) |
+| Spearman correlation of `compressibility` (and mean atom score) with name peakedness and name agreement, overall and per dataset; tercile table | `spearman`; `summarize_vgc.py` | RQ3 |
 
 **Judge metrics** (Appendix C), per atom: `J_exact` ∈ {0, 1} for enums and defaults; `J_cov` (field coverage) for
 optional properties; `J_sem` ∈ [0, 1] from the LLM judge for text. The planned calibration adds judge agreement with
 human labels and the rate at which human-rejected reconstructions pass each `τ`; neither is computed yet.
+
+**VGC scoring meta-metrics** (`summarize_vgc.py`): regeneration and judge requests, prompt and completion tokens,
+wall-clock seconds, and the regeneration-failure and judge-failure rates (an unusable reply scores 0, so the atom is
+kept). These are VGC's one-off cost per model, paid once per schema; the τ sweep adds no calls.
+
+**VGC downstream** uses the conditions `vgc@τ` for τ ∈ {0.95, 0.9, 0.8, 0.7, 0.5}, evaluated with exactly the prompts,
+scorers and statistics of sections 1–5, so VGC and the baselines share every table. Unlike the baselines, VGC may also
+delete enums, defaults and the content of optional properties (Appendix B); the call contract is never touched.
+
+## 6b. Peakedness metrics (RQ3)
+
+Computed in `vgc/peakedness.py`, run by `examples/run_peakedness.py` for every unique benchmark tool and each target
+model. The model sees the tool definition **without its name** and names it, once greedily (t = 0) and N = 32 times
+at t = 0.4 (seeds 1–32). Names are normalized to lowercase letters and digits; distances are Levenshtein distance
+divided by the longer name's length, with α = 0.2 (Lee et al. 2026 values, unchanged).
+
+| Metric | Definition |
+| ------ | ---------- |
+| **peakedness** ρ | share of the N samples within α of the greedy name: how sharply the model's naming distribution peaks (Dong et al. 2024's statistic, applied to the name) |
+| **name agreement** | share of the N samples within α of the tool's actual name: whether the model's prior matches the real name |
+| **exact name** | share of the N samples equal to the actual name after normalization |
+| **greedy matches name** | the greedy name is within α of the actual name (0/1) |
+| **distinct names** | number of different normalized names among the N samples |
+
+RQ3 then asks whether ρ (or name agreement) predicts compressibility: Spearman correlation per model and dataset,
+and mean compressibility and saving at each evaluated τ for the low, middle and high thirds of tools by ρ.
 
 ## 7. How the metrics answer the research questions
 
