@@ -263,6 +263,126 @@
       "errors": 0,
       "seconds": 122.8,
       "finished": "2026-10-22T23:39:05.368631+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.95",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 175.6,
+      "finished": "2026-10-23T13:51:52.265125+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.9",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 220.3,
+      "finished": "2026-10-23T13:55:32.527679+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.8",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 256.1,
+      "finished": "2026-10-23T13:59:48.635675+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.7",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 265.0,
+      "finished": "2026-10-23T14:04:13.607711+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 216.1,
+      "finished": "2026-10-23T14:07:49.731319+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.95",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 251.3,
+      "finished": "2026-10-23T14:12:01.067916+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.9",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 178.0,
+      "finished": "2026-10-23T14:14:59.055606+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.8",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 213.3,
+      "finished": "2026-10-23T14:18:32.398936+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.7",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 165.9,
+      "finished": "2026-10-23T14:21:18.257792+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 205.6,
+      "finished": "2026-10-23T14:24:43.827813+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.95",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 165.4,
+      "finished": "2026-10-23T14:27:29.249417+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.9",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 113.8,
+      "finished": "2026-10-23T14:29:23.023373+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.8",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 146.4,
+      "finished": "2026-10-23T14:31:49.435755+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.7",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 107.0,
+      "finished": "2026-10-23T14:33:36.400586+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.5",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 143.4,
+      "finished": "2026-10-23T14:35:59.854156+00:00"
     }
   ],
   "server": {
@@ -284,7 +404,7 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "bbd7c95942f9504f867c9f79b054801daae079eb",
+    "git_commit": "83e17160994a575267fcb7c8ba1838d6c75dbdef",
     "git_dirty": false
   },
   "settings": {
@@ -298,6 +418,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama 0.x serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 KV cache f16"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache"
   }
 }
