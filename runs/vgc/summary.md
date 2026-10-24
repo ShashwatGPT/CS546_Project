@@ -50,8 +50,17 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 
 Peakedness (N=32, t=0.4, α=0.2): share of sampled names within normalized edit distance α of the greedy name. Name agreement: share within α of the actual name. Compressibility: mean share of the schema deleted over the τ grid. Spearman ρ per dataset.
 
-(no rows)
+| model | dataset | tools | mean_peakedness | mean_name_agreement | mean_exact_name | spearman_peakedness_vs_compressibility | spearman_peakedness_vs_mean_score | spearman_name_agreement_vs_compressibility | spearman_name_agreement_vs_mean_score |
+|---|---|---|---|---|---|---|---|---|---|
+| qwen2.5_7b-instruct-q8_0 | all | 1008 | 0.909 | 0.157 | 0.129 | 0.058 | 0.116 | -0.025 | 0.083 |
+| qwen2.5_7b-instruct-q8_0 | metatool | 199 | 0.876 | 0.022 | 0.017 | -0.016 | -0.019 | 0.136 | 0.101 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | 491 | 0.926 | 0.191 | 0.154 | 0.121 | 0.094 | 0.019 | 0.063 |
+| qwen2.5_7b-instruct-q8_0 | rotbench | 318 | 0.905 | 0.188 | 0.159 | 0.093 | 0.155 | 0.038 | 0.067 |
 
 ### By peakedness tercile
 
-(no rows)
+| model | tercile | tools | peakedness_range | mean_score | compressibility | saved@0.95 | saved@0.9 | saved@0.8 | saved@0.7 | saved@0.5 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen2.5_7b-instruct-q8_0 | low | 336 | 0.28–0.97 | 0.496 | 0.323 | 0.107 | 0.107 | 0.177 | 0.177 | 0.396 |
+| qwen2.5_7b-instruct-q8_0 | middle | 336 | 0.97–1.00 | 0.572 | 0.368 | 0.160 | 0.161 | 0.242 | 0.243 | 0.449 |
+| qwen2.5_7b-instruct-q8_0 | high | 336 | 1.00–1.00 | 0.519 | 0.292 | 0.139 | 0.139 | 0.204 | 0.204 | 0.361 |
