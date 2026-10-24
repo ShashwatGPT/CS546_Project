@@ -8,7 +8,8 @@ tokens kept in each field; a field compressed to nothing loses its `description`
 Conditions are named `none`, `first@r`, `last@r`, `llmlingua2@r` and `no_desc` (every description removed, the lower
 bound of description compression). `vgc@τ` is the method itself, evaluated through the same runner: its compressed
 schemas come from examples/score_vgc.py, keyed by the original schema's fingerprint. `vgc_text@τ` is VGC restricted to
-the free text the baselines edit (`VGC_TEXT_KINDS`), so it leaves enums, defaults and optional properties intact. Truncation counts tokens with an injected tokenizer; LLMLingua-2 is injected as a
+the free text the baselines edit (`VGC_TEXT_KINDS`), so it leaves enums, defaults and optional properties intact. `drop_<kind>` is
+the RQ1 ablation: every atom of one kind deleted with no τ gate (`drop_enum` takes the enum values with it). Truncation counts tokens with an injected tokenizer; LLMLingua-2 is injected as a
 `text, ratio -> text` function, so this module needs no third-party packages.
 """
 from __future__ import annotations
@@ -22,6 +23,8 @@ from .tool_schema import ToolSchema
 TextMap = Callable[[str], str]
 VGC_METHODS = ("vgc", "vgc_text")
 VGC_TEXT_KINDS = frozenset({"description", "description_sentence", "param_description", "param_description_sentence"})
+DROP_KINDS = ("description", "param_description", "optional_property", "enum", "default")
+TABLE_METHODS = VGC_METHODS + ("drop",)  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
 
 
 class Tokenizer(Protocol):
@@ -41,12 +44,21 @@ def vgc_conditions(taus: Iterable[float] = HYPERPARAMETERS.vgc_eval_taus, method
     return [f"{method}@{tau:g}" for method in methods for tau in taus]
 
 
+def drop_conditions(kinds: Iterable[str] = DROP_KINDS) -> List[str]:
+    """The RQ1 ablations: one condition per atom kind, deleting every atom of that kind."""
+    return [f"drop_{kind}" for kind in kinds]
+
+
 def parse_condition(name: str):
     """`first@0.5` -> ("first", 0.5); `none` and `no_desc` carry ratio 1 and 0; `vgc@0.8` carries its threshold."""
     if name == "none":
         return "none", 1.0
     if name == "no_desc":
         return "no_desc", 0.0
+    if name.startswith("drop_"):
+        if name[len("drop_"):] not in DROP_KINDS:
+            raise ValueError(f"Unknown ablation: {name!r}")
+        return "drop", 0.0
     method, _, ratio = name.partition("@")
     if method in VGC_METHODS and ratio:
         tau = float(ratio)
@@ -139,7 +151,7 @@ def apply_table(tool: dict, condition: str, table: Dict[str, Dict[str, str]]) ->
         return copy.deepcopy(tool)
     if method == "no_desc":
         return map_descriptions(tool, lambda text: "")
-    if method in VGC_METHODS:
+    if method in TABLE_METHODS:
         return copy.deepcopy(table[condition][ToolSchema(tool).fingerprint()])
     texts = table[condition]
     return map_descriptions(tool, lambda text: texts[text])

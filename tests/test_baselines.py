@@ -233,6 +233,13 @@ class VGCConditionTest(unittest.TestCase):
         self.assertIn("vgc@0.8", vgc_conditions((0.8,)))
         self.assertEqual(parse_condition("vgc_text@0.9"), ("vgc_text", 0.9))
         self.assertEqual(vgc_conditions((0.8,)), ["vgc@0.8", "vgc_text@0.8"])
+        from vgc.baselines import drop_conditions
+        self.assertEqual(parse_condition("drop_enum"), ("drop", 0.0))
+        self.assertIn("drop_default", drop_conditions())
+        with self.assertRaises(ValueError):
+            parse_condition("drop_name")
+        table = {"drop_enum": {ToolSchema(TOOL).fingerprint(): {"name": "x"}}}
+        self.assertEqual(apply_table(TOOL, "drop_enum", table), {"name": "x"})
         table = {"vgc@0.8": {ToolSchema(TOOL).fingerprint(): {"name": "create_event"}}}
         self.assertEqual(apply_table(TOOL, "vgc@0.8", table), {"name": "create_event"})
 

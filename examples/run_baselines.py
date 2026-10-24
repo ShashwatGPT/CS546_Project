@@ -4,7 +4,8 @@ Standard library only; the compressed descriptions and token counts come from ex
 (model, dataset, condition) is written to runs/baselines/<model>/<dataset>/<condition>.jsonl with one row per task:
 the metrics, the reply, server token counts and timings, and the schema tokens. Finished files are skipped, so an
 interrupted run resumes where it stopped. Summarize with examples/summarize_baselines.py. `--conditions vgc@0.8 ...`
-evaluates VGC's compressed schemas (runs/vgc/<model>/) through exactly the same prompts and scorers.
+evaluates VGC's compressed schemas (runs/vgc/<model>/) through exactly the same prompts and scorers; so do
+`vgc_text@τ` and the RQ1 ablations `drop_<kind>`.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from vgc import HYPERPARAMETERS, OllamaChatClient
-from vgc.baselines import apply_table, conditions
+from vgc.baselines import TABLE_METHODS, apply_table, conditions, parse_condition
 from vgc.benchmarks import DATASETS, load_tasks, messages, score
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -104,7 +105,7 @@ def main(argv=None):
     baselines = ROOT / "data/baselines"
     table = json.loads((baselines / "compressed_text.json").read_text(encoding="utf-8"))
     counts = json.loads((baselines / "token_counts.json").read_text())[tokenizer_label(args.model)]
-    if any(c.startswith("vgc@") for c in args.conditions):
+    if any(parse_condition(c)[0] in TABLE_METHODS for c in args.conditions):
         # VGC's schemas are scored with this model, so they live with its scores (examples/score_vgc.py,
         # examples/build_vgc.py) rather than in data/baselines.
         vgc_dir = ROOT / "runs/vgc" / slug(args.model)

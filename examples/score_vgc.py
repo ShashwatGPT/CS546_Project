@@ -10,7 +10,8 @@ share GPU memory:
     --phase compress     independent τ rule, no model calls    -> runs/vgc/<model>/compressed_tools.json + atom reports
 
 compressed_tools.json holds `vgc@τ` (every atom kind may be deleted) and `vgc_text@τ` (only description text, the
-content the baselines compress, so enums, defaults and optional properties stay).
+content the baselines compress, so enums, defaults and optional properties stay). It also holds the RQ1 ablations
+`drop_<kind>`: every atom of one kind deleted regardless of its score.
 
 Scores are specific to the model that regenerated them, so each target model has its own folder. Both model phases
 append one tool per line and skip tools already done, so an interrupted run resumes. A reconstruction that cannot be
@@ -33,7 +34,7 @@ if __package__ in (None, ""):
 
 from vgc import (Atom, FidelityJudge, HYPERPARAMETERS, LocalToolCaller, OllamaChatClient, SemanticJudge, ToolSchema,
                  ToolSchemaAtomizer, deletions_at, stats)
-from vgc.baselines import VGC_TEXT_KINDS
+from vgc.baselines import DROP_KINDS, VGC_TEXT_KINDS
 from vgc.benchmarks import DATASETS, load_tasks
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -165,6 +166,9 @@ def compress(out: Path, atomizer):
             for method, eligible in (("vgc", None), ("vgc_text", text)):
                 compressed = atomizer.delete(schema, deletions_at(scores, tau, eligible)).to_dict()
                 table.setdefault(f"{method}@{tau:g}", {})[row["fingerprint"]] = compressed
+        for kind in DROP_KINDS:
+            dropped = atomizer.delete(schema, [a for a in scores if a.kind == kind]).to_dict()
+            table.setdefault(f"drop_{kind}", {})[row["fingerprint"]] = dropped
     (out / "compressed_tools.json").write_text(json.dumps(table, ensure_ascii=False) + "\n", encoding="utf-8")
     grid = HYPERPARAMETERS.tau_sweep
     for dataset, items in entries.items():
