@@ -287,6 +287,102 @@
       "errors": 0,
       "seconds": 445.8,
       "finished": "2026-10-23T21:10:28.126453+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.7",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 408.5,
+      "finished": "2026-10-23T23:40:10.626054+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 382.3,
+      "finished": "2026-10-23T23:46:32.972176+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.95",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 269.9,
+      "finished": "2026-10-23T23:51:02.914732+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.9",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 282.1,
+      "finished": "2026-10-23T23:55:44.996411+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.8",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 272.5,
+      "finished": "2026-10-24T00:00:17.520055+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.7",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 270.7,
+      "finished": "2026-10-24T00:04:48.181204+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.5",
+      "tasks": 300,
+      "errors": 0,
+      "seconds": 252.0,
+      "finished": "2026-10-24T00:09:00.234137+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.95",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 393.4,
+      "finished": "2026-10-24T00:15:33.653401+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.9",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 409.0,
+      "finished": "2026-10-24T00:22:22.680093+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.8",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 393.8,
+      "finished": "2026-10-24T00:28:56.458218+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.7",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 455.7,
+      "finished": "2026-10-24T00:36:32.130967+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.5",
+      "tasks": 105,
+      "errors": 0,
+      "seconds": 438.5,
+      "finished": "2026-10-24T00:43:50.632401+00:00"
     }
   ],
   "server": {
@@ -308,7 +404,7 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "d2b9238b57db819d060dd5abb43af4034918b508",
+    "git_commit": "40f48abcf047d621644e9bf625a2ccaa72d103e7",
     "git_dirty": false
   },
   "settings": {
