@@ -195,6 +195,46 @@ def bootstrap_ci(values: Sequence[float], samples: int = HYPERPARAMETERS.bootstr
     return lo, hi
 
 
+def paired_delta_ci(after: Sequence[float], before: Sequence[float],
+                    samples: int = HYPERPARAMETERS.delta_bootstrap_samples, seed: int = 0,
+                    level: float = 0.95) -> Tuple[float, float]:
+    """Paired percentile bootstrap interval for mean(after) - mean(before): tasks are resampled together."""
+    diffs = [a - b for a, b in zip(after, before)]
+    if len(diffs) != len(after) or len(after) != len(before) or not diffs:
+        raise ValueError("need two nonempty sequences of the same length")
+    rng = random.Random(seed)
+    n = len(diffs)
+    means = sorted(sum(rng.choices(diffs, k=n)) / n for _ in range(samples))
+    return means[int((1 - level) / 2 * samples)], means[min(samples - 1, int((1 + level) / 2 * samples))]
+
+
+def spearman_ci(xs: Sequence[float], ys: Sequence[float], samples: int = HYPERPARAMETERS.bootstrap_samples,
+                seed: int = 0, level: float = 0.95) -> Tuple[float, float]:
+    """Percentile bootstrap interval for Spearman's ρ, resampling (x, y) pairs."""
+    pairs = list(zip(xs, ys))
+    rng = random.Random(seed)
+    rhos = []
+    for _ in range(samples):
+        draw = rng.choices(pairs, k=len(pairs))
+        rhos.append(spearman([x for x, _ in draw], [y for _, y in draw]))
+    rhos.sort()
+    return rhos[int((1 - level) / 2 * samples)], rhos[min(samples - 1, int((1 + level) / 2 * samples))]
+
+
+def interpolate(points: Sequence[Tuple[float, float]], x: float):
+    """Piecewise-linear y at `x` through `points` (x, y), sorted by x; None outside their range."""
+    points = sorted(points)
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if x0 <= x <= x1:
+            return y0 if x1 == x0 else y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return points[0][1] if points and x == points[0][0] else None
+
+
+def pareto(points: Sequence[Tuple[float, float]]) -> List[bool]:
+    """For (saving, accuracy) points: True when no other point is at least as good on both and better on one."""
+    return [not any(s2 >= s and a2 >= a and (s2 > s or a2 > a) for s2, a2 in points) for s, a in points]
+
+
 def mcnemar(gained: int, lost: int) -> float:
     """Exact two-sided McNemar p-value for paired outcomes: `gained` tasks flip wrong to right, `lost` right to wrong."""
     n = gained + lost

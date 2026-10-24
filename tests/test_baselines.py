@@ -203,6 +203,27 @@ class AccuracyStatsTest(unittest.TestCase):
         self.assertEqual(stats.bootstrap_ci([1.0, 1.0]), (1.0, 1.0))
         self.assertEqual(stats.mcnemar(0, 0), 1.0)
         self.assertAlmostEqual(stats.mcnemar(0, 6), 2 / 64)
+
+    def test_paired_interval_interpolation_and_frontier(self):
+        lo, hi = stats.paired_delta_ci([1.0] * 50, [0.0] * 50, samples=200)
+        self.assertEqual((lo, hi), (1.0, 1.0))
+        lo, hi = stats.paired_delta_ci([1, 0] * 50, [0, 1] * 50, samples=500)
+        self.assertLess(lo, 0)
+        self.assertGreater(hi, 0)
+        self.assertEqual(stats.interpolate([(0.0, 1.0), (0.5, 0.5)], 0.25), 0.75)
+        self.assertIsNone(stats.interpolate([(0.0, 1.0), (0.5, 0.5)], 0.6))
+        self.assertEqual(stats.pareto([(0, 1), (0.5, 0.9), (0.4, 0.8)]), [True, True, False])
+        lo, hi = stats.spearman_ci(list(range(30)), list(range(30)), samples=100)
+        self.assertAlmostEqual(lo, 1.0)
+        self.assertAlmostEqual(hi, 1.0)
+
+    def test_gold_tools(self):
+        from types import SimpleNamespace
+        from examples.summarize_vgc import gold_tools
+        self.assertEqual(gold_tools(SimpleNamespace(dataset="metatool", gold="Weather")), {"Weather"})
+        self.assertEqual(gold_tools(SimpleNamespace(dataset="bfcl", gold=[{"f": {}}, {"g": {}}])), {"f", "g"})
+        self.assertEqual(gold_tools(SimpleNamespace(dataset="rotbench", gold=["Thought:\nAction: get_x\nAction Input: {}"])),
+                         {"get_x"})
         self.assertIn("| a | b |", stats.to_markdown([{"a": 1, "b": 0.5}]))
 
 

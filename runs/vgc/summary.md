@@ -46,7 +46,26 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | qwen2.5_7b-instruct-q8_0 | rotbench | param_description | 1187 | 0.563 | 0.500 | 0.000 | 1.000 | 0.250 | 0.250 | 0.310 | 0.794 | 86.966 |
 | qwen2.5_7b-instruct-q8_0 | rotbench | param_description_sentence | 576 | 0.466 | 0.500 | 0.000 | 1.000 | 0.094 | 0.094 | 0.179 | 0.729 | 63.778 |
 
-## RQ3: name peakedness against compressibility
+## RQ3: name peakedness against savings at a fixed accuracy
+
+savings@A: per tool, the largest share of its schema characters deleted by any `vgc@τ` or `vgc_text@τ` while the accuracy of the tasks whose gold call uses it stays at least A × its accuracy under no compression (0 when no condition qualifies). Tools whose tasks all fail under no compression are left out and counted. ρ is Spearman's, with a 95% bootstrap interval over tools. Per-tool rows: `runs/vgc/rq3_savings_at_accuracy.csv`.
+
+| model | dataset | A | tools | tools_failing_under_none | tasks | mean_savings | rho_peakedness | rho_peakedness_ci | rho_name_agreement | rho_name_agreement_ci |
+|---|---|---|---|---|---|---|---|---|---|---|
+| llama3.1_8b-instruct-q8_0 | bfcl | 1.000 | 246 | 35 | 265 | 0.408 | 0.035 | [-0.09, +0.16] | 0.016 | [-0.11, +0.14] |
+| llama3.1_8b-instruct-q8_0 | bfcl | 0.900 | 246 | 35 | 265 | 0.408 | 0.035 | [-0.09, +0.16] | 0.016 | [-0.11, +0.14] |
+| llama3.1_8b-instruct-q8_0 | metatool | 1.000 | 91 | 47 | 231 | 0.229 | 0.178 | [-0.02, +0.37] | 0.135 | [-0.08, +0.34] |
+| llama3.1_8b-instruct-q8_0 | metatool | 0.900 | 91 | 47 | 231 | 0.229 | 0.178 | [-0.02, +0.37] | 0.135 | [-0.08, +0.34] |
+| llama3.1_8b-instruct-q8_0 | rotbench | 1.000 | 16 | 66 | 30 | 0.182 | 0.428 | [-0.11, +0.75] | 0.428 | [-0.11, +0.82] |
+| llama3.1_8b-instruct-q8_0 | rotbench | 0.900 | 16 | 66 | 30 | 0.182 | 0.428 | [-0.11, +0.75] | 0.428 | [-0.11, +0.82] |
+| qwen2.5_7b-instruct-q8_0 | bfcl | 1.000 | 269 | 12 | 288 | 0.423 | 0.127 | [+0.00, +0.25] | 0.014 | [-0.10, +0.13] |
+| qwen2.5_7b-instruct-q8_0 | bfcl | 0.900 | 269 | 12 | 288 | 0.423 | 0.127 | [+0.00, +0.25] | 0.014 | [-0.10, +0.13] |
+| qwen2.5_7b-instruct-q8_0 | metatool | 1.000 | 102 | 36 | 244 | 0.262 | 0.136 | [-0.06, +0.33] | -0.011 | [-0.13, +0.11] |
+| qwen2.5_7b-instruct-q8_0 | metatool | 0.900 | 102 | 36 | 244 | 0.262 | 0.136 | [-0.06, +0.33] | -0.011 | [-0.13, +0.11] |
+| qwen2.5_7b-instruct-q8_0 | rotbench | 1.000 | 19 | 63 | 36 | 0.247 | 0.169 | [-0.31, +0.58] | 0.132 | [-0.48, +0.62] |
+| qwen2.5_7b-instruct-q8_0 | rotbench | 0.900 | 19 | 63 | 36 | 0.247 | 0.169 | [-0.31, +0.58] | 0.132 | [-0.48, +0.62] |
+
+## RQ3 (secondary): name peakedness against grid compressibility
 
 Peakedness (N=32, t=0.4, α=0.2): share of sampled names within normalized edit distance α of the greedy name. Name agreement: share within α of the actual name. Compressibility: mean share of the schema deleted over the τ grid. Spearman ρ per dataset.
 
