@@ -69,8 +69,14 @@ def main(argv=None):
                 ax.set_ylabel("accuracy")
             if i == len(models) - 1:
                 ax.set_xlabel("schema tokens saved (%)")
-    handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=6, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.02))
+    legend = {}
+    for ax in axes.flat:  # a method can be missing from one panel (vgc_text has no MetaTool runs)
+        for handle, label in zip(*ax.get_legend_handles_labels()):
+            legend.setdefault(label, handle)
+    order = [label for label, _ in METHODS.values()] + ["no compression (95% CI)", "no descriptions (95% CI)"]
+    labels = [label for label in order if label in legend]
+    handles = [legend[label] for label in labels]
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.02))
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     out = args.runs / "accuracy_vs_savings.png"
     fig.savefig(out, dpi=160, facecolor=SURFACE, bbox_inches="tight")

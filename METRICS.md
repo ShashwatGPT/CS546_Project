@@ -63,6 +63,7 @@ Every condition is run on the same tasks as `none`, so differences are paired.
 | **gained / lost** | tasks wrong under `none` and right under `c`, and the reverse |
 | **McNemar p** | exact two-sided binomial test on gained vs lost (`stats.mcnemar`); p < 0.05 means the change is unlikely to be noise |
 | **95% CI** | percentile bootstrap over tasks, 2000 resamples, seed 0 (`stats.bootstrap_ci`), for every accuracy |
+| **Δ 95% CI** | paired percentile bootstrap of `Δ`: tasks resampled together under `c` and `none`, 10,000 resamples, seed 0 (`stats.paired_delta_ci`; `delta_lo`, `delta_hi`) |
 
 Report the CI with every accuracy. With 105 RoTBench items, an interval is about ±0.08 wide, so most RoTBench
 differences are not significant.
@@ -70,6 +71,17 @@ differences are not significant.
 **Savings at no significant loss** (`iso_accuracy` in `summarize_baselines.py`), the baseline side of the
 proposal's "token savings for a fixed accuracy level": per method, the largest schema saving whose main metric is not
 significantly below `none` (McNemar p ≥ 0.05, or a drop of at most 0.01), and a strict version that requires both.
+
+**Accuracy at matched savings** (`matched_savings`, RQ2): each VGC point's main metric minus each baseline's,
+interpolated linearly at the same schema saving through `none` (0%), the baseline's three ratios and `no_desc` (every
+baseline at ratio 0). Positive means VGC is more accurate at that saving.
+
+**Pareto frontier** (`frontier`): conditions of any method (ablations excluded) not dominated in (schema saving,
+main metric) by another condition of the same model and dataset.
+
+**Monotonicity** (`monotonicity`, RQ2's predicted decline): per method, from `none` in order of saving, Spearman ρ
+between saving and accuracy, the number of steps where accuracy rose, the largest rise, and whether any condition is
+significantly above `none` (its Δ interval excludes 0). A rise smaller than the Δ interval is noise.
 
 ## 4. Reply quality and failure analysis
 
@@ -123,9 +135,20 @@ human labels and the rate at which human-rejected reconstructions pass each `τ`
 wall-clock seconds, and the regeneration-failure and judge-failure rates (an unusable reply scores 0, so the atom is
 kept). These are VGC's one-off cost per model, paid once per schema; the τ sweep adds no calls.
 
+**RQ1 per-kind ablations** (`drop_<kind>`, `ablations` in `summarize_baselines.py`): every atom of one kind deleted,
+with no τ gate (description, param_description, optional_property, enum with its values, default on BFCL; the first
+three on RoTBench; `no_desc` covers MetaTool). Reported: schema saving, Δ with its paired interval, gained/lost,
+McNemar p, and **accuracy-redundant** = the Δ interval includes 0, next to that kind's judge mean and pass@0.8. A
+Spearman ρ over kinds of judge mean against Δ asks whether the judge ranks components the way accuracy does (3–5
+kinds, so descriptive only).
+
 **VGC downstream** uses the conditions `vgc@τ` for τ ∈ {0.95, 0.9, 0.8, 0.7, 0.5}, evaluated with exactly the prompts,
 scorers and statistics of sections 1–5, so VGC and the baselines share every table. Unlike the baselines, VGC may also
 delete enums, defaults and the content of optional properties (Appendix B); the call contract is never touched.
+`vgc_text@τ` applies the same scores and rule but only to the free text the baselines edit (tool and parameter
+descriptions and their sentences), so enums, defaults and optional properties stay. It isolates the judge's choice of
+*what* text to delete from VGC's wider deletion space: on BFCL, `vgc@τ` loses tasks because it drops enum values and
+enumerations the model then cannot reproduce. On MetaTool the two variants are identical (no such atoms).
 
 ## 6b. Peakedness metrics (RQ3)
 
@@ -142,19 +165,28 @@ divided by the longer name's length, with α = 0.2 (Lee et al. 2026 values, unch
 | **greedy matches name** | the greedy name is within α of the actual name (0/1) |
 | **distinct names** | number of different normalized names among the N samples |
 
-RQ3 then asks whether ρ (or name agreement) predicts compressibility: Spearman correlation per model and dataset,
-and mean compressibility and saving at each evaluated τ for the low, middle and high thirds of tools by ρ.
+**savings@A** (RQ3 at a fixed accuracy, `savings_at_accuracy` in `summarize_vgc.py`): for each tool used by a gold
+call (MetaTool: the target tool; BFCL: the called functions; RoTBench: the `Action:` tools of the accepted answers),
+the largest share of its own schema characters deleted by any `vgc@τ` or `vgc_text@τ` such that the accuracy of its
+tasks stays ≥ A × its accuracy under `none`, A ∈ {1.0, 0.9}; 0 when nothing qualifies. Tools whose tasks all fail
+under `none` are excluded and counted. Most tools have one or two tasks, so per-tool accuracy is coarse and A = 1.0
+and 0.9 usually coincide. On MetaTool a task's accuracy also depends on every other tool's compression.
+
+RQ3 then correlates savings@A with ρ and with name agreement (Spearman, 95% bootstrap interval over tools, 2000
+resamples), per model and dataset. Secondary: the same correlation against grid compressibility (judge scores only,
+no accuracy), and mean compressibility and saving at each τ for the low, middle and high thirds of tools by ρ.
 
 ## 7. How the metrics answer the research questions
 
-- **RQ1 (redundancy).** `kind_table` pass rates show which components the model can rebuild. Downstream, the
-  accuracy change when only that component is compressed confirms it.
+- **RQ1 (redundancy).** `kind_table` pass rates show which components the model can rebuild (fidelity). The
+  `drop_<kind>` ablations show which can be removed with accuracy unchanged (Δ interval includes 0).
 - **RQ2 (accuracy vs compression).** Plot the main metric (with its CI) against schema tokens saved, one point per
   `τ` for VGC and per ratio for each baseline (`runs/baselines/accuracy_vs_savings.png`). A method dominates when it
-  saves more at the same accuracy. Proposed summary number: the largest saving at which the paired change is not significant
-  (McNemar p ≥ 0.05) and the drop stays within one point of `none`.
-- **RQ3 (familiarity).** For a fixed accuracy level, take each tool's achievable saving and correlate it with the
-  peakedness of its name (Spearman).
+  saves more at the same accuracy: accuracy at matched savings and the Pareto frontier say which method that is, and
+  the monotonicity table tests the predicted decline. Summary number: the largest saving at which the paired change
+  is not significant (McNemar p ≥ 0.05) and the drop stays within one point of `none`.
+- **RQ3 (familiarity).** savings@A per tool, correlated with name peakedness and name agreement (Spearman with a
+  bootstrap interval).
 
 ## 8. Recorded for reproducibility (not metrics)
 

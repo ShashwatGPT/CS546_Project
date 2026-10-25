@@ -25,10 +25,10 @@ vgc/                     the library (standard library only)
   judges.py              ExactJudge, CoverageJudge, SemanticJudge (LLM), FidelityJudge (dispatch by atom kind)
   local.py               LocalChatClient (OpenAI-compatible), LocalToolCaller, OllamaChatClient (native, with timings)
   datasets.py            MetaTool catalog loader for the VGC runner
-  baselines.py           first-k / last-k truncation and LLMLingua-2 applied to description text; vgc@τ conditions
+  baselines.py           first-k / last-k truncation and LLMLingua-2 applied to description text; vgc@τ, vgc_text@τ and drop_<kind> conditions
   peakedness.py          tool-name peakedness, name agreement and exact-name rate (RQ3)
   benchmarks.py          MetaTool / BFCL / RoTBench tasks, prompts and scorers
-  stats.py               RQ1–RQ3 tables over atom scores; bootstrap CI, McNemar, Markdown/CSV output
+  stats.py               RQ1–RQ3 tables over atom scores; bootstrap and paired CIs, McNemar, Spearman CI, Pareto, Markdown/CSV
   config.py              every hyperparameter (HYPERPARAMETERS)
   validation.py          strict JSON and number checks
 examples/
@@ -37,12 +37,12 @@ examples/
   fetch_benchmarks.py    download pinned benchmark files and write the seeded samples in data/
   build_baselines.py     precompute baseline-compressed descriptions and token counts (needs transformers, llmlingua)
   run_baselines.py       evaluate the baselines with an Ollama model; resumable
-  summarize_baselines.py accuracy, compression and cost tables from runs/baselines (baselines and vgc@τ)
+  summarize_baselines.py accuracy, compression, cost; RQ1 ablations, RQ2 matched savings, Pareto, monotonicity
   plot_baselines.py      accuracy against schema tokens saved (needs matplotlib)
   score_vgc.py           VGC on every benchmark schema: regenerate, judge, compress (two phases, resumable)
   build_vgc.py           token counts for VGC's compressed schemas (needs transformers)
   run_peakedness.py      name peakedness for every benchmark tool (N=32, t=0.4, α=0.2)
-  summarize_vgc.py       VGC scoring cost, RQ1 redundancy by component, RQ3 correlations
+  summarize_vgc.py       VGC scoring cost, RQ1 fidelity by component, RQ3 savings@A against peakedness
   run_all.sh             every remaining step in order; resumable; commits and pushes results
 data/
   metatool/              199-tool catalog, 25-tool schema sample (VGC), 300 seeded queries, provenance
@@ -88,6 +88,8 @@ belong to the model that regenerated them, so each target model has its own fold
 | `llmlingua2@r` | LLMLingua-2 (`xlm-roberta-large-meetingbank`) at rate `r` |
 | `no_desc` | removed entirely: names and the call contract only, the floor of description compression |
 | `vgc@τ` | VGC: every atom whose reconstruction scored at least τ is deleted (descriptions, sentences, enums, defaults, optional-property content); τ ∈ {0.95, 0.9, 0.8, 0.7, 0.5} |
+| `vgc_text@τ` | VGC restricted to description text (tool and parameter descriptions and their sentences), the same content the baselines edit; enums, defaults and optional properties stay |
+| `drop_<kind>` | RQ1 ablation: every atom of one kind deleted, no τ gate (`description`, `param_description`, `optional_property`, `enum` with its values, `default`); tables from `score_vgc.py --phase compress` |
 
 `r` ∈ {0.75, 0.5, 0.25} (`baseline_ratios` in `vgc/config.py`). A truncation keeps at least one token of a nonempty
 field.
@@ -158,8 +160,10 @@ python3 examples/score_vgc.py --phase judge      --model qwen2.5:7b-instruct-q8_
 python3 examples/score_vgc.py --phase compress   --model qwen2.5:7b-instruct-q8_0
 .venv-baselines/bin/python examples/build_vgc.py --model qwen2.5:7b-instruct-q8_0
 python3 examples/run_baselines.py --model qwen2.5:7b-instruct-q8_0 --conditions none vgc@0.95 vgc@0.9 vgc@0.8 vgc@0.7 vgc@0.5
+python3 examples/run_baselines.py --model qwen2.5:7b-instruct-q8_0 --datasets bfcl rotbench --conditions none vgc_text@0.95 vgc_text@0.9 vgc_text@0.8 vgc_text@0.7 vgc_text@0.5
+python3 examples/run_baselines.py --model qwen2.5:7b-instruct-q8_0 --datasets bfcl --conditions none drop_description drop_param_description drop_optional_property drop_enum drop_default
 python3 examples/run_peakedness.py --model qwen2.5:7b-instruct-q8_0
-python3 examples/summarize_vgc.py                   # runs/vgc/summary.md, runs/vgc/rq3_tools.csv
+python3 examples/summarize_vgc.py                   # runs/vgc/summary.md, rq3_tools.csv, rq3_savings_at_accuracy.csv
 ```
 
 Start `ollama serve` with `OLLAMA_MAX_LOADED_MODELS=2` and run it (and long jobs) under `nohup`: a job started from
