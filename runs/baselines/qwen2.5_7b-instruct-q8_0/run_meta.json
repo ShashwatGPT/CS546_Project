@@ -527,6 +527,150 @@
       "errors": 0,
       "seconds": 151.5,
       "finished": "2026-10-24T03:37:59.585654+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "none",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 604.4,
+      "finished": "2026-10-25T16:51:32.917208+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.75",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 541.9,
+      "finished": "2026-10-25T17:00:35.120118+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.5",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 430.5,
+      "finished": "2026-10-25T17:07:45.895094+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "first@0.25",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 364.5,
+      "finished": "2026-10-25T17:13:50.710456+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.75",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 513.7,
+      "finished": "2026-10-25T17:22:24.448852+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.5",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 423.0,
+      "finished": "2026-10-25T17:29:27.517299+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.25",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 355.3,
+      "finished": "2026-10-25T17:35:22.818468+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "llmlingua2@0.75",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 366.0,
+      "finished": "2026-10-25T17:41:29.056486+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "llmlingua2@0.5",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 385.1,
+      "finished": "2026-10-25T17:47:54.274112+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "llmlingua2@0.25",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 323.3,
+      "finished": "2026-10-25T17:53:17.792570+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "no_desc",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 181.3,
+      "finished": "2026-10-25T17:56:19.148053+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.95",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 465.2,
+      "finished": "2026-10-25T18:04:04.373879+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.9",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 427.4,
+      "finished": "2026-10-25T18:11:11.909308+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.8",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 493.2,
+      "finished": "2026-10-25T18:19:25.188583+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.7",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 475.2,
+      "finished": "2026-10-25T18:27:20.530029+00:00"
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.5",
+      "tasks": 1000,
+      "new_tasks": 700,
+      "errors": 0,
+      "seconds": 327.2,
+      "finished": "2026-10-25T18:32:47.803962+00:00"
     }
   ],
   "server": {
@@ -548,8 +692,8 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "42bc5d82af5733e7c7718a5104b9310ccf30717c",
-    "git_dirty": false
+    "git_commit": "feccf24a72ccfac81712ef18effd1d86554687e6",
+    "git_dirty": true
   },
   "settings": {
     "temperature": 0.0,
