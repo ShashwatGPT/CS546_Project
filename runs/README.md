@@ -31,7 +31,7 @@ This folder holds every experiment result for the project. Part 1 is the short v
 
 | Benchmark | Tasks | Tools | Main metric |
 |---|---|---|---|
-| MetaTool | 300 queries (being extended to 1,000, see Part 2.7) over one 199-tool catalog | 199 | tool-selection accuracy |
+| MetaTool | 1,000 queries (the first 300 plus 700 more, see Part 2.7) over one 199-tool catalog | 199 | tool-selection accuracy |
 | BFCL v3 | 300 (150 simple and 150 multiple) | 491 schemas | argument accuracy (AST match) |
 | RoTBench, clean first turn | 105 | 318 schemas | content filling (CF); tool selection (TS) and parameter identification (PI) are also recorded |
 
@@ -45,9 +45,9 @@ This folder holds every experiment result for the project. Part 1 is the short v
 | 4 | Text-only VGC | `vgc_text@τ`: the same scores, but only description text is deleted. BFCL and RoTBench, 5 τ × 2 models | 20 result files |
 | 5 | RQ1 ablations | `drop_<kind>`: every atom of one kind removed. BFCL: 5 kinds; RoTBench: 3 kinds; × 2 models | 16 result files |
 | 6 | Peakedness | 1 greedy and 32 sampled name guesses per tool, 1,008 tools × 2 models | 2 files |
-| 7 | MetaTool to 1,000 queries | The 16 MetaTool conditions rerun on 700 more queries for tighter intervals | in progress |
+| 7 | MetaTool to 1,000 queries | The 16 MetaTool conditions run on 700 more queries for tighter intervals | the 32 MetaTool files of families 1 and 3, now 1,000 rows each |
 
-As of 2026-10-25, families 1–6 are complete: 132 result files, every task present, and no request errors. All results are pushed to `shashwat_baselines`.
+As of 2026-10-25 16:38, all seven families are complete: 132 result files, every task present, and no request errors. All results are pushed to `shashwat_baselines`.
 
 ---
 
@@ -140,9 +140,9 @@ For each tool, the model sees the schema without its name and proposes one: once
 
 `vgc/summary.md` gives the RQ3 correlations. The main measure is savings@A: the largest saving at which a tool's own tasks keep A × their accuracy under `none`, with A ∈ {1, 0.9}. It comes with a Spearman ρ and a bootstrap interval. The secondary measure is grid compressibility, from the judge scores alone.
 
-### 7. MetaTool at 1,000 queries (started 2026-10-25 11:41, running)
+### 7. MetaTool at 1,000 queries (2026-10-25, 11:41–16:38)
 
-With 300 queries, MetaTool intervals are about ±0.05. `examples/extend_metatool.py` kept the 300 evaluated queries and added 700 more (seed 1) from the same pinned source CSV, giving `data/metatool/queries_1000.json` (193 of the 199 tools are now targets). Token counts for the new ids were added without rerunning LLMLingua-2, and all 10,575 existing count entries were verified unchanged. `run_baselines.py` now keeps rows already in a result file and runs only the missing tasks, so each of the 16 MetaTool conditions runs just the 700 new queries per model. The results are pushed after each model (log: `logs/metatool1000.log`). Until both models finish, MetaTool files hold a mix of 300- and 1,000-row results, so **read MetaTool numbers only after the "done" line in the log.**
+With 300 queries, MetaTool intervals were about ±0.05. `examples/extend_metatool.py` kept the 300 evaluated queries and added 700 more (seed 1) from the same pinned source CSV, giving `data/metatool/queries_1000.json` (193 of the 199 tools are now targets). Token counts for the new ids were added without rerunning LLMLingua-2, and all 10,575 existing count entries were verified unchanged. `run_baselines.py` now keeps rows already in a result file and runs only the missing tasks, so each of the 16 MetaTool conditions runs just the 700 new queries per model. The results were pushed after each model (`d6dfc15` Qwen, `f48b0fb` Llama; log: `logs/metatool1000.log`). Every one of the 32 MetaTool files now holds the same 1,000 query ids with no request errors, and the Δ intervals are about ±0.01–0.03. Qwen's no-compression accuracy moved from 0.537 to 0.587 and Llama's from 0.557 to 0.564, so the new 700 queries are slightly easier for Qwen. Compare MetaTool numbers only within the 1,000-query run.
 
 ### How the runs were driven
 
@@ -155,5 +155,5 @@ With 300 queries, MetaTool intervals are about ±0.05. `examples/extend_metatool
 
 - **RoTBench is low-power:** n = 105, so one task is 0.0095 and intervals are about ±0.05–0.09.
 - **τ plateaus:** see family 3. Effectively there are three distinct VGC operating points, not five.
-- **RQ3 is mostly one task per tool:** most tools have only one or two tasks, so savings@1 and savings@0.9 usually coincide.
+- **RQ3 is mostly one task per tool on BFCL and RoTBench:** most tools there have only one or two tasks, so savings@1 and savings@0.9 coincide. MetaTool now has about six tasks per tool (149–164 tools qualify).
 - **Interrupted generations:** the CS546 runs share one Mac with other work. Every row's latency fields are real, but throughput figures are not clean benchmarks.

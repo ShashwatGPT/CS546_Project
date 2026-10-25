@@ -83,7 +83,9 @@ def accuracy_correlations(rows, skipped, levels=HYPERPARAMETERS.rq3_accuracy_lev
     """Spearman ρ (95% bootstrap interval) of savings@A against peakedness and name agreement, per model and dataset."""
     out = []
     for model, dataset in sorted({(r["model"], r["dataset"]) for r in rows}):
-        subset = [r for r in rows if (r["model"], r["dataset"]) == (model, dataset)]
+        # Sorted so the seeded bootstrap does not depend on set iteration order (PYTHONHASHSEED).
+        subset = sorted((r for r in rows if (r["model"], r["dataset"]) == (model, dataset)),
+                        key=lambda r: (r["tool"], r["tasks"], r["accuracy_none"]))
         if len(subset) < 5:
             continue
         for a in levels:

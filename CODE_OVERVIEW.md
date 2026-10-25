@@ -45,7 +45,7 @@ examples/
   summarize_vgc.py       VGC scoring cost, RQ1 fidelity by component, RQ3 savings@A against peakedness
   run_all.sh             every remaining step in order; resumable; commits and pushes results
 data/
-  metatool/              199-tool catalog, 25-tool schema sample (VGC), 300 seeded queries, provenance
+  metatool/              199-tool catalog, 25-tool schema sample (VGC), 300 + 700 seeded queries (`queries_1000.json` is used), provenance
   bfcl/                  150 simple + 150 multiple BFCL v3 items with ground truth, provenance
   rotbench/              all 105 Clean first-turn RoTBench items, provenance
   baselines/             compressed_text.json, token_counts.json, provenance.json (from build_baselines.py)
@@ -98,7 +98,7 @@ field.
 
 | Dataset | Tasks | Prompt | Metrics |
 | ------- | ----- | ------ | ------- |
-| MetaTool | 300 seeded single-tool queries | all 199 tools, one JSON per line; reply `{"tool": name}` | selection accuracy |
+| MetaTool | 1,000 seeded single-tool queries (`queries_300.json` plus 700 from `examples/extend_metatool.py`) | all 199 tools, one JSON per line; reply `{"tool": name}` | selection accuracy |
 | BFCL v3 | 150 `simple` + 150 `multiple` | BFCL-style function list; reply a JSON list of calls | selection (function name), arguments (BFCL AST rules) |
 | RoTBench | 105 Clean first-turn | RoTBench's own system prompt with the tool list replaced | TS, PI, CF (official rules) |
 
