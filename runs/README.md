@@ -144,6 +144,37 @@ For each tool, the model sees the schema without its name and proposes one: once
 
 With 300 queries, MetaTool intervals were about ±0.05. `examples/extend_metatool.py` kept the 300 evaluated queries and added 700 more (seed 1) from the same pinned source CSV, giving `data/metatool/queries_1000.json` (193 of the 199 tools are now targets). Token counts for the new ids were added without rerunning LLMLingua-2, and all 10,575 existing count entries were verified unchanged. `run_baselines.py` now keeps rows already in a result file and runs only the missing tasks, so each of the 16 MetaTool conditions runs just the 700 new queries per model. The results were pushed after each model (`d6dfc15` Qwen, `f48b0fb` Llama; log: `logs/metatool1000.log`). Every one of the 32 MetaTool files now holds the same 1,000 query ids with no request errors, and the Δ intervals are about ±0.01–0.03. Qwen's no-compression accuracy moved from 0.537 to 0.587 and Llama's from 0.557 to 0.564, so the new 700 queries are slightly easier for Qwen. Compare MetaTool numbers only within the 1,000-query run.
 
+### 8. BFCL at all 600 items (started 2026-10-25 18:26, running)
+
+`examples/extend_bfcl.py` adds every remaining BFCL v3 simple and multiple item (400 + 200; the first sample took 150 + 150) from the same pinned files, with hashes checked. The 300 evaluated items are unchanged. Truncation and LLMLingua-2 ran only on the 697 new descriptions, and all 24,534 existing compressed texts and every existing token count were verified unchanged. The 262 new tool schemas are scored by VGC for both models and get name peakedness. Then all 26 BFCL conditions run on the 300 new items per model (log: `logs/bfcl600.log`). Until that log shows `done`, BFCL files mix 300- and 600-row results.
+
+### Scope decisions and their consequences
+
+These choices shape what the results can claim. Each was made by the user, on the date shown.
+
+**2026-10-23: GPT-4.1-mini dropped.** Only the two open models are evaluated. The proposal listed three target models, so every conclusion covers 7–8B open models only.
+
+**2026-10-25: MetaTool grown to 1,000 queries.** This tightened the Δ intervals from about ±0.05 to ±0.01–0.03, at a cost of about 5 h of compute. *Consequence:* MetaTool numbers from before 2026-10-25 16:38 (300 queries) are superseded and must not be mixed with the 1,000-query numbers. The no-compression accuracy changed by +0.05 for Qwen.
+
+**2026-10-25: "run everything" on the other datasets; BFCL grown to the full 600.** BFCL has 600 items in these two categories, and all of them are now used. This is a census of BFCL simple and multiple, not a sample. *Consequences:*
+- 262 new schemas had to be scored with VGC, so the per-kind fidelity tables (RQ1) and peakedness correlations (RQ3) change slightly as well, not just accuracy.
+- BFCL numbers from before this run are superseded.
+
+**2026-10-25: RoTBench, adding the 70 third-turn clean tasks.** RoTBench's clean first turn was already fully used (105 items), so it could not grow by sampling. The user was offered three options:
+
+| Option | What it adds | Cost | Chosen |
+|---|---|---|---|
+| Third-turn clean | 70 tasks where the model acts after two earlier tool calls and their results; clean n goes from 105 to 175 | about 4–6 h of runs | **yes** |
+| Third turn plus noisy levels | also the slight, medium, heavy and union first-turn versions: the same 105 queries with perturbed tool names and parameters | about 1.5–2 days | no |
+| Leave at 105 | nothing; RoTBench reported as low-power | none | no |
+
+*Consequences of the choice:*
+- **RoTBench now mixes two task types.** Third-turn tasks include conversation history, so they are harder, have longer prompts, and save a smaller share of the prompt for the same schema saving. Results should be reported pooled (n = 175) **and** split by turn. The category column marks them (`turn3/<scenario>`).
+- **The history format is our choice.** Earlier assistant turns go in as assistant messages and tool results as `tool` messages, each rendered by the model's own Ollama chat template. RoTBench's own harness may format the history differently, so absolute third-turn scores are not directly comparable to the RoTBench paper. Comparisons between conditions are unaffected, because every condition uses the same format.
+- **Only the tool schemas in the system prompt are compressed.** The history, including earlier tool calls that name parameters, is left intact. The model can therefore recover some deleted parameter information from the history. That can make compression look slightly safer on third-turn tasks than on first-turn tasks.
+- **Still low-power.** n = 175 narrows the RoTBench intervals by only about a quarter (√(105/175) ≈ 0.77). RoTBench conclusions remain weaker than BFCL's or MetaTool's.
+- **Robustness to noisy schemas is not studied.** Whether compression hurts more when tool names and parameters are already perturbed stays open; it is listed as future work.
+
 ### How the runs were driven
 
 - `examples/run_all.sh` runs families 1–6 in order. It is resumable, and commits and pushes after each milestone.
