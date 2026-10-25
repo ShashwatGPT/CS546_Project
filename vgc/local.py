@@ -5,6 +5,7 @@ import hashlib
 import json
 from http.client import HTTPException
 from threading import Lock
+from typing import Sequence
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -182,10 +183,12 @@ class OllamaChatClient(LocalChatClient):
         return f"{self.model}@{hashlib.sha256(settings.encode()).hexdigest()[:16]}"
 
     def complete(self, prompt: str, *, purpose: str = "completion", system: str = "", max_tokens: int | None = None,
-                 temperature: float | None = None, seed: int | None = None) -> str:
-        """`temperature` and `seed` override the client's for one request, as repeated sampling needs."""
+                 temperature: float | None = None, seed: int | None = None, history: Sequence[dict] = ()) -> str:
+        """`temperature` and `seed` override the client's for one request, as repeated sampling needs. `history` is
+        the conversation after `prompt` ({"role", "content"} messages), for tasks that act at a later turn."""
         messages = ([{"role": "system", "content": system}] if system else [])
         messages.append({"role": "user", "content": prompt})
+        messages.extend(dict(m) for m in history)
         payload = {"model": self.model, "messages": messages, "stream": False,
                    "options": {"temperature": self.temperature if temperature is None else temperature,
                                "seed": self.seed if seed is None else seed, "num_ctx": self.num_ctx,

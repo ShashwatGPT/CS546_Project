@@ -26,7 +26,7 @@ if __package__ in (None, ""):
 
 from vgc import HYPERPARAMETERS, OllamaChatClient
 from vgc.baselines import TABLE_METHODS, apply_table, conditions, parse_condition
-from vgc.benchmarks import DATASETS, load_tasks, messages, score
+from vgc.benchmarks import DATASETS, history_messages, load_tasks, messages, score
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -69,7 +69,8 @@ def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str,
         start = time.perf_counter()
         error, reply = None, ""
         try:
-            reply = client.complete(user, purpose=purpose, system=system, max_tokens=budget)
+            reply = client.complete(user, purpose=purpose, system=system, max_tokens=budget,
+                                    history=history_messages(task))
         except RuntimeError as exc:
             error = str(exc)
         wall = time.perf_counter() - start

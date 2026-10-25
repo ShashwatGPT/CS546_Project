@@ -21,6 +21,10 @@ from typing import Any, Dict, List, Sequence, Tuple
 DATASETS = ("metatool", "bfcl", "rotbench")
 METATOOL_QUERIES = "queries_1000.json"  # queries_300.json plus 700 more (examples/extend_metatool.py)
 BFCL_SAMPLE = "sample_600.json"  # every simple and multiple item; sample_300.json was the first half (examples/extend_bfcl.py)
+# RoTBench Clean, first turn (105) and third turn (70, examples/extend_rotbench.py). A third-turn task acts after two
+# earlier steps, given as history: assistant turns as assistant messages, function results as tool messages.
+ROTBENCH_FILES = ("first_turn_clean.json",)
+ROTBENCH_ROLES = {"assistant": "assistant", "function": "tool", "user": "user"}
 
 METATOOL_PROMPT = """\
 You select the one tool that best fits the user's request. The available tools, one JSON object per line:
@@ -47,6 +51,7 @@ class Task:
     query: str
     gold: Any
     frame: Tuple[str, str] = field(default=("", ""))  # RoTBench: system prompt text before and after the tool list
+    history: Tuple[Tuple[str, str], ...] = ()  # RoTBench third turn: (role, content) after the query, before the answer
 
 
 # ---------------------------------------------------------------------------------------------------- loading
@@ -70,12 +75,17 @@ def load_tasks(dataset: str, data_dir: Path, limit: int | None = None) -> List[T
                  for item in _read(data_dir / "bfcl" / BFCL_SAMPLE)]
     elif dataset == "rotbench":
         tasks = []
-        for i, item in enumerate(_read(data_dir / "rotbench/first_turn_clean.json")):
-            system, user, answer = (turn["value"] for turn in item["conversations"])
-            start = system.index("[")
-            tools, end = json.JSONDecoder().raw_decode(system, start)
-            tasks.append(Task(f"rotbench_{i}", "rotbench", item["scenario"], tuple(tools), user, answer,
-                              (system[:start], system[end:])))
+        for name in ROTBENCH_FILES:
+            third = name.startswith("third_turn")
+            for i, item in enumerate(_read(data_dir / "rotbench" / name)):
+                turns = item["conversations"]
+                system, user, answer = turns[0]["value"], turns[1]["value"], turns[-1]["value"]
+                history = tuple((ROTBENCH_ROLES[t["from"]], t["value"]) for t in turns[2:-1])
+                start = system.index("[")
+                tools, end = json.JSONDecoder().raw_decode(system, start)
+                tasks.append(Task(f"rotbench_t3_{i}" if third else f"rotbench_{i}", "rotbench",
+                                  f"turn3/{item['scenario']}" if third else item["scenario"], tuple(tools), user,
+                                  answer, (system[:start], system[end:]), history))
     else:
         raise ValueError(f"Unknown dataset: {dataset!r}")
     return tasks[:limit] if limit else tasks
@@ -100,6 +110,11 @@ def messages(task: Task, tools: Sequence[dict]) -> Tuple[str, str]:
     if task.dataset == "bfcl":
         return BFCL_PROMPT.format(tools=block), task.query
     return task.frame[0] + block + task.frame[1], task.query
+
+
+def history_messages(task: Task) -> List[dict]:
+    """The conversation between the query and the turn to predict, as chat messages (empty for single-turn tasks)."""
+    return [{"role": role, "content": content} for role, content in task.history]
 
 
 # ---------------------------------------------------------------------------------------------------- parsing

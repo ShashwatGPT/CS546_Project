@@ -11,8 +11,8 @@ from examples.run_baselines import ROOT, main as run_main
 from examples.summarize_baselines import main as summarize_main
 from vgc import OllamaChatClient, stats
 from vgc.baselines import apply_table, conditions, descriptions, map_descriptions, parse_condition, truncate
-from vgc.benchmarks import (bfcl_arguments, load_tasks, messages, rotbench_action, score_bfcl, score_metatool,
-                            score_rotbench, tool_block)
+from vgc.benchmarks import (ROTBENCH_FILES, bfcl_arguments, history_messages, load_tasks, messages, rotbench_action,
+                            score_bfcl, score_metatool, score_rotbench, tool_block)
 
 TOOL = {"name": "create_event", "description": "Creates an event. Does not send invites.",
         "parameters": {"type": "object", "required": ["title"], "properties": {
@@ -135,11 +135,30 @@ class DataTest(unittest.TestCase):
         data = ROOT / "data"
         self.assertEqual(len(load_tasks("metatool", data)), 1000)
         self.assertEqual(len(load_tasks("bfcl", data)), 600)
-        raw = json.loads((data / "rotbench/first_turn_clean.json").read_text())
+        raw = [item for name in ROTBENCH_FILES for item in json.loads((data / "rotbench" / name).read_text())]
         tasks = load_tasks("rotbench", data)
         self.assertEqual(len(tasks), len(raw))
         for task, item in zip(tasks, raw):
             self.assertEqual(messages(task, task.tools)[0], item["conversations"][0]["value"])
+            self.assertEqual([m["content"] for m in history_messages(task)],
+                             [t["value"] for t in item["conversations"][2:-1]])
+
+    def test_rotbench_third_turn_carries_history(self):
+        system = 'Tools: [{"name": "f", "description": "d", "parameters": {}}] End.'
+        item = {"scenario": "TG", "conversations": [
+            {"from": "system", "value": system}, {"from": "user", "value": "q"},
+            {"from": "assistant", "value": "Action: f\nAction Input: {}"}, {"from": "function", "value": "err"},
+            {"from": "assistant", "value": "Action: f\nAction Input: {\"a\": 1}"}, {"from": "function", "value": "ok"},
+            {"from": "assistant", "value": ["Action: f\nAction Input: {\"a\": 2}"]}]}
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "rotbench").mkdir()
+            (Path(folder) / "rotbench/third_turn_clean.json").write_text(json.dumps([item]))
+            with patch("vgc.benchmarks.ROTBENCH_FILES", ("third_turn_clean.json",)):
+                (task,) = load_tasks("rotbench", Path(folder))
+        self.assertEqual((task.id, task.category, task.query), ("rotbench_t3_0", "turn3/TG", "q"))
+        self.assertEqual([m["role"] for m in history_messages(task)], ["assistant", "tool", "assistant", "tool"])
+        self.assertEqual(messages(task, task.tools)[0], system)
+        self.assertTrue(score_rotbench('Action: f\nAction Input: {"a": 2}', task.gold, {"f"})["cf"])
 
     def test_precomputed_tables_cover_every_description(self):
         table = json.loads((ROOT / "data/baselines/compressed_text.json").read_text())

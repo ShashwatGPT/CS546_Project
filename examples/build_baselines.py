@@ -88,7 +88,8 @@ def main(argv=None):
                     tools = [apply_table(tool, condition, table) for tool in task.tools]
                     system, user = messages(task, tools)
                     rows[task.id] = [len(tokenizer.encode(tool_block(task, tools))),
-                                     len(tokenizer.encode(system)) + len(tokenizer.encode(user))]
+                                     len(tokenizer.encode(system)) + len(tokenizer.encode(user))
+                       + sum(len(tokenizer.encode(c)) for _, c in task.history)]
                 counts[label][dataset][condition] = rows
                 longest[f"{label}/{dataset}"] = max(longest.get(f"{label}/{dataset}", 0), max(r[1] for r in rows.values()))
     budget = dict(HYPERPARAMETERS.eval_max_tokens)

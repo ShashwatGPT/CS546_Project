@@ -39,7 +39,8 @@ def main(argv=None):
                 tools = [apply_table(tool, condition, table) for tool in task.tools]
                 system, user = messages(task, tools)
                 rows[task.id] = [len(tokenizer.encode(tool_block(task, tools))),
-                                 len(tokenizer.encode(system)) + len(tokenizer.encode(user))]
+                                 len(tokenizer.encode(system)) + len(tokenizer.encode(user))
+                       + sum(len(tokenizer.encode(c)) for _, c in task.history)]
             counts[dataset][condition] = rows
     (folder / "token_counts.json").write_text(json.dumps(counts) + "\n")
     print(f"Wrote {folder / 'token_counts.json'}")
