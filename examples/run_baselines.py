@@ -89,6 +89,10 @@ def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str,
         return list(executor.map(one, tasks))
 
 
+def read_rows(path: Path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Ollama model tag, e.g. qwen2.5:7b-instruct-q8_0")
@@ -126,26 +130,33 @@ def main(argv=None):
         tasks = load_tasks(dataset, ROOT / "data", args.limit)
         for condition in args.conditions:
             path = out / dataset / f"{condition}.jsonl"
-            if path.exists() and len(path.read_text(encoding="utf-8").splitlines()) == len(tasks):
+            ids = {t.id for t in tasks}
+            kept = {r["id"]: r for r in read_rows(path) if r["id"] in ids}
+            if len(kept) == len(tasks):
                 print(f"skip {dataset}/{condition} (done)", flush=True)
                 continue
+            # Tasks already in the file are kept (greedy, fixed seed), so a grown sample only runs the new ones.
             start = time.perf_counter()
-            rows = run_condition(client, tasks, dataset, condition, table, counts[dataset][condition], args.workers)
+            new = run_condition(client, [t for t in tasks if t.id not in kept], dataset, condition, table,
+                                counts[dataset][condition], args.workers)
+            by_id = {**kept, **{r["id"]: r for r in new}}
+            rows = [by_id[t.id] for t in tasks]
             seconds = time.perf_counter() - start
             path.parent.mkdir(parents=True, exist_ok=True)
             temporary = path.with_suffix(".tmp")
             temporary.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
             temporary.replace(path)
-            errors = sum(r["error"] is not None for r in rows)
+            errors = sum(r["error"] is not None for r in new)
             main_metric = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf"}[dataset]
             accuracy = sum(r[main_metric] for r in rows) / len(rows)
             print(f"{args.model} {dataset}/{condition}: {main_metric}={accuracy:.3f} errors={errors} "
                   f"{seconds:.0f}s", flush=True)
-            meta["runs"].append({"dataset": dataset, "condition": condition, "tasks": len(rows), "errors": errors,
+            meta["runs"].append({"dataset": dataset, "condition": condition, "tasks": len(rows), "new_tasks": len(new),
+                                 "errors": errors,
                                  "seconds": round(seconds, 1), "finished": datetime.now(timezone.utc).isoformat()})
             meta_path.write_text(json.dumps(meta, indent=2) + "\n")
-            if errors == len(rows):
-                raise SystemExit(f"every request failed: {rows[0]['error']}")
+            if errors == len(new):
+                raise SystemExit(f"every request failed: {new[0]['error']}")
     return 0
 
 

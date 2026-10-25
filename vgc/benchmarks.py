@@ -19,6 +19,7 @@ import re
 from typing import Any, Dict, List, Sequence, Tuple
 
 DATASETS = ("metatool", "bfcl", "rotbench")
+METATOOL_QUERIES = "queries_1000.json"  # queries_300.json plus 700 more (examples/extend_metatool.py)
 
 METATOOL_PROMPT = """\
 You select the one tool that best fits the user's request. The available tools, one JSON object per line:
@@ -60,7 +61,7 @@ def load_tasks(dataset: str, data_dir: Path, limit: int | None = None) -> List[T
         catalog = _read(data_dir / "metatool/plugin_des.json")
         tools = tuple({"name": name, "description": catalog[name]} for name in sorted(catalog))
         tasks = [Task(q["id"], "metatool", "single_tool", tools, q["query"], q["tool"])
-                 for q in _read(data_dir / "metatool/queries_300.json")]
+                 for q in _read(data_dir / "metatool" / METATOOL_QUERIES)]
     elif dataset == "bfcl":
         tasks = [Task(item["id"], "bfcl", item["category"], tuple(item["function"]),
                       "\n".join(m["content"] for turn in item["question"] for m in turn if m["role"] == "user"),

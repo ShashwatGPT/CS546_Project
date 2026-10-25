@@ -18,5 +18,14 @@
     "seed": 0,
     "sampling": "sorted(random.Random(seed).sample(range(rows), n)) over rows whose tool is in the catalog",
     "sample_sha256": "793a71af1e7c7cc2c6c6b006a62970c9ddc5dbd68cb102740f5bd2de6a7b4d6d"
+  },
+  "queries_extended": {
+    "file": "queries_1000.json",
+    "sample": 1000,
+    "base": "queries_300.json",
+    "extra": 700,
+    "seed": 1,
+    "sampling": "queries_300 plus sorted(random.Random(1).sample(rows not in queries_300, 700))",
+    "sample_sha256": "f0663990a5032d712e7105281a31da27696a26d49a23d97c51f2f9216d5ebb93"
   }
 }

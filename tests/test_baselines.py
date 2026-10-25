@@ -133,7 +133,7 @@ class ScoringTest(unittest.TestCase):
 class DataTest(unittest.TestCase):
     def test_committed_samples_load_and_rotbench_prompts_are_rebuilt_exactly(self):
         data = ROOT / "data"
-        self.assertEqual(len(load_tasks("metatool", data)), 300)
+        self.assertEqual(len(load_tasks("metatool", data)), 1000)
         self.assertEqual(len(load_tasks("bfcl", data)), 300)
         raw = json.loads((data / "rotbench/first_turn_clean.json").read_text())
         tasks = load_tasks("rotbench", data)
