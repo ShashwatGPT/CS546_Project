@@ -148,6 +148,16 @@ With 300 queries, MetaTool intervals were about ±0.05. `examples/extend_metatoo
 
 `examples/extend_bfcl.py` adds every remaining BFCL v3 simple and multiple item (400 + 200; the first sample took 150 + 150) from the same pinned files, with hashes checked. The 300 evaluated items are unchanged. Truncation and LLMLingua-2 ran only on the 697 new descriptions, and all 24,534 existing compressed texts and every existing token count were verified unchanged. The 262 new tool schemas are scored by VGC for both models and get name peakedness. Then all 26 BFCL conditions run on the 300 new items per model (log: `logs/bfcl600.log`). Until that log shows `done`, BFCL files mix 300- and 600-row results.
 
+### 9. RoTBench with third-turn tasks, n = 175 (queued; starts when family 8 finishes)
+
+`examples/extend_rotbench.py` adds RoTBench's 70 Clean third-turn tasks (`rotbench_t3_<i>`, category `turn3/<scenario>`) to the 105 first-turn tasks. Each third-turn task passes the turns between the query and the answer as chat history (support added in `f11e670`). The runner (log: `logs/rotbench175.log`) does the following, in order:
+1. Adds `third_turn_clean.json` to `ROTBENCH_FILES` in `vgc/benchmarks.py`, but only after the BFCL run has finished. Adding it earlier would make the BFCL pipeline's compress step stop on unscored tools.
+2. Builds the baseline tables for the new descriptions.
+3. Scores the new tool schemas with VGC for both models, then runs peakedness on them.
+4. Runs all 24 RoTBench conditions on the 70 new tasks per model.
+
+Results are pushed after each stage. On both turns, 11 gold answers have an empty action input, which RoTBench's rule scores as 0. This applies equally to every condition.
+
 ### Scope decisions and their consequences
 
 These choices shape what the results can claim. Each was made by the user, on the date shown.
