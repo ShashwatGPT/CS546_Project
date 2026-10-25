@@ -18,5 +18,12 @@
   "seed": 0,
   "sampling": "random.Random(seed).sample(items, n) per category, sorted by id",
   "sample_sha256": "ab0e02dc52396dddb94321284e7cad3e4cea27e87d722904a670bd0b0d9e2e03",
-  "license": "Apache-2.0 (gorilla repository LICENSE)"
+  "license": "Apache-2.0 (gorilla repository LICENSE)",
+  "extended": {
+    "file": "sample_600.json",
+    "items": 600,
+    "base": "sample_300.json",
+    "sampling": "every simple and multiple item, sorted by id per category",
+    "sample_sha256": "f87b85ce1c1f2bdd9d6b62376296badccd87dc2af4b9d8824e64d0827d3e97ee"
+  }
 }

@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Sequence, Tuple
 
 DATASETS = ("metatool", "bfcl", "rotbench")
 METATOOL_QUERIES = "queries_1000.json"  # queries_300.json plus 700 more (examples/extend_metatool.py)
+BFCL_SAMPLE = "sample_600.json"  # every simple and multiple item; sample_300.json was the first half (examples/extend_bfcl.py)
 
 METATOOL_PROMPT = """\
 You select the one tool that best fits the user's request. The available tools, one JSON object per line:
@@ -66,7 +67,7 @@ def load_tasks(dataset: str, data_dir: Path, limit: int | None = None) -> List[T
         tasks = [Task(item["id"], "bfcl", item["category"], tuple(item["function"]),
                       "\n".join(m["content"] for turn in item["question"] for m in turn if m["role"] == "user"),
                       item["ground_truth"])
-                 for item in _read(data_dir / "bfcl/sample_300.json")]
+                 for item in _read(data_dir / "bfcl" / BFCL_SAMPLE)]
     elif dataset == "rotbench":
         tasks = []
         for i, item in enumerate(_read(data_dir / "rotbench/first_turn_clean.json")):

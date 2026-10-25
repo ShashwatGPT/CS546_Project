@@ -78,5 +78,9 @@
     "transformers": "4.49.0",
     "llmlingua": "0.2.2"
   },
-  "machine": "macOS-26.6.1-arm64-arm-64bit"
+  "machine": "macOS-26.6.1-arm64-arm-64bit",
+  "bfcl_extension": {
+    "new_texts": 697,
+    "distinct_texts": 2307
+  }
 }
