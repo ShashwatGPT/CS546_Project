@@ -28,7 +28,7 @@ from vgc.benchmarks import DATASETS, load_tasks
 
 ROOT = Path(__file__).resolve().parent.parent
 PEAK = ("peakedness", "name_agreement", "exact_name")
-MAIN = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf"}
+MAIN = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf", "rotbench_noisy": "cf"}
 
 
 def gold_tools(task) -> set:

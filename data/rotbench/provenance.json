@@ -15,5 +15,63 @@
     "sampling": "all Clean third-turn items",
     "sample_sha256": "d995b75d1cd641279b4407e9761af4bbb5a2a0964b8f0f5e4ace9da2b6a0e817",
     "history": "turns between the query and the answer; function results as tool messages"
+  },
+  "noisy": {
+    "noisy/first_turn_slight.json": {
+      "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/First_Turn/slight.json",
+      "source_sha256": "a47aee08eec1d6b9519c227829a076ce05e2737455e0d7589921460f8cbe9825",
+      "items": 210,
+      "sampling": "all Slight first-turn items",
+      "sample_sha256": "ee82022f1fbf3f16bf050b68827de7b0ed3339003bd2c47d325dbd7eb230ce17"
+    },
+    "noisy/third_turn_slight.json": {
+      "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/Third_Turn/slight.json",
+      "source_sha256": "9eb3d65ef1322ae1d1281c508e81c716a8c6531678e8e23ac033e1703488327b",
+      "items": 140,
+      "sampling": "all Slight third-turn items",
+      "sample_sha256": "4871ea627e35f1168ea0f2cbd413d2e7e7eeaccf9852aec18e4677d0fa9ce826"
+    },
+    "noisy/first_turn_medium.json": {
+      "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/First_Turn/medium.json",
+      "source_sha256": "ad73ad3cad2ecd76bd2f0a2c7fb6e8dd3f599d20b6177b07ab5ad5fe6330e4be",
+      "items": 210,
+      "sampling": "all Medium first-turn items",
+      "sample_sha256": "708206677dd51994f6bf3c4453a238220a01c06e6b3dcbd7fb6ba9c16c0d7da4"
+    },
+    "noisy/third_turn_medium.json": {
+      "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/Third_Turn/medium.json",
+      "source_sha256": "9119d71cc2371a5fb6f502a7d0298d70a1ae21908437fdd6e0c0365dbd8e3293",
+      "items": 140,
+      "sampling": "all Medium third-turn items",
+      "sample_sha256": "09eaea444307facf543c9c510e7f535c1f3554b44e7be2393cad840194d88e06"
+    },
+    "noisy/first_turn_heavy.json": {
+      "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/First_Turn/heavy.json",
+      "source_sha256": "061ffc421a9fa8b51abacfeab6880d42b86661d529e048f0cb09f2bee527533b",
+      "items": 210,
+      "sampling": "all Heavy first-turn items",
+      "sample_sha256": "992f137efe0d3dee496f2ccdcae149471b692d8ee786fdbf9e551f511bca5585"
+    },
+    "noisy/third_turn_heavy.json": {
+      "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/Third_Turn/heavy.json",
+      "source_sha256": "75928e4bc969d95418883f335125da4368d67df57a1e34c94c0230b3c2ceda3d",
+      "items": 140,
+      "sampling": "all Heavy third-turn items",
+      "sample_sha256": "c3b4e36d417dffdf790360b05485b0d89fbdcdce7e0b299bdc8a2afff414d6f7"
+    },
+    "noisy/first_turn_union.json": {
+      "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/First_Turn/union.json",
+      "source_sha256": "61ffacb834ebaac9aa317eb45e1e8b8c3f2c659696139b9dd3b7272491cff911",
+      "items": 105,
+      "sampling": "all Union first-turn items",
+      "sample_sha256": "c15a583f36ba61cc5115b9b09cea83fe2067395be19d1b8577f2007e92261c95"
+    },
+    "noisy/third_turn_union.json": {
+      "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/Third_Turn/union.json",
+      "source_sha256": "89427db39c7fc0db183494cc8d08746b77c57d3e720d937167635f9adc11c00d",
+      "items": 70,
+      "sampling": "all Union third-turn items",
+      "sample_sha256": "508712cc5f68c5245b357fb9aed6c8ccf9c271b03a177fff39a95d12e78d9484"
+    }
   }
 }

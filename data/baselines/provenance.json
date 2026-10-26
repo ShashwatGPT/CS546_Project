@@ -86,5 +86,9 @@
   "rotbench_extension": {
     "new_texts": 0,
     "distinct_texts": 917
+  },
+  "rotbench_noisy_extension": {
+    "new_texts": 409,
+    "distinct_texts": 1326
   }
 }

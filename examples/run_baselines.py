@@ -148,7 +148,7 @@ def main(argv=None):
             temporary.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
             temporary.replace(path)
             errors = sum(r["error"] is not None for r in new)
-            main_metric = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf"}[dataset]
+            main_metric = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf", "rotbench_noisy": "cf"}[dataset]
             accuracy = sum(r[main_metric] for r in rows) / len(rows)
             print(f"{args.model} {dataset}/{condition}: {main_metric}={accuracy:.3f} errors={errors} "
                   f"{seconds:.0f}s", flush=True)

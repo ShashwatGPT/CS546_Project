@@ -70,7 +70,8 @@ class Hyperparameters:
     eval_num_ctx: int = 8192         # Ollama context window; every prompt is checked to fit
     eval_seed: int = 0
     eval_workers: int = 4            # concurrent requests; match OLLAMA_NUM_PARALLEL
-    eval_max_tokens: Tuple[Tuple[str, int], ...] = (("metatool", 64), ("bfcl", 512), ("rotbench", 512))
+    eval_max_tokens: Tuple[Tuple[str, int], ...] = (("metatool", 64), ("bfcl", 512), ("rotbench", 512),
+                                                   ("rotbench_noisy", 512))
     bootstrap_samples: int = 2000    # resamples for 95% confidence intervals
     delta_bootstrap_samples: int = 10000  # resamples for the paired interval of a change against no compression
     rq3_accuracy_levels: Tuple[float, ...] = (1.0, 0.9)  # A in savings@A: per-tool accuracy kept relative to none

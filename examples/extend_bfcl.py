@@ -63,7 +63,7 @@ def extend_baseline_tables(dataset: str, tasks, device: str) -> None:
     for label, name in HYPERPARAMETERS.count_tokenizers:
         tokenizer = HFTokenizer(name)
         for condition in conditions():
-            rows = counts[label][dataset][condition]
+            rows = counts[label].setdefault(dataset, {}).setdefault(condition, {})
             for task in tasks:
                 tools = [apply_table(tool, condition, table) for tool in task.tools]
                 system, user = messages(task, tools)

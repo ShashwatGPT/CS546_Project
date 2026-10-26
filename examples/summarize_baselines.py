@@ -25,7 +25,7 @@ from vgc.baselines import conditions, drop_conditions, parse_condition, vgc_cond
 from vgc.benchmarks import DATASETS, METRICS, load_tasks, score
 
 ROOT = Path(__file__).resolve().parent.parent
-MAIN = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf"}
+MAIN = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf", "rotbench_noisy": "cf"}
 BASELINES = ("first", "last", "llmlingua2")
 VGC = ("vgc", "vgc_text")
 ORDER = {c: i for i, c in enumerate(conditions() + vgc_conditions() + drop_conditions())}

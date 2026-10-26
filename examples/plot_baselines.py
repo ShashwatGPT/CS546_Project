@@ -12,7 +12,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN = {"metatool": ("selection", "MetaTool · selection"), "bfcl": ("arguments", "BFCL · arguments (AST)"),
-        "rotbench": ("cf", "RoTBench · content filling")}
+        "rotbench": ("cf", "RoTBench · content filling"),
+        "rotbench_noisy": ("cf", "RoTBench noisy · content filling")}
 METHODS = {"first": ("first-k tokens", "#2a78d6"), "last": ("last-k tokens", "#eb6834"),
            "llmlingua2": ("LLMLingua-2", "#1baf7a"), "vgc": ("VGC (ours, τ sweep)", "#eda100"),
            "vgc_text": ("VGC, text only (ours)", "#8f5bd6")}

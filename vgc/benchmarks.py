@@ -1,4 +1,5 @@
-"""Downstream evaluation tasks: MetaTool tool selection, BFCL function calling, and RoTBench (Clean, first turn).
+"""Downstream evaluation tasks: MetaTool tool selection, BFCL function calling, and RoTBench (Clean, first and third turn; the noisy
+levels as the separate dataset rotbench_noisy).
 
 A `Task` holds one query, the original tool schemas the model sees and the gold answer. `messages(task, tools)` builds
 the (system, user) prompt for any version of those tools (original or compressed), and `score(task, reply)` returns
@@ -18,12 +19,16 @@ from pathlib import Path
 import re
 from typing import Any, Dict, List, Sequence, Tuple
 
-DATASETS = ("metatool", "bfcl", "rotbench")
+DATASETS = ("metatool", "bfcl", "rotbench", "rotbench_noisy")
 METATOOL_QUERIES = "queries_1000.json"  # queries_300.json plus 700 more (examples/extend_metatool.py)
 BFCL_SAMPLE = "sample_600.json"  # every simple and multiple item; sample_300.json was the first half (examples/extend_bfcl.py)
 # RoTBench Clean, first turn (105) and third turn (70, examples/extend_rotbench.py). A third-turn task acts after two
 # earlier steps, given as history: assistant turns as assistant messages, function results as tool messages.
 ROTBENCH_FILES = ("first_turn_clean.json", "third_turn_clean.json")
+# RoTBench's noisy levels (examples/extend_rotbench_noisy.py), a separate dataset so the Clean results stay as they
+# are: slight, medium and heavy hold two noisy copies of each Clean item, union one, for both turns (1,225 tasks).
+ROTBENCH_NOISE = ("slight", "medium", "heavy", "union")
+ROTBENCH_NOISY_FILES = tuple(f"noisy/{turn}_turn_{level}.json" for level in ROTBENCH_NOISE for turn in ("first", "third"))
 ROTBENCH_ROLES = {"assistant": "assistant", "function": "tool", "user": "user"}
 
 METATOOL_PROMPT = """\
@@ -73,18 +78,22 @@ def load_tasks(dataset: str, data_dir: Path, limit: int | None = None) -> List[T
                       "\n".join(m["content"] for turn in item["question"] for m in turn if m["role"] == "user"),
                       item["ground_truth"])
                  for item in _read(data_dir / "bfcl" / BFCL_SAMPLE)]
-    elif dataset == "rotbench":
+    elif dataset in ("rotbench", "rotbench_noisy"):
         tasks = []
-        for name in ROTBENCH_FILES:
-            third = name.startswith("third_turn")
+        for name in ROTBENCH_FILES if dataset == "rotbench" else ROTBENCH_NOISY_FILES:
+            # Clean: rotbench_<i> and rotbench_t3_<i>, category <scenario> or turn3/<scenario>. Noisy: the level
+            # follows rotbench_ in the id and leads the category, e.g. rotbench_t3_heavy_4, heavy/turn3/TG.
+            third = Path(name).name.startswith("third_turn")
+            level = Path(name).stem.split("_")[-1] if dataset == "rotbench_noisy" else ""
             for i, item in enumerate(_read(data_dir / "rotbench" / name)):
                 turns = item["conversations"]
                 system, user, answer = turns[0]["value"], turns[1]["value"], turns[-1]["value"]
                 history = tuple((ROTBENCH_ROLES[t["from"]], t["value"]) for t in turns[2:-1])
                 start = system.index("[")
                 tools, end = json.JSONDecoder().raw_decode(system, start)
-                tasks.append(Task(f"rotbench_t3_{i}" if third else f"rotbench_{i}", "rotbench",
-                                  f"turn3/{item['scenario']}" if third else item["scenario"], tuple(tools), user,
+                category = f"turn3/{item['scenario']}" if third else item["scenario"]
+                tasks.append(Task("rotbench_" + "t3_" * third + (f"{level}_" if level else "") + str(i), dataset,
+                                  f"{level}/{category}" if level else category, tuple(tools), user,
                                   answer, (system[:start], system[end:]), history))
     else:
         raise ValueError(f"Unknown dataset: {dataset!r}")
@@ -264,4 +273,5 @@ def score_rotbench(reply: str, answers: Sequence[str], names) -> Dict[str, Any]:
             "hallucinated": action is not None and action not in names, "selected": action}
 
 
-METRICS = {"metatool": ("selection",), "bfcl": ("selection", "arguments"), "rotbench": ("ts", "pi", "cf")}
+METRICS = {"metatool": ("selection",), "bfcl": ("selection", "arguments"), "rotbench": ("ts", "pi", "cf"),
+           "rotbench_noisy": ("ts", "pi", "cf")}

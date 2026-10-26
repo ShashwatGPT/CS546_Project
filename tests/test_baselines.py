@@ -12,7 +12,7 @@ from examples.summarize_baselines import main as summarize_main
 from vgc import OllamaChatClient, stats
 from vgc.baselines import apply_table, conditions, descriptions, map_descriptions, parse_condition, truncate
 from vgc.benchmarks import (ROTBENCH_FILES, bfcl_arguments, history_messages, load_tasks, messages, rotbench_action,
-                            score_bfcl, score_metatool, score_rotbench, tool_block)
+                            score, score_bfcl, score_metatool, score_rotbench, tool_block)
 
 TOOL = {"name": "create_event", "description": "Creates an event. Does not send invites.",
         "parameters": {"type": "object", "required": ["title"], "properties": {
@@ -159,6 +159,28 @@ class DataTest(unittest.TestCase):
         self.assertEqual([m["role"] for m in history_messages(task)], ["assistant", "tool", "assistant", "tool"])
         self.assertEqual(messages(task, task.tools)[0], system)
         self.assertTrue(score_rotbench('Action: f\nAction Input: {"a": 2}', task.gold, {"f"})["cf"])
+
+    def test_rotbench_noisy_levels_are_a_separate_dataset(self):
+        system = 'Tools: [{"name": "f", "description": "d", "parameters": {}}] End.'
+        first = {"scenario": "TG", "conversations": [{"from": "system", "value": system}, {"from": "user", "value": "q"},
+                                                     {"from": "assistant", "value": "Action: f\nAction Input: {}"}]}
+        third = {"scenario": "RS", "conversations": first["conversations"][:2] + [
+            {"from": "assistant", "value": "Action: f\nAction Input: {}"}, {"from": "function", "value": "err"},
+            {"from": "assistant", "value": ["Action: f\nAction Input: {\"a\": 1}"]}]}
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "rotbench/noisy").mkdir(parents=True)
+            (Path(folder) / "rotbench/noisy/first_turn_heavy.json").write_text(json.dumps([first, first]))
+            (Path(folder) / "rotbench/noisy/third_turn_heavy.json").write_text(json.dumps([third]))
+            files = ("noisy/first_turn_heavy.json", "noisy/third_turn_heavy.json")
+            with patch("vgc.benchmarks.ROTBENCH_NOISY_FILES", files):
+                tasks = load_tasks("rotbench_noisy", Path(folder))
+        self.assertEqual([(t.id, t.dataset, t.category) for t in tasks],
+                         [("rotbench_heavy_0", "rotbench_noisy", "heavy/TG"),
+                          ("rotbench_heavy_1", "rotbench_noisy", "heavy/TG"),
+                          ("rotbench_t3_heavy_0", "rotbench_noisy", "heavy/turn3/RS")])
+        self.assertEqual(messages(tasks[2], tasks[2].tools)[0], system)
+        self.assertEqual(len(history_messages(tasks[2])), 2)
+        self.assertTrue(score(tasks[2], 'Action: f\nAction Input: {"a": 1}')["cf"])
 
     def test_precomputed_tables_cover_every_description(self):
         table = json.loads((ROOT / "data/baselines/compressed_text.json").read_text())
