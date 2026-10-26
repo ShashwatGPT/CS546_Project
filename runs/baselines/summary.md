@@ -106,11 +106,11 @@ Largest schema-token saving per method whose main metric is not significantly be
 | llama3.1_8b-instruct-q8_0 | rotbench | description | 305 | 0.579 | 0.334 | 0.138 | -0.019 | [-0.076, +0.038] | 6 | 4 | 0.754 | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | param_description | 1187 | 0.542 | 0.297 | 0.435 | -0.048 | [-0.105, +0.010] | 7 | 2 | 0.180 | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | optional_property | 868 | 0.041 | 0.024 | 0.286 | -0.019 | [-0.057, +0.019] | 3 | 1 | 0.625 | yes |
-| qwen2.5_7b-instruct-q8_0 | bfcl | description | 491 | 0.826 | 0.780 | 0.113 | -0.017 | [-0.033, -0.003] | 5 | 0 | 0.062 | no |
-| qwen2.5_7b-instruct-q8_0 | bfcl | param_description | 1387 | 0.705 | 0.517 | 0.268 | -0.120 | [-0.163, -0.080] | 41 | 5 | 0.000 | no |
-| qwen2.5_7b-instruct-q8_0 | bfcl | optional_property | 338 | 0.079 | 0.036 | 0.117 | -0.110 | [-0.150, -0.073] | 35 | 2 | 0.000 | no |
-| qwen2.5_7b-instruct-q8_0 | bfcl | enum | 78 | 0.218 | 0.218 | 0.023 | -0.030 | [-0.053, -0.007] | 11 | 2 | 0.022 | no |
-| qwen2.5_7b-instruct-q8_0 | bfcl | default | 85 | 0.506 | 0.506 | 0.008 | -0.013 | [-0.030, +0.000] | 5 | 1 | 0.219 | yes |
+| qwen2.5_7b-instruct-q8_0 | bfcl | description | 753 | 0.821 | 0.776 | 0.113 | -0.017 | [-0.033, -0.003] | 5 | 0 | 0.062 | no |
+| qwen2.5_7b-instruct-q8_0 | bfcl | param_description | 2146 | 0.698 | 0.503 | 0.268 | -0.120 | [-0.163, -0.080] | 41 | 5 | 0.000 | no |
+| qwen2.5_7b-instruct-q8_0 | bfcl | optional_property | 547 | 0.064 | 0.026 | 0.117 | -0.110 | [-0.150, -0.073] | 35 | 2 | 0.000 | no |
+| qwen2.5_7b-instruct-q8_0 | bfcl | enum | 124 | 0.210 | 0.210 | 0.023 | -0.030 | [-0.053, -0.007] | 11 | 2 | 0.022 | no |
+| qwen2.5_7b-instruct-q8_0 | bfcl | default | 107 | 0.505 | 0.505 | 0.008 | -0.013 | [-0.030, +0.000] | 5 | 1 | 0.219 | yes |
 | qwen2.5_7b-instruct-q8_0 | rotbench | description | 305 | 0.595 | 0.315 | 0.138 | -0.029 | [-0.076, +0.010] | 4 | 1 | 0.375 | yes |
 | qwen2.5_7b-instruct-q8_0 | rotbench | param_description | 1187 | 0.563 | 0.310 | 0.439 | -0.029 | [-0.086, +0.029] | 6 | 3 | 0.508 | yes |
 | qwen2.5_7b-instruct-q8_0 | rotbench | optional_property | 868 | 0.072 | 0.068 | 0.288 | 0.000 | [-0.038, +0.038] | 2 | 2 | 1.000 | yes |

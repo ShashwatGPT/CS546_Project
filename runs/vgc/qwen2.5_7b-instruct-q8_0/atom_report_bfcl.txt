@@ -1,81 +1,81 @@
 == Scored atoms
 tools  atoms  model_calls
 -----  -----  -----------
-491    3288   3288
+753    5238   5238
 
 == RQ1  by component kind
 kind                        n     mean  median  min   max   pass@0.95  pass@0.9  pass@0.8  pass@0.5  mean_chars
 --------------------------  ----  ----  ------  ----  ----  ---------  --------  --------  --------  ----------
-default                     85    0.51  1.00    0.00  1.00  0.51       0.51      0.51      0.51      17.96
-description                 491   0.83  0.85    0.30  1.00  0.43       0.44      0.78      0.97      94.16
-description_sentence        17    0.63  0.67    0.00  1.00  0.18       0.18      0.47      0.82      69.12
-enum                        78    0.22  0.00    0.00  1.00  0.22       0.22      0.22      0.22      53.68
-enum_value                  284   0.13  0.00    0.00  1.00  0.13       0.13      0.13      0.13      12.00
-optional_property           338   0.08  0.00    0.00  1.00  0.04       0.04      0.04      0.09      105.31
-param_description           1387  0.71  0.80    0.00  1.00  0.42       0.42      0.52      0.91      66.73
-param_description_sentence  608   0.60  0.50    0.00  1.00  0.23       0.23      0.35      0.88      35.43
+default                     107   0.50  1.00    0.00  1.00  0.50       0.50      0.50      0.50      18.21
+description                 753   0.82  0.85    0.00  1.00  0.41       0.42      0.78      0.98      94.76
+description_sentence        27    0.63  0.67    0.00  1.00  0.15       0.15      0.48      0.81      71.26
+enum                        124   0.21  0.00    0.00  1.00  0.21       0.21      0.21      0.21      55.45
+enum_value                  469   0.12  0.00    0.00  1.00  0.12       0.12      0.12      0.12      12.02
+optional_property           547   0.06  0.00    0.00  1.00  0.03       0.03      0.03      0.08      104.46
+param_description           2146  0.70  0.80    0.00  1.00  0.40       0.40      0.50      0.91      67.36
+param_description_sentence  1065  0.60  0.50    0.00  1.00  0.23       0.23      0.35      0.89      35.17
 
 == RQ1  by tree level
 level  n     mean  median  min   max   pass@0.95  pass@0.9  pass@0.8  pass@0.5
 -----  ----  ----  ------  ----  ----  ---------  --------  --------  --------
-0      1911  0.64  0.80    0.00  1.00  0.40       0.40      0.54      0.78
-1      692   0.47  0.50    0.00  1.00  0.21       0.21      0.28      0.64
-2      685   0.48  0.50    0.00  1.00  0.19       0.19      0.28      0.70
+0      2945  0.63  0.80    0.00  1.00  0.38       0.39      0.53      0.77
+1      1122  0.48  0.50    0.00  1.00  0.19       0.19      0.29      0.66
+2      1171  0.47  0.50    0.00  1.00  0.19       0.19      0.27      0.70
 
 == RQ1  score distribution
 from  to    n     share
 ----  ----  ----  -----
-0.00  0.10  793   0.24
+0.00  0.10  1280  0.24
 0.10  0.20  0     0.00
-0.20  0.30  7     0.00
-0.30  0.40  72    0.02
+0.20  0.30  10    0.00
+0.30  0.40  108   0.02
 0.40  0.50  0     0.00
-0.50  0.60  883   0.27
-0.60  0.70  105   0.03
-0.70  0.80  1     0.00
-0.80  0.90  374   0.11
-0.90  1.00  1053  0.32
+0.50  0.60  1475  0.28
+0.60  0.70  166   0.03
+0.70  0.80  3     0.00
+0.80  0.90  618   0.12
+0.90  1.00  1578  0.30
 
 == RQ1  parent against children (leak: every child passes, parent fails)
 parent_kind        n    mean_parent  mean_children  leak@0.95  leak@0.9  leak@0.8  leak@0.5
 -----------------  ---  -----------  -------------  ---------  --------  --------  --------
-description        8    0.61         0.66           1          1         1         1
-enum               78   0.22         0.14           2          2         2         2
-optional_property  336  0.08         0.52           20         21        45        190
-param_description  280  0.51         0.61           13         13        32        33
+description        13   0.63         0.64           1          1         1         1
+enum               124  0.21         0.14           3          3         3         3
+optional_property  543  0.06         0.52           34         35        89        321
+param_description  498  0.54         0.61           17         17        52        52
 
 == RQ2  compression along the tau sweep
 tau   tools  atoms_deleted  chars_before  chars_after  saved  mean_tool_saved  deleted_default  deleted_description  deleted_description_sentence  deleted_enum  deleted_enum_value  deleted_optional_property  deleted_param_description  deleted_param_description_sentence
 ----  -----  -------------  ------------  -----------  -----  ---------------  ---------------  -------------------  ----------------------------  ------------  ------------------  -------------------------  -------------------------  ----------------------------------
-1.00  491    917            252593        201522       0.20   0.21             39               174                  2                             17            25                  12                         541                        107
-0.95  491    966            252593        196966       0.22   0.23             39               212                  2                             17            25                  12                         552                        107
-0.90  491    970            252593        196598       0.22   0.23             39               214                  2                             17            25                  12                         555                        106
-0.85  491    1059           252593        188395       0.25   0.26             39               272                  1                             17            25                  12                         580                        113
-0.80  491    1265           252593        172228       0.32   0.32             39               383                  3                             17            25                  12                         660                        126
-0.75  491    1266           252593        172140       0.32   0.32             39               383                  3                             17            25                  12                         661                        126
-0.70  491    1266           252593        172140       0.32   0.32             39               383                  3                             17            25                  12                         661                        126
-0.65  491    1273           252593        171302       0.32   0.32             37               388                  3                             16            25                  14                         662                        128
-0.60  491    1323           252593        166243       0.34   0.34             37               419                  3                             16            25                  14                         676                        133
-0.55  491    1323           252593        166243       0.34   0.34             37               419                  3                             16            25                  14                         676                        133
-0.50  491    1684           252593        139108       0.45   0.45             28               478                  2                             16            25                  32                         1038                       65
-0.45  491    1684           252593        139108       0.45   0.45             28               478                  2                             16            25                  32                         1038                       65
-0.40  491    1684           252593        139108       0.45   0.45             28               478                  2                             16            25                  32                         1038                       65
-0.35  491    1684           252593        139108       0.45   0.45             28               478                  2                             16            25                  32                         1038                       65
-0.30  491    1667           252593        136895       0.46   0.46             22               491                  0                             15            25                  44                         1043                       27
-0.25  491    1662           252593        137021       0.46   0.46             22               491                  0                             15            25                  45                         1042                       22
-0.20  491    1660           252593        137051       0.46   0.45             22               491                  0                             15            25                  45                         1043                       19
-0.15  491    1660           252593        137051       0.46   0.45             22               491                  0                             15            25                  45                         1043                       19
-0.10  491    1660           252593        137051       0.46   0.45             22               491                  0                             15            25                  45                         1043                       19
-0.05  491    1660           252593        137051       0.46   0.45             22               491                  0                             15            25                  45                         1043                       19
-0.00  491    1911           252593        106631       0.58   0.57             6                491                  0                             29            0                   334                        1051                       0
+1.00  753    1367           390872        315172       0.19   0.20             50               252                  3                             26            44                  14                         799                        179
+0.95  753    1434           390872        308753       0.21   0.21             50               309                  2                             26            44                  14                         811                        178
+0.90  753    1447           390872        307640       0.21   0.22             50               319                  2                             26            44                  14                         815                        177
+0.85  753    1576           390872        295245       0.24   0.25             50               405                  3                             26            44                  14                         851                        183
+0.80  753    1907           390872        268840       0.31   0.31             50               584                  6                             26            44                  14                         977                        206
+0.75  753    1910           390872        268604       0.31   0.31             50               584                  6                             26            44                  14                         979                        207
+0.70  753    1910           390872        268604       0.31   0.31             50               584                  6                             26            44                  14                         979                        207
+0.65  753    1923           390872        267159       0.32   0.32             48               593                  6                             25            44                  16                         980                        211
+0.60  753    2002           390872        259442       0.34   0.33             48               637                  6                             25            44                  16                         1005                       221
+0.55  753    2002           390872        259442       0.34   0.33             48               637                  6                             25            44                  16                         1005                       221
+0.50  753    2571           390872        215280       0.45   0.45             37               737                  2                             25            44                  44                         1590                       92
+0.45  753    2571           390872        215280       0.45   0.45             37               737                  2                             25            44                  44                         1590                       92
+0.40  753    2571           390872        215280       0.45   0.45             37               737                  2                             25            44                  44                         1590                       92
+0.35  753    2571           390872        215280       0.45   0.45             37               737                  2                             25            44                  44                         1590                       92
+0.30  753    2545           390872        212375       0.46   0.46             26               752                  0                             24            44                  61                         1601                       37
+0.25  753    2539           390872        212544       0.46   0.45             26               752                  0                             24            44                  62                         1600                       31
+0.20  753    2536           390872        212555       0.46   0.45             26               752                  0                             24            44                  62                         1602                       26
+0.15  753    2536           390872        212555       0.46   0.45             26               752                  0                             24            44                  62                         1602                       26
+0.10  753    2536           390872        212555       0.46   0.45             26               752                  0                             24            44                  62                         1602                       26
+0.05  753    2536           390872        212555       0.46   0.45             26               752                  0                             24            44                  62                         1602                       26
+0.00  753    2945           390872        163771       0.58   0.57             9                753                  0                             40            0                   541                        1602                       0
 
 == RQ2  flat stretches of the sweep
 tau_from  tau_to  steps  chars_after
 --------  ------  -----  -----------
-0.75      0.70    2      172140
-0.60      0.55    2      166243
-0.50      0.35    4      139108
-0.20      0.05    4      137051
+0.75      0.70    2      268604
+0.60      0.55    2      259442
+0.50      0.35    4      215280
+0.20      0.05    4      212555
 
 == RQ3  per tool
 tool                                               atoms  mean_score  saved@0.95  saved@0.9  saved@0.8  saved@0.5  compressibility
@@ -571,3 +571,265 @@ calculate_electric_field                           5      0.64        0.16      
 cellbio.get_proteins                               5      0.50        0.36        0.36       0.36       0.48       0.39
 mutation_type.find                                 4      0.53        0.00        0.00       0.25       0.43       0.17
 get_highest_scoring_player                         7      0.36        0.16        0.16       0.16       0.30       0.19
+geometry.calculate_area_circle                     4      0.53        0.18        0.18       0.29       0.29       0.23
+algebra.quadratic_roots                            4      0.95        0.29        0.29       0.49       0.49       0.39
+solve_quadratic_equation                           4      0.95        0.34        0.34       0.53       0.53       0.43
+math.hypot                                         8      0.69        0.25        0.25       0.25       0.52       0.31
+calculate_triangle_area                            3      0.93        0.37        0.37       0.53       0.53       0.45
+calculate_area                                     7      0.54        0.14        0.14       0.26       0.48       0.26
+number_theory.gcd                                  3      1.00        0.46        0.46       0.46       0.46       0.46
+math.gcd                                           3      1.00        0.50        0.50       0.50       0.50       0.50
+calculate_derivative                               6      0.45        0.00        0.18       0.32       0.30       0.20
+get_prime_factors                                  5      0.70        0.34        0.34       0.34       0.55       0.40
+integrate                                          11     0.71        0.42        0.42       0.56       0.45       0.46
+final_velocity                                     4      1.00        0.58        0.58       0.58       0.58       0.58
+calculate_velocity                                 8      0.61        0.18        0.18       0.44       0.44       0.31
+calculate_final_velocity                           12     0.68        0.43        0.43       0.43       0.40       0.42
+kinematics.final_velocity_from_distance            7      0.69        0.10        0.10       0.34       0.34       0.22
+travel_itinerary_generator                         12     0.30        0.15        0.15       0.15       0.49       0.24
+get_directions                                     10     0.55        0.33        0.33       0.33       0.39       0.35
+calculate_final_speed                              12     0.51        0.00        0.00       0.16       0.41       0.14
+calculate_electric_field                           5      0.51        0.16        0.16       0.16       0.44       0.23
+calculate_electrostatic_potential                  8      0.65        0.19        0.28       0.28       0.47       0.30
+get_shortest_driving_distance                      9      0.62        0.31        0.31       0.31       0.48       0.35
+calculate_magnetic_field                           7      0.64        0.44        0.44       0.44       0.52       0.46
+calc_heat_capacity                                 5      0.66        0.22        0.22       0.22       0.46       0.28
+calculate_cell_density                             5      0.43        0.10        0.10       0.10       0.26       0.14
+calculate_magnetic_field_strength                  7      0.74        0.49        0.49       0.49       0.49       0.49
+calculate_electric_field_strength                  7      0.66        0.37        0.37       0.37       0.37       0.37
+calculate_genotype_frequency                       7      0.33        0.15        0.15       0.42       0.53       0.31
+analyze_dna_sequence                               11     0.42        0.09        0.09       0.27       0.43       0.22
+calculate_density                                  5      0.69        0.38        0.38       0.38       0.46       0.40
+identify_bird                                      11     0.45        0.21        0.21       0.21       0.43       0.27
+forest_growth_forecast                             7      0.61        0.10        0.10       0.38       0.38       0.24
+population_projections                             7      0.59        0.10        0.10       0.43       0.43       0.26
+ecology.get_turtle_population                      10     0.51        0.04        0.04       0.21       0.27       0.14
+calculate_vehicle_emission                         9      0.44        0.08        0.08       0.25       0.28       0.18
+restaurant.find_nearby                             12     0.29        0.20        0.20       0.20       0.32       0.23
+create_histogram                                   5      0.66        0.19        0.19       0.19       0.36       0.23
+calculate_average                                  2      1.00        0.45        0.45       0.45       0.45       0.45
+map_routing.fastest_route                          7      0.73        0.23        0.23       0.43       0.40       0.32
+average_temperature                                9      0.58        0.12        0.12       0.38       0.49       0.28
+find_restaurants                                   10     0.58        0.10        0.10       0.23       0.42       0.21
+calculate_distance                                 6      0.91        0.51        0.51       0.51       0.51       0.51
+calculate_BMI                                      3      0.93        0.29        0.29       0.53       0.53       0.41
+calculate_bmi                                      7      0.70        0.29        0.29       0.25       0.36       0.30
+geo_distance.calculate                             12     0.67        0.51        0.51       0.51       0.48       0.50
+employee.fetch_data                                12     0.45        0.18        0.18       0.32       0.50       0.29
+city_distance.find_shortest                        13     0.63        0.21        0.21       0.33       0.40       0.29
+db_fetch_records                                   12     0.43        0.14        0.24       0.34       0.34       0.26
+get_restaurant                                     4      0.62        0.29        0.29       0.29       0.48       0.34
+get_theater_movie_releases                         5      0.16        0.00        0.00       0.00       0.24       0.06
+calculate_clock_angle                              5      0.59        0.30        0.30       0.30       0.40       0.32
+imdb.find_movies_by_actor                          7      0.59        0.08        0.08       0.29       0.39       0.21
+calculate_distance                                 5      0.60        0.28        0.28       0.28       0.38       0.31
+calculate_speed                                    5      0.77        0.45        0.45       0.45       0.45       0.45
+mathematics.calculate_area_under_curve             5      0.68        0.16        0.16       0.42       0.64       0.34
+random_forest.train                                4      0.88        0.37        0.37       0.37       0.49       0.40
+train_random_forest_classifier                     4      0.57        0.00        0.00       0.16       0.51       0.17
+plot_sine_wave                                     16     0.73        0.25        0.25       0.41       0.48       0.35
+math.power                                         8      0.55        0.20        0.20       0.39       0.47       0.31
+stats.t_test                                       4      1.00        0.44        0.44       0.44       0.44       0.44
+hypothesis_testing.ttest_ind                       5      0.77        0.23        0.23       0.37       0.37       0.30
+calc_binomial_prob                                 4      0.90        0.28        0.28       0.55       0.55       0.41
+linear_regression.get_r_squared                    4      0.95        0.34        0.34       0.47       0.47       0.41
+calculate_discounted_cash_flow                     6      0.58        0.13        0.13       0.13       0.45       0.21
+calculate_NPV                                      7      0.69        0.21        0.21       0.48       0.43       0.33
+calculate_return_on_investment                     6      0.83        0.46        0.46       0.46       0.46       0.46
+finance_calculator.npv                             7      0.64        0.13        0.33       0.46       0.39       0.33
+investment.predictProfit                           4      0.70        0.09        0.09       0.27       0.52       0.24
+estimate_mutual_fund_return                        4      0.84        0.23        0.23       0.45       0.58       0.37
+get_stock_price                                    5      0.48        0.00        0.00       0.32       0.32       0.16
+calculate_compound_interest                        11     0.61        0.20        0.20       0.41       0.46       0.32
+calculate_stock_return                             9      0.69        0.20        0.20       0.17       0.44       0.25
+calculate_roi                                      4      0.79        0.20        0.20       0.20       0.55       0.29
+stock_price                                        7      0.54        0.22        0.22       0.22       0.43       0.27
+calculate_compounded_interest                      14     0.37        0.09        0.09       0.31       0.46       0.24
+calculate_compounded_interest                      5      0.82        0.29        0.29       0.29       0.64       0.38
+highest_grossing_banks                             7      0.71        0.41        0.41       0.41       0.41       0.41
+crime_record.get_record                            7      0.66        0.26        0.26       0.46       0.46       0.36
+get_act_details                                    5      0.58        0.06        0.06       0.31       0.58       0.25
+criminal_history.check_felonies                    9      0.49        0.14        0.14       0.35       0.49       0.28
+civil_cases.retrieve                               4      0.75        0.31        0.31       0.31       0.53       0.36
+law.civil.get_case_details                         3      0.70        0.00        0.00       0.39       0.51       0.23
+legal_case.fetch                                   3      0.60        0.00        0.00       0.21       0.48       0.17
+get_crime_rate                                     13     0.45        0.06        0.06       0.18       0.30       0.15
+lawsuit_search                                     12     0.41        0.02        0.02       0.17       0.61       0.20
+law_case_search                                    7      0.48        0.14        0.14       0.28       0.54       0.27
+get_top_cases                                      7      0.63        0.25        0.25       0.31       0.43       0.31
+lawyer.get_experience                              5      0.57        0.00        0.00       0.26       0.53       0.20
+lawsuit_details.find                               5      0.56        0.27        0.27       0.27       0.35       0.29
+get_lawsuit_cases                                  11     0.36        0.30        0.30       0.30       0.56       0.36
+find_latest_court_case                             6      0.63        0.35        0.35       0.50       0.50       0.43
+get_lawsuit_details                                14     0.30        0.00        0.00       0.27       0.49       0.19
+lawsuits_search                                    8      0.45        0.09        0.09       0.25       0.45       0.22
+detailed_weather_forecast                          7      0.61        0.26        0.26       0.26       0.45       0.31
+current_weather_condition                          7      0.67        0.17        0.17       0.35       0.42       0.28
+get_current_weather                                10     0.84        0.10        0.27       0.27       0.59       0.31
+locate_tallest_mountains                           4      0.45        0.00        0.00       0.16       0.47       0.16
+weather.humidity_forecast                          7      0.41        0.00        0.00       0.17       0.42       0.15
+get_plants_for_slope                               5      0.56        0.00        0.00       0.08       0.46       0.14
+air_quality                                        3      0.82        0.37        0.37       0.37       0.59       0.43
+calculate_carbon_footprint                         8      0.66        0.25        0.25       0.48       0.48       0.37
+calculate_daily_water_intake                       10     0.56        0.15        0.15       0.29       0.29       0.22
+environmental_data.air_quality_index               6      0.55        0.22        0.22       0.39       0.39       0.30
+estimate_population                                7      0.61        0.36        0.36       0.36       0.31       0.35
+get_traffic_info                                   10     0.28        0.19        0.19       0.19       0.33       0.22
+get_air_quality                                    6      0.56        0.20        0.20       0.20       0.36       0.24
+calculate_emission_savings                         7      0.47        0.21        0.21       0.32       0.32       0.27
+parks.find_nearby                                  11     0.28        0.15        0.15       0.15       0.34       0.19
+map_service.get_directions                         11     0.65        0.21        0.21       0.43       0.49       0.34
+get_news                                           7      0.54        0.11        0.11       0.26       0.37       0.21
+send_email                                         12     0.86        0.37        0.37       0.37       0.47       0.40
+fMRI.analyze                                       9      0.43        0.07        0.07       0.21       0.49       0.21
+get_neuron_coordinates                             6      0.35        0.00        0.00       0.00       0.50       0.13
+flight.book                                        14     0.69        0.27        0.27       0.25       0.40       0.30
+group_dynamics.pattern                             4      0.62        0.20        0.20       0.20       0.44       0.26
+calculate_neuronal_activity                        9      0.60        0.02        0.02       0.56       0.54       0.29
+population_growth_estimate                         7      0.48        0.15        0.15       0.35       0.35       0.25
+monarch.getMonarchOfYear                           6      0.74        0.35        0.35       0.35       0.59       0.41
+history.get_key_events                             13     0.32        0.10        0.10       0.32       0.53       0.26
+social_media_analytics.most_followed               10     0.39        0.00        0.00       0.16       0.44       0.15
+psych_research.get_preference                      9      0.53        0.16        0.16       0.39       0.58       0.32
+european_history.get_event_date                    6      0.50        0.20        0.20       0.20       0.31       0.23
+us_history.get_event_info                          10     0.18        0.00        0.00       0.18       0.39       0.14
+get_event_date                                     6      0.60        0.16        0.16       0.16       0.31       0.20
+history_eu.fetch_events                            18     0.27        0.19        0.19       0.36       0.56       0.32
+us_history.get_president                           3      0.78        0.14        0.14       0.39       0.52       0.30
+history_api.get_president_by_year                  5      0.82        0.35        0.35       0.35       0.35       0.35
+retrieve_religion_info                             4      0.62        0.05        0.05       0.05       0.53       0.17
+historical_contrib.get_contrib                     7      0.61        0.30        0.30       0.30       0.43       0.34
+discoverer.get                                     10     0.38        0.23        0.23       0.14       0.37       0.24
+generate_circle_image                              5      0.52        0.12        0.12       0.12       0.38       0.18
+get_religion_history                               13     0.38        0.27        0.27       0.27       0.51       0.33
+modify_painting                                    7      0.66        0.32        0.32       0.46       0.46       0.39
+sculpture_search                                   7      0.56        0.00        0.00       0.43       0.43       0.21
+building.get_dimensions                            8      0.40        0.04        0.04       0.24       0.35       0.17
+calculate_compound_interest                        8      0.70        0.33        0.33       0.40       0.42       0.37
+get_instrument_info                                4      0.88        0.49        0.49       0.49       0.59       0.52
+museum.get_hours                                   7      0.61        0.22        0.22       0.34       0.39       0.30
+museum_info                                        12     0.34        0.03        0.03       0.20       0.60       0.21
+find_concert                                       15     0.29        0.01        0.01       0.17       0.54       0.19
+concert.search                                     21     0.42        0.13        0.13       0.26       0.47       0.25
+compose_melody                                     7      0.59        0.04        0.04       0.38       0.46       0.23
+music_composer.create_mix                          14     0.56        0.37        0.37       0.47       0.54       0.44
+get_third_chord                                    6      0.45        0.00        0.00       0.20       0.44       0.16
+music_generator.generate_scale_progression         9      0.68        0.13        0.13       0.29       0.39       0.23
+calculate_batting_average                          7      0.70        0.10        0.10       0.41       0.38       0.25
+soccer_stat.get_player_stats                       5      0.60        0.28        0.28       0.28       0.36       0.30
+player_stats.getLastGame                           12     0.40        0.15        0.15       0.24       0.53       0.27
+music.theory.chordProgression                      14     0.49        0.02        0.02       0.11       0.22       0.09
+get_career_stats                                   6      0.42        0.00        0.00       0.00       0.33       0.08
+nfl_data.player_record                             7      0.51        0.00        0.00       0.26       0.33       0.15
+sports_db.find_athlete                             12     0.34        0.18        0.18       0.35       0.43       0.28
+sports_ranking                                     5      0.68        0.17        0.35       0.35       0.35       0.30
+sports_ranking                                     4      0.85        0.18        0.18       0.54       0.54       0.36
+sports_celebrity.get_major_achievements            11     0.42        0.17        0.17       0.17       0.26       0.19
+boardgame.get_info                                 11     0.16        0.00        0.00       0.00       0.21       0.05
+get_team_score                                     8      0.72        0.16        0.16       0.16       0.62       0.27
+find_card_in_deck                                  9      0.52        0.26        0.26       0.45       0.51       0.37
+cards.shuffle_and_draw                             4      0.53        0.00        0.00       0.09       0.58       0.17
+gamespot.getAverageUserScore                       4      0.40        0.00        0.00       0.00       0.48       0.12
+multiplayer_game_finder                            13     0.22        0.00        0.00       0.14       0.48       0.16
+get_recipe                                         5      0.47        0.15        0.15       0.39       0.58       0.32
+find_recipes                                       7      0.66        0.11        0.11       0.42       0.65       0.32
+card_games.poker_determine_winner                  9      0.79        0.27        0.27       0.47       0.54       0.39
+find_restaurant                                    4      0.88        0.38        0.38       0.38       0.54       0.42
+restaurant_search.find_closest                     12     0.29        0.07        0.07       0.26       0.47       0.22
+recipe_search                                      14     0.52        0.29        0.29       0.35       0.42       0.34
+calculate_cooking_time                             6      0.40        0.00        0.00       0.26       0.26       0.13
+whole_foods.check_price                            3      0.67        0.37        0.37       0.37       0.37       0.37
+recipe.unit_conversion                             12     0.66        0.33        0.33       0.46       0.46       0.39
+grocery_store.find_nearby                          13     0.23        0.00        0.00       0.20       0.49       0.17
+grocery_info.nutritional_info                      10     0.30        0.35        0.35       0.35       0.35       0.35
+walmart.check_price                                7      0.54        0.08        0.08       0.23       0.36       0.19
+time_zone_converter                                7      0.59        0.26        0.26       0.26       0.40       0.29
+get_current_time                                   7      0.52        0.00        0.00       0.18       0.35       0.13
+currency_converter                                 4      0.82        0.19        0.19       0.42       0.51       0.33
+book_room                                          4      1.00        0.47        0.47       0.47       0.47       0.47
+hotel_booking                                      17     0.40        0.15        0.15       0.32       0.54       0.29
+hotel_booking.book                                 15     0.77        0.44        0.44       0.44       0.44       0.44
+latest_exchange_rate                               7      0.59        0.10        0.10       0.31       0.36       0.22
+distance_calculator.calculate                      5      0.56        0.12        0.12       0.28       0.40       0.23
+weather.get_by_city_date                           3      0.67        0.18        0.18       0.18       0.57       0.28
+parking_lot.find_nearest                           9      0.38        0.00        0.00       0.04       0.38       0.11
+hospital.locate                                    15     0.38        0.18        0.18       0.39       0.45       0.30
+resistance_calculator.calculate                    3      1.00        0.56        0.56       0.56       0.56       0.56
+weather.get_forecast_by_coordinates                6      0.58        0.29        0.29       0.29       0.44       0.33
+weather.get_by_coordinates_date                    5      0.70        0.28        0.28       0.28       0.60       0.36
+magnetic_field.calculate                           3      0.93        0.34        0.34       0.60       0.60       0.47
+capacitance_calculator.calculate                   5      0.55        0.11        0.11       0.24       0.52       0.25
+calculate_standard_deviation                       2      0.68        0.00        0.00       0.33       0.58       0.23
+calculate_average                                  2      0.75        0.27        0.27       0.27       0.60       0.35
+highest_grade                                      2      0.75        0.29        0.29       0.29       0.58       0.36
+currency_conversion.convert                        4      0.95        0.35        0.35       0.54       0.54       0.45
+currency_conversion.get_latest_rate                3      1.00        0.50        0.50       0.50       0.50       0.50
+corporate_finance.product_price                    3      0.50        0.00        0.00       0.00       0.49       0.12
+corporate_finance.revenue_forecast                 7      0.26        0.00        0.00       0.00       0.12       0.03
+sports_data.basketball.most_points_single_season   4      0.53        0.24        0.24       0.24       0.62       0.33
+sports_data.basketball.most_points_career          4      0.65        0.05        0.05       0.05       0.63       0.20
+currency_conversion.get_rate                       8      0.58        0.21        0.21       0.56       0.56       0.38
+game_missions.list                                 2      0.75        0.25        0.25       0.25       0.43       0.29
+sports_data.basketball.most_points_single_game     4      0.53        0.00        0.00       0.00       0.62       0.15
+functions.zero                                     2      0.75        0.20        0.20       0.20       0.50       0.28
+functions.intersect                                3      0.77        0.16        0.16       0.36       0.56       0.31
+game_scores.get                                    8      0.49        0.00        0.00       0.13       0.45       0.15
+game_rewards.get                                   11     0.42        0.00        0.00       0.00       0.65       0.16
+physics.calculate_cone_mass                        4      1.00        0.51        0.51       0.51       0.51       0.51
+geometry.calculate_cone_volume                     7      0.71        0.20        0.20       0.20       0.35       0.24
+sum_elements                                       2      0.75        0.20        0.20       0.20       0.40       0.25
+filter_list                                        3      1.00        0.47        0.47       0.47       0.47       0.47
+grocery_delivery.order                             8      0.42        0.27        0.27       0.27       0.42       0.31
+ride_hailing.get_rides                             8      0.48        0.20        0.20       0.37       0.44       0.30
+sort_list                                          7      0.83        0.32        0.32       0.32       0.32       0.32
+dice_roll_probability                              7      0.59        0.09        0.09       0.33       0.40       0.23
+flip_coin_probability                              6      0.62        0.25        0.25       0.25       0.39       0.29
+shuffle_card_probability                           6      0.50        0.23        0.23       0.23       0.39       0.27
+doctor.search                                      5      0.69        0.24        0.24       0.42       0.42       0.33
+lawyer.search                                      5      0.77        0.42        0.42       0.42       0.42       0.42
+car_rental                                         7      0.55        0.19        0.19       0.31       0.31       0.25
+lawyer_finder                                      7      0.51        0.15        0.15       0.15       0.36       0.20
+google.books_search                                6      0.50        0.00        0.00       0.00       0.38       0.09
+library.search_books                               7      0.64        0.00        0.00       0.00       0.38       0.10
+openlibrary.books_search                           6      0.42        0.00        0.00       0.00       0.35       0.09
+european_history.get_monarchs                      5      0.50        0.23        0.23       0.23       0.52       0.30
+european_history.get_events                        9      0.42        0.00        0.00       0.19       0.39       0.14
+video_games.get_player_count                       7      0.43        0.00        0.00       0.00       0.36       0.09
+european_history.get_culture                       9      0.35        0.00        0.00       0.00       0.37       0.09
+video_games.get_sales                              7      0.41        0.00        0.17       0.17       0.35       0.17
+safeway.vegan_products                             9      0.50        0.26        0.26       0.26       0.52       0.32
+wholefoods.vegan_products                          9      0.53        0.26        0.26       0.44       0.52       0.37
+walmart.vegan_products                             9      0.42        0.02        0.02       0.18       0.52       0.18
+hotel_room_pricing.get                             4      0.82        0.31        0.31       0.41       0.54       0.39
+car_rental_pricing.get                             4      0.95        0.31        0.31       0.52       0.52       0.41
+car.rental                                         8      0.69        0.30        0.30       0.30       0.43       0.33
+hotel.book                                         13     0.41        0.21        0.21       0.36       0.54       0.33
+geometry.area_circle                               5      0.75        0.17        0.35       0.35       0.35       0.30
+flight_ticket_pricing.get                          4      0.50        0.09        0.09       0.09       0.39       0.16
+calculus.derivative                                5      0.56        0.14        0.14       0.29       0.41       0.25
+plot_sine_wave                                     12     0.69        0.25        0.25       0.25       0.46       0.30
+get_top_cases                                      7      0.66        0.28        0.28       0.28       0.44       0.32
+restaurant.find_nearby                             12     0.25        0.20        0.20       0.20       0.33       0.23
+calculate_density                                  5      0.75        0.38        0.38       0.46       0.46       0.42
+hotel_booking                                      17     0.39        0.15        0.15       0.39       0.53       0.30
+get_highest_scoring_player                         7      0.33        0.00        0.00       0.15       0.30       0.11
+legal_case.fetch                                   5      0.60        0.05        0.05       0.05       0.51       0.17
+sports_ranking                                     5      0.58        0.09        0.28       0.28       0.37       0.25
+calculate_stock_return                             9      0.67        0.11        0.11       0.29       0.43       0.24
+weather.humidity_forecast                          8      0.46        0.00        0.00       0.16       0.44       0.15
+air_quality                                        5      0.82        0.23        0.23       0.42       0.59       0.37
+map_service.get_directions                         11     0.60        0.21        0.21       0.48       0.56       0.36
+team_score.get_latest                              5      0.46        0.23        0.23       0.41       0.52       0.34
+calculate_entropy_change                           8      0.69        0.31        0.31       0.31       0.40       0.33
+get_directions                                     10     0.66        0.44        0.44       0.40       0.40       0.42
+ecology.get_turtle_population                      11     0.51        0.08        0.08       0.25       0.26       0.17
+concert.search                                     14     0.39        0.19        0.19       0.19       0.55       0.28
+soccer_stat.get_player_stats                       7      0.69        0.31        0.31       0.31       0.36       0.32
+geometry.area_circle                               5      0.77        0.35        0.35       0.35       0.35       0.35
+sports_db.find_athlete                             12     0.32        0.09        0.09       0.16       0.37       0.18
+math.factorial                                     2      0.75        0.23        0.23       0.23       0.51       0.30
+hospital.locate                                    15     0.28        0.00        0.00       0.21       0.45       0.17
+flight.book                                        14     0.67        0.22        0.22       0.35       0.40       0.30
+find_recipes                                       8      0.61        0.11        0.11       0.41       0.66       0.32
+restaurant.find_nearby                             7      0.51        0.14        0.14       0.14       0.31       0.18
+db_fetch_records                                   13     0.43        0.22        0.22       0.32       0.40       0.29
