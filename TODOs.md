@@ -68,7 +68,7 @@ in the repo.
 # 1. The Ollama server, with the pinned settings (refuses another version or an already running server):
 zsh examples/start_ollama.sh
 
-# 2. The models. Check the digests afterwards (step 5): a tag can move to a newer file.
+# 2. The models. Section 0.3 checks their digests: a tag can move to a newer file.
 ollama pull qwen2.5:7b-instruct-q8_0
 ollama pull llama3.1:8b-instruct-q8_0
 ollama pull qwen3.5:4b
