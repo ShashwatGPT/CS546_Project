@@ -671,6 +671,240 @@
       "errors": 0,
       "seconds": 635.9,
       "finished": "2026-10-25T21:37:35.208688+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "none",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 279.3,
+      "finished": "2026-10-26T02:50:48.971297+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.75",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 301.1,
+      "finished": "2026-10-26T02:55:50.385696+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 277.4,
+      "finished": "2026-10-26T03:00:27.862754+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.25",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 269.7,
+      "finished": "2026-10-26T03:04:57.722361+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.75",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 275.1,
+      "finished": "2026-10-26T03:09:32.996140+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 271.7,
+      "finished": "2026-10-26T03:14:04.837602+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.25",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 266.9,
+      "finished": "2026-10-26T03:18:31.900069+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.75",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 303.6,
+      "finished": "2026-10-26T03:23:35.638082+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 321.3,
+      "finished": "2026-10-26T03:28:57.160435+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.25",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 292.7,
+      "finished": "2026-10-26T03:33:49.964285+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "no_desc",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 280.8,
+      "finished": "2026-10-26T03:38:30.917424+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.95",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 275.5,
+      "finished": "2026-10-26T03:43:06.386626+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.9",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 279.9,
+      "finished": "2026-10-26T03:47:46.455057+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.8",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 272.1,
+      "finished": "2026-10-26T03:52:18.616945+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.7",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 271.9,
+      "finished": "2026-10-26T03:56:50.802875+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 267.8,
+      "finished": "2026-10-26T04:01:18.766164+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.95",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 280.5,
+      "finished": "2026-10-26T04:05:59.405679+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.9",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 282.8,
+      "finished": "2026-10-26T04:10:42.200788+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.8",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 284.3,
+      "finished": "2026-10-26T04:15:26.535565+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.7",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 279.3,
+      "finished": "2026-10-26T04:20:06.092536+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 265.3,
+      "finished": "2026-10-26T04:24:31.538514+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_description",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 278.7,
+      "finished": "2026-10-26T04:29:10.374188+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_param_description",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 277.4,
+      "finished": "2026-10-26T04:33:47.893599+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_optional_property",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 286.2,
+      "finished": "2026-10-26T04:38:34.192343+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_enum",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 286.8,
+      "finished": "2026-10-26T04:43:21.162817+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_default",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 289.6,
+      "finished": "2026-10-26T04:48:11.054763+00:00"
     }
   ],
   "server": {
@@ -692,7 +926,7 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "d6dfc15a7498b0ac46ca840f4e928be5f1ab911e",
+    "git_commit": "7c0b151f21edf6eca7bdc6e9d24eeda8ff36430b",
     "git_dirty": false
   },
   "settings": {

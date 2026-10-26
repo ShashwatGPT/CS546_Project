@@ -52,8 +52,8 @@ savings@A: per tool, the largest share of its schema characters deleted by any `
 
 | model | dataset | A | tools | tools_failing_under_none | tasks | mean_savings | rho_peakedness | rho_peakedness_ci | rho_name_agreement | rho_name_agreement_ci |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | bfcl | 1.000 | 214 | 34 | 233 | 0.423 | 0.023 | [-0.11, +0.16] | -0.010 | [-0.14, +0.12] |
-| llama3.1_8b-instruct-q8_0 | bfcl | 0.900 | 214 | 34 | 233 | 0.423 | 0.023 | [-0.11, +0.16] | -0.010 | [-0.14, +0.12] |
+| llama3.1_8b-instruct-q8_0 | bfcl | 1.000 | 476 | 57 | 541 | 0.417 | 0.000 | [-0.09, +0.09] | -0.037 | [-0.13, +0.05] |
+| llama3.1_8b-instruct-q8_0 | bfcl | 0.900 | 476 | 57 | 541 | 0.417 | 0.000 | [-0.09, +0.09] | -0.037 | [-0.13, +0.05] |
 | llama3.1_8b-instruct-q8_0 | metatool | 1.000 | 149 | 44 | 859 | 0.185 | 0.181 | [+0.04, +0.33] | 0.182 | [+0.01, +0.36] |
 | llama3.1_8b-instruct-q8_0 | metatool | 0.900 | 149 | 44 | 859 | 0.196 | 0.175 | [+0.04, +0.32] | 0.165 | [-0.01, +0.34] |
 | llama3.1_8b-instruct-q8_0 | rotbench | 1.000 | 16 | 66 | 30 | 0.182 | 0.428 | [-0.07, +0.74] | 0.428 | [-0.12, +0.82] |
