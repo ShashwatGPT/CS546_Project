@@ -905,6 +905,222 @@
       "errors": 0,
       "seconds": 289.6,
       "finished": "2026-10-26T04:48:11.054763+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "none",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 214.1,
+      "finished": "2026-10-26T06:18:26.558463+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "first@0.75",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 226.3,
+      "finished": "2026-10-26T06:22:13.032291+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "first@0.5",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 182.4,
+      "finished": "2026-10-26T06:25:15.499655+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "first@0.25",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 194.7,
+      "finished": "2026-10-26T06:28:30.291169+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "last@0.75",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 242.1,
+      "finished": "2026-10-26T06:32:32.440868+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "last@0.5",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 206.8,
+      "finished": "2026-10-26T06:35:59.353867+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "last@0.25",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 181.2,
+      "finished": "2026-10-26T06:39:00.745674+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "llmlingua2@0.75",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 209.3,
+      "finished": "2026-10-26T06:42:30.222413+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "llmlingua2@0.5",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 176.2,
+      "finished": "2026-10-26T06:45:26.563598+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "llmlingua2@0.25",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 181.0,
+      "finished": "2026-10-26T06:48:27.649621+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "no_desc",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 158.5,
+      "finished": "2026-10-26T06:51:06.393012+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.95",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 198.5,
+      "finished": "2026-10-26T06:54:25.089323+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.9",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 194.3,
+      "finished": "2026-10-26T06:57:39.617229+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.8",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 202.4,
+      "finished": "2026-10-26T07:01:02.166020+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.7",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 201.4,
+      "finished": "2026-10-26T07:04:23.662933+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.5",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 186.6,
+      "finished": "2026-10-26T07:07:30.367561+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_text@0.95",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 202.5,
+      "finished": "2026-10-26T07:10:52.944717+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_text@0.9",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 192.9,
+      "finished": "2026-10-26T07:14:05.940841+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_text@0.8",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 199.4,
+      "finished": "2026-10-26T07:17:25.326322+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_text@0.7",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 200.2,
+      "finished": "2026-10-26T07:20:45.635910+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_text@0.5",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 193.8,
+      "finished": "2026-10-26T07:23:59.534918+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "drop_description",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 202.7,
+      "finished": "2026-10-26T07:27:22.454558+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "drop_param_description",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 165.7,
+      "finished": "2026-10-26T07:30:08.513360+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "drop_optional_property",
+      "tasks": 175,
+      "new_tasks": 70,
+      "errors": 0,
+      "seconds": 174.1,
+      "finished": "2026-10-26T07:33:02.772702+00:00"
     }
   ],
   "server": {
@@ -926,7 +1142,7 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "7c0b151f21edf6eca7bdc6e9d24eeda8ff36430b",
+    "git_commit": "b7ca9c17803c47da9bb90ba9f97bddb483173ab7",
     "git_dirty": false
   },
   "settings": {
