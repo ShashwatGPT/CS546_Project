@@ -1,0 +1,115 @@
+"""Check that this machine matches environment.lock.json before any run is started or resumed.
+
+Every committed result was produced with one setting: the machine, the Ollama build and its server settings, the
+exact model files (digests), the Python and package versions, the tokenizer revisions, and the committed code. A
+resumed run must use the same one, or its rows would not be comparable with the rows already in the repo. This script
+checks each of these and exits with status 1 on any difference, naming it. Standard library only.
+
+    python3 examples/check_environment.py            # before examples/run_rotbench_noisy.sh (which calls it too)
+"""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def sh(*cmd, cwd=ROOT):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, check=True, cwd=cwd).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def get(base_url, path, body=None):
+    data = None if body is None else json.dumps(body).encode()
+    with urlopen(base_url + path, data=data, timeout=30) as response:
+        return json.loads(response.read())
+
+
+def server_env():
+    """Environment of the running `ollama serve` (a client cannot ask the server for it)."""
+    pid = (sh("pgrep", "-f", "ollama serve") or "").split()
+    if not pid:
+        return None
+    env = {}
+    for word in (sh("ps", "eww", "-o", "command=", "-p", pid[0]) or "").split():
+        key, _, value = word.partition("=")
+        if key.startswith("OLLAMA_"):
+            env[key] = value
+    return env
+
+
+def main(argv=None) -> int:
+    lock = json.loads((ROOT / "environment.lock.json").read_text())
+    base_url = os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434")
+    problems, checks = [], []
+
+    def check(name, expected, actual):
+        checks.append((name, expected, actual))
+        if expected != actual:
+            problems.append(f"{name}: expected {expected!r}, found {actual!r}")
+
+    machine = lock["machine"]
+    check("chip", machine["chip"], sh("sysctl", "-n", "machdep.cpu.brand_string"))
+    memory = sh("sysctl", "-n", "hw.memsize")
+    check("memory_bytes", machine["memory_bytes"], int(memory) if memory else None)
+
+    try:
+        check("ollama version", lock["ollama"]["version"], get(base_url, "/api/version").get("version"))
+        tags = {m["name"]: m["digest"] for m in get(base_url, "/api/tags")["models"]}
+        for model, digest in lock["ollama"]["models"].items():
+            check(f"model {model}", digest, tags.get(model))
+    except OSError as exc:
+        problems.append(f"Ollama is not reachable at {base_url} ({exc}); start it as TODOs.md, section 0, says")
+    env = server_env()
+    if env is None:
+        problems.append("no `ollama serve` process found, so its settings cannot be checked")
+    else:
+        for key, value in lock["ollama"]["server_env"].items():
+            check(f"ollama serve {key}", value, env.get(key))
+
+    py = lock["python"]
+    check("runner python", py["runner"], sh(py["runner_path"], "-c", "import platform; print(platform.python_version())"))
+    venv = ROOT / py["venv_path"]
+    if not venv.exists():
+        problems.append(f"{py['venv_path']} is missing; create it from requirements-baselines.txt")
+    else:
+        check("venv python", py["venv"], sh(str(venv), "-c", "import platform; print(platform.python_version())"))
+        script = ("import importlib.metadata as m, json, sys; "
+                  "print(json.dumps({p: m.version(p) for p in sys.argv[1:]}))")
+        found = json.loads(sh(str(venv), "-c", script, *py["venv_packages"]) or "{}")
+        for package, version in py["venv_packages"].items():
+            check(f"venv {package}", version, found.get(package))
+
+    hub = Path(os.environ.get("HF_HOME", Path.home() / ".cache/huggingface")) / "hub"
+    for repo, revision in lock["hf_revisions"].items():
+        folder = hub / ("models--" + repo.replace("/", "--"))
+        ref = folder / "refs/main"
+        check(f"HF {repo} (refs/main)", revision, ref.read_text().strip() if ref.exists() else None)
+
+    git = lock["git"]
+    check("git branch", git["branch"], sh("git", "rev-parse", "--abbrev-ref", "HEAD"))
+    sh("git", "fetch", "-q", git["remote"])
+    behind = sh("git", "rev-list", "--count", f"HEAD..{git['remote']}/{git['branch']}")
+    check("commits behind origin (pull first)", "0", behind)
+    dirty = sh("git", "status", "--porcelain", "--", "vgc", "examples", "data", "environment.lock.json")
+    check("uncommitted changes in vgc/ examples/ data/", "", dirty)
+
+    for name, expected, actual in checks:
+        print(f"{'ok ' if expected == actual else 'BAD'} {name}: {actual}")
+    if problems:
+        print("\nThe environment differs from environment.lock.json, so a run here would not match the committed "
+              "results:\n  - " + "\n  - ".join(problems), file=sys.stderr)
+        return 1
+    print("\nEnvironment matches environment.lock.json.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,23 @@
+{
+  "_comment": "The setting every committed result was produced with. examples/check_environment.py compares the live machine against this file and refuses to continue on any difference. Change it only for a new, separately reported experiment, never to resume one.",
+  "machine": {"chip": "Apple M5 Pro", "memory_bytes": 25769803776, "os": "macOS 26.6.1"},
+  "ollama": {
+    "version": "0.40.8",
+    "server_env": {"OLLAMA_NUM_PARALLEL": "4", "OLLAMA_FLASH_ATTENTION": "1", "OLLAMA_CONTEXT_LENGTH": "8192",
+                   "OLLAMA_MAX_LOADED_MODELS": "2", "OLLAMA_KEEP_ALIVE": "30m", "OLLAMA_KV_CACHE_TYPE": null},
+    "models": {
+      "qwen2.5:7b-instruct-q8_0": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
+      "llama3.1:8b-instruct-q8_0": "b158ded76fa05be6bce8a682099ce5df8c5571340a04cf63a2923464679db576",
+      "qwen3.5:4b": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13"
+    }
+  },
+  "python": {"runner": "3.9.6", "runner_path": "/usr/bin/python3", "venv": "3.12.15", "venv_path": ".venv-baselines/bin/python",
+             "venv_packages": {"transformers": "4.49.0", "tokenizers": "0.21.4", "huggingface-hub": "0.36.2",
+                               "llmlingua": "0.2.2", "torch": "2.14.1"}},
+  "hf_revisions": {
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "unsloth/Meta-Llama-3.1-8B-Instruct": "a2856192dd7c25b842431f39c179a6c2c2f627d1",
+    "microsoft/llmlingua-2-xlm-roberta-large-meetingbank": "ebaba9b0e874dadd3003ffcff828e4397e568089"
+  },
+  "git": {"branch": "shashwat_baselines", "remote": "origin"}
+}

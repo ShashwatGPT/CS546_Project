@@ -2,6 +2,9 @@
 
 Status on 2026-10-26, 18:10 CDT, branch `shashwat_baselines`. Results are in README.md, the run details in
 runs/README.md, the metrics in METRICS.md, and what is left (with the commands to finish it) in [TODOs.md](TODOs.md).
+Every result was produced with the single setting pinned in
+[environment.lock.json](environment.lock.json); `python3 examples/check_environment.py` must pass before any run is
+started or resumed (TODOs.md, "The rule: one experimental setting").
 
 ## The project in one paragraph
 

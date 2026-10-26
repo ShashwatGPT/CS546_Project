@@ -1,143 +1,154 @@
 # TODOs: what is left, and how to finish it
 
-Written 2026-10-26 18:05 CDT, while the noisy RoTBench run (`rotbench_noisy`, commit 37b020e) is running on the Mac
-(M5 Pro, 24 GB). Everything else is finished and pushed: MetaTool at 1,000 queries, BFCL at all 600 items, clean
-RoTBench at 175 tasks, every condition for both models, VGC scoring and peakedness, and the write-up (9072de8).
+Written 2026-10-26 18:10 CDT, while the noisy RoTBench run (experiment 10, dataset `rotbench_noisy`) is running on the
+Mac. Everything else is finished and pushed: MetaTool at 1,000 queries, BFCL at all 600 items, clean RoTBench at 175
+tasks, every condition for both models, VGC scoring and peakedness, and the write-up. [PLAN.md](PLAN.md) summarises
+what has been run.
 
-All steps below are resumable. A finished `<condition>.jsonl` is skipped, a partly finished one keeps its rows and runs
-only the missing tasks, and `score_vgc.py` / `run_peakedness.py` skip tools already in their output. So the first step
-is always to pull what is already in the repo, and then to rerun the same commands.
+## The rule: one experimental setting
+
+Every committed result was produced with a single setting, recorded in [environment.lock.json](environment.lock.json):
+
+| What | Pinned value |
+|---|---|
+| Machine | Apple M5 Pro, 24 GB (macOS 26.6.1) |
+| Ollama | 0.40.8, served with `OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2 OLLAMA_KEEP_ALIVE=30m`, f16 KV cache (`OLLAMA_KV_CACHE_TYPE` unset) |
+| Models (Ollama digests) | `qwen2.5:7b-instruct-q8_0` 2d9500c9…, `llama3.1:8b-instruct-q8_0` b158ded7…, judge `qwen3.5:4b` 7f3251fa… |
+| Python | `/usr/bin/python3` 3.9.6 (standard library only) for the runs; `.venv-baselines` Python 3.12.15 with [requirements-baselines.txt](requirements-baselines.txt) (transformers 4.49.0, llmlingua 0.2.2, torch 2.14.1) for tokenizers and LLMLingua-2 |
+| Tokenizers | Hugging Face revisions pinned in the lock file; loaded offline (`HF_HUB_OFFLINE=1`) |
+| Decoding | temperature 0, seed 0, context 8,192, 4 concurrent requests, 64 / 512 output tokens (in `vgc/config.py`, committed) |
+| Code and data | the committed branch `shashwat_baselines`, unmodified |
+
+**A run may be started or resumed only where `python3 examples/check_environment.py` passes.** It compares the live
+machine with the lock file (chip, Ollama version, server settings, model digests, Python and package versions,
+tokenizer revisions, branch, no unpulled commits, no local changes to `vgc/`, `examples/`, `data/`) and exits with
+status 1, naming each difference. `examples/run_rotbench_noisy.sh` runs it first and stops if it fails.
+
+Why the machine is part of the setting: greedy decoding is deterministic on one machine and build, but the kernels
+differ between chips and backends (the judge, for example, runs on Ollama's MLX runner, which exists only on Apple
+silicon). Rows from another machine could differ from the rows already committed, and the two would be mixed in one
+table. So do not resume elsewhere by loosening the check. If the Mac is not available, results from another machine
+are a **new experiment**: write a new lock file, rerun every condition that is compared (at least `none` and the
+baselines on the same dataset) on that machine, and report it separately.
+
+Do not edit `environment.lock.json` to make the check pass.
 
 ## 0. Before you start
 
-**Only one machine may run at a time.** The Mac runner pushes after each stage below. Check that it has stopped
-(no new commits for a few hours and the last pushed stage is not 5, or ask) before running anything elsewhere.
-Two machines writing the same files would duplicate work and conflict on push.
+**Only one run at a time.** The Mac runs experiment 10 now and pushes after each stage. Check that it has stopped
+before starting anything (ask, or check that `runs/logs/rotbench_noisy.log` on the Mac ends with `=== ... done`, or
+that no new commit has appeared for several hours).
 
-**Fetch the existing results:**
+**1. Fetch the existing results first:**
 
 ```sh
-git clone https://github.com/ShashwatGPT/CS546_Project.git && cd CS546_Project   # or, in an existing clone:
+git clone https://github.com/ShashwatGPT/CS546_Project.git && cd CS546_Project    # or, in an existing clone:
 git fetch origin && git checkout shashwat_baselines && git pull --ff-only
-git log --oneline -10            # which stages below are already pushed (commit messages name them)
+git log --oneline -15     # which stages are already pushed; the commit messages name them
 ```
 
-**Set up the same environment** (CODE_OVERVIEW.md has the full recipe). Use the same Ollama version and model digests
-so new rows are comparable with the existing ones; `run_meta.json` records both.
-
-| What | Value used so far |
-|---|---|
-| Ollama | 0.40.8 |
-| `qwen2.5:7b-instruct-q8_0` | digest 2d9500c94841 |
-| `llama3.1:8b-instruct-q8_0` | digest b158ded76fa0 |
-| `qwen3.5:4b` (judge) | digest 7f3251fa6878 |
+**2. Set up exactly the pinned environment** (only needed on a fresh setup of the same Mac):
 
 ```sh
+# Ollama 0.40.8 exactly (check `ollama --version`); then, in its own terminal or under nohup:
 OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2 \
   OLLAMA_KEEP_ALIVE=30m nohup ollama serve > runs/logs/ollama.log 2>&1 &
 ollama pull qwen2.5:7b-instruct-q8_0 && ollama pull llama3.1:8b-instruct-q8_0 && ollama pull qwen3.5:4b
-uv venv --python 3.12 .venv-baselines
-uv pip install --python .venv-baselines/bin/python "llmlingua==0.2.2" "transformers>=4.44,<4.50" torch
-python3 -m unittest discover -s tests -t .      # 157 tests, offline
-export VGC_OLLAMA_SETTINGS="ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache"
+uv venv --python 3.12.15 .venv-baselines
+uv pip install --python .venv-baselines/bin/python -r requirements-baselines.txt
+# tokenizers at the pinned revisions (see environment.lock.json, hf_revisions), so refs/main matches:
+.venv-baselines/bin/python - <<'EOF'
+import json
+from pathlib import Path
+from huggingface_hub import snapshot_download
+for repo, rev in json.load(open("environment.lock.json"))["hf_revisions"].items():
+    snapshot = Path(snapshot_download(repo, revision=rev, allow_patterns=["*.json", "*.model", "*.txt"]))
+    (snapshot.parent.parent / "refs").mkdir(exist_ok=True)
+    (snapshot.parent.parent / "refs/main").write_text(rev)  # offline loading by name reads refs/main
+EOF
 ```
 
-Run long jobs under `nohup` (and `caffeinate -is` on a Mac): a job started from an interactive tool session is killed
-when that session ends.
+A pulled model tag can point to a newer file than the pinned digest. If `check_environment.py` reports a different
+digest, stop: the pinned model file is no longer the one under that tag, and resuming would change the setting.
 
-## 1. Noisy RoTBench (`rotbench_noisy`): the run in progress
-
-RoTBench's slight, medium, heavy and union levels, first and third turn: 1,225 tasks (735 first-turn, 490 third-turn),
-a separate dataset so the clean results are unchanged. Data, loader, baseline tables and token counts are committed
-(37b020e). One condition takes about 45–60 min per model, because every noisy task has its own tool list and so
-Ollama cannot reuse its prompt cache.
-
-Status at 18:05 on Oct 26: Qwen has 9 of its 11 baseline conditions; nothing else has run yet. The Qwen files so far
-are committed with this file.
+**3. Check:**
 
 ```sh
-M1=qwen2.5:7b-instruct-q8_0; M2=llama3.1:8b-instruct-q8_0
-BASE=(none first@0.75 first@0.5 first@0.25 last@0.75 last@0.5 last@0.25 llmlingua2@0.75 llmlingua2@0.5 llmlingua2@0.25 no_desc)
-VGCC=(vgc@0.95 vgc@0.9 vgc@0.8 vgc@0.7 vgc@0.5 vgc_text@0.95 vgc_text@0.9 vgc_text@0.8 vgc_text@0.7 vgc_text@0.5
-      drop_description drop_param_description drop_optional_property)
+python3 -m unittest discover -s tests -t .     # 157 tests, offline
+python3 examples/check_environment.py          # must end with "Environment matches environment.lock.json."
 ```
 
-- [ ] **Stage 1: baselines** (11 conditions per model, about 9–10 h per model). Commit message:
-      "Noisy RoTBench (1,225 tasks): baselines for <model>".
-      ```sh
-      for m in $M1 $M2; do python3 examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $BASE; done
-      ```
-- [ ] **Stage 2: VGC scoring of the 5,718 new tool schemas** (about 49,600 atoms; about 16 h per model, the longest
-      stage). The regenerate and judge phases append one tool per line and skip tools already done, but their output
-      is only pushed when the stage finishes, so an interruption before the push repeats the stage on another
-      machine. Commit message: "Score VGC atoms for the noisy RoTBench tools (<model>)".
-      ```sh
-      for m in $M1 $M2; do
-        python3 examples/score_vgc.py --phase regenerate --model $m --datasets rotbench_noisy
-        python3 examples/score_vgc.py --phase judge      --model $m --datasets rotbench_noisy
-        python3 examples/score_vgc.py --phase compress   --model $m
-        .venv-baselines/bin/python examples/build_vgc.py --model $m
-      done
-      ```
-- [ ] **Stage 3: VGC conditions** (13 per model, about 11–13 h per model). Needs stage 2 for that model.
-      Commit message: "Noisy RoTBench (1,225 tasks): VGC conditions for <model>".
-      ```sh
-      for m in $M1 $M2; do python3 examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $VGCC; done
-      ```
-- [ ] **Stage 4: name peakedness of the noisy tools** (about 4–5 h per model; only used for RQ3).
-      Commit message: "Add name peakedness for the noisy RoTBench tools".
-      ```sh
-      for m in $M1 $M2; do python3 examples/run_peakedness.py --model $m; done
-      ```
-- [ ] **Stage 5: rerun failed requests.** A request that failed (for example an Ollama HTTP 500) is stored with an
-      `error` and scores 0, and its file counts as finished. Known so far: Qwen, `last@0.5`, task `rotbench_heavy_57`.
-      Drop such rows and rerun; only the missing tasks run again:
-      ```sh
-      python3 - <<'EOF'
-      import json, pathlib
-      for path in pathlib.Path("runs/baselines").glob("*/*/*.jsonl"):
-          rows = [json.loads(l) for l in path.read_text().splitlines()]
-          bad = [r["id"] for r in rows if r.get("error")]
-          if bad:
-              print(path, bad)
-              path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows if not r.get("error")))
-      EOF
-      # then rerun stage 1 and 3 commands for the listed model and condition
-      ```
-- [ ] **Stage 6: check and push.** Every `runs/baselines/*/rotbench_noisy/*.jsonl` has 1,225 rows (24 per model),
-      no row has an `error`, the tests pass, and `git status` is clean against origin. Then:
-      ```sh
-      python3 examples/summarize_baselines.py && .venv-baselines/bin/python examples/plot_baselines.py && python3 examples/summarize_vgc.py
-      git add runs/baselines runs/vgc runs/peakedness && git commit -m "..." -- runs/baselines runs/vgc runs/peakedness && git push
-      ```
+## 1. Experiment 10: noisy RoTBench (`rotbench_noisy`), in progress
 
-On the Mac all of stages 1–4 run from one script, `$TMPDIR/rotbench_noisy.sh` (log `runs/logs/rotbench_noisy.log`,
-ignored by git), which ends with `=== <time> done`. Estimated finish: about the evening of Oct 29 (CDT).
+RoTBench's slight, medium, heavy and union levels, first and third turn: 1,225 tasks (735 first-turn, 490 third-turn),
+24 conditions per model, a separate dataset so the clean results do not change. Data, loader, baseline tables and token
+counts are committed (37b020e). One condition takes about 45–60 min per model: every noisy task has its own tool
+list, so Ollama cannot reuse its prompt cache.
+
+Everything is done by one resumable script, committed as
+[examples/run_rotbench_noisy.sh](examples/run_rotbench_noisy.sh). To start or resume it, after section 0:
+
+```sh
+nohup caffeinate -is zsh examples/run_rotbench_noisy.sh > runs/logs/rotbench_noisy.log 2>&1 &
+```
+
+It skips finished condition files and already scored tools, so it continues where the last push stopped. It runs the
+same commands, with the same arguments, as the run in progress on the Mac.
+
+Status at 18:10 on Oct 26: Qwen has 9 of its 11 baseline conditions, committed (2b227fb); nothing else has run.
+
+- [ ] **Stage 1: baselines.** `none`, first-k, last-k and LLMLingua-2 at r = 0.75, 0.5, 0.25, and `no_desc`; 11
+      conditions per model, about 9–10 h per model. Pushed as "Noisy RoTBench (1,225 tasks): baselines for <model>".
+- [ ] **Stage 2: VGC scoring of the 5,718 new tool schemas** (about 49,600 atoms; about 16 h per model, the longest
+      stage): regenerate, judge, compress, then token counts. Pushed as "Score VGC atoms for the noisy RoTBench tools
+      (<model>)". Regenerations and judge scores are appended one tool per line and resumed per tool, but are only
+      pushed when a model's scoring finishes; work after the last push is redone if the run moves.
+- [ ] **Stage 3: VGC conditions.** `vgc@τ` and `vgc_text@τ` for τ ∈ {0.95, 0.9, 0.8, 0.7, 0.5}, and
+      `drop_description`, `drop_param_description`, `drop_optional_property`; 13 per model, about 11–13 h per model.
+      Pushed as "Noisy RoTBench (1,225 tasks): VGC conditions for <model>".
+- [ ] **Stage 4: name peakedness of the noisy tools** (about 4–5 h per model; only used for RQ3). Pushed as "Add name
+      peakedness for the noisy RoTBench tools".
+- [ ] **Stage 5: rerun failed requests.** A request that failed (an Ollama HTTP 500, for example) is stored with an
+      `error`, scores 0, and its file counts as finished. `examples/drop_failed_rows.py` removes such rows, and the
+      tasks are run again, up to three times. Known so far: Qwen, `last@0.5`, task `rotbench_heavy_57`.
+- [ ] **Stage 6: check.** Tests pass; 48 result files with 1,225 rows each and no failed rows
+      (`python3 examples/drop_failed_rows.py --check runs/baselines/*/rotbench_noisy/*.jsonl`); the environment still
+      matches the lock file. The log then ends with `=== <time> done`.
+
+Note for the Mac: the run in progress was started before this script was committed, from a copy with stages 1–4 only
+(`$TMPDIR/rotbench_noisy.sh`). When it ends, run `examples/run_rotbench_noisy.sh` once: it skips stages 1–4 (all
+finished) and does stages 5 and 6.
+
+Estimated finish of stages 1–4: about the evening of Oct 29 (CDT).
 
 ## 2. Analysis and write-up (after section 1)
 
 - [ ] **Report noisy RoTBench by noise level and by turn.** `summarize_baselines.py` has `by_turn` for clean RoTBench
-      only. Add the same table for `rotbench_noisy` split by level (the category starts with the level, e.g.
+      only. Add the same table for `rotbench_noisy`, split by level (the category starts with the level, e.g.
       `heavy/TG`, `heavy/turn3/TG`) and by turn, each against `none` on the same subset, with paired bootstrap CIs and
       McNemar p-values.
 - [ ] **Answer the robustness question:** does compression cost more on noisy schemas than on clean ones? Compare each
-      condition's Δ on `rotbench_noisy` with its Δ on `rotbench` (same turn), per model, and note that noisy and clean
-      tasks are paired (two noisy copies of each clean item for slight, medium and heavy, one for union).
-- [ ] **RQ3 with noisy tools:** say whether noisy tools are pooled with the clean ones or reported separately. The
-      noisy names are deliberately perturbed, so peakedness is expected to fall.
-- [ ] **Update README.md, METRICS.md, runs/README.md** (add family 10: noisy RoTBench, with its dates; move "noisy
-      levels" out of the future-work list) and CODE_OVERVIEW.md (`rotbench_noisy`, `examples/extend_rotbench_noisy.py`).
-      Check every number against the tables, then commit and push.
+      condition's Δ on `rotbench_noisy` with its Δ on `rotbench` (same turn), per model. Slight, medium and heavy hold
+      two noisy copies of each clean item and union one, so noisy and clean tasks are related.
+- [ ] **RQ3 with the noisy tools:** say whether they are pooled with the clean tools or reported separately. Their
+      names are deliberately perturbed, so peakedness is expected to fall.
+- [ ] **Update README.md, METRICS.md, runs/README.md** (add family 10, noisy RoTBench, with its dates; remove "noisy
+      levels" from the future-work list), CODE_OVERVIEW.md (`rotbench_noisy`, `examples/extend_rotbench_noisy.py`,
+      `examples/run_rotbench_noisy.sh`, `examples/check_environment.py`) and PLAN.md. Check every number against the
+      tables, then commit and push.
 
 ## 3. Open questions (not started)
 
 - [ ] **Why does compression hurt on third-turn tasks whatever it removes?** On clean third-turn tasks 44 of 46
       compressed conditions are below `none`, by about the same amount for light compression and for no descriptions
       (McNemar p 0.035–0.07). Look at the replies: does any change to the schema make the model repeat or abandon the
-      earlier calls in the history? The noisy third-turn results (490 tasks) will give more data on this.
+      earlier calls in the history? The noisy third-turn results (490 tasks) will give more data.
 - [ ] Calibrate the semantic judge against human labels, and make it stricter on enum values and enumerations.
 - [ ] The rest of the "To do" list in README.md (production `Compressor`/`SchemaCache`, more atom kinds, MCP and
       Anthropic schema keys, coarse-to-fine scoring, marker styles, pySBD, the joint beam).
+
+Any new experiment from this section uses the same setting (section "The rule") unless it is reported as a separate
+experiment with its own lock file.
 
 ## Out of scope (decided)
 
