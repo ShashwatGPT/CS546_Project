@@ -71,22 +71,22 @@ Peakedness (N=32, t=0.4, α=0.2): share of sampled names within normalized edit 
 
 | model | dataset | tools | mean_peakedness | mean_name_agreement | mean_exact_name | spearman_peakedness_vs_compressibility | spearman_peakedness_vs_mean_score | spearman_name_agreement_vs_compressibility | spearman_name_agreement_vs_mean_score |
 |---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | all | 1008 | 0.773 | 0.146 | 0.115 | 0.011 | 0.105 | -0.009 | 0.103 |
+| llama3.1_8b-instruct-q8_0 | all | 1270 | 0.775 | 0.152 | 0.118 | 0.012 | 0.076 | -0.005 | 0.083 |
 | llama3.1_8b-instruct-q8_0 | metatool | 199 | 0.695 | 0.068 | 0.051 | 0.154 | 0.169 | 0.081 | 0.089 |
-| llama3.1_8b-instruct-q8_0 | bfcl | 491 | 0.786 | 0.162 | 0.123 | 0.025 | 0.055 | -0.018 | 0.027 |
+| llama3.1_8b-instruct-q8_0 | bfcl | 753 | 0.784 | 0.166 | 0.126 | 0.023 | 0.021 | -0.015 | 0.010 |
 | llama3.1_8b-instruct-q8_0 | rotbench | 318 | 0.801 | 0.172 | 0.142 | 0.026 | 0.082 | 0.095 | 0.183 |
-| qwen2.5_7b-instruct-q8_0 | all | 1008 | 0.909 | 0.157 | 0.129 | 0.058 | 0.116 | -0.025 | 0.083 |
+| qwen2.5_7b-instruct-q8_0 | all | 1270 | 0.912 | 0.175 | 0.147 | 0.068 | 0.109 | 0.005 | 0.102 |
 | qwen2.5_7b-instruct-q8_0 | metatool | 199 | 0.876 | 0.022 | 0.017 | -0.016 | -0.019 | 0.136 | 0.101 |
-| qwen2.5_7b-instruct-q8_0 | bfcl | 491 | 0.926 | 0.191 | 0.154 | 0.121 | 0.094 | 0.019 | 0.063 |
+| qwen2.5_7b-instruct-q8_0 | bfcl | 753 | 0.924 | 0.210 | 0.176 | 0.097 | 0.072 | 0.041 | 0.080 |
 | qwen2.5_7b-instruct-q8_0 | rotbench | 318 | 0.905 | 0.188 | 0.159 | 0.093 | 0.155 | 0.038 | 0.067 |
 
 ### By peakedness tercile
 
 | model | tercile | tools | peakedness_range | mean_score | compressibility | saved@0.95 | saved@0.9 | saved@0.8 | saved@0.7 | saved@0.5 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | low | 336 | 0.06–0.69 | 0.480 | 0.305 | 0.118 | 0.119 | 0.168 | 0.168 | 0.360 |
-| llama3.1_8b-instruct-q8_0 | middle | 336 | 0.69–0.94 | 0.510 | 0.315 | 0.135 | 0.136 | 0.185 | 0.185 | 0.385 |
-| llama3.1_8b-instruct-q8_0 | high | 336 | 0.94–1.00 | 0.535 | 0.301 | 0.151 | 0.151 | 0.207 | 0.207 | 0.357 |
-| qwen2.5_7b-instruct-q8_0 | low | 336 | 0.28–0.97 | 0.496 | 0.323 | 0.107 | 0.107 | 0.177 | 0.177 | 0.396 |
-| qwen2.5_7b-instruct-q8_0 | middle | 336 | 0.97–1.00 | 0.572 | 0.368 | 0.160 | 0.161 | 0.242 | 0.243 | 0.449 |
-| qwen2.5_7b-instruct-q8_0 | high | 336 | 1.00–1.00 | 0.519 | 0.292 | 0.139 | 0.139 | 0.204 | 0.204 | 0.361 |
+| llama3.1_8b-instruct-q8_0 | low | 423 | 0.06–0.69 | 0.504 | 0.315 | 0.134 | 0.135 | 0.188 | 0.187 | 0.374 |
+| llama3.1_8b-instruct-q8_0 | middle | 423 | 0.69–0.94 | 0.519 | 0.319 | 0.146 | 0.146 | 0.198 | 0.198 | 0.390 |
+| llama3.1_8b-instruct-q8_0 | high | 424 | 0.94–1.00 | 0.546 | 0.313 | 0.162 | 0.162 | 0.219 | 0.219 | 0.374 |
+| qwen2.5_7b-instruct-q8_0 | low | 423 | 0.28–0.97 | 0.506 | 0.330 | 0.119 | 0.120 | 0.190 | 0.191 | 0.403 |
+| qwen2.5_7b-instruct-q8_0 | middle | 423 | 0.97–1.00 | 0.587 | 0.371 | 0.179 | 0.180 | 0.265 | 0.266 | 0.453 |
+| qwen2.5_7b-instruct-q8_0 | high | 424 | 1.00–1.00 | 0.534 | 0.307 | 0.144 | 0.147 | 0.224 | 0.224 | 0.380 |
