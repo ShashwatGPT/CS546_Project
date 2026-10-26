@@ -1121,6 +1121,87 @@
       "errors": 0,
       "seconds": 198.9,
       "finished": "2026-10-26T06:13:58.471199+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "none",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2813.9,
+      "finished": "2026-10-26T15:58:24.338670+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "first@0.75",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 3537.2,
+      "finished": "2026-10-26T17:07:11.711996+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "first@0.5",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2623.7,
+      "finished": "2026-10-26T17:50:55.478615+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "first@0.25",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2611.6,
+      "finished": "2026-10-26T18:34:27.145591+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "last@0.75",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 3581.7,
+      "finished": "2026-10-26T19:34:08.774680+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "last@0.5",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 1,
+      "seconds": 2840.4,
+      "finished": "2026-10-26T20:21:29.302005+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "last@0.25",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2670.1,
+      "finished": "2026-10-26T21:05:59.386106+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "llmlingua2@0.75",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2880.4,
+      "finished": "2026-10-26T21:53:59.795605+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "llmlingua2@0.5",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 3484.4,
+      "finished": "2026-10-26T22:52:04.230195+00:00"
     }
   ],
   "server": {
@@ -1142,7 +1223,7 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "bb77da2d0c2cd134c46eecc84713f45b43292636",
+    "git_commit": "37b020e59b57294f06fdc34fc0a20aa475e112f3",
     "git_dirty": false
   },
   "settings": {
@@ -1152,7 +1233,8 @@
     "max_tokens": {
       "metatool": 64,
       "bfcl": 512,
-      "rotbench": 512
+      "rotbench": 512,
+      "rotbench_noisy": 512
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
