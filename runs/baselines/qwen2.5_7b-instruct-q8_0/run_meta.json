@@ -671,6 +671,240 @@
       "errors": 0,
       "seconds": 327.2,
       "finished": "2026-10-25T18:32:47.803962+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "none",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 205.8,
+      "finished": "2026-10-26T01:23:08.150996+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.75",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 214.6,
+      "finished": "2026-10-26T01:26:42.933644+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 218.1,
+      "finished": "2026-10-26T01:30:21.179671+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.25",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 221.5,
+      "finished": "2026-10-26T01:34:02.923952+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.75",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 223.4,
+      "finished": "2026-10-26T01:37:46.566116+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 215.3,
+      "finished": "2026-10-26T01:41:21.854859+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.25",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 207.1,
+      "finished": "2026-10-26T01:44:49.077242+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.75",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 213.5,
+      "finished": "2026-10-26T01:48:22.707599+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 210.5,
+      "finished": "2026-10-26T01:51:53.182406+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.25",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 209.5,
+      "finished": "2026-10-26T01:55:22.788457+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "no_desc",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 200.6,
+      "finished": "2026-10-26T01:58:43.517652+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.95",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 218.5,
+      "finished": "2026-10-26T02:02:22.034787+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.9",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 153.9,
+      "finished": "2026-10-26T02:04:56.228803+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.8",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 184.6,
+      "finished": "2026-10-26T02:08:00.974521+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.7",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 151.5,
+      "finished": "2026-10-26T02:10:32.595725+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 187.5,
+      "finished": "2026-10-26T02:13:40.341279+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.95",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 190.5,
+      "finished": "2026-10-26T02:16:51.084928+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.9",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 154.2,
+      "finished": "2026-10-26T02:19:25.404946+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.8",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 190.9,
+      "finished": "2026-10-26T02:22:36.569908+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.7",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 157.4,
+      "finished": "2026-10-26T02:25:14.098089+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_text@0.5",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 188.3,
+      "finished": "2026-10-26T02:28:22.457872+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_description",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 211.0,
+      "finished": "2026-10-26T02:31:53.502693+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_param_description",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 211.3,
+      "finished": "2026-10-26T02:35:25.010159+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_optional_property",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 220.0,
+      "finished": "2026-10-26T02:39:05.155482+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_enum",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 199.2,
+      "finished": "2026-10-26T02:42:24.580290+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_default",
+      "tasks": 600,
+      "new_tasks": 300,
+      "errors": 0,
+      "seconds": 179.5,
+      "finished": "2026-10-26T02:45:24.205805+00:00"
     }
   ],
   "server": {
@@ -692,8 +926,8 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "feccf24a72ccfac81712ef18effd1d86554687e6",
-    "git_dirty": true
+    "git_commit": "94603709b5cf50efa6820bb6a56b5a17fa5f6c16",
+    "git_dirty": false
   },
   "settings": {
     "temperature": 0.0,
