@@ -60,7 +60,7 @@ So each model runs 16 conditions on MetaTool, 26 on BFCL and 24 on each RoTBench
 | 7 | MetaTool grown from 300 to 1,000 queries | 32 files, 1,000 rows each | done (Oct 25) |
 | 8 | BFCL grown from 300 to all 600 items, 262 new schemas scored | 52 files, 600 rows each | done (Oct 25) |
 | 9 | RoTBench grown from 105 to 175 tasks (third turn) | 48 files, 175 rows each | done (Oct 26, 02:33) |
-| 10 | RoTBench noisy levels: 24 conditions × 2 models, 5,718 new schemas to score | 48 files, 1,225 rows each | running |
+| 10 | RoTBench noisy levels: 24 conditions × 2 models, 5,718 new schemas to score | 48 files, 1,225 rows each | stopped 18:12 Oct 26 (user), 9 of 48 files |
 
 **Totals.**
 
@@ -75,16 +75,17 @@ So each model runs 16 conditions on MetaTool, 26 on BFCL and 24 on each RoTBench
 Every clean result file is complete (every task present, no request errors). Within experiment 10, one request failed
 with an Ollama HTTP 500 (Qwen, `last@0.5`, task `rotbench_heavy_57`) and is rerun at the end (TODOs.md, stage 5).
 
-## Experiment 10, the run in progress
+## Experiment 10, stopped
 
-Started 2026-10-26 10:11 on the Mac; about 50 min per condition and model. It pushes after each stage.
+Started 2026-10-26 10:11 on the Mac and stopped at 18:12 the same day at the user's request, to free the Mac for
+another project. About 50 min per condition and model. Resume with TODOs.md.
 
-| Stage | What | Status (18:10, Oct 26) | Expected |
+| Stage | What | Status when stopped (18:12, Oct 26) | Time left |
 |---|---|---|---|
-| 1 | 11 baseline conditions per model | Qwen 9 of 11 (10th running); Llama not started | Oct 27, morning |
-| 2 | VGC scoring of the 5,718 noisy schemas | not started | Oct 28 |
-| 3 | 13 VGC conditions per model | not started | Oct 29, morning |
-| 4 | Peakedness of the noisy tools | not started | Oct 29, evening |
+| 1 | 11 baseline conditions per model | Qwen 9 of 11; Llama not started | about 11 h |
+| 2 | VGC scoring of the 5,718 noisy schemas | not started | about 32 h |
+| 3 | 13 VGC conditions per model | not started | about 22 h |
+| 4 | Peakedness of the noisy tools | not started | about 9 h |
 
 Qwen so far (content filling): no compression 0.213 (0.297 on clean RoTBench); r = 0.75 baselines 0.186–0.203;
 r = 0.5 0.170–0.189; r = 0.25 0.162–0.167.

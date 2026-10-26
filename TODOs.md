@@ -1,7 +1,8 @@
 # TODOs: what is left, and how to finish it
 
-Written 2026-10-26 18:10 CDT, while the noisy RoTBench run (experiment 10, dataset `rotbench_noisy`) is running on the
-Mac. Everything else is finished and pushed: MetaTool at 1,000 queries, BFCL at all 600 items, clean RoTBench at 175
+Written 2026-10-26 18:10 CDT. **The noisy RoTBench run (experiment 10, dataset `rotbench_noisy`) was stopped at
+18:12 on 2026-10-26 at the user's request**, to free the Mac for another project; the Ollama server was stopped too.
+Nothing is running for this project now. Resume it with section 0, then section 1. Everything else is finished and pushed: MetaTool at 1,000 queries, BFCL at all 600 items, clean RoTBench at 175
 tasks, every condition for both models, VGC scoring and peakedness, and the write-up. [PLAN.md](PLAN.md) summarises
 what has been run.
 
@@ -35,9 +36,8 @@ Do not edit `environment.lock.json` to make the check pass.
 
 ## 0. Before you start
 
-**Only one run at a time.** The Mac runs experiment 10 now and pushes after each stage. Check that it has stopped
-before starting anything (ask, or check that `runs/logs/rotbench_noisy.log` on the Mac ends with `=== ... done`, or
-that no new commit has appeared for several hours).
+**Only one run at a time,** and only when the Mac is free: it is shared with other projects, which were given priority
+on 2026-10-26. Check that no other job is using Ollama or the GPU before starting.
 
 **1. Fetch the existing results first:**
 
@@ -95,7 +95,9 @@ nohup caffeinate -is zsh examples/run_rotbench_noisy.sh > runs/logs/rotbench_noi
 It skips finished condition files and already scored tools, so it continues where the last push stopped. It runs the
 same commands, with the same arguments, as the run in progress on the Mac.
 
-Status at 18:10 on Oct 26: Qwen has 9 of its 11 baseline conditions, committed (2b227fb); nothing else has run.
+Status when stopped (18:12, Oct 26): Qwen has 9 of its 11 baseline conditions, committed (2b227fb). Qwen's
+`llmlingua2@0.25` was in progress and is lost (a condition file is written only when it finishes), so a resume starts
+with Qwen's `llmlingua2@0.25` and `no_desc`. Nothing else has run.
 
 - [ ] **Stage 1: baselines.** `none`, first-k, last-k and LLMLingua-2 at r = 0.75, 0.5, 0.25, and `no_desc`; 11
       conditions per model, about 9–10 h per model. Pushed as "Noisy RoTBench (1,225 tasks): baselines for <model>".
@@ -115,11 +117,8 @@ Status at 18:10 on Oct 26: Qwen has 9 of its 11 baseline conditions, committed (
       (`python3 examples/drop_failed_rows.py --check runs/baselines/*/rotbench_noisy/*.jsonl`); the environment still
       matches the lock file. The log then ends with `=== <time> done`.
 
-Note for the Mac: the run in progress was started before this script was committed, from a copy with stages 1–4 only
-(`$TMPDIR/rotbench_noisy.sh`). When it ends, run `examples/run_rotbench_noisy.sh` once: it skips stages 1–4 (all
-finished) and does stages 5 and 6.
-
-Estimated finish of stages 1–4: about the evening of Oct 29 (CDT).
+Remaining time from the stopping point, run without interruption: about 3 days (stages 1–4 about 70 h, stage 5
+minutes).
 
 ## 2. Analysis and write-up (after section 1)
 
