@@ -82,5 +82,9 @@
   "bfcl_extension": {
     "new_texts": 697,
     "distinct_texts": 2307
+  },
+  "rotbench_extension": {
+    "new_texts": 0,
+    "distinct_texts": 917
   }
 }

@@ -23,7 +23,7 @@ METATOOL_QUERIES = "queries_1000.json"  # queries_300.json plus 700 more (exampl
 BFCL_SAMPLE = "sample_600.json"  # every simple and multiple item; sample_300.json was the first half (examples/extend_bfcl.py)
 # RoTBench Clean, first turn (105) and third turn (70, examples/extend_rotbench.py). A third-turn task acts after two
 # earlier steps, given as history: assistant turns as assistant messages, function results as tool messages.
-ROTBENCH_FILES = ("first_turn_clean.json",)
+ROTBENCH_FILES = ("first_turn_clean.json", "third_turn_clean.json")
 ROTBENCH_ROLES = {"assistant": "assistant", "function": "tool", "user": "user"}
 
 METATOOL_PROMPT = """\

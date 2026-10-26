@@ -6,5 +6,14 @@
   "items": 105,
   "sampling": "all Clean first-turn items",
   "sample_sha256": "6bb49fca7db30ca9e8732ea67b531fcef233935264b6436a2397721cc7ae6f93",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "third_turn": {
+    "source_url": "https://raw.githubusercontent.com/Junjie-Ye/RoTBench/637e43ae9a978036774c92bb2ab11a83609e304b/Data/Third_Turn/clean.json",
+    "source_sha256": "dee124e3df46b47cb31afb95454131030c09aaf8bc0296b7e9d15266092c125b",
+    "items": 70,
+    "file": "third_turn_clean.json",
+    "sampling": "all Clean third-turn items",
+    "sample_sha256": "d995b75d1cd641279b4407e9761af4bbb5a2a0964b8f0f5e4ace9da2b6a0e817",
+    "history": "turns between the query and the answer; function results as tool messages"
+  }
 }
