@@ -62,8 +62,8 @@ savings@A: per tool, the largest share of its schema characters deleted by any `
 | qwen2.5_7b-instruct-q8_0 | bfcl | 0.900 | 512 | 21 | 577 | 0.434 | 0.077 | [-0.01, +0.17] | 0.005 | [-0.08, +0.09] |
 | qwen2.5_7b-instruct-q8_0 | metatool | 1.000 | 164 | 29 | 903 | 0.204 | 0.151 | [+0.01, +0.30] | 0.033 | [-0.09, +0.17] |
 | qwen2.5_7b-instruct-q8_0 | metatool | 0.900 | 164 | 29 | 903 | 0.209 | 0.165 | [+0.02, +0.31] | 0.030 | [-0.09, +0.17] |
-| qwen2.5_7b-instruct-q8_0 | rotbench | 1.000 | 13 | 50 | 25 | 0.286 | -0.362 | [-0.76, +0.18] | -0.114 | [-0.74, +0.59] |
-| qwen2.5_7b-instruct-q8_0 | rotbench | 0.900 | 13 | 50 | 25 | 0.286 | -0.362 | [-0.76, +0.18] | -0.114 | [-0.74, +0.59] |
+| qwen2.5_7b-instruct-q8_0 | rotbench | 1.000 | 28 | 64 | 109 | 0.206 | 0.016 | [-0.37, +0.42] | 0.263 | [-0.23, +0.61] |
+| qwen2.5_7b-instruct-q8_0 | rotbench | 0.900 | 28 | 64 | 109 | 0.215 | 0.071 | [-0.32, +0.48] | 0.255 | [-0.24, +0.61] |
 
 ## RQ3 (secondary): name peakedness against grid compressibility
 
