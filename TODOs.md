@@ -2,7 +2,9 @@
 
 Written 2026-10-26 18:10 CDT. **The noisy RoTBench run (experiment 10, dataset `rotbench_noisy`) was stopped at
 18:12 on 2026-10-26 at the user's request**, to free the Mac for another project; the Ollama server was stopped too.
-Nothing is running for this project now. Resume it with section 0, then section 1. Everything else is finished and pushed: MetaTool at 1,000 queries, BFCL at all 600 items, clean RoTBench at 175
+Nothing is running for this project now. Resume it with section 0, then section 1.
+
+Everything else is finished and pushed: MetaTool at 1,000 queries, BFCL at all 600 items, clean RoTBench at 175
 tasks, every condition for both models, VGC scoring and peakedness, and the write-up. [PLAN.md](PLAN.md) summarises
 what has been run.
 

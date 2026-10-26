@@ -33,7 +33,7 @@ with fidelity ≥ τ are deleted. We test it against the paper's baselines on th
 | MetaTool | 1,000 queries over one 199-tool catalog | 199 | tool selection |
 | BFCL v3 | all 600 simple and multiple items | 753 | argument accuracy (AST) |
 | RoTBench Clean | 175 (105 first-turn, 70 third-turn) | 318 | content filling (CF), pooled and by turn |
-| RoTBench noisy (running) | 1,225 (slight, medium, heavy, union × both turns) | 5,718 more | content filling |
+| RoTBench noisy (stopped, 9 of 48 files) | 1,225 (slight, medium, heavy, union × both turns) | 5,718 more | content filling |
 
 ## Conditions (what is compared)
 
