@@ -6,7 +6,7 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 
 | model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | 1008 | 6647 | 6647 | 4545 | 0.005 | 0.000 | 3946752 | 430116 | 20597.260 | 22717.700 |
+| llama3.1_8b-instruct-q8_0 | 1270 | 8597 | 8597 | 5886 | 0.004 | 0.000 | 4936036 | 542172 | 24489.020 | 28428.480 |
 | qwen2.5_7b-instruct-q8_0 | 1270 | 8597 | 8597 | 6131 | 0.034 | 0.000 | 5011142 | 589394 | 17733.310 | 28323.920 |
 
 ## RQ1: redundancy by component (per-atom fidelity scores)
@@ -17,14 +17,14 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | llama3.1_8b-instruct-q8_0 | metatool | description | 199 | 0.358 | 0.300 | 0.000 | 1.000 | 0.035 | 0.035 | 0.080 | 0.442 | 110.221 |
 | llama3.1_8b-instruct-q8_0 | metatool | description_sentence | 92 | 0.356 | 0.340 | 0.000 | 1.000 | 0.033 | 0.033 | 0.098 | 0.489 | 55.413 |
-| llama3.1_8b-instruct-q8_0 | bfcl | default | 85 | 0.447 | 0.000 | 0.000 | 1.000 | 0.447 | 0.447 | 0.447 | 0.447 | 17.965 |
-| llama3.1_8b-instruct-q8_0 | bfcl | description | 491 | 0.734 | 0.800 | 0.000 | 1.000 | 0.342 | 0.344 | 0.580 | 0.919 | 94.157 |
-| llama3.1_8b-instruct-q8_0 | bfcl | description_sentence | 17 | 0.559 | 0.500 | 0.000 | 1.000 | 0.176 | 0.176 | 0.353 | 0.765 | 69.118 |
-| llama3.1_8b-instruct-q8_0 | bfcl | enum | 78 | 0.154 | 0.000 | 0.000 | 1.000 | 0.154 | 0.154 | 0.154 | 0.154 | 53.679 |
-| llama3.1_8b-instruct-q8_0 | bfcl | enum_value | 284 | 0.412 | 0.000 | 0.000 | 1.000 | 0.412 | 0.412 | 0.412 | 0.412 | 11.996 |
-| llama3.1_8b-instruct-q8_0 | bfcl | optional_property | 338 | 0.074 | 0.000 | 0.000 | 1.000 | 0.021 | 0.021 | 0.021 | 0.101 | 105.314 |
-| llama3.1_8b-instruct-q8_0 | bfcl | param_description | 1387 | 0.691 | 0.800 | 0.000 | 1.000 | 0.425 | 0.427 | 0.513 | 0.873 | 66.727 |
-| llama3.1_8b-instruct-q8_0 | bfcl | param_description_sentence | 608 | 0.620 | 0.500 | 0.000 | 1.000 | 0.336 | 0.339 | 0.428 | 0.839 | 35.434 |
+| llama3.1_8b-instruct-q8_0 | bfcl | default | 107 | 0.458 | 0.000 | 0.000 | 1.000 | 0.458 | 0.458 | 0.458 | 0.458 | 18.206 |
+| llama3.1_8b-instruct-q8_0 | bfcl | description | 753 | 0.725 | 0.800 | 0.000 | 1.000 | 0.336 | 0.337 | 0.567 | 0.907 | 94.761 |
+| llama3.1_8b-instruct-q8_0 | bfcl | description_sentence | 27 | 0.500 | 0.500 | 0.000 | 1.000 | 0.111 | 0.111 | 0.222 | 0.704 | 71.259 |
+| llama3.1_8b-instruct-q8_0 | bfcl | enum | 124 | 0.137 | 0.000 | 0.000 | 1.000 | 0.137 | 0.137 | 0.137 | 0.137 | 55.452 |
+| llama3.1_8b-instruct-q8_0 | bfcl | enum_value | 469 | 0.456 | 0.000 | 0.000 | 1.000 | 0.456 | 0.456 | 0.456 | 0.456 | 12.017 |
+| llama3.1_8b-instruct-q8_0 | bfcl | optional_property | 547 | 0.062 | 0.000 | 0.000 | 1.000 | 0.016 | 0.016 | 0.016 | 0.084 | 104.463 |
+| llama3.1_8b-instruct-q8_0 | bfcl | param_description | 2146 | 0.676 | 0.500 | 0.000 | 1.000 | 0.401 | 0.403 | 0.483 | 0.869 | 67.355 |
+| llama3.1_8b-instruct-q8_0 | bfcl | param_description_sentence | 1065 | 0.600 | 0.500 | 0.000 | 1.000 | 0.315 | 0.317 | 0.407 | 0.819 | 35.173 |
 | llama3.1_8b-instruct-q8_0 | rotbench | description | 305 | 0.579 | 0.500 | 0.000 | 1.000 | 0.207 | 0.207 | 0.334 | 0.793 | 93.249 |
 | llama3.1_8b-instruct-q8_0 | rotbench | description_sentence | 132 | 0.409 | 0.500 | 0.000 | 1.000 | 0.098 | 0.098 | 0.121 | 0.636 | 64.000 |
 | llama3.1_8b-instruct-q8_0 | rotbench | optional_property | 868 | 0.041 | 0.000 | 0.000 | 1.000 | 0.024 | 0.024 | 0.024 | 0.026 | 87.583 |

@@ -98,11 +98,11 @@ Largest schema-token saving per method whose main metric is not significantly be
 
 | model | dataset | kind | atoms | judge_mean | judge_pass@0.8 | schema_saved | delta | delta_ci | lost | gained | mcnemar_p | accuracy_redundant |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | bfcl | description | 491 | 0.734 | 0.580 | 0.114 | -0.007 | [-0.037, +0.023] | 11 | 9 | 0.824 | yes |
-| llama3.1_8b-instruct-q8_0 | bfcl | param_description | 1387 | 0.691 | 0.513 | 0.267 | -0.170 | [-0.220, -0.123] | 57 | 6 | 0.000 | no |
-| llama3.1_8b-instruct-q8_0 | bfcl | optional_property | 338 | 0.074 | 0.021 | 0.116 | -0.140 | [-0.187, -0.093] | 50 | 8 | 0.000 | no |
-| llama3.1_8b-instruct-q8_0 | bfcl | enum | 78 | 0.154 | 0.154 | 0.023 | -0.023 | [-0.040, -0.007] | 7 | 0 | 0.016 | no |
-| llama3.1_8b-instruct-q8_0 | bfcl | default | 85 | 0.447 | 0.447 | 0.008 | -0.010 | [-0.030, +0.010] | 6 | 3 | 0.508 | yes |
+| llama3.1_8b-instruct-q8_0 | bfcl | description | 753 | 0.725 | 0.567 | 0.114 | -0.007 | [-0.037, +0.023] | 11 | 9 | 0.824 | yes |
+| llama3.1_8b-instruct-q8_0 | bfcl | param_description | 2146 | 0.676 | 0.483 | 0.267 | -0.170 | [-0.220, -0.123] | 57 | 6 | 0.000 | no |
+| llama3.1_8b-instruct-q8_0 | bfcl | optional_property | 547 | 0.062 | 0.016 | 0.116 | -0.140 | [-0.187, -0.093] | 50 | 8 | 0.000 | no |
+| llama3.1_8b-instruct-q8_0 | bfcl | enum | 124 | 0.137 | 0.137 | 0.023 | -0.023 | [-0.040, -0.007] | 7 | 0 | 0.016 | no |
+| llama3.1_8b-instruct-q8_0 | bfcl | default | 107 | 0.458 | 0.458 | 0.008 | -0.010 | [-0.030, +0.010] | 6 | 3 | 0.508 | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | description | 305 | 0.579 | 0.334 | 0.138 | -0.019 | [-0.076, +0.038] | 6 | 4 | 0.754 | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | param_description | 1187 | 0.542 | 0.297 | 0.435 | -0.048 | [-0.105, +0.010] | 7 | 2 | 0.180 | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | optional_property | 868 | 0.041 | 0.024 | 0.286 | -0.019 | [-0.057, +0.019] | 3 | 1 | 0.625 | yes |
