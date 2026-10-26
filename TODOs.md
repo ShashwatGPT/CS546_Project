@@ -1,6 +1,6 @@
 # TODOs: what is left, and how to finish it
 
-Written 2026-10-26 18:30 CDT, while the noisy RoTBench run (`rotbench_noisy`, commit 37b020e) is running on the Mac
+Written 2026-10-26 18:05 CDT, while the noisy RoTBench run (`rotbench_noisy`, commit 37b020e) is running on the Mac
 (M5 Pro, 24 GB). Everything else is finished and pushed: MetaTool at 1,000 queries, BFCL at all 600 items, clean
 RoTBench at 175 tasks, every condition for both models, VGC scoring and peakedness, and the write-up (9072de8).
 
@@ -52,7 +52,7 @@ a separate dataset so the clean results are unchanged. Data, loader, baseline ta
 (37b020e). One condition takes about 45–60 min per model, because every noisy task has its own tool list and so
 Ollama cannot reuse its prompt cache.
 
-Status at 18:30 on Oct 26: Qwen has 9 of its 11 baseline conditions; nothing else has run yet. The Qwen files so far
+Status at 18:05 on Oct 26: Qwen has 9 of its 11 baseline conditions; nothing else has run yet. The Qwen files so far
 are committed with this file.
 
 ```sh
