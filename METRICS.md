@@ -33,8 +33,9 @@ RoTBench CF: the strictest metric each benchmark offers.
   element-wise in order; nested dicts recurse with the same rules
 
 **RoTBench rules** (mirroring `Code/Evaluation/evaluate.py` at the pinned revision):
-- an empty or unparsable action input scores 0 on all three (so 8 Clean items whose gold input is `{}` cap the score at
-  97/105 = 0.924)
+- an empty or unparsable action input scores 0 on all three (so the Clean items whose gold input is `{}`, 8 first-turn
+  and 3 third-turn, cap the score at 97/105 = 0.924 on the first turn, 67/70 = 0.957 on the third and 164/175 = 0.937
+  pooled)
 - gold values `"None"` are ignored for CF
 - `finish` and `ask_to_user` count as CF once PI holds
 - values compare exactly as parsed JSON (`"5"` ≠ `5`)
@@ -65,8 +66,9 @@ Every condition is run on the same tasks as `none`, so differences are paired.
 | **95% CI** | percentile bootstrap over tasks, 2000 resamples, seed 0 (`stats.bootstrap_ci`), for every accuracy |
 | **Δ 95% CI** | paired percentile bootstrap of `Δ`: tasks resampled together under `c` and `none`, 10,000 resamples, seed 0 (`stats.paired_delta_ci`; `delta_lo`, `delta_hi`) |
 
-Report the CI with every accuracy. With 105 RoTBench items, an interval is about ±0.08 wide, so most RoTBench
-differences are not significant.
+Report the CI with every accuracy. With 175 RoTBench tasks a Δ interval is about ±0.03–0.06 (wider again per turn:
+105 first-turn, 70 third-turn), so most RoTBench differences are not significant. BFCL (600) and MetaTool (1,000) give
+about ±0.01–0.035.
 
 **Savings at no significant loss** (`iso_accuracy` in `summarize_baselines.py`), the baseline side of the
 proposal's "token savings for a fixed accuracy level": per method, the largest schema saving whose main metric is not
@@ -92,7 +94,8 @@ significantly above `none` (its Δ interval excludes 0). A rise smaller than the
 | **truncated** | the reply hit the generation limit (64 tokens MetaTool, 512 BFCL and RoTBench) |
 | **errors** | requests that failed at the server (expected 0) |
 | **BFCL failure kind** | first failing check, in order: `wrong_function`, `call_count`, `unexpected_param`, `missing_param`, `wrong_value`, `unparsed` (`bfcl_error`; re-scored from stored replies) |
-| **Main metric by category** | BFCL `simple` vs `multiple`; RoTBench scenario (TG, RS, DU, PL, AM, IR, FT) |
+| **Main metric by category** | BFCL `simple` vs `multiple`; RoTBench scenario (TG, RS, DU, PL, AM, IR, FT; `turn3/<scenario>` for third-turn tasks) |
+| **RoTBench by turn** | every RoTBench condition split into first-turn and third-turn tasks, each with CF, saving and Δ (paired interval, gained/lost, McNemar) against `none` on the same turn (`by_turn` in `summarize_baselines.py`); third-turn tasks carry the conversation history, so report both turns beside the pooled number |
 
 Hallucination rate matters for compression in particular: shortening descriptions can push a model to invent a more
 fitting tool name.

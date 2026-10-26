@@ -245,6 +245,21 @@ class AccuracyStatsTest(unittest.TestCase):
                          {"get_x"})
         self.assertIn("| a | b |", stats.to_markdown([{"a": 1, "b": 0.5}]))
 
+    def test_rotbench_split_by_turn(self):
+        from examples.summarize_baselines import by_turn
+
+        def row(i, category, cf, tokens):
+            return {"id": i, "category": category, "cf": cf, "ts": cf, "pi": cf, "schema_tokens": tokens,
+                    "prompt_tokens": tokens + 10, "parsed": True, "hallucinated": False, "status": "complete",
+                    "error": None, "wall_s": 1.0, "completion_tokens": 5}
+        none = [row("a", "TG", True, 10), row("b", "turn3/TG", True, 10), row("c", "turn3/RS", False, 10)]
+        cut = [row("a", "TG", True, 5), row("b", "turn3/TG", False, 5), row("c", "turn3/RS", False, 5)]
+        out = by_turn({"m": {"rotbench": {"none": none, "first@0.5": cut}}})
+        third = next(r for r in out if (r["condition"], r["turn"]) == ("first@0.5", "3"))
+        self.assertEqual((third["n"], third["delta"], third["lost"]), (2, -0.5, 1))
+        first = next(r for r in out if (r["condition"], r["turn"]) == ("first@0.5", "1"))
+        self.assertEqual((first["n"], first["delta"], first["schema_saved"]), (1, 0.0, 0.5))
+
 
 if __name__ == "__main__":
     unittest.main()

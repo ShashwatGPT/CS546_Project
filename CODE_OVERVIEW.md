@@ -37,7 +37,7 @@ examples/
   fetch_benchmarks.py    download pinned benchmark files and write the seeded samples in data/
   build_baselines.py     precompute baseline-compressed descriptions and token counts (needs transformers, llmlingua)
   run_baselines.py       evaluate the baselines with an Ollama model; resumable
-  summarize_baselines.py accuracy, compression, cost; RQ1 ablations, RQ2 matched savings, Pareto, monotonicity
+  summarize_baselines.py accuracy, compression, cost; RQ1 ablations, RQ2 matched savings, Pareto, monotonicity; RoTBench by turn
   plot_baselines.py      accuracy against schema tokens saved (needs matplotlib)
   score_vgc.py           VGC on every benchmark schema: regenerate, judge, compress (two phases, resumable)
   build_vgc.py           token counts for VGC's compressed schemas (needs transformers)
@@ -46,8 +46,8 @@ examples/
   run_all.sh             every remaining step in order; resumable; commits and pushes results
 data/
   metatool/              199-tool catalog, 25-tool schema sample (VGC), 300 + 700 seeded queries (`queries_1000.json` is used), provenance
-  bfcl/                  150 simple + 150 multiple BFCL v3 items with ground truth, provenance
-  rotbench/              all 105 Clean first-turn RoTBench items, provenance
+  bfcl/                  all 400 simple + 200 multiple BFCL v3 items with ground truth (`sample_600.json`; `sample_300.json` was the first sample), provenance
+  rotbench/              all 105 Clean first-turn and 70 Clean third-turn RoTBench items, provenance
   baselines/             compressed_text.json, token_counts.json, provenance.json (from build_baselines.py)
 runs/baselines/          per-task results (<model>/<dataset>/<condition>.jsonl) for baselines and vgc@τ, summary.*
 runs/vgc/<model>/        regenerations.jsonl, scores.jsonl, compressed_tools.json, token_counts.json, atom_* tables
@@ -72,7 +72,7 @@ the tables. Baselines touch only description text (tool and parameter descriptio
 VGC may delete, and never the call contract, so every compressed schema still describes the same valid calls.
 
 **VGC on the benchmarks.** `score_vgc.py --phase regenerate` has the target model rebuild every masked atom of every
-unique schema (1,008 schemas, about 6,650 atoms); `--phase judge` scores the stored rebuilds with `FidelityJudge`
+unique schema (1,270 schemas, 8,597 atoms); `--phase judge` scores the stored rebuilds with `FidelityJudge`
 (judge `qwen3.5:4b`, thinking off); `--phase compress` applies `deletions_at` at each `vgc_eval_taus` and writes
 `compressed_tools.json`. These are the steps of `Pipeline._score_atom` split in two so the target and the judge never
 share GPU memory. `build_vgc.py` counts tokens, and `run_baselines.py --conditions vgc@0.8 ...` evaluates them. Scores
@@ -99,15 +99,15 @@ field.
 | Dataset | Tasks | Prompt | Metrics |
 | ------- | ----- | ------ | ------- |
 | MetaTool | 1,000 seeded single-tool queries (`queries_300.json` plus 700 from `examples/extend_metatool.py`) | all 199 tools, one JSON per line; reply `{"tool": name}` | selection accuracy |
-| BFCL v3 | 150 `simple` + 150 `multiple` | BFCL-style function list; reply a JSON list of calls | selection (function name), arguments (BFCL AST rules) |
-| RoTBench | 105 Clean first-turn | RoTBench's own system prompt with the tool list replaced | TS, PI, CF (official rules) |
+| BFCL v3 | all 400 `simple` + 200 `multiple` | BFCL-style function list; reply a JSON list of calls | selection (function name), arguments (BFCL AST rules) |
+| RoTBench | 105 Clean first-turn + 70 Clean third-turn (`turn3/<scenario>`) | RoTBench's own system prompt with the tool list replaced; third-turn tasks add the earlier turns as assistant and tool messages | TS, PI, CF (official rules) |
 
 - **BFCL arguments** follow BFCL's AST checker: every ground-truth parameter matches one allowed value or is
   legitimately omitted (`""` allowed); no unknown parameter; strings compare case-insensitively ignoring ` ,./-_*^`;
   an integer parameter rejects floats; a float parameter accepts integers; nested dicts and lists recurse; the call
   count must match.
 - **RoTBench** mirrors `Code/Evaluation/evaluate.py`: any listed answer may match; an empty action input scores
-  nothing (8 Clean items have `{}` as gold, so the ceiling is 97/105); answer values `"None"` are ignored for CF;
+  nothing (8 first-turn and 3 third-turn Clean items have `{}` as gold, so the ceiling is 164/175); answer values `"None"` are ignored for CF;
   `finish`/`ask_to_user` need no content match. The only leniency: text after the action-input JSON is ignored.
 
 **Meta-metrics** recorded per task and summarized per condition:

@@ -14,7 +14,7 @@ This folder holds every experiment result for the project. Part 1 is the short v
 |---|---|---|
 | RQ1 | Which schema components are redundant, so that removing them leaves accuracy unchanged? | Per-kind fidelity scores, and per-kind removal ablations (`drop_<kind>`) measured on accuracy |
 | RQ2 | How does accuracy change as compression gets more aggressive (lower τ)? | VGC at five thresholds against no compression, first-k and last-k truncation, LLMLingua-2 and no descriptions, on three benchmarks, with paired confidence intervals, matched-savings comparisons and the Pareto frontier |
-| RQ3 | At a fixed accuracy, are the achievable savings for a tool related to how familiar its name is from pre-training? | Name peakedness (N = 32 samples) for all 1,008 tools, correlated with per-tool savings@A |
+| RQ3 | At a fixed accuracy, are the achievable savings for a tool related to how familiar its name is from pre-training? | Name peakedness (N = 32 samples) for all 1,270 tools, correlated with per-tool savings@A |
 
 **Models and setup:**
 
@@ -32,22 +32,24 @@ This folder holds every experiment result for the project. Part 1 is the short v
 | Benchmark | Tasks | Tools | Main metric |
 |---|---|---|---|
 | MetaTool | 1,000 queries (the first 300 plus 700 more, see Part 2.7) over one 199-tool catalog | 199 | tool-selection accuracy |
-| BFCL v3 | 300 (150 simple and 150 multiple) | 491 schemas | argument accuracy (AST match) |
-| RoTBench, clean first turn | 105 | 318 schemas | content filling (CF); tool selection (TS) and parameter identification (PI) are also recorded |
+| BFCL v3 | all 600 simple and multiple items (400 + 200, see Part 2.8) | 753 schemas | argument accuracy (AST match) |
+| RoTBench, Clean | 175: 105 first-turn and 70 third-turn tasks (see Part 2.9) | 318 schemas | content filling (CF), pooled and by turn; tool selection (TS) and parameter identification (PI) are also recorded |
 
 **Everything that was run:**
 
 | # | Family | What | Size |
 |---|---|---|---|
 | 1 | Baselines | 11 conditions × 3 benchmarks × 2 models | 66 result files |
-| 2 | VGC scoring | Regenerate every atom with each target model, then judge it | 6,647 atoms × 2 models |
+| 2 | VGC scoring | Regenerate every atom with each target model, then judge it | 8,597 atoms over 1,270 schemas × 2 models |
 | 3 | VGC downstream | `vgc@τ` for τ ∈ {0.95, 0.9, 0.8, 0.7, 0.5} × 3 benchmarks × 2 models | 30 result files |
 | 4 | Text-only VGC | `vgc_text@τ`: the same scores, but only description text is deleted. BFCL and RoTBench, 5 τ × 2 models | 20 result files |
 | 5 | RQ1 ablations | `drop_<kind>`: every atom of one kind removed. BFCL: 5 kinds; RoTBench: 3 kinds; × 2 models | 16 result files |
-| 6 | Peakedness | 1 greedy and 32 sampled name guesses per tool, 1,008 tools × 2 models | 2 files |
+| 6 | Peakedness | 1 greedy and 32 sampled name guesses per tool, 1,270 tools × 2 models | 2 files |
 | 7 | MetaTool to 1,000 queries | The 16 MetaTool conditions run on 700 more queries for tighter intervals | the 32 MetaTool files of families 1 and 3, now 1,000 rows each |
+| 8 | BFCL to all 600 items | 262 new schemas scored (families 2 and 6), then the 26 BFCL conditions run on 300 more items | the 52 BFCL files, now 600 rows each |
+| 9 | RoTBench third turn | The 24 RoTBench conditions run on 70 third-turn tasks (no new tools) | the 48 RoTBench files, now 175 rows each |
 
-As of 2026-10-25 16:38, all seven families are complete: 132 result files, every task present, and no request errors. All results are pushed to `shashwat_baselines`.
+As of 2026-10-26 02:33, all nine families are complete: 132 result files (32 MetaTool × 1,000 rows, 52 BFCL × 600, 48 RoTBench × 175), every task present, and no request errors. All results are pushed to `shashwat_baselines`.
 
 ---
 
@@ -84,7 +86,7 @@ Every condition, whether a baseline, VGC or an ablation, writes the same row for
 
 | Field | Meaning |
 |---|---|
-| `id`, `category` | task id; BFCL `simple`/`multiple`, MetaTool `single_tool`, RoTBench scenario |
+| `id`, `category` | task id; BFCL `simple`/`multiple`, MetaTool `single_tool`, RoTBench scenario (`turn3/<scenario>` for third-turn tasks) |
 | `selection` | MetaTool and BFCL: the right tool was chosen |
 | `arguments` | BFCL: the arguments match the ground truth (AST check) |
 | `ts`, `pi`, `cf` | RoTBench: tool selection, parameter identification, content filling |
@@ -93,7 +95,7 @@ Every condition, whether a baseline, VGC or an ablation, writes the same row for
 | `schema_tokens`, `prompt_tokens` | tool block and full prompt tokens under this condition (local tokenizer) |
 | `server_prompt_tokens`, `completion_tokens` | as Ollama reported them |
 | `wall_s`, `*_duration_ms` | latency: wall time, plus Ollama's load, prompt-eval and eval timings |
-| `status`, `error` | HTTP status and any request error (none across families 1–6) |
+| `status`, `error` | HTTP status and any request error (none across families 1–9) |
 
 The summaries turn these rows into accuracy with a 95% bootstrap interval, the change Δ against `none` with a paired bootstrap interval (10k resamples), tasks gained and lost, an exact McNemar p-value, schema and prompt savings, parse and hallucination rates, truncation, p50/p95 latency and tokens per second.
 
@@ -112,16 +114,16 @@ The compressed text is precomputed once in `data/baselines/compressed_text.json`
 
 ### 2. VGC scoring (`examples/score_vgc.py --phase regenerate | judge | compress`)
 
-- **Atoms:** 6,647 atoms over 1,008 unique tool schemas, of these kinds: `description`, `description_sentence`, `param_description`, `param_description_sentence`, `optional_property`, `enum`, `enum_value` and `default`.
+- **Atoms:** 8,597 atoms over 1,270 unique tool schemas (6,647 over 1,008 before family 8), of these kinds: `description`, `description_sentence`, `param_description`, `param_description_sentence`, `optional_property`, `enum`, `enum_value` and `default`.
 - **Regenerate:** the target model sees the schema with the atom replaced by `[MASK:<kind>]` and fills it in closed-book.
 - **Judge:** qwen3.5:4b scores fidelity from 0 to 1. A failed regeneration scores 0, so the atom is kept (the conservative choice).
 - **Compress:** an atom is deleted when its own score is ≥ τ (the independent rule). Every τ is a free re-threshold of the same score table, with no extra model calls.
-- **Cost per model:** about 4.0M prompt tokens and 0.43–0.46M completion tokens. Regeneration failure rate was 2.7% (Qwen) and 0.5% (Llama); judge failure rate was 0%. Wall time per model was a few hours on this Mac. Llama took 09:36–15:44 on 2026-10-23, including a 3 h battery sleep.
+- **Cost per model:** about 4.9–5.0M prompt tokens and 0.54–0.59M completion tokens. Regeneration failure rate was 3.4% (Qwen) and 0.4% (Llama); judge failure rate was 0%. Wall time per model was a few hours on this Mac. Llama took 09:36–15:44 on 2026-10-23, including a 3 h battery sleep.
 - **Outputs:** `vgc/<model>/scores.jsonl` holds every judgement and its reason. `vgc/summary.md` gives the RQ1 fidelity table, with the pass rate at each τ per kind and benchmark.
 
 ### 3. VGC downstream (`--conditions vgc@0.95 … vgc@0.5`)
 
-VGC's compressed schemas are evaluated exactly like the baselines. `vgc@τ` may delete enums, defaults and optional properties, which no baseline touches. τ = 0.95 and 0.9 give identical schemas, and so do τ = 0.8 and 0.7, because judge scores take few distinct values. The results therefore show plateaus.
+VGC's compressed schemas are evaluated exactly like the baselines. `vgc@τ` may delete enums, defaults and optional properties, which no baseline touches. τ = 0.95 and 0.9 give nearly identical schemas, and so do τ = 0.8 and 0.7, because judge scores take few distinct values. The results therefore show plateaus.
 
 ### 4. Text-only VGC (`vgc_text@τ`)
 
@@ -144,11 +146,11 @@ For each tool, the model sees the schema without its name and proposes one: once
 
 With 300 queries, MetaTool intervals were about ±0.05. `examples/extend_metatool.py` kept the 300 evaluated queries and added 700 more (seed 1) from the same pinned source CSV, giving `data/metatool/queries_1000.json` (193 of the 199 tools are now targets). Token counts for the new ids were added without rerunning LLMLingua-2, and all 10,575 existing count entries were verified unchanged. `run_baselines.py` now keeps rows already in a result file and runs only the missing tasks, so each of the 16 MetaTool conditions runs just the 700 new queries per model. The results were pushed after each model (`d6dfc15` Qwen, `f48b0fb` Llama; log: `logs/metatool1000.log`). Every one of the 32 MetaTool files now holds the same 1,000 query ids with no request errors, and the Δ intervals are about ±0.01–0.03. Qwen's no-compression accuracy moved from 0.537 to 0.587 and Llama's from 0.557 to 0.564, so the new 700 queries are slightly easier for Qwen. Compare MetaTool numbers only within the 1,000-query run.
 
-### 8. BFCL at all 600 items (started 2026-10-25 18:26, running)
+### 8. BFCL at all 600 items (2026-10-25 18:26 to 23:49)
 
-`examples/extend_bfcl.py` adds every remaining BFCL v3 simple and multiple item (400 + 200; the first sample took 150 + 150) from the same pinned files, with hashes checked. The 300 evaluated items are unchanged. Truncation and LLMLingua-2 ran only on the 697 new descriptions, and all 24,534 existing compressed texts and every existing token count were verified unchanged. The 262 new tool schemas are scored by VGC for both models and get name peakedness. Then all 26 BFCL conditions run on the 300 new items per model (log: `logs/bfcl600.log`). Until that log shows `done`, BFCL files mix 300- and 600-row results.
+`examples/extend_bfcl.py` adds every remaining BFCL v3 simple and multiple item (400 + 200; the first sample took 150 + 150) from the same pinned files, with hashes checked. The 300 evaluated items are unchanged. Truncation and LLMLingua-2 ran only on the 697 new descriptions, and all 24,534 existing compressed texts and every existing token count were verified unchanged. The 262 new tool schemas are scored by VGC for both models and get name peakedness. Then all 26 BFCL conditions ran on the 300 new items per model (log: `logs/bfcl600.log`; results `7c0b151` Qwen, `4a06336` Llama). All 52 BFCL files hold 600 rows with no request errors, and the Δ intervals are about ±0.01–0.035. Several BFCL conclusions changed against the 300-item sample. Removing tool descriptions is no longer a significant loss for Qwen. Text-only VGC at τ = 0.95 now ties last-k for Qwen instead of trailing it. Text-only VGC's saving with no significant loss for Llama fell from 29% to 14%. The README gives the current numbers.
 
-### 9. RoTBench with third-turn tasks, n = 175 (queued; starts when family 8 finishes)
+### 9. RoTBench with third-turn tasks, n = 175 (2026-10-25 23:49 to 2026-10-26 02:33)
 
 `examples/extend_rotbench.py` adds RoTBench's 70 Clean third-turn tasks (`rotbench_t3_<i>`, category `turn3/<scenario>`) to the 105 first-turn tasks. Each third-turn task passes the turns between the query and the answer as chat history (support added in `f11e670`). The runner (log: `logs/rotbench175.log`) does the following, in order:
 1. Adds `third_turn_clean.json` to `ROTBENCH_FILES` in `vgc/benchmarks.py`, but only after the BFCL run has finished. Adding it earlier would make the BFCL pipeline's compress step stop on unscored tools.
@@ -156,7 +158,7 @@ With 300 queries, MetaTool intervals were about ±0.05. `examples/extend_metatoo
 3. Scores the new tool schemas with VGC for both models, then runs peakedness on them.
 4. Runs all 24 RoTBench conditions on the 70 new tasks per model.
 
-Results are pushed after each stage. On both turns, 11 gold answers have an empty action input, which RoTBench's rule scores as 0. This applies equally to every condition.
+Every third-turn tool was already in the catalog (0 new descriptions, 0 new tools), so steps 2 and 3 only refreshed token counts. Results were pushed after each stage (`2ac7bff` tasks, `b7ca9c1` Qwen, `d0cee68` Llama). All 48 RoTBench files hold 175 rows with no request errors. `baselines/summary.md` reports RoTBench pooled and, under "RoTBench by turn", split by turn. On both turns, 11 gold answers have an empty action input, which RoTBench's rule scores as 0. This applies equally to every condition.
 
 ### Scope decisions and their consequences
 
@@ -181,7 +183,7 @@ These choices shape what the results can claim. Each was made by the user, on th
 *Consequences of the choice:*
 - **RoTBench now mixes two task types.** Third-turn tasks include conversation history, so they are harder, have longer prompts, and save a smaller share of the prompt for the same schema saving. Results should be reported pooled (n = 175) **and** split by turn. The category column marks them (`turn3/<scenario>`).
 - **The history format is our choice.** Earlier assistant turns go in as assistant messages and tool results as `tool` messages, each rendered by the model's own Ollama chat template. RoTBench's own harness may format the history differently, so absolute third-turn scores are not directly comparable to the RoTBench paper. Comparisons between conditions are unaffected, because every condition uses the same format.
-- **Only the tool schemas in the system prompt are compressed.** The history, including earlier tool calls that name parameters, is left intact. The model can therefore recover some deleted parameter information from the history. That can make compression look slightly safer on third-turn tasks than on first-turn tasks.
+- **Only the tool schemas in the system prompt are compressed.** The history, including earlier tool calls that name parameters, is left intact, so the model can recover some deleted parameter information from it. We expected this to make compression look safer on third-turn tasks. The result was the opposite: 44 of 46 compressed conditions are below no compression on the third turn, by about the same amount whatever the saving (see the README).
 - **Still low-power.** n = 175 narrows the RoTBench intervals by only about a quarter (√(105/175) ≈ 0.77). RoTBench conclusions remain weaker than BFCL's or MetaTool's.
 - **Robustness to noisy schemas is not studied.** Whether compression hurts more when tool names and parameters are already perturbed stays open; it is listed as future work.
 
@@ -194,7 +196,7 @@ These choices shape what the results can claim. Each was made by the user, on th
 
 ### Caveats when reading the results
 
-- **RoTBench is low-power:** n = 105, so one task is 0.0095 and intervals are about ±0.05–0.09.
+- **RoTBench is low-power:** n = 175 pooled (one task is 0.0057), with Δ intervals of about ±0.03–0.06. Split by turn it is n = 105 and n = 70, and the intervals are wider again.
 - **τ plateaus:** see family 3. Effectively there are three distinct VGC operating points, not five.
 - **RQ3 is mostly one task per tool on BFCL and RoTBench:** most tools there have only one or two tasks, so savings@1 and savings@0.9 coincide. MetaTool now has about six tasks per tool (149–164 tools qualify).
 - **Interrupted generations:** the CS546 runs share one Mac with other work. Every row's latency fields are real, but throughput figures are not clean benchmarks.

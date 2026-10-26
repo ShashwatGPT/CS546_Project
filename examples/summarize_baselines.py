@@ -206,6 +206,30 @@ def monotonicity(rows):
     return out
 
 
+def by_turn(runs):
+    """RoTBench split by conversation turn (first-turn tasks and `turn3/<scenario>`), each against no compression on
+    the same turn, so the pooled numbers can be checked for a turn that behaves differently."""
+    out = []
+    for model, datasets in sorted(runs.items()):
+        conds = datasets.get("rotbench", {})
+        if "none" not in conds:
+            continue
+        for condition in sorted(conds, key=lambda c: ORDER.get(c, 99)):
+            if len(conds[condition]) != len(conds["none"]):
+                continue
+            for turn, third in (("1", False), ("3", True)):
+                pick = lambda rows: [r for r in rows if r["category"].startswith("turn3/") == third]
+                rows, base = pick(conds[condition]), pick(conds["none"])
+                if not rows:
+                    continue
+                r = summarize(model, "rotbench", condition, rows, base)
+                out.append({"model": model, "condition": condition, "turn": turn, "n": r["n"],
+                            "cf": r["cf"], "schema_saved": r["schema_saved"], "delta": r["delta_main"],
+                            "delta_ci": f"[{r['delta_lo']:+.3f}, {r['delta_hi']:+.3f}]", "gained": r["gained"],
+                            "lost": r["lost"], "mcnemar_p": r["mcnemar_p"]})
+    return out
+
+
 def bfcl_errors(runs):
     """BFCL failures by kind per (model, condition), re-scored from the stored replies with the current scorer."""
     tasks = {t.id: t for t in load_tasks("bfcl", ROOT / "data")}
@@ -275,6 +299,12 @@ def main(argv=None):
             table = [{"condition": r["condition"], **mc, **{c: r[c] for c in detail_cols[1:]}} for r, mc in zip(subset, metric_cols)]
             parts += [f"## {model} · {dataset}", "", stats.to_markdown(table), ""]
     parts += ["## Main metric by category (no compression)", "", stats.to_markdown(categories(runs)), ""]
+    turns = by_turn(runs)
+    if any(t["turn"] == "3" for t in turns):
+        parts += ["## RoTBench by turn", "",
+                  "Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, which carry the "
+                  "conversation history), each against no compression on the same turn.", "",
+                  stats.to_markdown(turns), ""]
     if any("bfcl" in d for d in runs.values()):
         parts += ["## BFCL failures by kind", "",
                   "Checked in order: wrong function, wrong number of calls, an unexpected parameter, a missing "
