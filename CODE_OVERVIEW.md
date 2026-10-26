@@ -44,15 +44,25 @@ examples/
   run_peakedness.py      name peakedness for every benchmark tool (N=32, t=0.4, α=0.2)
   summarize_vgc.py       VGC scoring cost, RQ1 fidelity by component, RQ3 savings@A against peakedness
   run_all.sh             every remaining step in order; resumable; commits and pushes results
+  extend_metatool.py extend_bfcl.py extend_rotbench.py extend_rotbench_noisy.py
+                         grow a sample (or add the noisy RoTBench levels) without changing evaluated items
+  run_rotbench_noisy.sh  experiment 10 (noisy RoTBench), resumable; checks the environment first
+  check_environment.py   refuses to run unless the machine matches environment.lock.json
+  start_ollama.sh        starts `ollama serve` with the pinned settings
+  drop_failed_rows.py    removes failed requests from result files so they are run again
 data/
   metatool/              199-tool catalog, 25-tool schema sample (VGC), 300 + 700 seeded queries (`queries_1000.json` is used), provenance
   bfcl/                  all 400 simple + 200 multiple BFCL v3 items with ground truth (`sample_600.json`; `sample_300.json` was the first sample), provenance
-  rotbench/              all 105 Clean first-turn and 70 Clean third-turn RoTBench items, provenance
+  rotbench/              all 105 Clean first-turn and 70 Clean third-turn RoTBench items, provenance;
+                         noisy/: all slight, medium, heavy and union items, both turns (dataset rotbench_noisy)
   baselines/             compressed_text.json, token_counts.json, provenance.json (from build_baselines.py)
 runs/baselines/          per-task results (<model>/<dataset>/<condition>.jsonl) for baselines and vgc@τ, summary.*
 runs/vgc/<model>/        regenerations.jsonl, scores.jsonl, compressed_tools.json, token_counts.json, atom_* tables
 runs/vgc/summary.md      VGC cost, RQ1 and RQ3 tables;  runs/peakedness/<model>.jsonl  per-tool name samples
 tests/                   unittest suite; no server or model download needed
+environment.lock.json    the pinned setting (machine, Ollama, model digests, Python, packages, tokenizers)
+requirements-baselines.txt  exact packages of .venv-baselines
+PLAN.md TODOs.md         what has been run and how it works; how to install, run and resume, and what is left
 ```
 
 ## Two flows
@@ -126,6 +136,9 @@ inventory is the same in every prompt), so they describe throughput on this setu
 
 ## Running
 
+**To resume or run anything now, follow [TODOs.md](TODOs.md):** it pins one setting (`environment.lock.json`,
+checked by `examples/check_environment.py`) and has the install steps. The commands below show how the pieces fit.
+
 ```sh
 python3 -m unittest discover -s tests -t .          # everything offline
 python3 examples/demo_pipeline.py                   # the method on a toy model and judge
@@ -191,5 +204,5 @@ runs at about half the speed. Numbers from quantized models should be labelled a
 - GPT-4.1-mini runs (waiting for the go-ahead and an API key)
 - Judge calibration against human labels (Appendix C.4)
 - Joint (beam) compression downstream; only the independent rule is evaluated
-- RoTBench noise levels other than Clean, and later turns
+- RoTBench noisy levels: implemented (`rotbench_noisy`), run stopped part-way; see TODOs.md
 - The open issues listed in the README (joint guarantees, coarse optional-property atoms, rule-based sentence splitter)

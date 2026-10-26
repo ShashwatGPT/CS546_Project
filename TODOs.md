@@ -36,12 +36,15 @@ baselines on the same dataset) on that machine, and report it separately.
 
 Do not edit `environment.lock.json` to make the check pass.
 
-## 0. Before you start
+## 0. Before you start: fetch, install, check
 
 **Only one run at a time,** and only when the Mac is free: it is shared with other projects, which were given priority
-on 2026-10-26. Check that no other job is using Ollama or the GPU before starting.
+on 2026-10-26. Check that no other job is using Ollama or the GPU (`pgrep -fl "ollama|python"`, Activity Monitor)
+before starting.
 
-**1. Fetch the existing results first:**
+### 0.1 Fetch the existing results first
+
+Every result so far is on GitHub; start from them, never from an old local copy.
 
 ```sh
 git clone https://github.com/ShashwatGPT/CS546_Project.git && cd CS546_Project    # or, in an existing clone:
@@ -49,38 +52,61 @@ git fetch origin && git checkout shashwat_baselines && git pull --ff-only
 git log --oneline -15     # which stages are already pushed; the commit messages name them
 ```
 
-**2. Set up exactly the pinned environment** (only needed on a fresh setup of the same Mac):
+### 0.2 Install (only on a fresh setup of the pinned Mac; the current Mac already has all of this)
+
+No API keys or tokens are needed: the models, benchmarks and tokenizers are public and ungated. Do not put any key
+in the repo.
+
+| Tool | Version | How |
+|---|---|---|
+| Xcode Command Line Tools | provides `/usr/bin/python3` 3.9.6, `git`, `curl` | `xcode-select --install` |
+| Homebrew | any | https://brew.sh |
+| uv | any (0.13.5 used) | `brew install uv` |
+| Ollama | **0.40.8 exactly** | `brew install ollama`, then `ollama --version`; if Homebrew gives another version, install the v0.40.8 release from github.com/ollama/ollama/releases instead |
 
 ```sh
-# Ollama 0.40.8 exactly (check `ollama --version`); then, in its own terminal or under nohup:
-OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2 \
-  OLLAMA_KEEP_ALIVE=30m nohup ollama serve > runs/logs/ollama.log 2>&1 &
-ollama pull qwen2.5:7b-instruct-q8_0 && ollama pull llama3.1:8b-instruct-q8_0 && ollama pull qwen3.5:4b
+# 1. The Ollama server, with the pinned settings (refuses another version or an already running server):
+zsh examples/start_ollama.sh
+
+# 2. The models. Check the digests afterwards (step 5): a tag can move to a newer file.
+ollama pull qwen2.5:7b-instruct-q8_0
+ollama pull llama3.1:8b-instruct-q8_0
+ollama pull qwen3.5:4b
+
+# 3. The Python environment for tokenizers and LLMLingua-2, pinned package by package:
+uv python install 3.12.15
 uv venv --python 3.12.15 .venv-baselines
 uv pip install --python .venv-baselines/bin/python -r requirements-baselines.txt
-# tokenizers at the pinned revisions (see environment.lock.json, hf_revisions), so refs/main matches:
+
+# 4. The tokenizers (and the LLMLingua-2 model) at the pinned revisions; runs then load them offline:
 .venv-baselines/bin/python - <<'EOF'
 import json
 from pathlib import Path
 from huggingface_hub import snapshot_download
 for repo, rev in json.load(open("environment.lock.json"))["hf_revisions"].items():
-    snapshot = Path(snapshot_download(repo, revision=rev, allow_patterns=["*.json", "*.model", "*.txt"]))
+    patterns = None if "llmlingua" in repo else ["*.json", "*.model", "*.txt"]  # tokenizer files only, except LLMLingua-2
+    snapshot = Path(snapshot_download(repo, revision=rev, allow_patterns=patterns))
     (snapshot.parent.parent / "refs").mkdir(exist_ok=True)
     (snapshot.parent.parent / "refs/main").write_text(rev)  # offline loading by name reads refs/main
 EOF
 ```
 
-A pulled model tag can point to a newer file than the pinned digest. If `check_environment.py` reports a different
-digest, stop: the pinned model file is no longer the one under that tag, and resuming would change the setting.
+If a pulled model's digest differs from the lock file, stop: the file under that tag is no longer the one the results
+were produced with, and using it would change the setting.
 
-**3. Check:**
+Pushing results needs your own GitHub login for the repo (for example `gh auth login`, or an SSH key). Keep it in your
+git credential store, never in a file in the repo; `.gitignore` excludes `.env*`, `*.key`, `*.pem`, `*secret*` and
+`*credentials*` as a safeguard.
+
+### 0.3 Check
 
 ```sh
+zsh examples/start_ollama.sh                   # if the server is not running yet
 python3 -m unittest discover -s tests -t .     # 157 tests, offline
 python3 examples/check_environment.py          # must end with "Environment matches environment.lock.json."
 ```
 
-## 1. Experiment 10: noisy RoTBench (`rotbench_noisy`), in progress
+## 1. Experiment 10: noisy RoTBench (`rotbench_noisy`), stopped, to resume
 
 RoTBench's slight, medium, heavy and union levels, first and third turn: 1,225 tasks (735 first-turn, 490 third-turn),
 24 conditions per model, a separate dataset so the clean results do not change. Data, loader, baseline tables and token
@@ -95,7 +121,18 @@ nohup caffeinate -is zsh examples/run_rotbench_noisy.sh > runs/logs/rotbench_noi
 ```
 
 It skips finished condition files and already scored tools, so it continues where the last push stopped. It runs the
-same commands, with the same arguments, as the run in progress on the Mac.
+same commands, with the same arguments, as the run that was stopped.
+
+Watching and stopping it:
+
+```sh
+grep -E "^===|rotbench_noisy/|Traceback|push skipped|summary failed" runs/logs/rotbench_noisy.log | tail   # progress
+pkill -f run_rotbench_noisy.sh; pkill -f "examples/run_baselines.py|examples/score_vgc.py|examples/run_peakedness.py"
+pkill -f "ollama serve"                                                         # stop, e.g. to free the Mac
+```
+
+Stopping loses at most the condition in progress (and, in stage 2, any scoring not yet pushed); resuming is the same
+`nohup` command. Every line `qwen… rotbench_noisy/<condition>: cf=… errors=0 …s` is one finished condition.
 
 Status when stopped (18:12, Oct 26): Qwen has 9 of its 11 baseline conditions, committed (2b227fb). Qwen's
 `llmlingua2@0.25` was in progress and is lost (a condition file is written only when it finishes), so a resume starts
@@ -150,6 +187,26 @@ minutes).
 
 Any new experiment from this section uses the same setting (section "The rule") unless it is reported as a separate
 experiment with its own lock file.
+
+## 4. How every committed result was produced (for reference; do not rerun)
+
+`data/` (samples, baseline tables, token counts) and the result files are committed and are part of the setting.
+Do not regenerate them: LLMLingua-2 and a newer upstream file could give different tables, and every committed row was
+computed from the committed tables. The order in which they were made, for provenance:
+
+| Step | Command | Produced |
+|---|---|---|
+| 1 | `python3 examples/fetch_benchmarks.py` | first samples: 300 MetaTool queries, 300 BFCL items, 105 RoTBench first-turn tasks |
+| 2 | `.venv-baselines/bin/python examples/build_baselines.py` | `data/baselines/` tables for those samples |
+| 3 | `zsh examples/run_all.sh` | experiments 1–6 (baselines, VGC scoring and conditions, peakedness, text-only VGC, ablations) |
+| 4 | `.venv-baselines/bin/python examples/extend_metatool.py`, then `run_baselines.py` for MetaTool | experiment 7 (1,000 queries) |
+| 5 | `.venv-baselines/bin/python examples/extend_bfcl.py`, then VGC scoring, peakedness and the 26 BFCL conditions | experiment 8 (600 items) |
+| 6 | `.venv-baselines/bin/python examples/extend_rotbench.py`, then the same for RoTBench | experiment 9 (175 tasks) |
+| 7 | `.venv-baselines/bin/python examples/extend_rotbench_noisy.py`, then `examples/run_rotbench_noisy.sh` | experiment 10 (noisy, 1,225 tasks) |
+
+Each `extend_*` script checks that the items and table entries already evaluated are unchanged. runs/README.md has
+the dates and details of each experiment. Do not use `run_all.sh` to resume experiment 10: its plain
+`run_baselines.py --model …` now also covers `rotbench_noisy`, in a different order from section 1.
 
 ## Out of scope (decided)
 

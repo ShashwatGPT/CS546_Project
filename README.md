@@ -274,7 +274,8 @@ Limitations of the current design.
 
 - Done: local `ToolCaller` and judges (Ollama), an evaluation harness for MetaTool, BFCL and RoTBench with the paper's baselines, per-kind accuracy ablations, tool-name peakedness and token counts (see Results), MetaTool grown from 300 to 1,000 queries, BFCL grown to all 600 items, and RoTBench grown to 175 tasks with the third turn.
 - Calibrate the semantic judge against human labels, and make it stricter on enum values and enumerations.
-- Add RoTBench's noisy levels (slight, medium, heavy, union) to test robustness to perturbed schemas, and find out why compression hurts on third-turn tasks regardless of how much it removes.
+- Finish RoTBench's noisy levels (slight, medium, heavy, union; dataset `rotbench_noisy`, stopped part-way, see [TODOs.md](TODOs.md)) to test robustness to perturbed schemas, and find out why compression hurts on third-turn tasks regardless of how much it removes.
+- How to install, run and resume, and what is left: [TODOs.md](TODOs.md); what has been run and how it is implemented: [PLAN.md](PLAN.md).
 - A `Compressor` and `SchemaCache` for production use.
 - Atomize `examples` and constraints such as `maxLength` and `minimum` for schemas that have them.
 - Support MCP and Anthropic schema keys (`inputSchema`, `input_schema`).

@@ -6,3 +6,9 @@ results/
 .venv-baselines/
 runs/**/*.tmp
 runs/logs/
+# never commit credentials (none are needed: models, data and tokenizers are public and ungated)
+.env*
+*.pem
+*.key
+*secret*
+*credentials*
