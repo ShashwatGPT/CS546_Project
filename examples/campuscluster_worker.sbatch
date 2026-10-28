@@ -62,7 +62,7 @@ for i in $(seq 60); do curl -s $OLLAMA_HOST_URL/api/version > /dev/null && break
 log "ollama serve $($OLLAMA_BIN --version 2>&1 | grep -o '[0-9][0-9.]*' | tail -1) on port $port"
 HF_HUB_OFFLINE=1 /usr/bin/python3 examples/check_environment.py --lock $LOCK || { log "environment check failed"; exit 1; }
 
-commit() {  # one job at a time commits the unit's own files, the summaries and its log; push when a credential exists
+commit() {  # one job at a time commits the unit's own files, the summaries and its log, and pushes
   local unit=$1; local paths=($(pool paths $unit))
   ( flock 9
     /usr/bin/python3 examples/summarize_baselines.py > /dev/null 2>&1 || echo "summary failed: summarize_baselines"
@@ -76,7 +76,16 @@ commit() {  # one job at a time commits the unit's own files, the summaries and 
       -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_019eRdBpe6yaZzioUX2R4Emf" -- "${paths[@]}" "${summaries[@]}" $L/units/$unit.log \
       || echo "nothing to commit"
-    GIT_TERMINAL_PROMPT=0 timeout 120 git push -q origin shashwat_baselines 2>/dev/null || echo "push skipped"
+    if ! timeout 120 git push -q origin shashwat_baselines; then
+      # origin got commits (e.g. docs from the Mac): merge them, never rebase or force-push. A merge leaves alone the
+      # files other workers are still writing (a rebase refuses a dirty tree, and --autostash would stash them
+      # mid-write), and it stops on any conflict. A failed push never fails the unit: the next commit pushes it all,
+      # and the bundle lets the Mac fetch it meanwhile.
+      { timeout 120 git fetch -q origin && git merge -q --no-edit origin/shashwat_baselines \
+          && timeout 120 git push -q origin shashwat_baselines; } || {
+        git merge --abort 2>/dev/null; echo "PUSH FAILED; retried after the next unit"
+        git bundle create -q /scratch/sg129/cs546_cc.bundle origin/shashwat_baselines..shashwat_baselines; }
+    fi
   ) 9> .git/campuscluster.lock
 }
 
