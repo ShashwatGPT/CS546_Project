@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import fcntl
 from datetime import datetime, timezone
 import json
 import os
@@ -153,10 +154,16 @@ def main(argv=None):
             accuracy = sum(r[main_metric] for r in rows) / len(rows)
             print(f"{args.model} {dataset}/{condition}: {main_metric}={accuracy:.3f} errors={errors} "
                   f"{seconds:.0f}s", flush=True)
-            meta["runs"].append({"dataset": dataset, "condition": condition, "tasks": len(rows), "new_tasks": len(new),
-                                 "errors": errors,
-                                 "seconds": round(seconds, 1), "finished": datetime.now(timezone.utc).isoformat()})
-            meta_path.write_text(json.dumps(meta, indent=2) + "\n")
+            run = {"dataset": dataset, "condition": condition, "tasks": len(rows), "new_tasks": len(new),
+                   "errors": errors, "seconds": round(seconds, 1), "finished": datetime.now(timezone.utc).isoformat()}
+            # Several jobs may run conditions of one model at once (runs_campuscluster), so re-read the file under a
+            # lock and add this run to what is there now; one process alone writes exactly what it wrote before.
+            with meta_path.open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                text = meta_path.read_text()
+                meta["runs"] = json.loads(text)["runs"] if text.strip() else []
+                meta["runs"].append(run)
+                meta_path.write_text(json.dumps(meta, indent=2) + "\n")
             if errors == len(new):
                 raise SystemExit(f"every request failed: {new[0]['error']}")
     return 0

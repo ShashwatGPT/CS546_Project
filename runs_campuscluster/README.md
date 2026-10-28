@@ -37,15 +37,22 @@ Differences from the Mac run, beyond the hardware:
 |---|---|
 | Ollama 0.40.8 | GitHub release tarballs `ollama-linux-amd64.tar.zst` + `ollama-linux-amd64-mlx.tar.zst` (sha256 in the lock), unpacked in user space; models in `$OLLAMA_MODELS` on scratch |
 | Server settings | identical to the Mac: `OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2 OLLAMA_KEEP_ALIVE=30m`, f16 KV; one server per job on a free port |
-| Jobs | `examples/campuscluster.sbatch`: partition `secondary`, one H100 per job, 4 h limit; each job queues its successor (afterany) and cancels it when the model is done, so a chain continues until finished |
-| Runner | `examples/run_rotbench_noisy_campuscluster.sh <model>`: the stages of `examples/run_rotbench_noisy.sh` for one model, with `VGC_RUNS_ROOT=runs_campuscluster` |
-| Results root | `VGC_RUNS_ROOT` (default `runs`) is read by run_baselines, score_vgc, build_vgc, run_peakedness and the summaries |
+| Workers | `examples/campuscluster_worker.sbatch`: partition `secondary`, one H100 per job, 4 h limit, requeued if preempted. Each worker claims work units (`examples/campuscluster_pool.py`, state in `/scratch/sg129/vgc-pool`, flock on Lustre), runs them, commits, stops claiming with < 25 min left, and keeps 8 workers pending while units remain |
+| Units | `examples/campuscluster_unit.sh <unit>`: `score_<m>`, `drift_<m>`, `base_<m>_<cond>` (11), `vgc_<m>_<cond>` (13, after `score_<m>`), `peak_<m>`, then `rerun` and `check`; 56 in all, no two write the same file. `score_<m>` first runs a judge smoke test on 2 tools in a scratch folder and stops if the judge does not load or gives constant scores |
+| Results root | `VGC_RUNS_ROOT` (default `runs`) is read by run_baselines, score_vgc, build_vgc, run_peakedness and the summaries; run_baselines adds to `run_meta.json` under a lock, since several workers run conditions of one model |
 
 ```sh
-sbatch -J vgc-qwen  examples/campuscluster.sbatch qwen2.5:7b-instruct-q8_0
-sbatch -J vgc-llama examples/campuscluster.sbatch llama3.1:8b-instruct-q8_0
-grep -hE "^===|rotbench(_noisy)?/|Traceback|push skipped|FAILED" runs_campuscluster/logs/slurm-*.out | tail
+mkdir -p /scratch/sg129/vgc-pool/slurm && for i in $(seq 8); do sbatch examples/campuscluster_worker.sbatch; done
+python3 examples/campuscluster_pool.py /scratch/sg129/vgc-pool status
+grep -h "rotbench" runs_campuscluster/logs/units/*.log | tail      # one line per finished condition
 ```
 
-A model is finished when `runs_campuscluster/logs/done_<model>` exists; a job that fails (not the time limit) writes
-`failed_<model>` and stops its chain. Each Slurm log starts with the node name and GPU.
+Each unit's log (`logs/units/<unit>.log`) starts every attempt with the node, job id and GPU. A unit that fails three
+times is given up (`/scratch/sg129/vgc-pool/failed/<unit>`) and needs a look; one cut by the time limit is resumed by
+another worker.
+
+Why not IllinoisComputes-GPU (ag175-ic's allocation): its job priority is queue age plus partition only (fair-share
+weight 0), with about 125 GPU jobs pending ahead, many of them multi-day, so a new 1-GPU job was estimated to start on
+Nov 14 even with a 2 h limit. `secondary` H100s start the same day. `ic-express` has only 20 GB MIG slices (another
+setting), and `scavenger` is preemptible with a different GPU mix.
+
