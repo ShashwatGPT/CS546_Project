@@ -106,7 +106,29 @@ python3 -m unittest discover -s tests -t .     # 157 tests, offline
 python3 examples/check_environment.py          # must end with "Environment matches environment.lock.json."
 ```
 
-## 1. Experiment 10: noisy RoTBench (`rotbench_noisy`), stopped, to resume
+## 1. Experiment 10: noisy RoTBench (`rotbench_noisy`), running on Campus Cluster
+
+**Since 2026-10-28 this runs on Campus Cluster, not the Mac** (user's decision). It runs only the work that is not
+done; the Mac's 9 Qwen files are kept as final. Results go into the same `runs/` folder. This is a mixed setting:
+Mac rows and cluster rows sit side by side, on several GPU types, and every cluster run records its node, partition
+and GPU in `run_meta.json`. The noisy tools' atoms are judged by `qwen3.5:4b-nvfp4` on CUDA, while the clean tools'
+atoms were judged by the Mac's `qwen3.5:4b` on Metal; each score row records the judge tag. Each model's scoring runs
+on H100 only.
+
+- **How it runs:** 45 work units (2 scoring, 13 baselines, 26 VGC conditions, 2 peakedness, failed-row rerun, final
+  check), handed out by `examples/campuscluster_pool.py` to a pool of 1-GPU Slurm jobs
+  (`examples/campuscluster_worker.sbatch`, account `ag175-ic`, partitions `IllinoisComputes-GPU,secondary`, any GPU of
+  at least 40 GB). About 8 jobs are kept waiting in the queue. A preempted or timed-out unit is re-claimed and resumes
+  per row and per tool. Each finished unit is committed and pushed (deploy key on the cluster).
+- **Setting:** `environment.lock.campuscluster.json`, checked by `python3 examples/check_environment.py --lock
+  environment.lock.campuscluster.json`. Notes and unit logs: `runs_campuscluster/README.md`,
+  `runs_campuscluster/logs/units/`.
+- **Scoring safety:** a scoring unit fails, and is not marked done, unless every clean-benchmark table stays
+  byte-identical and the atom caches are only appended to.
+- **Estimate:** 10–25 GPU-hours; first jobs expected about 22:10 CDT on Oct 28.
+
+The rest of this section describes the Mac runner, which stays the way to finish the experiment on the Mac.
+
 
 RoTBench's slight, medium, heavy and union levels, first and third turn: 1,225 tasks (735 first-turn, 490 third-turn),
 24 conditions per model, a separate dataset so the clean results do not change. Data, loader, baseline tables and token

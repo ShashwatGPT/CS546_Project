@@ -163,7 +163,7 @@ greedy answer; name agreement is the share within 0.2 of the real name. Output: 
 | 7 | MetaTool grown from 300 to 1,000 queries | 32 files, 1,000 rows each | done (Oct 25) |
 | 8 | BFCL grown from 300 to all 600 items, 262 new schemas scored | 52 files, 600 rows each | done (Oct 25) |
 | 9 | RoTBench grown from 105 to 175 tasks (third turn) | 48 files, 175 rows each | done (Oct 26, 02:33) |
-| 10 | RoTBench noisy levels: 24 conditions × 2 models, 5,718 new schemas to score | 48 files, 1,225 rows each | stopped 18:12 Oct 26 (user), 9 of 48 files |
+| 10 | RoTBench noisy levels: 24 conditions × 2 models, 5,718 new schemas to score | 48 files, 1,225 rows each | 9 of 48 files on the Mac (stopped Oct 26); the other 39 running on Campus Cluster since Oct 28 |
 
 **Totals.**
 
@@ -179,7 +179,12 @@ Every clean result file is complete (every task present, no request errors). Wit
 with an Ollama HTTP 500 (Qwen, `last@0.5`, task `rotbench_heavy_57`); it is rerun when the experiment is finished
 (TODOs.md, stage 5).
 
-## 6. Experiment 10, stopped
+## 6. Experiment 10: stopped on the Mac, finishing on Campus Cluster
+
+Since 2026-10-28, Campus Cluster runs only the missing work (39 files, scoring and peakedness) into the same `runs/`
+folder, on mixed GPUs, by the user's decision. See [TODOs.md](TODOs.md), section 1, and `runs_campuscluster/README.md`.
+The Mac's history follows.
+
 
 Started 2026-10-26 10:11 on the Mac and stopped at 18:12 the same day at the user's request, to free the Mac for
 another project. About 50 min per condition and model, because every noisy task has its own tool list and Ollama
