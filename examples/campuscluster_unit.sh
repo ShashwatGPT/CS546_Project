@@ -12,6 +12,13 @@
 #   rerun              drop failed rows and run them again, up to three times (after everything above)
 #   check              tests, 48 complete files without failed rows, environment unchanged (after rerun)
 #
+# Then tier 1 of TODOs.md 3b (tables from examples/build_tier1.py; conditions in examples/campuscluster_pool.py):
+#
+#   t1_<m>_<cond>      a tier-1 condition on the clean datasets (metatool, bfcl, rotbench)
+#   t1nbuild           tier-1 tables for rotbench_noisy (after both scoring units), appended to the clean ones
+#   t1n_<m>_<cond>     a tier-1 condition on rotbench_noisy (after t1nbuild)
+#   t1rerun            drop failed rows of the tier-1 files and run them again
+#
 # Resumable: finished condition files, checkpointed rows (<cond>.rows.tmp), scored tools and measured tools are skipped.
 # <m> is `qwen` or `llama`.
 #
@@ -81,6 +88,24 @@ sys.exit(1 if bad else 0)
 PYEOF
     ;;
   peak) $PY examples/run_peakedness.py --model $m ;;
+  t1|t1n)
+    $PY examples/run_baselines.py --model $m --conditions $cond \
+      --datasets $($PY examples/campuscluster_pool.py /scratch/sg129/vgc-pool datasets $unit) ;;
+  t1nbuild) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench rotbench_noisy ;;
+  t1rerun)
+    T1=($($PY -c "from examples.campuscluster_pool import TIER1; print(' '.join(TIER1))"))
+    setopt null_glob  # a condition not run on some dataset has no file there
+    files=(runs/baselines/*/{metatool,bfcl,rotbench,rotbench_noisy}/${^T1}.jsonl)
+    for attempt in 1 2 3; do
+      echo "--- attempt $attempt"
+      $PY examples/drop_failed_rows.py $files || break
+      for m in ${(v)MODEL}; do
+        for c in $T1; do
+          $PY examples/run_baselines.py --model $m --conditions $c --datasets $($PY -c \
+            "from examples.campuscluster_pool import tier1_datasets as t; print(' '.join(t('$c') + t('$c', True)))")
+        done
+      done
+    done ;;
   rerun)
     for attempt in 1 2 3; do  # a failed request (e.g. Ollama HTTP 500) is stored with an error; drop it, run it again
       echo "--- attempt $attempt"

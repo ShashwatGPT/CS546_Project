@@ -10,6 +10,7 @@ noisy atoms are all judged on one GPU type. Standard library only.
     python3 examples/campuscluster_pool.py POOL claim JOBID RESTARTS GPU    # prints the unit claimed, or nothing
     python3 examples/campuscluster_pool.py POOL done|release|fail UNIT
     python3 examples/campuscluster_pool.py POOL paths UNIT                  # the files the unit writes (to commit)
+    python3 examples/campuscluster_pool.py POOL datasets UNIT               # the datasets of a tier-1 unit
     python3 examples/campuscluster_pool.py POOL status                      # counts; exit 0 while work remains
 """
 from __future__ import annotations
@@ -32,14 +33,59 @@ MAX_FAILURES = 3
 DONE_ON_MAC = {("qwen", c) for c in BASE[:9]}
 
 
+# Tier 1 of TODOs.md 3b (examples/build_tier1.py): E18 random and inverse deletion, E20 transfer, E12 kind-aware.
+TIER1 = tuple([f"random@{t:g}_s{s}" for t in (0.95, 0.8, 0.5) for s in (0, 1, 2)]
+              + [f"inverse@{t:g}" for t in (0.95, 0.8, 0.5)]
+              + [f"xfer_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5)]
+              + ["vgc_kind_a", "vgc_kind_b"])
+CLEAN = ("metatool", "bfcl", "rotbench")
+
+
+def tier1_datasets(condition, noisy=False):
+    """Datasets a tier-1 condition runs on: vgc_text, and so its transfer, is reported on BFCL and RoTBench only."""
+    if noisy:
+        return ("rotbench_noisy",)
+    return CLEAN[1:] if condition.startswith("xfer_vgc_text") else CLEAN
+
+
 def units():
-    """[(unit, dependencies)] in priority order: scoring first (the longest chain), then everything it does not gate."""
+    """[(unit, dependencies)] in priority order: experiment 10 (scoring first, the longest chain), then tier 1.
+
+    Tier-1 tables for the clean datasets are committed before the pool runs them; for rotbench_noisy, t1nbuild adds them
+    once both models' noisy tools are scored.
+    """
     out = [(f"score_{m}", ()) for m in MODELS]
     out += [(f"base_{m}_{c}", ()) for c in BASE for m in MODELS if (m, c) not in DONE_ON_MAC]
     out += [(f"vgc_{m}_{c}", (f"score_{m}",)) for c in VGC for m in MODELS]
     out += [(f"peak_{m}", ()) for m in MODELS]
-    every = tuple(u for u, _ in out)
-    return out + [("rerun", every), ("check", every + ("rerun",))]
+    exp10 = tuple(u for u, _ in out)
+    out += [("rerun", exp10), ("check", exp10 + ("rerun",))]
+    t1 = [(f"t1_{m}_{c}", ()) for c in TIER1 for m in MODELS]
+    t1n = [("t1nbuild", ("score_qwen", "score_llama"))] + [(f"t1n_{m}_{c}", ("t1nbuild",)) for c in TIER1 for m in MODELS]
+    tier1 = tuple(u for u, _ in t1 + t1n)
+    return out + t1 + t1n + [("t1rerun", tier1)]
+
+
+def unit_paths(unit):
+    """The files a unit writes, to commit when it finishes."""
+    kind, _, rest = unit.partition("_")
+    key, _, condition = rest.partition("_")
+    model = MODELS.get(key)
+    meta = [f"runs/baselines/{model}/run_meta.json"]
+    if kind in ("base", "vgc"):
+        return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
+    if kind in ("t1", "t1n"):
+        return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in tier1_datasets(condition, kind == "t1n")] + meta
+    if kind == "score":
+        return [f"runs/vgc/{model}"]
+    if kind == "peak":
+        return [f"runs/peakedness/{model}.jsonl"]
+    if kind == "t1nbuild":
+        return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
+                for f in ("compressed_tools_extra.json", "token_counts_extra.json", "tier1_matching.json")]
+    if kind in ("rerun", "t1rerun"):
+        return ["runs/baselines"]
+    return []
 
 
 def job_state(job):
@@ -88,16 +134,10 @@ def main(argv) -> int:
                 stream.write(" ".join(args[1:]) + "\n")
             (pool / "claims" / unit).unlink(missing_ok=True)
         elif command == "paths":
+            print(" ".join(unit_paths(unit)))
+        elif command == "datasets":  # the datasets a tier-1 unit runs on
             kind, _, rest = unit.partition("_")
-            model, _, condition = rest.partition("_")
-            print(" ".join({
-                "base": [f"runs/baselines/{MODELS.get(model)}/rotbench_noisy/{condition}.jsonl",
-                         f"runs/baselines/{MODELS.get(model)}/run_meta.json"],
-                "score": [f"runs/vgc/{MODELS.get(model)}"],
-                "peak": [f"runs/peakedness/{MODELS.get(model)}.jsonl"],
-                "rerun": ["runs/baselines"], "check": [],
-            }.get(kind, []) + (["runs/baselines/{}/rotbench_noisy/{}.jsonl".format(MODELS.get(model), condition),
-                                f"runs/baselines/{MODELS.get(model)}/run_meta.json"] if kind == "vgc" else [])))
+            print(" ".join(tier1_datasets(rest.partition("_")[2], kind == "t1n")))
         elif command == "status":
             names = [u for u, _ in units()]
             stuck = [u for u in names if u not in done and failures.get(u, 0) >= MAX_FAILURES]

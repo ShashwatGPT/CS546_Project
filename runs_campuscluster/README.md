@@ -49,3 +49,22 @@ Why not only IllinoisComputes-GPU (ag175-ic's allocation): job priority there is
 (fair-share weight 0), and about 125 GPU jobs, many of them multi-day, are pending ahead, so a new 1-GPU job was
 estimated to start on Nov 14, even with a 2 h limit. Workers ask for both partitions and start wherever a GPU frees
 first. `ic-express` has only 20 GB MIG slices, and `scavenger` is preemptible with a different GPU mix.
+
+## Tier 1 of TODOs.md 3b, queued after experiment 10
+
+`examples/build_tier1.py` (CPU, no model calls) builds the control schemas from the stored scores into
+`runs/vgc/<model>/compressed_tools_extra.json` and `token_counts_extra.json`, read by run_baselines next to
+`compressed_tools.json` (which `score_vgc.py --phase compress` rewrites, so the extra tables live apart and the Mac's
+files stay untouched). `tier1_matching.json` has each control's target and achieved schema saving per dataset.
+
+| Condition | Experiment | What |
+|---|---|---|
+| `random@τ_s{0,1,2}` | E18 | random deletable atoms (seeded per tool), VGC's parent/child rules, saving matched to `vgc@τ` per dataset (≤ 0.1 pp on the clean datasets; the build fails above 0.5 pp) |
+| `inverse@τ` | E18 | lowest-scored atoms first, same matching |
+| `xfer_vgc@τ`, `xfer_vgc_text@τ` | E20 | the other model's VGC schemas (`vgc_text` on BFCL and RoTBench only) |
+| `vgc_kind_a`, `vgc_kind_b` | E12 | descriptions at τ 0.5 / 0.8, parameter descriptions at 0.9, enums, defaults and optional properties never |
+
+τ ∈ {0.95, 0.8, 0.5}. Pool units: 40 `t1_<m>_<cond>` on metatool, bfcl and rotbench; `t1nbuild` (after both noisy
+scoring units) and 40 `t1n_<m>_<cond>` on rotbench_noisy; `t1rerun`. E15: `examples/build_e15_sheet.py` wrote
+`runs/labels/e15_sheet.csv`, 200 of Qwen's clean atoms, 8 from each of 25 kind × score-bin strata, with empty label
+columns for two annotators.

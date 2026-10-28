@@ -1,0 +1,258 @@
+"""Tier-1 control schemas from the stored VGC scores (no model calls): E18, E20 and E12 of TODOs.md, section 3b.
+
+Needs `transformers` (the .venv-baselines environment), for token counts with each target model's tokenizer.
+
+    random@<τ>_s<k>   E18: delete random atoms (seed k) until the schema saving matches vgc@<τ>'s
+    inverse@<τ>       E18: delete the lowest-scored atoms first, up to the same saving
+    xfer_vgc@<τ>      E20: the other model's vgc@<τ> schemas (cross-model transfer)
+    xfer_vgc_text@<τ> E20: the other model's vgc_text@<τ> schemas
+    vgc_kind_a        E12: (param_)description(_sentence) atoms at τ = 0.5 / 0.9, enums, defaults, optional properties never
+    vgc_kind_b        E12: the same with descriptions at τ = 0.8
+
+Random and inverse deletion use the same atoms vgc@τ may delete (every scored atom), the same atomizer and the same
+parent/child rules (`coarsest`, then `spare_weakest_child`, with the deletion order standing in for the score), so the
+call contract is protected exactly as in VGC. Saving is matched per dataset as `schema_saved` measures it (schema tokens
+of every task against `none`): first each tool's own saving is matched to its vgc@τ saving, then single atoms are added
+to or taken back from tools in a seeded order until the dataset's saving is within 0.1 pp of the target. The exact
+savings are checked afterwards and the run fails if any is off by more than 0.5 pp; targets and achieved savings are
+written to tier1_matching.json.
+
+Writes runs/vgc/<model>/compressed_tools_extra.json and token_counts_extra.json, which examples/run_baselines.py reads
+next to compressed_tools.json (examples/score_vgc.py --phase compress rewrites that file, so these tables live apart).
+Entries already in the extra files must come out unchanged (a rerun with more datasets only adds).
+
+    .venv-baselines/bin/python examples/build_tier1.py --datasets metatool bfcl rotbench
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import random
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from examples.build_baselines import HFTokenizer
+from examples.run_baselines import slug, tokenizer_label
+from examples.score_vgc import atom_from, read_lines, unique_tools
+from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at
+from vgc.baselines import apply_table
+from vgc.benchmarks import DATASETS, load_tasks, messages, tool_block
+from vgc.core import coarsest, spare_weakest_child
+
+ROOT = Path(__file__).resolve().parent.parent
+RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")
+MODELS = ("qwen2.5:7b-instruct-q8_0", "llama3.1:8b-instruct-q8_0")
+TAUS = (0.95, 0.8, 0.5)
+SEEDS = (0, 1, 2)
+DESCRIPTION_KINDS = ("description", "description_sentence")
+PARAM_KINDS = ("param_description", "param_description_sentence")
+KIND_TAUS = {"vgc_kind_a": (0.5, 0.9), "vgc_kind_b": (0.8, 0.9)}  # (descriptions, parameter descriptions)
+TOLERANCE = 0.005  # ±0.5 pp
+
+
+def ordered_deletion(atoms, order, k):
+    """The deletion set for the first `k` atoms of `order`, under VGC's parent/child rules (rank stands in for score)."""
+    rank = {a: i for i, a in enumerate(order)}
+    chosen = order[:k]
+    # spare_weakest_child spares the lowest-scored child; the child deleted last is the one to spare here.
+    return spare_weakest_child(coarsest(chosen), atoms, {a: -rank[a] for a in atoms})
+
+
+class Tokens:
+    """Schema tokens of one tool as it appears in one dataset's tool block (for matching; exact counts come later)."""
+
+    def __init__(self, tokenizer):
+        self.tokenizer, self.cache = tokenizer, {}
+
+    def __call__(self, dataset, tool):
+        key = (dataset, json.dumps(tool, sort_keys=True))
+        if key not in self.cache:
+            text = json.dumps(tool, ensure_ascii=False) if dataset == "metatool" else (
+                json.dumps([tool], ensure_ascii=False, indent=2) if dataset == "bfcl" else json.dumps([tool]))
+            self.cache[key] = len(self.tokenizer.encode(text))
+        return self.cache[key]
+
+
+def match_dataset(dataset, home_tools, uses, steps, target_tokens, tokens, rng):
+    """Choose a step count per tool so the dataset's schema tokens approach `target_tokens`.
+
+    `steps[fp]` is a list of compressed schemas, one per number of deleted atoms (0 = original). Each tool starts at the
+    count whose saving is closest to its own target (set by the caller in `start`), then single steps are added or
+    taken back, tools in a seeded order, until the total is within 0.1 pp of the target or nothing moves it closer.
+    """
+    count = {fp: steps[fp]["start"] for fp in home_tools}
+    size = lambda fp, k: tokens(dataset, steps[fp]["schemas"][k]) * uses[fp]
+    total = sum(size(fp, count[fp]) for fp in home_tools) + steps["_fixed"]
+    original = steps["_original"]
+    order = sorted(home_tools)
+    rng.shuffle(order)
+    for _ in range(50):
+        gap = total - target_tokens
+        if abs(gap) <= 0.001 * original:
+            break
+        moved = False
+        for fp in order:
+            k, last = count[fp], len(steps[fp]["schemas"]) - 1
+            nk = k + 1 if gap > 0 else k - 1
+            if not 0 <= nk <= last:
+                continue
+            delta = size(fp, nk) - size(fp, k)
+            if abs(gap + delta) < abs(gap):
+                count[fp], total, gap, moved = nk, total + delta, gap + delta, True
+                if abs(gap) <= 0.001 * original:
+                    break
+        if not moved:
+            break
+    return count
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--datasets", nargs="+", default=["metatool", "bfcl", "rotbench"], choices=DATASETS)
+    parser.add_argument("--models", nargs="+", default=list(MODELS))
+    args = parser.parse_args(argv)
+    atomizer = ToolSchemaAtomizer()
+    tools = unique_tools(args.datasets)
+    tasks = {d: load_tasks(d, ROOT / "data") for d in args.datasets}
+    home = {}  # each tool is matched in the first dataset that uses it
+    for d in args.datasets:
+        for t in tasks[d]:
+            for tool in t.tools:
+                home.setdefault(ToolSchema(tool).fingerprint(), d)
+    base_counts = json.loads((ROOT / "data/baselines/token_counts.json").read_text())
+    vgc = {m: json.loads((RUNS / "vgc" / slug(m) / "compressed_tools.json").read_text(encoding="utf-8")) for m in MODELS}
+    for model in args.models:
+        folder = RUNS / "vgc" / slug(model)
+        label = tokenizer_label(model)
+        tokenizer = HFTokenizer(dict(HYPERPARAMETERS.count_tokenizers)[label])
+        tokens = Tokens(tokenizer)
+        vgc_counts = json.loads((folder / "token_counts.json").read_text())
+        scores = {r["fingerprint"]: {atom_from(s["atom"]): s["score"] for s in r["scores"]}
+                  for r in read_lines(folder / "scores.jsonl") if r["fingerprint"] in tools}
+        missing = set(tools) - set(scores)
+        if missing:
+            raise SystemExit(f"{model}: {len(missing)} tools of {args.datasets} are not scored")
+        table, matching = {}, {}
+
+        # E12, kind-aware thresholds
+        for name, (tau_d, tau_p) in KIND_TAUS.items():
+            for fp, table_scores in scores.items():
+                schema = ToolSchema(tools[fp][0])
+                kinds = lambda ks: [a for a in table_scores if a.kind in ks]
+                chosen = coarsest(deletions_at(table_scores, tau_d, kinds(DESCRIPTION_KINDS))
+                                  + deletions_at(table_scores, tau_p, kinds(PARAM_KINDS)))
+                table.setdefault(name, {})[fp] = atomizer.delete(schema, chosen).to_dict()
+
+        # E20, the other model's VGC schemas
+        other = [m for m in MODELS if m != model][0]
+        for tau in TAUS:
+            for method in ("vgc", "vgc_text"):
+                source = vgc[other][f"{method}@{tau:g}"]
+                table[f"xfer_{method}@{tau:g}"] = {fp: source[fp] for fp in scores if fp in source}
+
+        # E18, random and inverse deletion at the saving of vgc@τ
+        for tau in TAUS:
+            condition = f"vgc@{tau:g}"
+            orders = {f"inverse@{tau:g}": {fp: sorted(s, key=lambda a: s[a]) for fp, s in scores.items()}}
+            for seed in SEEDS:
+                per_tool = {}
+                for fp, s in scores.items():
+                    atoms = sorted(s, key=lambda a: (repr(a.path), a.kind))
+                    random.Random(f"{seed}:{fp}").shuffle(atoms)
+                    per_tool[fp] = atoms
+                orders[f"random@{tau:g}_s{seed}"] = per_tool
+            for name, order in orders.items():
+                steps = {}
+                for fp, s in scores.items():
+                    schema, atoms = ToolSchema(tools[fp][0]), list(s)
+                    seen, schemas = [], []
+                    for k in range(len(order[fp]) + 1):
+                        deleted = ordered_deletion(atoms, order[fp], k)
+                        key = tuple(sorted((a.path, a.kind) for a in deleted))
+                        if seen and key == seen[-1]:
+                            continue  # an atom already covered by a deleted parent changes nothing
+                        seen.append(key)
+                        schemas.append(atomizer.delete(schema, deleted).to_dict())
+                    d = home[fp]
+                    want = tokens(d, vgc[model][condition][fp])
+                    start = min(range(len(schemas)), key=lambda k: (abs(tokens(d, schemas[k]) - want), k))
+                    steps[fp] = {"schemas": schemas, "start": start}
+                chosen = {}
+                for d in args.datasets:
+                    uses = {}
+                    for t in tasks[d]:
+                        for tool in t.tools:
+                            fp = ToolSchema(tool).fingerprint()
+                            uses[fp] = uses.get(fp, 0) + 1
+                    mine = [fp for fp in uses if home[fp] == d]
+                    fixed = sum(tokens(d, steps[fp]["schemas"][chosen[fp]]) * n for fp, n in uses.items()
+                                if fp not in mine)
+                    original = sum(tokens(d, tools[fp][0]) * n for fp, n in uses.items())
+                    target = sum(tokens(d, vgc[model][condition][fp]) * n for fp, n in uses.items())
+                    steps["_fixed"], steps["_original"] = fixed, original
+                    rng = random.Random(f"match:{name}:{d}")
+                    chosen.update(match_dataset(d, mine, uses, steps, target, tokens, rng))
+                table[name] = {fp: steps[fp]["schemas"][k] for fp, k in chosen.items()}
+
+        # Token counts, exactly as examples/build_vgc.py counts them
+        counts = {}
+        for d in args.datasets:
+            counts[d] = {}
+            for condition in table:
+                if condition.startswith("xfer_vgc_text") and d == "metatool":
+                    continue
+                if any(ToolSchema(tool).fingerprint() not in table[condition] for t in tasks[d] for tool in t.tools):
+                    continue
+                rows = {}
+                for task in tasks[d]:
+                    compressed = [apply_table(tool, condition, table) for tool in task.tools]
+                    system, user = messages(task, compressed)
+                    rows[task.id] = [len(tokenizer.encode(tool_block(task, compressed))),
+                                     len(tokenizer.encode(system)) + len(tokenizer.encode(user))
+                                     + sum(len(tokenizer.encode(c)) for _, c in task.history)]
+                counts[d][condition] = rows
+        for d in args.datasets:
+            none = sum(r[0] for r in base_counts[label][d]["none"].values())
+            saved = lambda c: 1 - sum(r[0] for r in (vgc_counts[d][c] if c in vgc_counts[d] else counts[d][c]).values()) / none
+            for tau in TAUS:
+                target = saved(f"vgc@{tau:g}")
+                for name in [f"inverse@{tau:g}"] + [f"random@{tau:g}_s{s}" for s in SEEDS]:
+                    got = saved(name)
+                    matching.setdefault(d, {})[name] = {"target": round(target, 5), "achieved": round(got, 5),
+                                                        "gap_pp": round(100 * (got - target), 3)}
+                    if abs(got - target) > TOLERANCE:
+                        raise SystemExit(f"{model} {d} {name}: saving {got:.4f}, vgc@{tau:g} {target:.4f}")
+
+        # Append only: entries written before must not change
+        tables_path, counts_path = folder / "compressed_tools_extra.json", folder / "token_counts_extra.json"
+        if tables_path.exists():
+            old = json.loads(tables_path.read_text(encoding="utf-8"))
+            changed = [(c, fp) for c in old for fp in old[c] if table.get(c, {}).get(fp) != old[c][fp]]
+            if changed:
+                raise SystemExit(f"{model}: {len(changed)} existing entries would change, e.g. {changed[:3]}")
+            for c in old:
+                table.setdefault(c, {}).update({fp: v for fp, v in old[c].items() if fp not in table[c]})
+        if counts_path.exists():
+            for d, by_condition in json.loads(counts_path.read_text()).items():
+                for c, rows in by_condition.items():
+                    if d in counts and c in counts[d] and counts[d][c] != rows:
+                        raise SystemExit(f"{model}: token counts of {d}/{c} would change")
+                    counts.setdefault(d, {}).setdefault(c, rows)
+        tables_path.write_text(json.dumps(table, ensure_ascii=False) + "\n", encoding="utf-8")
+        counts_path.write_text(json.dumps(counts) + "\n")
+        old_matching = folder / "tier1_matching.json"
+        merged = json.loads(old_matching.read_text()) if old_matching.exists() else {}
+        merged.update(matching)
+        old_matching.write_text(json.dumps(merged, indent=2) + "\n")
+        for d, by_name in matching.items():
+            worst = max(abs(v["gap_pp"]) for v in by_name.values())
+            print(f"{model} {d}: {len(counts[d])} conditions, largest saving gap {worst:.2f} pp")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

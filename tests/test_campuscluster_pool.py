@@ -34,19 +34,26 @@ class PoolTest(unittest.TestCase):
 
     def test_vgc_waits_for_scoring_and_check_for_everything(self):
         units = dict(pool.units())
-        self.assertEqual(len(units), 45)  # 2 scoring, 13 missing baselines, 26 VGC, 2 peakedness, rerun, check
+        # experiment 10: 2 scoring, 13 missing baselines, 26 VGC, 2 peakedness, rerun, check; tier 1: 40 clean,
+        # the noisy build and 40 noisy, and their rerun
+        self.assertEqual(len(units), 45 + 40 + 41 + 1)
+        self.assertEqual(units["t1n_qwen_vgc_kind_a"], ("t1nbuild",))
+        self.assertEqual(units["t1nbuild"], ("score_qwen", "score_llama"))
         self.assertNotIn("base_qwen_none", units)
         self.assertIn("base_llama_none", units)
         self.assertEqual(units["vgc_qwen_vgc@0.9"], ("score_qwen",))
         for unit in units:
-            if unit not in ("rerun", "check"):
+            if unit not in ("rerun", "check") and not unit.startswith("t1"):
                 run(self.root, "done", unit)
         self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA H100 80GB HBM3")[1], "rerun")
-        self.assertEqual(run(self.root, "claim", "11", "0", "NVIDIA H100 80GB HBM3")[1], "")
+        self.assertEqual(run(self.root, "claim", "11", "0", "NVIDIA H100 80GB HBM3")[1], "t1_qwen_random@0.95_s0")
         run(self.root, "done", "rerun")
-        self.assertEqual(run(self.root, "claim", "11", "0", "NVIDIA H100 80GB HBM3")[1], "check")
-        run(self.root, "done", "check")
+        self.assertEqual(run(self.root, "claim", "12", "0", "NVIDIA H100 80GB HBM3")[1], "check")
+        for unit in units:
+            run(self.root, "done", unit)
         self.assertEqual(run(self.root, "status")[0], 1)
+        self.assertEqual(run(self.root, "datasets", "t1_qwen_xfer_vgc_text@0.5")[1], "bfcl rotbench")
+        self.assertEqual(run(self.root, "datasets", "t1n_qwen_vgc_kind_b")[1], "rotbench_noisy")
 
     def test_scoring_only_goes_to_the_scoring_gpu(self):
         self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA A100-SXM4-80GB")[1], "base_llama_none")

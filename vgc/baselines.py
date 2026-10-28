@@ -24,7 +24,9 @@ TextMap = Callable[[str], str]
 VGC_METHODS = ("vgc", "vgc_text")
 VGC_TEXT_KINDS = frozenset({"description", "description_sentence", "param_description", "param_description_sentence"})
 DROP_KINDS = ("description", "param_description", "optional_property", "enum", "default")
-TABLE_METHODS = VGC_METHODS + ("drop",)  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
+# Tier-1 controls (examples/build_tier1.py): random@τ_s<k>, inverse@τ, xfer_vgc@τ, xfer_vgc_text@τ, vgc_kind_a/_b.
+TIER1_METHODS = ("random", "inverse", "xfer_vgc", "xfer_vgc_text", "vgc_kind")
+TABLE_METHODS = VGC_METHODS + ("drop",) + TIER1_METHODS  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
 
 
 class Tokenizer(Protocol):
@@ -59,8 +61,14 @@ def parse_condition(name: str):
         if name[len("drop_"):] not in DROP_KINDS:
             raise ValueError(f"Unknown ablation: {name!r}")
         return "drop", 0.0
+    if name in ("vgc_kind_a", "vgc_kind_b"):
+        return "vgc_kind", 0.0
     method, _, ratio = name.partition("@")
-    if method in VGC_METHODS and ratio:
+    if method == "random" and "_s" in ratio:  # random@0.8_s1: matched to vgc@0.8's saving, seed 1
+        ratio, _, seed = ratio.partition("_s")
+        if not seed.isdigit():
+            raise ValueError(f"Unknown baseline condition: {name!r}")
+    if method in VGC_METHODS + ("random", "inverse", "xfer_vgc", "xfer_vgc_text") and ratio:
         tau = float(ratio)
         if not 0 <= tau <= 1:
             raise ValueError("a VGC threshold must be in [0, 1]")

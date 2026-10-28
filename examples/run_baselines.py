@@ -130,6 +130,10 @@ def main(argv=None):
         table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
         for dataset, by_condition in json.loads((vgc_dir / "token_counts.json").read_text()).items():
             counts[dataset].update(by_condition)
+        if (vgc_dir / "compressed_tools_extra.json").exists():  # tier-1 controls, examples/build_tier1.py
+            table.update(json.loads((vgc_dir / "compressed_tools_extra.json").read_text(encoding="utf-8")))
+            for dataset, by_condition in json.loads((vgc_dir / "token_counts_extra.json").read_text()).items():
+                counts[dataset].update(by_condition)
     client =OllamaChatClient(args.model, args.base_url, timeout=args.timeout, max_tokens=512)
     out = args.out / slug(args.model)
     out.mkdir(parents=True, exist_ok=True)
