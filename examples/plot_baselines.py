@@ -7,10 +7,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 MAIN = {"metatool": ("selection", "MetaTool · selection"), "bfcl": ("arguments", "BFCL · arguments (AST)"),
         "rotbench": ("cf", "RoTBench · content filling"),
         "rotbench_noisy": ("cf", "RoTBench noisy · content filling")}
@@ -23,7 +25,7 @@ INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs/baselines")
+    parser.add_argument("--runs", type=Path, default=RUNS / "baselines")
     args = parser.parse_args(argv)
     import matplotlib
     matplotlib.use("Agg")

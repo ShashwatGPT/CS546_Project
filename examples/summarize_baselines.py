@@ -13,6 +13,7 @@ import argparse
 from collections import defaultdict
 import csv
 import json
+import os
 from pathlib import Path
 from statistics import fmean, median
 import sys
@@ -25,6 +26,7 @@ from vgc.baselines import conditions, drop_conditions, parse_condition, vgc_cond
 from vgc.benchmarks import DATASETS, METRICS, load_tasks, score
 
 ROOT = Path(__file__).resolve().parent.parent
+RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 MAIN = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf", "rotbench_noisy": "cf"}
 BASELINES = ("first", "last", "llmlingua2")
 VGC = ("vgc", "vgc_text")
@@ -246,7 +248,7 @@ def bfcl_errors(runs):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs/baselines")
+    parser.add_argument("--runs", type=Path, default=RUNS / "baselines")
     args = parser.parse_args(argv)
     runs = load(args.runs)
     order = ORDER
@@ -274,7 +276,7 @@ def main(argv=None):
               "Largest schema-token saving per method whose main metric is not significantly below no compression "
               "(paired McNemar p ≥ 0.05, or a drop of at most 0.01), and the stricter version requiring both.", "",
               stats.to_markdown(iso_accuracy(rows)), ""]
-    drops, drop_corr = ablations(rows, ROOT / "runs/vgc")
+    drops, drop_corr = ablations(rows, RUNS / "vgc")
     if drops:
         parts += ["## RQ1: per-kind ablations (accuracy)", "",
                   "`drop_<kind>` deletes every atom of one kind, with no τ gate. `delta_ci` is the paired 95% bootstrap "

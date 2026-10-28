@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -21,17 +22,20 @@ from vgc.baselines import apply_table
 from vgc.benchmarks import DATASETS, load_tasks, messages, tool_block
 
 ROOT = Path(__file__).resolve().parent.parent
+RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--datasets", nargs="+", default=list(DATASETS), choices=DATASETS,
+                        help="Only these datasets (their tools must all be in compressed_tools.json)")
     args = parser.parse_args(argv)
-    folder = ROOT / "runs/vgc" / slug(args.model)
+    folder = RUNS / "vgc" / slug(args.model)
     table = json.loads((folder / "compressed_tools.json").read_text(encoding="utf-8"))
     tokenizer = HFTokenizer(dict(HYPERPARAMETERS.count_tokenizers)[tokenizer_label(args.model)])
     counts = {}
-    for dataset in DATASETS:
+    for dataset in args.datasets:
         counts[dataset] = {}
         for condition in table:
             rows = {}

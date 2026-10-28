@@ -6,9 +6,13 @@ resumed run must use the same one, or its rows would not be comparable with the 
 checks each of these and exits with status 1 on any difference, naming it. Standard library only.
 
     python3 examples/check_environment.py            # before examples/run_rotbench_noisy.sh (which calls it too)
+    python3 examples/check_environment.py --lock environment.lock.campuscluster.json    # a separate setting (GPU)
+
+A lock whose "machine" names a "gpu" instead of a "chip" is checked with nvidia-smi (GPU model, driver, CUDA).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -32,21 +36,42 @@ def get(base_url, path, body=None):
         return json.loads(response.read())
 
 
-def server_env():
-    """Environment of the running `ollama serve` (a client cannot ask the server for it)."""
-    pid = (sh("pgrep", "-f", "ollama serve") or "").split()
-    if not pid:
+def server_env(base_url="http://localhost:11434"):
+    """Environment of the running `ollama serve` (a client cannot ask the server for it).
+
+    Only this user's servers; on a shared node, the one whose OLLAMA_HOST port is the port of `base_url`."""
+    pids = (sh("pgrep", "-u", str(os.getuid()), "-f", "ollama serve") or "").split()
+    if not pids:
         return None
-    env = {}
-    for word in (sh("ps", "eww", "-o", "command=", "-p", pid[0]) or "").split():
-        key, _, value = word.partition("=")
-        if key.startswith("OLLAMA_"):
-            env[key] = value
-    return env
+    envs = []
+    for pid in pids:
+        env = {}
+        for word in (sh("ps", "eww", "-o", "command=", "-p", pid) or "").split():
+            key, _, value = word.partition("=")
+            if key.startswith("OLLAMA_"):
+                env[key] = value
+        envs.append(env)
+    port = base_url.rstrip("/").rsplit(":", 1)[-1]
+    matching = [e for e in envs if e.get("OLLAMA_HOST", "").rsplit(":", 1)[-1] == port]
+    return (matching or envs)[0]
+
+
+def gpu_info():
+    """GPU model, driver and CUDA version of the visible GPUs (nvidia-smi), or None without one."""
+    names = sh("nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader")
+    if not names:
+        return None
+    header = sh("nvidia-smi") or ""
+    cuda = header.split("CUDA Version:")[1].split()[0] if "CUDA Version:" in header else None
+    gpus = sorted({tuple(x.strip() for x in line.split(",")) for line in names.splitlines()})
+    return {"gpu": ", ".join(g[0] for g in gpus), "driver": ", ".join(g[1] for g in gpus), "cuda": cuda}
 
 
 def main(argv=None) -> int:
-    lock = json.loads((ROOT / "environment.lock.json").read_text())
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--lock", default="environment.lock.json", help="Lock file of the setting (repo-relative)")
+    args = parser.parse_args(argv)
+    lock = json.loads((ROOT / args.lock).read_text())
     base_url = os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434")
     problems, checks = [], []
 
@@ -56,9 +81,14 @@ def main(argv=None) -> int:
             problems.append(f"{name}: expected {expected!r}, found {actual!r}")
 
     machine = lock["machine"]
-    check("chip", machine["chip"], sh("sysctl", "-n", "machdep.cpu.brand_string"))
-    memory = sh("sysctl", "-n", "hw.memsize")
-    check("memory_bytes", machine["memory_bytes"], int(memory) if memory else None)
+    if "gpu" in machine:
+        gpu = gpu_info() or {}
+        for key in ("gpu", "driver", "cuda"):
+            check(key, machine[key], gpu.get(key))
+    else:
+        check("chip", machine["chip"], sh("sysctl", "-n", "machdep.cpu.brand_string"))
+        memory = sh("sysctl", "-n", "hw.memsize")
+        check("memory_bytes", machine["memory_bytes"], int(memory) if memory else None)
 
     try:
         check("ollama version", lock["ollama"]["version"], get(base_url, "/api/version").get("version"))
@@ -67,7 +97,7 @@ def main(argv=None) -> int:
             check(f"model {model}", digest, tags.get(model))
     except OSError as exc:
         problems.append(f"Ollama is not reachable at {base_url} ({exc}); start it as TODOs.md, section 0, says")
-    env = server_env()
+    env = server_env(base_url)
     if env is None:
         problems.append("no `ollama serve` process found, so its settings cannot be checked")
     else:
@@ -98,16 +128,16 @@ def main(argv=None) -> int:
     sh("git", "fetch", "-q", git["remote"])
     behind = sh("git", "rev-list", "--count", f"HEAD..{git['remote']}/{git['branch']}")
     check("commits behind origin (pull first)", "0", behind)
-    dirty = sh("git", "status", "--porcelain", "--", "vgc", "examples", "data", "environment.lock.json")
+    dirty = sh("git", "status", "--porcelain", "--", "vgc", "examples", "data", "environment.lock.json", args.lock)
     check("uncommitted changes in vgc/ examples/ data/", "", dirty)
 
     for name, expected, actual in checks:
         print(f"{'ok ' if expected == actual else 'BAD'} {name}: {actual}")
     if problems:
-        print("\nThe environment differs from environment.lock.json, so a run here would not match the committed "
+        print(f"\nThe environment differs from {args.lock}, so a run here would not match the committed "
               "results:\n  - " + "\n  - ".join(problems), file=sys.stderr)
         return 1
-    print("\nEnvironment matches environment.lock.json.")
+    print(f"\nEnvironment matches {args.lock}.")
     return 0
 
 

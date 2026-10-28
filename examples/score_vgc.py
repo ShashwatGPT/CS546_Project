@@ -24,6 +24,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 import json
+import os
 from pathlib import Path
 import sys
 from threading import Lock
@@ -38,6 +39,7 @@ from vgc.baselines import DROP_KINDS, VGC_TEXT_KINDS
 from vgc.benchmarks import DATASETS, load_tasks
 
 ROOT = Path(__file__).resolve().parent.parent
+RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 NUM_CTX = HYPERPARAMETERS.eval_num_ctx  # the loaded context size; a different value makes Ollama reload the model
 
 
@@ -147,14 +149,14 @@ def run_phase(phase, args, atomizer, out):
     return 1 if failed else 0
 
 
-def compress(out: Path, atomizer):
+def compress(out: Path, atomizer, datasets=DATASETS):
     """Apply the independent τ rule to the stored scores and write the RQ1/RQ2 atom tables; no model calls."""
     rows = read_lines(out / "scores.jsonl")
-    tools = unique_tools()
+    tools = unique_tools(datasets)
     missing = set(tools) - {r["fingerprint"] for r in rows}
     if missing:
         raise SystemExit(f"{len(missing)} tools are not scored yet; run the regenerate and judge phases first")
-    table, entries = {}, {d: [] for d in DATASETS}
+    table, entries = {}, {d: [] for d in datasets}
     for row in rows:
         tool, datasets = tools[row["fingerprint"]]
         schema = ToolSchema(tool)
@@ -185,19 +187,19 @@ def main(argv=None):
     parser.add_argument("--phase", required=True, choices=("regenerate", "judge", "compress"))
     parser.add_argument("--model", required=True, help="Target model that regenerates atoms (Ollama tag)")
     parser.add_argument("--judge-model", default=HYPERPARAMETERS.local_judge_model)
-    parser.add_argument("--base-url", default="http://localhost:11434")
+    parser.add_argument("--base-url", default=os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434"))
     parser.add_argument("--datasets", nargs="+", default=list(DATASETS), choices=DATASETS)
     parser.add_argument("--workers", type=int, default=HYPERPARAMETERS.eval_workers)
     parser.add_argument("--max-tokens", type=int, default=512)
     parser.add_argument("--timeout", type=float, default=600.0)
     parser.add_argument("--limit", type=int, help="Only the first N pending tools (smoke test)")
-    parser.add_argument("--out", type=Path, default=ROOT / "runs/vgc")
+    parser.add_argument("--out", type=Path, default=RUNS / "vgc")
     args = parser.parse_args(argv)
     atomizer = ToolSchemaAtomizer()
     out = args.out / slug(args.model)
     out.mkdir(parents=True, exist_ok=True)
     if args.phase == "compress":
-        return compress(out, atomizer)
+        return compress(out, atomizer, args.datasets)
     return run_phase(args.phase, args, atomizer, out)
 
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 from statistics import fmean
@@ -27,6 +28,7 @@ from vgc.baselines import VGC_METHODS, apply_table, parse_condition
 from vgc.benchmarks import DATASETS, load_tasks
 
 ROOT = Path(__file__).resolve().parent.parent
+RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 PEAK = ("peakedness", "name_agreement", "exact_name")
 MAIN = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf", "rotbench_noisy": "cf"}
 
@@ -150,7 +152,7 @@ def terciles(model, rows, key="peakedness"):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
+    parser.add_argument("--runs", type=Path, default=RUNS)
     args = parser.parse_args(argv)
     atomizer = ToolSchemaAtomizer()
     tools = unique_tools()

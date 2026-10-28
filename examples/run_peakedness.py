@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import sys
 from threading import Lock
@@ -18,26 +19,30 @@ if __package__ in (None, ""):
 
 from examples.score_vgc import NUM_CTX, read_lines, slug, unique_tools
 from vgc import HYPERPARAMETERS, OllamaChatClient
+from vgc.benchmarks import DATASETS
 from vgc.peakedness import name_prompt, peakedness
 
 ROOT = Path(__file__).resolve().parent.parent
+RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--base-url", default="http://localhost:11434")
+    parser.add_argument("--base-url", default=os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434"))
     parser.add_argument("--samples", type=int, default=HYPERPARAMETERS.peakedness_samples)
     parser.add_argument("--temperature", type=float, default=HYPERPARAMETERS.peakedness_temperature)
     parser.add_argument("--alpha", type=float, default=HYPERPARAMETERS.peakedness_epsilon)
     parser.add_argument("--workers", type=int, default=HYPERPARAMETERS.eval_workers)
     parser.add_argument("--limit", type=int)
-    parser.add_argument("--out", type=Path, default=ROOT / "runs/peakedness")
+    parser.add_argument("--datasets", nargs="+", default=list(DATASETS), choices=DATASETS,
+                        help="Only the tools of these datasets (default: every dataset)")
+    parser.add_argument("--out", type=Path, default=RUNS / "peakedness")
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{slug(args.model)}.jsonl"
     done = {r["fingerprint"] for r in read_lines(path)}
-    todo = [(k, v) for k, v in unique_tools().items() if k not in done][:args.limit]
+    todo = [(k, v) for k, v in unique_tools(args.datasets).items() if k not in done][:args.limit]
     print(f"peakedness with {args.model}: {len(done)} done, {len(todo)} to go "
           f"(N={args.samples}, t={args.temperature}, alpha={args.alpha})", flush=True)
     client = OllamaChatClient(args.model, args.base_url, num_ctx=NUM_CTX, max_tokens=24, timeout=300.0)

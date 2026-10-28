@@ -29,6 +29,7 @@ from vgc.baselines import TABLE_METHODS, apply_table, conditions, parse_conditio
 from vgc.benchmarks import DATASETS, history_messages, load_tasks, messages, score
 
 ROOT = Path(__file__).resolve().parent.parent
+RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 
 
 def slug(model: str) -> str:
@@ -97,13 +98,13 @@ def read_rows(path: Path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Ollama model tag, e.g. qwen2.5:7b-instruct-q8_0")
-    parser.add_argument("--base-url", default="http://localhost:11434")
+    parser.add_argument("--base-url", default=os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434"))
     parser.add_argument("--datasets", nargs="+", default=list(DATASETS), choices=DATASETS)
     parser.add_argument("--conditions", nargs="+", default=conditions())
     parser.add_argument("--limit", type=int, help="First N tasks per dataset (for smoke tests)")
     parser.add_argument("--workers", type=int, default=HYPERPARAMETERS.eval_workers)
     parser.add_argument("--timeout", type=float, default=600.0)
-    parser.add_argument("--out", type=Path, default=ROOT / "runs/baselines")
+    parser.add_argument("--out", type=Path, default=RUNS / "baselines")
     parser.add_argument("--server-settings", default=os.environ.get("VGC_OLLAMA_SETTINGS"),
                         help="How `ollama serve` was started (its environment is not visible to this client)")
     args = parser.parse_args(argv)
@@ -113,7 +114,7 @@ def main(argv=None):
     if any(parse_condition(c)[0] in TABLE_METHODS for c in args.conditions):
         # VGC's schemas are scored with this model, so they live with its scores (examples/score_vgc.py,
         # examples/build_vgc.py) rather than in data/baselines.
-        vgc_dir = ROOT / "runs/vgc" / slug(args.model)
+        vgc_dir = RUNS / "vgc" / slug(args.model)
         table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
         for dataset, by_condition in json.loads((vgc_dir / "token_counts.json").read_text()).items():
             counts[dataset].update(by_condition)
