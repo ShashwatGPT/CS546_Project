@@ -25,6 +25,12 @@
 #   e15bjudge_<m>, e11judge_<m>   the judging (H100); e15bbuild, e11build   the tables (examples/build_tier1.py)
 #   e15b_<m>_<cond>, e11_<m>_<cond>   the conditions
 #
+# E24 (easytool, selective_context@r), on the clean datasets:
+#
+#   e24sc              Selective-Context tables (examples/build_selective_context.py, GPT-2 log-probs)
+#   e24rewrite_<m>     EASYTOOL-style rewrites by the target model (examples/rewrite_easytool.py); e24build the tables
+#   e24_<m>_<cond>     the conditions
+#
 # E14 (hist_vgc@τ, hist_vgc_text@τ: tools called in the history stay uncompressed), RoTBench:
 #
 #   e14_<m>_<cond>     on rotbench; e14n_<m>_<cond> on rotbench_noisy (after t1nbuild)
@@ -118,7 +124,10 @@ PYEOF
   e11judge) $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets $CLEAN \
       --scores-file scores_k3.jsonl --samples 3 --temperature 0.7 ;;
   e15bbuild|e11build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
-  e15b|e11) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;
+  e24sc) $VENV examples/build_selective_context.py ;;
+  e24rewrite) $PY examples/rewrite_easytool.py --model $m ;;
+  e24build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
+  e15b|e11|e24) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;
   e14) $PY examples/run_baselines.py --model $m --datasets rotbench --conditions $cond ;;
   e14n) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
   e21base|e21vgc) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;

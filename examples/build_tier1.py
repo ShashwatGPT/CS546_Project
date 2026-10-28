@@ -12,6 +12,7 @@ Needs `transformers` (the .venv-baselines environment), for token counts with ea
     hist_vgc_text@<τ> E14: the same over vgc_text@<τ>
     vgc_j70b@<τ>      E15b: VGC with the Llama-3.3-70B judge's scores (scores_j70b.jsonl), also vgc_text_j70b@<τ>
     vgc_k3@<τ>        E11: VGC with the mean of 3 judgements at temperature 0.7 (scores_k3.jsonl)
+    easytool          E24: descriptions rewritten by the target model (easytool.jsonl, examples/rewrite_easytool.py)
 
 Built when the score file covers every tool of a dataset. With the 70B scores, the per-atom agreement with the 4B judge
 (Spearman's ρ, and Cohen's κ of pass/fail at τ = 0.8) goes to runs/vgc/judge_agreement.json.
@@ -49,7 +50,7 @@ from examples.score_vgc import atom_from, read_lines, unique_tools
 from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at
 from vgc.baselines import apply_table
 from vgc.benchmarks import DATASETS, load_tasks, messages, tool_block
-from vgc.baselines import VGC_TEXT_KINDS
+from vgc.baselines import VGC_TEXT_KINDS, map_descriptions
 from vgc.core import coarsest, spare_weakest_child
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -221,6 +222,12 @@ def build(args, atomizer, tools, tasks, home, base_counts, vgc):
                              "kappa@0.8": round(kappa([v >= 0.8 for v in small], [v >= 0.8 for v in large]), 4),
                              "pass@0.8": {"judge_4b": round(sum(v >= 0.8 for v in small) / len(pairs), 4),
                                           "judge_70b": round(sum(v >= 0.8 for v in large) / len(pairs), 4)}}
+
+        # E24, the EASYTOOL-style rewrites
+        rewrites = {r["fingerprint"]: dict(r["rewrites"]) for r in read_lines(folder / "easytool.jsonl")
+                    if r["fingerprint"] in tools}
+        for fp, texts in rewrites.items():
+            table.setdefault("easytool", {})[fp] = map_descriptions(tools[fp][0], lambda t, m=texts: m.get(t, t))
 
         # E20, the other model's VGC schemas
         other = [m for m in MODELS if m != model][0]

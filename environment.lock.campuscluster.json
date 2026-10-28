@@ -61,7 +61,8 @@
   "hf_revisions": {
     "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
     "unsloth/Meta-Llama-3.1-8B-Instruct": "a2856192dd7c25b842431f39c179a6c2c2f627d1",
-    "microsoft/llmlingua-2-xlm-roberta-large-meetingbank": "ebaba9b0e874dadd3003ffcff828e4397e568089"
+    "microsoft/llmlingua-2-xlm-roberta-large-meetingbank": "ebaba9b0e874dadd3003ffcff828e4397e568089",
+    "openai-community/gpt2": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
   },
   "git": {
     "branch": "shashwat_baselines",

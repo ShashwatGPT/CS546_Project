@@ -63,6 +63,29 @@ class Tier1Test(unittest.TestCase):
         self.assertEqual(parse_condition("vgc_text_j70b@0.8"), ("vgc_text_j70b", 0.8))
         self.assertEqual(parse_condition("vgc_k3@0.7"), ("vgc_k3", 0.7))
 
+    def test_easytool_rewrites_descriptions_only_and_falls_back(self):
+        from examples.rewrite_easytool import rewrite
+        from vgc.baselines import descriptions, map_descriptions
+        tool = next(t for task in load_tasks("bfcl", ROOT / "data") for t in task.tools if len(descriptions(t)) > 1)
+        texts = list(dict.fromkeys(descriptions(tool)))
+
+        class Client:
+            def __init__(self, replies):
+                self.replies = list(replies)
+
+            def complete(self, prompt, purpose):
+                return self.replies.pop(0)
+
+        pairs, failures = rewrite(Client([json.dumps([f"short {i}" for i in range(len(texts))])]), tool)
+        self.assertEqual((failures, [p[0] for p in pairs]), (0, texts))
+        new = map_descriptions(tool, lambda t, m=dict(pairs): m[t])
+        self.assertEqual(new["name"], tool["name"])
+        self.assertEqual(set(new["parameters"]["properties"]), set(tool["parameters"]["properties"]))
+        pairs, failures = rewrite(Client(["not json", "[]"]), tool)
+        self.assertEqual((failures, pairs), (1, [[t, t] for t in texts]))
+        self.assertEqual(parse_condition("easytool"), ("easytool", 1.0))
+        self.assertEqual(parse_condition("selective_context@0.5"), ("selective_context", 0.5))
+
     def test_score_bins(self):
         self.assertEqual([score_bin(s) for s in (0.0, 0.49, 0.5, 0.8, 0.95, 1.0)],
                          ["<0.5", "<0.5", "0.5-0.8", "0.8-0.95", ">=0.95", ">=0.95"])

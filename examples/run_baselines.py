@@ -140,6 +140,12 @@ def main(argv=None):
     baselines = ROOT / "data/baselines"
     table = json.loads((baselines / "compressed_text.json").read_text(encoding="utf-8"))
     counts = json.loads((baselines / "token_counts.json").read_text())[tokenizer_label(args.model)]
+    extra = RUNS / "text_baselines"  # E24 selective_context@r (examples/build_selective_context.py)
+    if any(parse_condition(c)[0] == "selective_context" for c in args.conditions):
+        table.update(json.loads((extra / "compressed_text_extra.json").read_text(encoding="utf-8")))
+        for dataset, by_condition in json.loads((extra / "token_counts_extra.json").read_text())[
+                tokenizer_label(args.model)].items():
+            counts[dataset].update(by_condition)
     if any(parse_condition(c)[0] in TABLE_METHODS for c in args.conditions):
         # VGC's schemas are scored with this model, so they live with its scores (examples/score_vgc.py,
         # examples/build_vgc.py) rather than in data/baselines.

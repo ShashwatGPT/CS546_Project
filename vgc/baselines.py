@@ -31,7 +31,9 @@ TIER1_METHODS = ("random", "inverse", "xfer_vgc", "xfer_vgc_text", "vgc_kind")
 HIST_METHODS = ("hist_vgc", "hist_vgc_text")
 # VGC from other score files (examples/build_tier1.py): E15b, the Llama-3.3-70B judge; E11, the mean of 3 sampled judgements.
 ALT_SCORE_METHODS = ("vgc_j70b", "vgc_text_j70b", "vgc_k3")
-TABLE_METHODS = VGC_METHODS + ("drop",) + TIER1_METHODS + HIST_METHODS + ALT_SCORE_METHODS  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
+# E24: `easytool`, descriptions rewritten by the target model (a fingerprint table, examples/build_tier1.py), and
+# `selective_context@r`, a text table like the other baselines (examples/build_selective_context.py).
+TABLE_METHODS = VGC_METHODS + ("drop",) + TIER1_METHODS + HIST_METHODS + ALT_SCORE_METHODS + ("easytool",)  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
 
 
 class Tokenizer(Protocol):
@@ -68,6 +70,8 @@ def parse_condition(name: str):
         return "drop", 0.0
     if name in ("vgc_kind_a", "vgc_kind_b"):
         return "vgc_kind", 0.0
+    if name == "easytool":
+        return "easytool", 1.0
     method, _, ratio = name.partition("@")
     if method == "random" and "_s" in ratio:  # random@0.8_s1: matched to vgc@0.8's saving, seed 1
         ratio, _, seed = ratio.partition("_s")
@@ -79,7 +83,7 @@ def parse_condition(name: str):
         if not 0 <= tau <= 1:
             raise ValueError("a VGC threshold must be in [0, 1]")
         return method, tau
-    if method not in {"first", "last", "llmlingua2"} or not ratio:
+    if method not in {"first", "last", "llmlingua2", "selective_context"} or not ratio:
         raise ValueError(f"Unknown baseline condition: {name!r}")
     value = float(ratio)
     if not 0 < value < 1:

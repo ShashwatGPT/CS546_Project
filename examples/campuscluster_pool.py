@@ -46,6 +46,7 @@ TIER1 = tuple([f"random@{t:g}_s{s}" for t in (0.95, 0.8, 0.5) for s in (0, 1, 2)
 CLEAN = ("metatool", "bfcl", "rotbench")
 E15B = tuple(f"{m}_j70b@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))
 E11 = tuple(f"vgc_k3@{t:g}" for t in (0.95, 0.9, 0.8, 0.7, 0.5))
+E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
 SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge")  # units that judge atoms: SCORING_GPU only
 HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
 
@@ -81,6 +82,10 @@ def units():
     # E15b: the clean atoms re-judged by Llama-3.3-70B (same regenerations); E11: 3 sampled judgements by the same judge
     out += [(f"e15bjudge_{m}", ()) for m in MODELS] + [("e15bbuild", tuple(f"e15bjudge_{m}" for m in MODELS))]
     out += [(f"e15b_{m}_{c}", ("e15bbuild",)) for c in E15B for m in MODELS]
+    # E24: EASYTOOL-style rewrites by each target model, and Selective-Context (GPT-2 self-information)
+    out += [("e24sc", ())] + [(f"e24rewrite_{m}", ()) for m in MODELS]
+    out += [("e24build", tuple(f"e24rewrite_{m}" for m in MODELS))]
+    out += [(f"e24_{m}_{c}", ("e24build",) if c == "easytool" else ("e24sc",)) for c in E24 for m in MODELS]
     out += [(f"e11judge_{m}", ()) for m in MODELS] + [("e11build", tuple(f"e11judge_{m}" for m in MODELS))]
     out += [(f"e11_{m}_{c}", ("e11build",)) for c in E11 for m in MODELS]
     out += [(f"e14_{m}_{c}", ()) for c in HIST for m in MODELS]  # tables from build_tier1 (clean) and t1nbuild (noisy)
@@ -114,7 +119,14 @@ def unit_paths(unit):
         return [f"runs/peakedness/{model}.jsonl"]
     if kind in ("base", "vgc"):
         return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
-    if kind in ("e15b", "e11"):
+    if kind == "e24sc":
+        return ["runs/text_baselines"]
+    if kind == "e24rewrite":
+        return [f"runs/vgc/{model}/easytool.jsonl"]
+    if kind == "e24build":
+        return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
+                for f in ("compressed_tools_extra.json", "token_counts_extra.json")]
+    if kind in ("e15b", "e11", "e24"):
         return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in CLEAN] + meta
     if kind in ("e15bjudge", "e11judge"):
         return [f"runs/vgc/{model}/scores_{'j70b' if kind == 'e15bjudge' else 'k3'}.jsonl"]
