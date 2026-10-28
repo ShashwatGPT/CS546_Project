@@ -29,7 +29,9 @@ TIER1_METHODS = ("random", "inverse", "xfer_vgc", "xfer_vgc_text", "vgc_kind")
 # E14: hist_vgc@τ / hist_vgc_text@τ leave the schemas of tools called in the task's history uncompressed (per task, so
 # examples/run_baselines.py applies them; the rest come from the vgc@τ / vgc_text@τ tables).
 HIST_METHODS = ("hist_vgc", "hist_vgc_text")
-TABLE_METHODS = VGC_METHODS + ("drop",) + TIER1_METHODS + HIST_METHODS  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
+# VGC from other score files (examples/build_tier1.py): E15b, the Llama-3.3-70B judge; E11, the mean of 3 sampled judgements.
+ALT_SCORE_METHODS = ("vgc_j70b", "vgc_text_j70b", "vgc_k3")
+TABLE_METHODS = VGC_METHODS + ("drop",) + TIER1_METHODS + HIST_METHODS + ALT_SCORE_METHODS  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
 
 
 class Tokenizer(Protocol):
@@ -71,7 +73,8 @@ def parse_condition(name: str):
         ratio, _, seed = ratio.partition("_s")
         if not seed.isdigit():
             raise ValueError(f"Unknown baseline condition: {name!r}")
-    if method in VGC_METHODS + ("random", "inverse", "xfer_vgc", "xfer_vgc_text") + HIST_METHODS and ratio:
+    if method in VGC_METHODS + ("random", "inverse", "xfer_vgc", "xfer_vgc_text") + HIST_METHODS + ALT_SCORE_METHODS \
+            and ratio:
         tau = float(ratio)
         if not 0 <= tau <= 1:
             raise ValueError("a VGC threshold must be in [0, 1]")

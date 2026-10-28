@@ -44,6 +44,9 @@ TIER1 = tuple([f"random@{t:g}_s{s}" for t in (0.95, 0.8, 0.5) for s in (0, 1, 2)
               + [f"xfer_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5)]
               + ["vgc_kind_a", "vgc_kind_b"])
 CLEAN = ("metatool", "bfcl", "rotbench")
+E15B = tuple(f"{m}_j70b@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))
+E11 = tuple(f"vgc_k3@{t:g}" for t in (0.95, 0.9, 0.8, 0.7, 0.5))
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge")  # units that judge atoms: SCORING_GPU only
 HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
 
 
@@ -75,6 +78,11 @@ def units():
         out += [(f"e21base_{key}_{c}", ()) for c in BASE]
         out += [(f"e21vgc_{key}_{c}", (f"e21score_{key}",)) for c in VGC[:10]]
         out += [(f"e21peak_{key}", ())]
+    # E15b: the clean atoms re-judged by Llama-3.3-70B (same regenerations); E11: 3 sampled judgements by the same judge
+    out += [(f"e15bjudge_{m}", ()) for m in MODELS] + [("e15bbuild", tuple(f"e15bjudge_{m}" for m in MODELS))]
+    out += [(f"e15b_{m}_{c}", ("e15bbuild",)) for c in E15B for m in MODELS]
+    out += [(f"e11judge_{m}", ()) for m in MODELS] + [("e11build", tuple(f"e11judge_{m}" for m in MODELS))]
+    out += [(f"e11_{m}_{c}", ("e11build",)) for c in E11 for m in MODELS]
     out += [(f"e14_{m}_{c}", ()) for c in HIST for m in MODELS]  # tables from build_tier1 (clean) and t1nbuild (noisy)
     out += [(f"e14n_{m}_{c}", ("t1nbuild",)) for c in HIST for m in MODELS]
     return out
@@ -83,8 +91,10 @@ def units():
 def fits(unit, gpu, memory):
     """Whether a worker on `gpu` with `memory` MiB may run `unit`: scoring on SCORING_GPU only, E21 by model size."""
     kind, _, rest = unit.partition("_")
-    if kind in ("score", "e21score") and SCORING_GPU not in gpu:
+    if kind in SCORING_KINDS and SCORING_GPU not in gpu:
         return False
+    if kind == "e15bjudge":
+        return memory >= LARGE["l70"][1]
     if kind.startswith("e21"):
         return memory >= LARGE[rest.partition("_")[0]][1]
     return True
@@ -104,6 +114,13 @@ def unit_paths(unit):
         return [f"runs/peakedness/{model}.jsonl"]
     if kind in ("base", "vgc"):
         return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
+    if kind in ("e15b", "e11"):
+        return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in CLEAN] + meta
+    if kind in ("e15bjudge", "e11judge"):
+        return [f"runs/vgc/{model}/scores_{'j70b' if kind == 'e15bjudge' else 'k3'}.jsonl"]
+    if kind in ("e15bbuild", "e11build"):
+        return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
+                for f in ("compressed_tools_extra.json", "token_counts_extra.json")] + ["runs/vgc/judge_agreement.json"]
     if kind in ("e14", "e14n"):
         return [f"runs/baselines/{model}/{'rotbench_noisy' if kind == 'e14n' else 'rotbench'}/{condition}.jsonl"] + meta
     if kind in ("t1", "t1n"):

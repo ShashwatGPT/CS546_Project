@@ -10,6 +10,11 @@ Needs `transformers` (the .venv-baselines environment), for token counts with ea
     vgc_kind_b        E12: the same with descriptions at τ = 0.8
     hist_vgc@<τ>      E14 (token counts only, RoTBench): tools called in the history stay uncompressed
     hist_vgc_text@<τ> E14: the same over vgc_text@<τ>
+    vgc_j70b@<τ>      E15b: VGC with the Llama-3.3-70B judge's scores (scores_j70b.jsonl), also vgc_text_j70b@<τ>
+    vgc_k3@<τ>        E11: VGC with the mean of 3 judgements at temperature 0.7 (scores_k3.jsonl)
+
+Built when the score file covers every tool of a dataset. With the 70B scores, the per-atom agreement with the 4B judge
+(Spearman's ρ, and Cohen's κ of pass/fail at τ = 0.8) goes to runs/vgc/judge_agreement.json.
 
 Random and inverse deletion use the same atoms vgc@τ may delete (every scored atom), the same atomizer and the same
 parent/child rules (`coarsest`, then `spare_weakest_child`, with the deletion order standing in for the score), so the
@@ -28,6 +33,7 @@ Entries already in the extra files must come out unchanged (a rerun with more da
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -43,6 +49,7 @@ from examples.score_vgc import atom_from, read_lines, unique_tools
 from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at
 from vgc.baselines import apply_table
 from vgc.benchmarks import DATASETS, load_tasks, messages, tool_block
+from vgc.baselines import VGC_TEXT_KINDS
 from vgc.core import coarsest, spare_weakest_child
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,6 +61,46 @@ DESCRIPTION_KINDS = ("description", "description_sentence")
 PARAM_KINDS = ("param_description", "param_description_sentence")
 KIND_TAUS = {"vgc_kind_a": (0.5, 0.9), "vgc_kind_b": (0.8, 0.9)}  # (descriptions, parameter descriptions)
 TOLERANCE = 0.005  # ±0.5 pp
+ALT_SCORES = {"j70b": ("scores_j70b.jsonl", ("vgc", "vgc_text"), TAUS),   # E15b
+              "k3": ("scores_k3.jsonl", ("vgc",), HYPERPARAMETERS.vgc_eval_taus)}  # E11
+
+
+def ranks(values):
+    """Average ranks (1-based), ties sharing their mean rank."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    out, i = [0.0] * len(values), 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            out[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return out
+
+
+def spearman(x, y):
+    rx, ry = ranks(x), ranks(y)
+    mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+    cov = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    var = (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
+    return cov / var if var else float("nan")
+
+
+def kappa(x, y):
+    """Cohen's κ of two binary labelings."""
+    n = len(x)
+    observed = sum(a == b for a, b in zip(x, y)) / n
+    px, py = sum(x) / n, sum(y) / n
+    expected = px * py + (1 - px) * (1 - py)
+    return (observed - expected) / (1 - expected) if expected < 1 else float("nan")
+
+
+def write_json(path, data, **kwargs):
+    """Replace a file atomically: run units read these tables while a build may run."""
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, **kwargs) + "\n", encoding="utf-8")
+    temporary.replace(path)
 
 
 def ordered_deletion(atoms, order, k):
@@ -127,6 +174,12 @@ def main(argv=None):
                 home.setdefault(ToolSchema(tool).fingerprint(), d)
     base_counts = json.loads((ROOT / "data/baselines/token_counts.json").read_text())
     vgc = {m: json.loads((RUNS / "vgc" / slug(m) / "compressed_tools.json").read_text(encoding="utf-8")) for m in MODELS}
+    with (RUNS / "vgc/.build_tier1.lock.tmp").open("a") as lock:  # one build at a time (several units may build)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return build(args, atomizer, tools, tasks, home, base_counts, vgc)
+
+
+def build(args, atomizer, tools, tasks, home, base_counts, vgc):
     for model in args.models:
         folder = RUNS / "vgc" / slug(model)
         label = tokenizer_label(model)
@@ -148,6 +201,26 @@ def main(argv=None):
                 chosen = coarsest(deletions_at(table_scores, tau_d, kinds(DESCRIPTION_KINDS))
                                   + deletions_at(table_scores, tau_p, kinds(PARAM_KINDS)))
                 table.setdefault(name, {})[fp] = atomizer.delete(schema, chosen).to_dict()
+
+        # E15b and E11, VGC from other score files
+        agreement = {}
+        for tag, (name, methods, taus) in ALT_SCORES.items():
+            alt = {r["fingerprint"]: {atom_from(s["atom"]): s["score"] for s in r["scores"]}
+                   for r in read_lines(folder / name) if r["fingerprint"] in tools}
+            for fp, alt_scores in alt.items():
+                schema = ToolSchema(tools[fp][0])
+                for method in methods:
+                    eligible = [a for a in alt_scores if a.kind in VGC_TEXT_KINDS] if method == "vgc_text" else None
+                    for tau in taus:
+                        chosen = deletions_at(alt_scores, tau, eligible)
+                        table.setdefault(f"{method}_{tag}@{tau:g}", {})[fp] = atomizer.delete(schema, chosen).to_dict()
+            if tag == "j70b" and alt:
+                pairs = [(scores[fp][a], alt[fp][a]) for fp in alt for a in alt[fp] if a in scores[fp]]
+                small, large = [p[0] for p in pairs], [p[1] for p in pairs]
+                agreement = {"atoms": len(pairs), "tools": len(alt), "spearman": round(spearman(small, large), 4),
+                             "kappa@0.8": round(kappa([v >= 0.8 for v in small], [v >= 0.8 for v in large]), 4),
+                             "pass@0.8": {"judge_4b": round(sum(v >= 0.8 for v in small) / len(pairs), 4),
+                                          "judge_70b": round(sum(v >= 0.8 for v in large) / len(pairs), 4)}}
 
         # E20, the other model's VGC schemas
         other = [m for m in MODELS if m != model][0]
@@ -248,12 +321,19 @@ def main(argv=None):
                     if d in counts and c in counts[d] and counts[d][c] != rows:
                         raise SystemExit(f"{model}: token counts of {d}/{c} would change")
                     counts.setdefault(d, {}).setdefault(c, rows)
-        tables_path.write_text(json.dumps(table, ensure_ascii=False) + "\n", encoding="utf-8")
-        counts_path.write_text(json.dumps(counts) + "\n")
+        write_json(tables_path, table, ensure_ascii=False)
+        write_json(counts_path, counts)
         old_matching = folder / "tier1_matching.json"
         merged = json.loads(old_matching.read_text()) if old_matching.exists() else {}
         merged.update(matching)
-        old_matching.write_text(json.dumps(merged, indent=2) + "\n")
+        write_json(old_matching, merged, indent=2)
+        if agreement:
+            path = RUNS / "vgc/judge_agreement.json"
+            all_agreement = json.loads(path.read_text()) if path.exists() else {}
+            all_agreement[model] = {"judges": ["qwen3.5:4b (scores.jsonl)", "llama3.3:70b-instruct-q4_K_M "
+                                               "(scores_j70b.jsonl)"], "datasets": args.datasets, **agreement}
+            write_json(path, all_agreement, indent=2)
+            print(f"{model}: judge agreement {agreement}")
         for d, by_name in matching.items():
             worst = max(abs(v["gap_pp"]) for v in by_name.values())
             print(f"{model} {d}: {len(counts[d])} conditions, largest saving gap {worst:.2f} pp")

@@ -19,6 +19,12 @@
 #   t1n_<m>_<cond>     a tier-1 condition on rotbench_noisy (after t1nbuild)
 #   t1rerun            drop failed rows of the tier-1 files and run them again
 #
+# E15b (vgc_j70b@τ, vgc_text_j70b@τ: the clean atoms re-judged by Llama-3.3-70B) and E11 (vgc_k3@τ: mean of 3
+# judgements at temperature 0.7), both on the clean datasets:
+#
+#   e15bjudge_<m>, e11judge_<m>   the judging (H100); e15bbuild, e11build   the tables (examples/build_tier1.py)
+#   e15b_<m>_<cond>, e11_<m>_<cond>   the conditions
+#
 # E14 (hist_vgc@τ, hist_vgc_text@τ: tools called in the history stay uncompressed), RoTBench:
 #
 #   e14_<m>_<cond>     on rotbench; e14n_<m>_<cond> on rotbench_noisy (after t1nbuild)
@@ -106,6 +112,13 @@ PYEOF
   t1|t1n)
     $PY examples/run_baselines.py --model $m --conditions $cond \
       --datasets $($PY examples/campuscluster_pool.py /scratch/sg129/vgc-pool datasets $unit) ;;
+  e15bjudge)  # the 70B judge on the stored regenerations; enum/default atoms stay exact-match
+    $PY examples/score_vgc.py --phase judge --model $m --judge-model llama3.3:70b-instruct-q4_K_M --datasets $CLEAN \
+      --scores-file scores_j70b.jsonl ;;
+  e11judge) $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets $CLEAN \
+      --scores-file scores_k3.jsonl --samples 3 --temperature 0.7 ;;
+  e15bbuild|e11build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
+  e15b|e11) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;
   e14) $PY examples/run_baselines.py --model $m --datasets rotbench --conditions $cond ;;
   e14n) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
   e21base|e21vgc) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;

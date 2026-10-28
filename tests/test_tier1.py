@@ -53,6 +53,16 @@ class Tier1Test(unittest.TestCase):
             self.assertEqual(new, original if original["name"] in called else {"name": original["name"]})
         self.assertEqual(parse_condition("hist_vgc_text@0.8"), ("hist_vgc_text", 0.8))
 
+    def test_judge_agreement_statistics(self):
+        from examples.build_tier1 import kappa, ranks, spearman
+        self.assertEqual(ranks([0.5, 0.2, 0.5, 1.0]), [2.5, 1.0, 2.5, 4.0])
+        self.assertAlmostEqual(spearman([1, 2, 3, 4], [10, 20, 30, 40]), 1.0)
+        self.assertAlmostEqual(spearman([1, 2, 3, 4], [4, 3, 2, 1]), -1.0)
+        self.assertAlmostEqual(kappa([1, 1, 0, 0], [1, 1, 0, 0]), 1.0)
+        self.assertAlmostEqual(kappa([1, 1, 0, 0], [1, 0, 0, 0]), 0.5)
+        self.assertEqual(parse_condition("vgc_text_j70b@0.8"), ("vgc_text_j70b", 0.8))
+        self.assertEqual(parse_condition("vgc_k3@0.7"), ("vgc_k3", 0.7))
+
     def test_score_bins(self):
         self.assertEqual([score_bin(s) for s in (0.0, 0.49, 0.5, 0.8, 0.95, 1.0)],
                          ["<0.5", "<0.5", "0.5-0.8", "0.8-0.95", ">=0.95", ">=0.95"])
