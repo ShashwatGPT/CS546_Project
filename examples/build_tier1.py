@@ -11,7 +11,10 @@ Needs `transformers` (the .venv-baselines environment), for token counts with ea
     hist_vgc@<τ>      E14 (token counts only, RoTBench): tools called in the history stay uncompressed
     hist_vgc_text@<τ> E14: the same over vgc_text@<τ>
     opaque_none, opaque_vgc@<τ>   E16 (token counts only; BFCL, MetaTool): tool names replaced by tool_<k>
+    opaque_scrub_none, opaque_scrub_vgc@<τ>   E16: also inside the tool's own descriptions (counts of the
+                      replacements per dataset in runs/vgc/e16_scrub.json)
     bm25top<k>, bm25top<k>_vgc_text@0.8   E22 (token counts only; MetaTool): the k tools BM25 ranks highest
+    dense<k>, dense<k>_vgc_text@0.8, dense10_vgc@0.5   E22: the k tools bge-small-en-v1.5 ranks highest
     vgc_j70b@<τ>      E15b: VGC with the Llama-3.3-70B judge's scores (scores_j70b.jsonl), also vgc_text_j70b@<τ>
     vgc_k3@<τ>        E11: VGC with the mean of 3 judgements at temperature 0.7 (scores_k3.jsonl)
     easytool          E24: descriptions rewritten by the target model (easytool.jsonl, examples/rewrite_easytool.py)
@@ -49,7 +52,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from examples.build_baselines import HFTokenizer
-from examples.run_baselines import slug, task_view, tokenizer_label
+from examples.run_baselines import scrub_name, slug, task_view, tokenizer_label
 from examples.score_vgc import atom_from, read_lines, unique_tools
 from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at
 from vgc.baselines import apply_table
@@ -66,18 +69,21 @@ DESCRIPTION_KINDS = ("description", "description_sentence")
 PARAM_KINDS = ("param_description", "param_description_sentence")
 KIND_TAUS = {"vgc_kind_a": (0.5, 0.9), "vgc_kind_b": (0.8, 0.9)}  # (descriptions, parameter descriptions)
 TOLERANCE = 0.005  # ±0.5 pp
-OPAQUE = ["opaque_none"] + [f"opaque_vgc@{t:g}" for t in TAUS]  # E16, on bfcl and metatool
-RETRIEVAL = [f"bm25top{k}{s}" for k in (5, 10) for s in ("", "_vgc_text@0.8")]  # E22, on metatool
+OPAQUE = [f"opaque_{s}{c}" for s in ("", "scrub_") for c in ["none"] + [f"vgc@{t:g}" for t in TAUS]]  # E16
+RETRIEVAL = ([f"{r}{k}{s}" for r in ("bm25top", "dense") for k in (5, 10) for s in ("", "_vgc_text@0.8")]
+             + ["dense10_vgc@0.5"])  # E22, on metatool
 
 
 def inner_condition(condition):
     """The schema table a per-task condition draws on: hist_vgc@0.8 -> vgc@0.8, opaque_none -> none, bm25top5 -> none."""
     if condition.startswith("hist_"):
         return condition[len("hist_"):]
+    if condition.startswith("opaque_scrub_"):
+        return condition[len("opaque_scrub_"):]
     if condition.startswith("opaque_"):
         return condition[len("opaque_"):]
-    if condition.startswith("bm25top"):
-        return condition[len("bm25top"):].partition("_")[2] or "none"
+    if condition.startswith(("bm25top", "dense")):
+        return condition.partition("_")[2] or "none"
     return condition
 ALT_SCORES = {"j70b": ("scores_j70b.jsonl", ("vgc", "vgc_text"), TAUS),   # E15b
               "k3": ("scores_k3.jsonl", ("vgc",), HYPERPARAMETERS.vgc_eval_taus)}  # E11
@@ -342,6 +348,19 @@ def build(args, atomizer, tools, tasks, home, base_counts, vgc):
                                                         "gap_pp": round(100 * (got - target), 3)}
                     if abs(got - target) > TOLERANCE:
                         raise SystemExit(f"{model} {d} {name}: saving {got:.4f}, vgc@{tau:g} {target:.4f}")
+
+        # E16: how many name mentions the scrubbed variant replaces (model-independent: original schemas)
+        scrub = {}
+        for d in ("bfcl", "metatool"):
+            if d in tasks:
+                seen = {}
+                for task in tasks[d]:
+                    for tool in task.tools:
+                        seen.setdefault(ToolSchema(tool).fingerprint(), scrub_name(tool, tool["name"], "tool_k")[1])
+                scrub[d] = {"tools": len(seen), "tools_mentioning_their_name": sum(n > 0 for n in seen.values()),
+                            "replacements": sum(seen.values())}
+        if scrub:
+            write_json(RUNS / "vgc/e16_scrub.json", scrub, indent=2)
 
         # Append only: entries written before must not change
         tables_path, counts_path = folder / "compressed_tools_extra.json", folder / "token_counts_extra.json"

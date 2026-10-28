@@ -26,7 +26,8 @@
 #   e15b_<m>_<cond>, e11_<m>_<cond>   the conditions
 #
 # Tier 3: E16 (opaque_none, opaque_vgc@τ: tool names replaced by tool_<k> in schemas and gold; BFCL, MetaTool) and
-# E22 (bm25top<k>, bm25top<k>_vgc_text@0.8: the k tools BM25 ranks highest; MetaTool), after t3build (token counts).
+# E22 (bm25top<k>, bm25top<k>_vgc_text@0.8: the k tools BM25 ranks highest; MetaTool), after t3build (token counts);
+# then opaque_scrub_* (names also replaced inside descriptions) and dense<k>* (bge-small-en-v1.5), after t3bbuild.
 #
 # E13 (vgc_contrast@τ, MetaTool): e13contrast_<m> the contrastive test (examples/score_contrast.py), e13build the
 # tables, e13_<m>_<cond> the conditions.
@@ -131,6 +132,7 @@ PYEOF
       --scores-file scores_k3.jsonl --samples 3 --temperature 0.7 ;;
   e15bbuild|e11build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
   t3build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
+  t3bbuild) $VENV examples/build_dense_retrieval.py && $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
   e16) $PY examples/run_baselines.py --model $m --datasets bfcl metatool --conditions $cond ;;
   e22) $PY examples/run_baselines.py --model $m --datasets metatool --conditions $cond ;;
   e13contrast) $PY examples/score_contrast.py --model $m ;;

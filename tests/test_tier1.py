@@ -108,6 +108,17 @@ class Tier1Test(unittest.TestCase):
         self.assertEqual(view.gold, meta.gold)
         self.assertEqual(parse_condition("bm25top10_vgc_text@0.8"), ("bm25top", 10.0))
 
+    def test_name_scrubbing(self):
+        from examples.run_baselines import scrub_name
+        for name, text, want, n in [("Agones", "Agones provides soccer results.", "tool_7 provides soccer results.", 1),
+                                    ("ResearchHelper", "Research Helper finds; researchhelper.", "tool_7 finds; tool_7.", 2),
+                                    ("get_weather", "Call get_weather or get weather.", "Call tool_7 or tool_7.", 2),
+                                    ("Agones", "Agonestic is unrelated.", "Agonestic is unrelated.", 0)]:
+            self.assertEqual(scrub_name({"name": name, "description": text}, name, "tool_7"),
+                             ({"name": name, "description": want}, n))
+        self.assertEqual(parse_condition("opaque_scrub_vgc@0.5"), ("opaque_scrub", 0.5))
+        self.assertEqual(parse_condition("dense10_vgc@0.5"), ("dense", 10.0))
+
     def test_score_bins(self):
         self.assertEqual([score_bin(s) for s in (0.0, 0.49, 0.5, 0.8, 0.95, 1.0)],
                          ["<0.5", "<0.5", "0.5-0.8", "0.8-0.95", ">=0.95", ">=0.95"])

@@ -30,7 +30,7 @@ if __package__ in (None, ""):
 
 from examples.score_vgc import repair_tail
 from vgc import HYPERPARAMETERS, OllamaChatClient
-from vgc.baselines import HIST_METHODS, TABLE_METHODS, apply_table, conditions, parse_condition
+from vgc.baselines import HIST_METHODS, TABLE_METHODS, apply_table, conditions, map_descriptions, parse_condition
 from vgc.benchmarks import DATASETS, history_messages, load_tasks, messages, score
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,29 +80,57 @@ def task_tools(task, condition: str, table) -> list:
     return [apply_table(tool, condition, table) for tool in task.tools]
 
 
-_BM25 = {}
+_BM25, _DENSE = {}, {}
+
+
+def name_patterns(name: str):
+    """Regexes for mentions of a tool name in text: the name itself and, for a camel-case or underscore name, its words
+    as a phrase ("ResearchHelper" -> "research helper"); case-insensitive, not inside a longer word."""
+    split = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|[_\-]+", " ", name).split()
+    phrases = [r"[\s_\-]*".join(map(re.escape, split))] if len(split) > 1 else []
+    return [re.compile(rf"(?<![A-Za-z0-9]){p}(?![A-Za-z0-9])", re.IGNORECASE) for p in phrases + [re.escape(name)]]
+
+
+def scrub_name(tool: dict, name: str, new: str):
+    """(`tool` with mentions of `name` in its descriptions replaced by `new`, how many were replaced) for E16."""
+    count = [0]
+
+    def replace(text):
+        for pattern in name_patterns(name):
+            text, n = pattern.subn(new, text)
+            count[0] += n
+        return text
+
+    return map_descriptions(tool, replace), count[0]
 
 
 def task_view(task, condition: str, table):
     """(task, tools) as the model sees them under `condition`: E16 opaque names and E22 BM25 retrieval change the task
     itself (its tool list and, for opaque names, its gold); every other condition only compresses the schemas."""
     method, _ = parse_condition(condition)
-    if method == "opaque":
-        tools = task_tools(task, condition[len("opaque_"):], table)
+    if method in ("opaque", "opaque_scrub"):
+        tools = task_tools(task, condition[len(method) + 1:], table)
         rename = {t["name"]: f"tool_{i}" for i, t in enumerate(task.tools, 1)}
+        if method == "opaque_scrub":  # the name inside the tool's own descriptions too
+            tools = [scrub_name(t, t["name"], rename[t["name"]])[0] for t in tools]
         tools = [{**t, "name": rename[t["name"]]} for t in tools]
         if isinstance(task.gold, str):
             gold = rename.get(task.gold, task.gold)
         else:
             gold = [{rename.get(name, name): args for name, args in call.items()} for call in task.gold]
         return dataclasses.replace(task, tools=tuple(tools), gold=gold), tools
-    if method == "bm25top":
-        from examples.score_contrast import BM25, query_words
-        k, _, inner = condition[len("bm25top"):].partition("_")
-        key = tuple(t["name"] for t in task.tools)
-        if key not in _BM25:
-            _BM25[key] = BM25(task.tools)
-        keep = _BM25[key].rank(query_words(task.query))[:int(k)]
+    if method in ("bm25top", "dense"):
+        k, _, inner = condition[len(method):].partition("_")
+        if method == "bm25top":
+            from examples.score_contrast import BM25, query_words
+            key = tuple(t["name"] for t in task.tools)
+            if key not in _BM25:
+                _BM25[key] = BM25(task.tools)
+            keep = _BM25[key].rank(query_words(task.query))[:int(k)]
+        else:
+            if not _DENSE:
+                _DENSE.update(json.loads((RUNS / "text_baselines/dense_retrieval.json").read_text())["ranking"])
+            keep = _DENSE[task.id][:int(k)]
         subset = [t for name in keep for t in task.tools if t["name"] == name]
         view = dataclasses.replace(task, tools=tuple(subset))
         return view, task_tools(view, inner or "none", table)
