@@ -25,32 +25,40 @@ class PoolTest(unittest.TestCase):
         self.addCleanup(patcher.stop)
 
     def test_live_claims_are_exclusive_and_dead_ones_are_taken_over(self):
-        self.assertEqual(run(self.root, "claim", "10", "0")[1], "score_qwen")
-        self.assertEqual(run(self.root, "claim", "11", "0")[1], "score_llama")
-        self.assertEqual(run(self.root, "claim", "12", "0")[1], "drift_qwen")
-        run(self.root, "done", "drift_qwen")
+        self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA H100 80GB HBM3")[1], "score_qwen")
+        self.assertEqual(run(self.root, "claim", "11", "0", "NVIDIA H100 80GB HBM3")[1], "score_llama")
+        self.assertEqual(run(self.root, "claim", "12", "0", "NVIDIA A40")[1], "base_llama_none")
+        run(self.root, "done", "base_llama_none")
         self.jobs["10"] = ("PENDING", "1")  # requeued
-        self.assertEqual(run(self.root, "claim", "12", "0")[1], "score_qwen")
+        self.assertEqual(run(self.root, "claim", "12", "0", "NVIDIA H100 80GB HBM3")[1], "score_qwen")
 
     def test_vgc_waits_for_scoring_and_check_for_everything(self):
         units = dict(pool.units())
-        self.assertEqual(len(units), 56)
+        self.assertEqual(len(units), 45)  # 2 scoring, 13 missing baselines, 26 VGC, 2 peakedness, rerun, check
+        self.assertNotIn("base_qwen_none", units)
+        self.assertIn("base_llama_none", units)
         self.assertEqual(units["vgc_qwen_vgc@0.9"], ("score_qwen",))
         for unit in units:
             if unit not in ("rerun", "check"):
                 run(self.root, "done", unit)
-        self.assertEqual(run(self.root, "claim", "10", "0")[1], "rerun")
-        self.assertEqual(run(self.root, "claim", "11", "0")[1], "")
+        self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA H100 80GB HBM3")[1], "rerun")
+        self.assertEqual(run(self.root, "claim", "11", "0", "NVIDIA H100 80GB HBM3")[1], "")
         run(self.root, "done", "rerun")
-        self.assertEqual(run(self.root, "claim", "11", "0")[1], "check")
+        self.assertEqual(run(self.root, "claim", "11", "0", "NVIDIA H100 80GB HBM3")[1], "check")
         run(self.root, "done", "check")
         self.assertEqual(run(self.root, "status")[0], 1)
 
+    def test_scoring_only_goes_to_the_scoring_gpu(self):
+        self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA A100-SXM4-80GB")[1], "base_llama_none")
+        self.assertEqual(run(self.root, "paths", "vgc_llama_vgc@0.9")[1],
+                         "runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.9.jsonl "
+                         "runs/baselines/llama3.1_8b-instruct-q8_0/run_meta.json")
+
     def test_a_unit_is_given_up_after_three_failures(self):
         for _ in range(3):
-            self.assertEqual(run(self.root, "claim", "10", "0")[1], "score_qwen")
+            self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA H100 80GB HBM3")[1], "score_qwen")
             run(self.root, "fail", "score_qwen", "10", "status 1")
-        self.assertEqual(run(self.root, "claim", "10", "0")[1], "score_llama")
+        self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA H100 80GB HBM3")[1], "score_llama")
         self.assertIn("gave up on ['score_qwen']", run(self.root, "status")[1])
 
 

@@ -25,6 +25,7 @@ from urllib.request import urlopen
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from examples.score_vgc import repair_tail
 from vgc import HYPERPARAMETERS, OllamaChatClient
 from vgc.baselines import TABLE_METHODS, apply_table, conditions, parse_condition
 from vgc.benchmarks import DATASETS, history_messages, load_tasks, messages, score
@@ -61,7 +62,9 @@ def server_info(base_url: str, model: str) -> dict:
             "git_commit": sh("git", "rev-parse", "HEAD"), "git_dirty": bool(sh("git", "status", "--porcelain", "--", "vgc", "examples"))}
 
 
-def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str, table, counts, workers: int):
+def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str, table, counts, workers: int,
+                  checkpoint: Path = None):
+    """Rows for `tasks`; each finished row is also appended to `checkpoint`, if given, so a killed run can resume."""
     budget = dict(HYPERPARAMETERS.eval_max_tokens)[dataset]
 
     def one(task):
@@ -88,8 +91,16 @@ def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str,
                 **{f"{k}_ms": round(v / 1e6, 2) if isinstance(v, int) else None for k, v in timing.items()},
                 "schema_tokens": schema_tokens, "prompt_tokens": prompt_tokens}
 
+    def checkpointed(task):
+        row = one(task)
+        with client._lock, checkpoint.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        return row
+
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        return list(executor.map(one, tasks))
+        return list(executor.map(one if checkpoint is None else checkpointed, tasks))
 
 
 def read_rows(path: Path):
@@ -139,9 +150,17 @@ def main(argv=None):
                 print(f"skip {dataset}/{condition} (done)", flush=True)
                 continue
             # Tasks already in the file are kept (greedy, fixed seed), so a grown sample only runs the new ones.
+            # Rows finished by an interrupted run of this condition are in its checkpoint and are kept too.
+            partial = path.with_suffix(".rows.tmp")
+            repair_tail(partial)
+            resumed = {r["id"]: r for r in read_rows(partial) if r["id"] in ids and r["id"] not in kept}
+            if resumed:
+                print(f"resume {dataset}/{condition}: {len(resumed)} rows from {partial.name}", flush=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             start = time.perf_counter()
-            new = run_condition(client, [t for t in tasks if t.id not in kept], dataset, condition, table,
-                                counts[dataset][condition], args.workers)
+            new = list(resumed.values()) + run_condition(
+                client, [t for t in tasks if t.id not in kept and t.id not in resumed], dataset, condition, table,
+                counts[dataset][condition], args.workers, checkpoint=partial)
             by_id = {**kept, **{r["id"]: r for r in new}}
             rows = [by_id[t.id] for t in tasks]
             seconds = time.perf_counter() - start
@@ -149,6 +168,7 @@ def main(argv=None):
             temporary = path.with_suffix(".tmp")
             temporary.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
             temporary.replace(path)
+            partial.unlink(missing_ok=True)
             errors = sum(r["error"] is not None for r in new)
             main_metric = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf", "rotbench_noisy": "cf"}[dataset]
             accuracy = sum(r[main_metric] for r in rows) / len(rows)
@@ -156,6 +176,9 @@ def main(argv=None):
                   f"{seconds:.0f}s", flush=True)
             run = {"dataset": dataset, "condition": condition, "tasks": len(rows), "new_tasks": len(new),
                    "errors": errors, "seconds": round(seconds, 1), "finished": datetime.now(timezone.utc).isoformat()}
+            if os.environ.get("SLURM_JOB_ID"):  # a cluster job: where this condition ran (the GPU may differ per job)
+                run["slurm"] = {"job": os.environ["SLURM_JOB_ID"], "node": platform.node(),
+                                "partition": os.environ.get("SLURM_JOB_PARTITION"), "gpu": os.environ.get("VGC_GPU")}
             # Several jobs may run conditions of one model at once (runs_campuscluster), so re-read the file under a
             # lock and add this run to what is there now; one process alone writes exactly what it wrote before.
             with meta_path.open("a") as lock:

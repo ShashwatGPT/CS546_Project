@@ -62,6 +62,64 @@ class CheckEnvironmentTest(unittest.TestCase):
         finally:
             os.unlink(stream.name)
 
+    def test_mixed_gpu_lock_accepts_any_listed_type(self):
+        lock = json.loads((ROOT / "environment.lock.json").read_text())
+        lock["machine"] = {"gpu_any_of": ["H100", "A100"]}
+        with tempfile.NamedTemporaryFile("w", suffix=".json", dir=ROOT, delete=False) as stream:
+            json.dump(lock, stream)
+        try:
+            for gpu, verdict in (("NVIDIA A100-SXM4-80GB", "ok  gpu"), ("Tesla T4", "BAD gpu")):
+                with mock.patch.object(check_environment, "gpu_info", lambda: {"gpu": gpu}), \
+                        mock.patch.object(check_environment, "sh", lambda *a, **k: None), \
+                        mock.patch.object(check_environment, "get", mock.Mock(side_effect=OSError("offline"))), \
+                        mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+                    check_environment.main(["--lock", Path(stream.name).name])
+                    printed = "".join(str(c) for c in sys.stdout.write.call_args_list)
+                self.assertIn(f"{verdict}: {gpu}", printed)
+        finally:
+            os.unlink(stream.name)
+
+
+class RepairTailTest(unittest.TestCase):
+    def test_an_unfinished_last_line_is_cut(self):
+        from examples.score_vgc import read_lines, repair_tail
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "rows.jsonl"
+            path.write_text('{"a": 1}\n{"a": 2}\n{"a"')
+            with mock.patch("sys.stdout"):
+                repair_tail(path)
+            self.assertEqual(read_lines(path), [{"a": 1}, {"a": 2}])
+            repair_tail(path)  # a complete file is left alone
+            self.assertEqual(path.read_text(), '{"a": 1}\n{"a": 2}\n')
+
+
+
+class CheckpointTest(unittest.TestCase):
+    def test_every_finished_row_is_in_the_checkpoint(self):
+        import threading
+        from examples import run_baselines
+        from vgc.benchmarks import load_tasks
+
+        class Client:
+            def __init__(self):
+                self._lock, self.records = threading.Lock(), []
+
+            def complete(self, user, purpose, **kwargs):
+                with self._lock:
+                    self.records.append({"purpose": purpose, "status": 200, "usage": {}, "timing": {}})
+                return "no call"
+
+        tasks = load_tasks("rotbench_noisy", ROOT / "data")[:5]
+        counts = {t.id: (1, 2) for t in tasks}
+        with tempfile.TemporaryDirectory() as folder:
+            checkpoint = Path(folder) / "none.rows.tmp"
+            rows = run_baselines.run_condition(Client(), tasks, "rotbench_noisy", "none", {}, counts, 2,
+                                               checkpoint=checkpoint)
+            saved = [json.loads(line) for line in checkpoint.read_text().splitlines()]
+        self.assertEqual([r["id"] for r in rows], [t.id for t in tasks])
+        self.assertEqual(sorted(json.dumps(r, sort_keys=True) for r in saved),
+                         sorted(json.dumps(r, sort_keys=True) for r in rows))
+
 
 if __name__ == "__main__":
     unittest.main()

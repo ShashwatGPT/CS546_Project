@@ -1,58 +1,51 @@
-# runs_campuscluster: experiment 10 (noisy RoTBench) on Illinois Campus Cluster
+# Campus Cluster: finishing experiment 10 (noisy RoTBench)
 
-A **separate experimental setting** from `runs/` (the Mac, Apple M5 Pro, Metal). Do not mix rows from the two roots
-in one table. The setting is recorded in [environment.lock.campuscluster.json](../environment.lock.campuscluster.json)
-and checked at the start and end of every job with
+**Mixed setting, by the user's decision (2026-10-28).** The Mac's rows are kept. Campus Cluster runs only what the Mac
+had not finished, and writes it into the normal `runs/` root, next to them:
 
-```sh
-python3 examples/check_environment.py --lock environment.lock.campuscluster.json
-```
+| Finished on the Mac (kept) | Run on Campus Cluster |
+|---|---|
+| Qwen `rotbench_noisy`: `none`, `first@0.75/0.5/0.25`, `last@0.75/0.5/0.25`, `llmlingua2@0.75/0.5` (1,225 rows each) | Qwen `llmlingua2@0.25`, `no_desc`; Llama all 11 baselines |
+| VGC atom scores of every clean tool (`runs/vgc/<model>/`) | VGC scoring of the noisy tools only (already scored tools are reused); compress and token counts over all datasets, with the clean outputs checked byte-identical before the unit counts as done |
+| Name peakedness of every clean tool | Peakedness of the noisy tools |
+| | 13 VGC conditions per model; then failed rows (e.g. Qwen `last@0.5`, `rotbench_heavy_57`) dropped and rerun |
 
-Nothing here was copied from `runs/`: every condition, every VGC atom score and every peakedness row was produced on
-the cluster. Layout is the same as `runs/`: `baselines/<model>/<dataset>/<condition>.jsonl`, `vgc/<model>/`,
-`peakedness/<model>.jsonl`, `logs/` (Slurm logs; Ollama server logs stay local, `logs/ollama/` is not committed).
+The software is pinned in [environment.lock.campuscluster.json](../environment.lock.campuscluster.json): Ollama
+0.40.8 with the Mac's server settings, the same model digests for Qwen and Llama, Python and package versions, the
+tokenizer revisions. Every worker checks it with
+`python3 examples/check_environment.py --lock environment.lock.campuscluster.json`. The hardware differs from the Mac's
+and varies between units: any GPU of at least 40 GB (H100, H200, A100, A40, RTX A6000) in `IllinoisComputes-GPU` or
+`secondary`. VGC scoring runs on H100 only, so each model's noisy atoms are all judged on one GPU type. Each condition's
+node, job, partition and GPU are in `runs/baselines/<model>/run_meta.json` (`slurm`) and in the unit's log in
+`logs/units/`.
 
-## What was run
+Other differences from the Mac rows:
 
-- `rotbench_noisy` (1,225 tasks), both models, all 24 conditions of `examples/run_rotbench_noisy.sh`: the 11
-  baselines, VGC scoring of the noisy tools, the 13 VGC conditions, name peakedness, reruns of failed requests.
-  48 result files.
-- Platform-drift check: clean `rotbench` (175 tasks), condition `none`, both models; compare with
-  `runs/baselines/*/rotbench/none.jsonl` from the Mac.
-
-Differences from the Mac run, beyond the hardware:
-
-- VGC scoring, compression, token counts and peakedness are limited to the `rotbench_noisy` tools
-  (`--datasets rotbench_noisy`), because the clean tools are not part of this experiment. On the Mac the clean tools
-  had been scored in earlier experiments, so the same commands there also only did the noisy tools.
-- The judge is `qwen3.5:4b-nvfp4` on Ollama's MLX CUDA runner. On Linux the plain `qwen3.5:4b` tag resolves to a
-  Q4_K_M GGUF (digest d8b0f5e9…); the nvfp4 tag is the quantization the Mac's MLX runner used. Neither digest equals the
-  Mac's `7f3251fa…`, so the judge is part of what differs between the settings.
-- Python 3.9.25 (`/usr/bin/python3`, RHEL 9.8) runs the experiment; `.venv-baselines` has the same pinned packages
-  (torch 2.14.1 is the PyPI Linux wheel, a CUDA build; it is only used for tokenizers here).
+- The judge for the noisy atoms is `qwen3.5:4b-nvfp4` on Ollama's MLX CUDA runner. The clean atoms were judged on the
+  Mac by `qwen3.5:4b` (nvfp4, MLX runner on Metal, digest `7f3251fa…`). On Linux the plain tag resolves to a Q4_K_M
+  GGUF (`d8b0f5e9…`), so the nvfp4 tag (`61aa3858…`) was used, the closest build. Before any atom is judged, each
+  scoring unit runs a smoke test on 2 tools and logs the verdicts.
+- Python 3.9.25 (`/usr/bin/python3`, RHEL 9.8) runs the experiment. `.venv-baselines` has the same pinned packages;
+  torch 2.14.1 is the PyPI Linux wheel, a CUDA build, used only for tokenizers here.
 
 ## How
 
 | Piece | Where |
 |---|---|
 | Ollama 0.40.8 | GitHub release tarballs `ollama-linux-amd64.tar.zst` + `ollama-linux-amd64-mlx.tar.zst` (sha256 in the lock), unpacked in user space; models in `$OLLAMA_MODELS` on scratch |
-| Server settings | identical to the Mac: `OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2 OLLAMA_KEEP_ALIVE=30m`, f16 KV; one server per job on a free port |
-| Workers | `examples/campuscluster_worker.sbatch`: partition `secondary`, one H100 per job, 4 h limit, requeued if preempted. Each worker claims work units (`examples/campuscluster_pool.py`, state in `/scratch/sg129/vgc-pool`, flock on Lustre), runs them, commits, stops claiming with < 25 min left, and keeps 8 workers pending while units remain |
-| Units | `examples/campuscluster_unit.sh <unit>`: `score_<m>`, `drift_<m>`, `base_<m>_<cond>` (11), `vgc_<m>_<cond>` (13, after `score_<m>`), `peak_<m>`, then `rerun` and `check`; 56 in all, no two write the same file. `score_<m>` first runs a judge smoke test on 2 tools in a scratch folder and stops if the judge does not load or gives constant scores |
-| Results root | `VGC_RUNS_ROOT` (default `runs`) is read by run_baselines, score_vgc, build_vgc, run_peakedness and the summaries; run_baselines adds to `run_meta.json` under a lock, since several workers run conditions of one model |
+| Workers | `examples/campuscluster_worker.sbatch`: 1 GPU, 4 h limit, requeued if preempted, its own `ollama serve` on a free port. It claims units (`examples/campuscluster_pool.py`; state in `/scratch/sg129/vgc-pool`, flock on Lustre), runs them, commits each unit's own files, and stops claiming with < 25 min left. While units remain it keeps 6 workers pending on any allowed GPU plus 2 on secondary H100s for scoring |
+| Units | `examples/campuscluster_unit.sh <unit>`: `score_<m>` (H100 only), 13 `base_<m>_<cond>`, 26 `vgc_<m>_<cond>` (after `score_<m>`), `peak_<m>`, then `rerun` and `check`: 45 in all, no two write the same file |
+| Resume | Condition rows are checkpointed one per line, flushed, in `<cond>.rows.tmp` (git-ignored) and kept by the next run; scoring and peakedness skip finished tools; a line cut by a killed job is dropped (`repair_tail`). A claim whose job stopped running or was requeued is taken over; a unit cut by the time limit is released |
 
 ```sh
-mkdir -p /scratch/sg129/vgc-pool/slurm && for i in $(seq 8); do sbatch examples/campuscluster_worker.sbatch; done
+bash examples/campuscluster_worker.sbatch --top-up                # from the repo root: fill the pending pool
 python3 examples/campuscluster_pool.py /scratch/sg129/vgc-pool status
-grep -h "rotbench" runs_campuscluster/logs/units/*.log | tail      # one line per finished condition
+grep -h "rotbench_noisy/" runs_campuscluster/logs/units/*.log     # one line per finished condition
 ```
 
-Each unit's log (`logs/units/<unit>.log`) starts every attempt with the node, job id and GPU. A unit that fails three
-times is given up (`/scratch/sg129/vgc-pool/failed/<unit>`) and needs a look; one cut by the time limit is resumed by
-another worker.
+A unit that fails three times is given up (`/scratch/sg129/vgc-pool/failed/<unit>`) and needs a look.
 
-Why not IllinoisComputes-GPU (ag175-ic's allocation): its job priority is queue age plus partition only (fair-share
-weight 0), with about 125 GPU jobs pending ahead, many of them multi-day, so a new 1-GPU job was estimated to start on
-Nov 14 even with a 2 h limit. `secondary` H100s start the same day. `ic-express` has only 20 GB MIG slices (another
-setting), and `scavenger` is preemptible with a different GPU mix.
-
+Why not only IllinoisComputes-GPU (ag175-ic's allocation): job priority there is queue age plus partition only
+(fair-share weight 0), and about 125 GPU jobs, many of them multi-day, are pending ahead, so a new 1-GPU job was
+estimated to start on Nov 14, even with a 2 h limit. Workers ask for both partitions and start wherever a GPU frees
+first. `ic-express` has only 20 GB MIG slices, and `scavenger` is preemptible with a different GPU mix.

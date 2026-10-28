@@ -1,28 +1,25 @@
 #!/bin/zsh
-# Run one work unit of the Campus Cluster run of experiment 10 (noisy RoTBench), a separate setting recorded in
-# environment.lock.campuscluster.json with every result under runs_campuscluster/. The units are the stages of
-# examples/run_rotbench_noisy.sh split so that no two units write the same file (examples/campuscluster_worker.sbatch
-# claims them):
+# Run one work unit of experiment 10 (noisy RoTBench) on Campus Cluster. By the user's decision (2026-10-28) only what
+# the Mac had not finished is run, into the normal runs/ root next to the Mac's rows, on any GPU of
+# environment.lock.campuscluster.json (scoring on H100 only). Units, claimed by examples/campuscluster_worker.sbatch
+# (examples/campuscluster_pool.py), with the commands of examples/run_rotbench_noisy.sh:
 #
-#   drift_<m>          clean RoTBench, `none` (platform-drift check against runs/)
-#   base_<m>_<cond>    one of the 11 baselines on rotbench_noisy
-#   score_<m>          VGC scoring of the rotbench_noisy tools: regenerate, judge, compress, token counts
+#   base_<m>_<cond>    a baseline on rotbench_noisy the Mac had not finished
+#   score_<m>          VGC scoring of the new (noisy) tools into runs/vgc/<model>/, reusing every score already there;
+#                      then compress and token counts over all datasets, whose clean outputs must stay byte-identical
 #   vgc_<m>_<cond>     one of the 13 VGC conditions (after score_<m>)
-#   peak_<m>           name peakedness of the rotbench_noisy tools
+#   peak_<m>           name peakedness of the tools not measured yet (the noisy ones)
 #   rerun              drop failed rows and run them again, up to three times (after everything above)
 #   check              tests, 48 complete files without failed rows, environment unchanged (after rerun)
 #
-# VGC scoring, compression, token counts and peakedness are limited to the rotbench_noisy tools (--datasets): the Mac
-# had scored the clean tools in earlier experiments, and here every atom is scored fresh. Resumable: finished
-# condition files and scored tools are skipped. <m> is `qwen` or `llama`.
+# Resumable: finished condition files, checkpointed rows (<cond>.rows.tmp), scored tools and measured tools are skipped.
+# <m> is `qwen` or `llama`.
 #
-#   zsh examples/campuscluster_unit.sh base_qwen_first@0.5
+#   zsh examples/campuscluster_unit.sh base_llama_first@0.5
 cd "$(dirname "$0")/.."
 unit=$1
 LOCK=environment.lock.campuscluster.json
-export VGC_RUNS_ROOT=runs_campuscluster
-R=$VGC_RUNS_ROOT
-export VGC_OLLAMA_SETTINGS="ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster H100)"
+export VGC_OLLAMA_SETTINGS="ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, ${VGC_GPU:-unknown GPU})"
 export HF_HUB_OFFLINE=1
 PY=/usr/bin/python3; VENV=.venv-baselines/bin/python
 JUDGE=$($PY -c "import json; print(json.load(open('$LOCK'))['ollama']['judge'])")
@@ -32,10 +29,8 @@ VGCC=(vgc@0.95 vgc@0.9 vgc@0.8 vgc@0.7 vgc@0.5 vgc_text@0.95 vgc_text@0.9 vgc_te
       drop_description drop_param_description drop_optional_property)
 kind=${unit%%_*}; rest=${unit#*_}; key=${rest%%_*}; m=${MODEL[$key]}; cond=${rest#*_}
 set -e -o pipefail
-echo "=== $(date '+%F %T') unit $unit on $(hostname -s), job ${SLURM_JOB_ID:-none}," \
-  "$(nvidia-smi --query-gpu=name,uuid --format=csv,noheader 2>/dev/null | head -1)"
+echo "=== $(date '+%F %T') unit $unit on $(hostname -s), job ${SLURM_JOB_ID:-none} (${SLURM_JOB_PARTITION:-}), ${VGC_GPU:-}"
 case $kind in
-  drift) $PY examples/run_baselines.py --model $m --datasets rotbench --conditions none ;;
   base|vgc) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
   score)
     # Smoke test first, in a scratch folder: the judge must load on this GPU and give non-constant verdicts on the atoms
@@ -62,23 +57,42 @@ PYEOF
     rm -rf $smoke
     $PY examples/score_vgc.py --phase regenerate --model $m --datasets rotbench_noisy
     $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets rotbench_noisy
-    $PY examples/score_vgc.py --phase compress --model $m --datasets rotbench_noisy
-    $VENV examples/build_vgc.py --model $m --datasets rotbench_noisy ;;
-  peak) $PY examples/run_peakedness.py --model $m --datasets rotbench_noisy ;;
+    $PY examples/score_vgc.py --phase compress --model $m
+    $VENV examples/build_vgc.py --model $m
+    # The clean datasets' outputs must not change: same scores, same τ rule, same tokenizer revision.
+    $PY - runs/vgc/${m//:/_} <<'PYEOF'
+import json, subprocess, sys
+folder = sys.argv[1]
+def committed(name):
+    return subprocess.run(["git", "show", f"HEAD:{folder}/{name}"], capture_output=True, text=True, check=True).stdout
+changed = subprocess.run(["git", "diff", "--name-only", "--", folder], capture_output=True, text=True).stdout.split()
+bad = [f for f in changed if "rotbench_noisy" not in f and not f.endswith(("compressed_tools.json", "token_counts.json",
+                                                                         "regenerations.jsonl", "scores.jsonl"))]
+old, new = json.loads(committed("compressed_tools.json")), json.load(open(f"{folder}/compressed_tools.json"))
+bad += [f"compressed_tools.json {c}" for c in old if any(new.get(c, {}).get(k) != v for k, v in old[c].items())]
+old, new = json.loads(committed("token_counts.json")), json.load(open(f"{folder}/token_counts.json"))
+bad += [f"token_counts.json {d}" for d in old if new.get(d) != old[d]]
+for name in ("regenerations.jsonl", "scores.jsonl"):
+    before = committed(name)
+    if not open(f"{folder}/{name}", encoding="utf-8").read().startswith(before):
+        bad.append(f"{name} (rows already scored changed)")
+print("clean VGC outputs unchanged" if not bad else f"CLEAN VGC OUTPUTS CHANGED: {bad}")
+sys.exit(1 if bad else 0)
+PYEOF
+    ;;
+  peak) $PY examples/run_peakedness.py --model $m ;;
   rerun)
     for attempt in 1 2 3; do  # a failed request (e.g. Ollama HTTP 500) is stored with an error; drop it, run it again
       echo "--- attempt $attempt"
-      $PY examples/drop_failed_rows.py $R/baselines/*/rotbench_noisy/*.jsonl $R/baselines/*/rotbench/none.jsonl || break
+      $PY examples/drop_failed_rows.py runs/baselines/*/rotbench_noisy/*.jsonl || break
       for m in ${(v)MODEL}; do
-        $PY examples/run_baselines.py --model $m --datasets rotbench --conditions none
         $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $BASE $VGCC
       done
     done ;;
   check)
     $PY -m unittest discover -s tests -t . 2>&1 | tail -1
-    $PY examples/drop_failed_rows.py --check $R/baselines/*/rotbench_noisy/*.jsonl
-    $PY examples/drop_failed_rows.py --check $R/baselines/*/rotbench/none.jsonl
-    [ $(ls $R/baselines/*/rotbench_noisy/*.jsonl | wc -l) -eq 48 ] || { echo "expected 48 result files"; exit 1; }
+    $PY examples/drop_failed_rows.py --check runs/baselines/*/rotbench_noisy/*.jsonl
+    [ $(ls runs/baselines/*/rotbench_noisy/*.jsonl | wc -l) -eq 48 ] || { echo "expected 48 result files"; exit 1; }
     $PY examples/check_environment.py --lock $LOCK >/dev/null || { echo "environment changed during the run"; exit 1; } ;;
   *) echo "unknown unit $unit"; exit 2 ;;
 esac

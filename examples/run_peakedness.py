@@ -17,7 +17,7 @@ from threading import Lock
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from examples.score_vgc import NUM_CTX, read_lines, slug, unique_tools
+from examples.score_vgc import NUM_CTX, read_lines, repair_tail, slug, unique_tools
 from vgc import HYPERPARAMETERS, OllamaChatClient
 from vgc.benchmarks import DATASETS
 from vgc.peakedness import name_prompt, peakedness
@@ -41,6 +41,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{slug(args.model)}.jsonl"
+    repair_tail(path)
     done = {r["fingerprint"] for r in read_lines(path)}
     todo = [(k, v) for k, v in unique_tools(args.datasets).items() if k not in done][:args.limit]
     print(f"peakedness with {args.model}: {len(done)} done, {len(todo)} to go "

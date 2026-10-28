@@ -69,6 +69,18 @@ def read_lines(path: Path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
 
 
+def repair_tail(path: Path):
+    """Cut a last line left unfinished by a killed job from an append-only JSONL file, so appending can resume."""
+    if not path.exists():
+        return
+    data = path.read_bytes()
+    end = len(data) if data.endswith(b"\n") else data.rfind(b"\n") + 1
+    if end < len(data):
+        print(f"{path}: dropping an unfinished last line ({len(data) - end} bytes)", flush=True)
+        with path.open("r+b") as stream:
+            stream.truncate(end)
+
+
 def usage(records):
     """Request count and server-reported token totals for one client."""
     get = lambda r, k: (r.get("usage") or {}).get(k) or 0
@@ -116,6 +128,7 @@ def judge(tool, regenerated, args):
 def run_phase(phase, args, atomizer, out):
     tools = unique_tools(args.datasets)
     target = out / ("regenerations.jsonl" if phase == "regenerate" else "scores.jsonl")
+    repair_tail(target)
     done = {r["fingerprint"] for r in read_lines(target)}
     source = {r["fingerprint"]: r for r in read_lines(out / "regenerations.jsonl")} if phase == "judge" else {}
     todo = [(k, v) for k, v in tools.items() if k not in done and (phase == "regenerate" or k in source)]

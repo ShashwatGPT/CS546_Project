@@ -8,7 +8,8 @@ checks each of these and exits with status 1 on any difference, naming it. Stand
     python3 examples/check_environment.py            # before examples/run_rotbench_noisy.sh (which calls it too)
     python3 examples/check_environment.py --lock environment.lock.campuscluster.json    # a separate setting (GPU)
 
-A lock whose "machine" names a "gpu" instead of a "chip" is checked with nvidia-smi (GPU model, driver, CUDA).
+A lock whose "machine" names a "gpu" instead of a "chip" is checked with nvidia-smi (GPU model, driver, CUDA); one
+with "gpu_any_of" accepts any of those GPU types and checks the software only.
 """
 from __future__ import annotations
 
@@ -81,7 +82,11 @@ def main(argv=None) -> int:
             problems.append(f"{name}: expected {expected!r}, found {actual!r}")
 
     machine = lock["machine"]
-    if "gpu" in machine:
+    if "gpu_any_of" in machine:  # mixed GPUs (user decision): any listed type; the GPU is recorded per unit instead
+        gpu = (gpu_info() or {}).get("gpu")
+        allowed = any(kind in (gpu or "") for kind in machine["gpu_any_of"])
+        check("gpu", gpu if allowed else f"one of {machine['gpu_any_of']}", gpu)
+    elif "gpu" in machine:
         gpu = gpu_info() or {}
         for key in ("gpu", "driver", "cuda"):
             check(key, machine[key], gpu.get(key))
@@ -126,8 +131,16 @@ def main(argv=None) -> int:
     git = lock["git"]
     check("git branch", git["branch"], sh("git", "rev-parse", "--abbrev-ref", "HEAD"))
     sh("git", "fetch", "-q", git["remote"])
-    behind = sh("git", "rev-list", "--count", f"HEAD..{git['remote']}/{git['branch']}")
-    check("commits behind origin (pull first)", "0", behind)
+    upstream = f"{git['remote']}/{git['branch']}"
+    if args.lock == "environment.lock.json":
+        behind = sh("git", "rev-list", "--count", f"HEAD..{upstream}")
+        check("commits behind origin (pull first)", "0", behind)
+    else:
+        # A separate setting (e.g. Campus Cluster) commits its results while origin may get docs commits: only code,
+        # data or this lock changed on origin since the common ancestor (HEAD...origin) means the run would differ.
+        code = ("vgc", "examples", "data", args.lock)
+        changed = sh("git", "diff", "--name-only", f"HEAD...{upstream}", "--", *code)
+        check("vgc/ examples/ data/ lock changed on origin (pull first)", "", changed)
     dirty = sh("git", "status", "--porcelain", "--", "vgc", "examples", "data", "environment.lock.json", args.lock)
     check("uncommitted changes in vgc/ examples/ data/", "", dirty)
 
