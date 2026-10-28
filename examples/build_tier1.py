@@ -13,6 +13,8 @@ Needs `transformers` (the .venv-baselines environment), for token counts with ea
     vgc_j70b@<τ>      E15b: VGC with the Llama-3.3-70B judge's scores (scores_j70b.jsonl), also vgc_text_j70b@<τ>
     vgc_k3@<τ>        E11: VGC with the mean of 3 judgements at temperature 0.7 (scores_k3.jsonl)
     easytool          E24: descriptions rewritten by the target model (easytool.jsonl, examples/rewrite_easytool.py)
+    vgc_contrast@<τ>  E13 (MetaTool): VGC deleting only atoms that also pass the contrastive test (contrast.jsonl,
+                      examples/score_contrast.py)
 
 Built when the score file covers every tool of a dataset. With the 70B scores, the per-atom agreement with the 4B judge
 (Spearman's ρ, and Cohen's κ of pass/fail at τ = 0.8) goes to runs/vgc/judge_agreement.json.
@@ -222,6 +224,15 @@ def build(args, atomizer, tools, tasks, home, base_counts, vgc):
                              "kappa@0.8": round(kappa([v >= 0.8 for v in small], [v >= 0.8 for v in large]), 4),
                              "pass@0.8": {"judge_4b": round(sum(v >= 0.8 for v in small) / len(pairs), 4),
                                           "judge_70b": round(sum(v >= 0.8 for v in large) / len(pairs), 4)}}
+
+        # E13, the judge and the contrastive test must both pass
+        contrast = {r["fingerprint"]: {atom_from(a["atom"]) for a in r["atoms"] if a["deletable"]}
+                    for r in read_lines(folder / "contrast.jsonl") if r["fingerprint"] in scores}
+        for fp, deletable in contrast.items():
+            schema = ToolSchema(tools[fp][0])
+            for tau in TAUS:
+                chosen = deletions_at(scores[fp], tau, [a for a in scores[fp] if a in deletable])
+                table.setdefault(f"vgc_contrast@{tau:g}", {})[fp] = atomizer.delete(schema, chosen).to_dict()
 
         # E24, the EASYTOOL-style rewrites
         rewrites = {r["fingerprint"]: dict(r["rewrites"]) for r in read_lines(folder / "easytool.jsonl")

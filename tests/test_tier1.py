@@ -86,6 +86,14 @@ class Tier1Test(unittest.TestCase):
         self.assertEqual(parse_condition("easytool"), ("easytool", 1.0))
         self.assertEqual(parse_condition("selective_context@0.5"), ("selective_context", 0.5))
 
+    def test_contrast_neighbours_are_lexically_close(self):
+        from examples.score_contrast import bm25_neighbours
+        tools = list(load_tasks("metatool", ROOT / "data")[0].tools)
+        near = bm25_neighbours(tools)
+        self.assertEqual(len(near["ResearchHelper"]), 5)
+        self.assertIn("ResearchFinder", near["ResearchHelper"])
+        self.assertNotIn("ResearchHelper", near["ResearchHelper"])
+
     def test_score_bins(self):
         self.assertEqual([score_bin(s) for s in (0.0, 0.49, 0.5, 0.8, 0.95, 1.0)],
                          ["<0.5", "<0.5", "0.5-0.8", "0.8-0.95", ">=0.95", ">=0.95"])

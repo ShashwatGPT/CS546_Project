@@ -39,7 +39,8 @@ class PoolTest(unittest.TestCase):
         # E21: 3 models x (scoring, 11, 10 VGC, peakedness); E14: 6 conditions x 2 models, clean and noisy RoTBench
         # E15b: 2 judge + build + 12; E11: 2 judge + build + 10
         # E24: selective context + 2 rewrites + build + 8
-        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 3 * 23 + 24 + 15 + 13 + 12)
+        # E13: 2 contrast + build + 6
+        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9)
         self.assertEqual(units["e24_llama_easytool"], ("e24build",))
         self.assertEqual(units["e24_llama_selective_context@0.25"], ("e24sc",))
         self.assertEqual(units["e11_qwen_vgc_k3@0.7"], ("e11build",))

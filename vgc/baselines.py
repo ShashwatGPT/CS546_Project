@@ -30,7 +30,7 @@ TIER1_METHODS = ("random", "inverse", "xfer_vgc", "xfer_vgc_text", "vgc_kind")
 # examples/run_baselines.py applies them; the rest come from the vgc@τ / vgc_text@τ tables).
 HIST_METHODS = ("hist_vgc", "hist_vgc_text")
 # VGC from other score files (examples/build_tier1.py): E15b, the Llama-3.3-70B judge; E11, the mean of 3 sampled judgements.
-ALT_SCORE_METHODS = ("vgc_j70b", "vgc_text_j70b", "vgc_k3")
+ALT_SCORE_METHODS = ("vgc_j70b", "vgc_text_j70b", "vgc_k3", "vgc_contrast")  # E13: vgc_contrast, MetaTool
 # E24: `easytool`, descriptions rewritten by the target model (a fingerprint table, examples/build_tier1.py), and
 # `selective_context@r`, a text table like the other baselines (examples/build_selective_context.py).
 TABLE_METHODS = VGC_METHODS + ("drop",) + TIER1_METHODS + HIST_METHODS + ALT_SCORE_METHODS + ("easytool",)  # conditions whose schemas come from a {condition: {fingerprint: schema}} table

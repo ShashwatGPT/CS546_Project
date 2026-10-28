@@ -25,6 +25,9 @@
 #   e15bjudge_<m>, e11judge_<m>   the judging (H100); e15bbuild, e11build   the tables (examples/build_tier1.py)
 #   e15b_<m>_<cond>, e11_<m>_<cond>   the conditions
 #
+# E13 (vgc_contrast@τ, MetaTool): e13contrast_<m> the contrastive test (examples/score_contrast.py), e13build the
+# tables, e13_<m>_<cond> the conditions.
+#
 # E24 (easytool, selective_context@r), on the clean datasets:
 #
 #   e24sc              Selective-Context tables (examples/build_selective_context.py, GPT-2 log-probs)
@@ -124,6 +127,9 @@ PYEOF
   e11judge) $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets $CLEAN \
       --scores-file scores_k3.jsonl --samples 3 --temperature 0.7 ;;
   e15bbuild|e11build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
+  e13contrast) $PY examples/score_contrast.py --model $m ;;
+  e13build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
+  e13) $PY examples/run_baselines.py --model $m --datasets metatool --conditions $cond ;;
   e24sc) $VENV examples/build_selective_context.py ;;
   e24rewrite) $PY examples/rewrite_easytool.py --model $m ;;
   e24build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench ;;
