@@ -210,6 +210,32 @@ minutes).
 Any new experiment from this section uses the same setting (section "The rule") unless it is reported as a separate
 experiment with its own lock file.
 
+## 3b. Toward an ACL submission: claims, hypotheses, experiments (added 2026-10-28)
+
+Novelty and the full argument are on the status page (ACL section). In brief: prior tool-doc compression either needs
+training and model internals (soft tokens, Xu et al., ACL Findings 2024), rewrites docs the same way for every model
+(EASYTOOL, NAACL 2025), ignores the target model (LLMLingua-2), works on format only (TSCG, 2026), or sends fewer tools
+(gating and lazy loading). VGC deletes only what the target model can rebuild, needs no training, and keeps the call
+contract. The current evidence is too thin: VGC wins only on BFCL, uses two 7-8B models and an unvalidated 4B judge, and
+has no random-deletion control.
+
+| Claim | Hypothesis | Experiment | Tier |
+|---|---|---|---|
+| C1 reconstructability predicts deletability | judge-passed deletions hurt less than random or lowest-scored deletions at equal savings | **E18** random (3 seeds) and inverse VGC at savings matched to each `vgc@τ`; **E19** single-atom interventions, AUC | must (E18) |
+| C2 redundancy depends on the model | each model is best on schemas compressed with its own scores | **E20** cross-model transfer: Qwen on Llama's VGC schemas and the reverse | must |
+| C3 larger models need less schema | savings@A grow with size | **E21** Qwen2.5-14B/32B, Llama-3.3-70B (4-bit) on IC A100/H200; one API model on 200 tasks per benchmark | strong |
+| C4 useful in practice | kind-aware VGC matches the best baseline everywhere; VGC plus tool retrieval beats either alone | **E12** kind-aware τ; **E22** top-k retrieval with and without VGC, real MCP catalogue, tokens, latency and cost; **E17** stacking with LLMLingua-2 | must (E12) |
+| C5 adapts to schema quality | on noisy schemas VGC deletes less and loses less than blind baselines | experiment 10, by level and turn | running |
+| credibility | the judge agrees with people; the conclusions do not depend on the judge | **E15** 200 hand-labelled atoms (κ); **E23** embedding or exact-match verifier; **E24** EASYTOOL-style rewrite and Selective-Context baselines | must (E15) |
+
+Further extensions: E11 continuous judge scores (the τ grid collapses to three points), E13 contrastive verifier for
+MetaTool, E14 history-aware compression for third-turn tasks, E16 opaque tool names (RQ3, causal).
+
+- [ ] E18, E20, E12: new conditions only, no new scoring. Queue on Campus Cluster after experiment 10 (about 10 GPU-h).
+- [ ] E15: label 200 atoms (stratified by kind and score); two annotators.
+- [ ] E21: larger models; uses the Illinois Computes allocation (about 150-300 GPU-h).
+- [ ] E24, E11, E14, then the rest.
+
 ## 4. How every committed result was produced (for reference; do not rerun)
 
 `data/` (samples, baseline tables, token counts) and the result files are committed and are part of the setting.

@@ -212,5 +212,8 @@ r = 0.5 0.170–0.189; r = 0.25 0.162–0.167.
 
 ## 8. Next
 
+Toward ACL: the claims C1-C5, their hypotheses and experiments E11-E24 are in [TODOs.md](TODOs.md), section 3b. The must-have
+experiments come first: E18 random control, E20 cross-model transfer, E12 kind-aware VGC and E15 judge validation.
+
 See [TODOs.md](TODOs.md): finish experiment 10, rerun failed requests, report the noisy results by level and turn,
 compare compression on noisy and clean schemas, update the write-up, and investigate the third-turn effect.
