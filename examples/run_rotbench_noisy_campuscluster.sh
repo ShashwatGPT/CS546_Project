@@ -40,6 +40,27 @@ curl -sf ${OLLAMA_HOST_URL}/api/generate -d "{\"model\":\"$JUDGE\",\"prompt\":\"
   | $PY -c "import json,sys; d=json.load(sys.stdin); print('judge reply:', repr(d['response']))" || echo "JUDGE FAILED TO LOAD"
 curl -sf ${OLLAMA_HOST_URL}/api/ps | $PY -c "import json,sys; [print('loaded', x['name'], x['digest'][:12], 'vram', x['size_vram']) for x in json.load(sys.stdin)['models']]" || true
 
+step "judge smoke test: $JUDGE scores the atoms of 2 noisy tools (scratch folder, not $R)"
+smoke=$(mktemp -d)
+judge_ok=0
+{ $PY examples/score_vgc.py --phase regenerate --model $m --datasets rotbench_noisy --limit 2 --out $smoke \
+  && $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets rotbench_noisy --limit 2 --out $smoke \
+  && $PY - $smoke/$s <<'PYEOF'
+import json, sys
+regen = {r["fingerprint"]: {tuple(a["atom"]["path"]): a["regenerated"] for a in r["atoms"]}
+         for r in map(json.loads, open(sys.argv[1] + "/regenerations.jsonl"))}
+rows = [json.loads(line) for line in open(sys.argv[1] + "/scores.jsonl")]
+for r in rows:
+    print(f"{r['name']}: {len(r['scores'])} atoms, judge failures {r['judge_failures']}")
+    for j in r["judgements"][:6]:
+        print(f"  {j['score']:.2f} {'/'.join(map(str, j['path']))}: {regen[r['fingerprint']].get(tuple(j['path']), '')[:80]!r}"
+              f" -- {j['reason'][:140]}")
+scores = [s["score"] for r in rows for s in r["scores"]]
+sys.exit(0 if len(rows) == 2 and scores and len(set(scores)) > 1 else 1)  # verdicts exist and are not constant
+PYEOF
+} && judge_ok=1 || echo "JUDGE SMOKE TEST FAILED"
+rm -rf $smoke
+
 step "platform drift: clean RoTBench, none, $m"
 $PY examples/run_baselines.py --model $m --datasets rotbench --conditions none
 step "noisy RoTBench, baselines, $m"
@@ -47,6 +68,8 @@ $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions 
 push "noisy RoTBench (1,225 tasks) baselines and clean RoTBench none for $m"
 
 step "VGC scoring, noisy RoTBench tools, $m (judge $JUDGE)"
+# No atom may be judged by a judge that failed this job's smoke test (the judge must not change once scoring starts).
+[ $judge_ok = 1 ] || { echo "judge $JUDGE failed its smoke test; not starting VGC scoring"; exit 1; }
 $PY examples/score_vgc.py --phase regenerate --model $m --datasets rotbench_noisy
 $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets rotbench_noisy
 $PY examples/score_vgc.py --phase compress --model $m --datasets rotbench_noisy
