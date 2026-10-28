@@ -19,7 +19,9 @@ set -u
 POOL=/scratch/sg129/vgc-pool
 MIXED=6; SCORERS=2
 IC_HOURS_CAP=350  # GPU-hours on IllinoisComputes-GPU (the group's allocation) before workers go to secondary only
-GPUS="H100|h100|h200|A100|AE7763_100g_512G_A100|A40|RTXA6000"
+# Not AE7763_100g_512G_A100: on those HGX nodes (ccc0388, ccc0390) the NVSwitch fabric manager had failed and cuInit
+# found no device (2026-10-28), so Ollama ran on the CPU.
+GPUS="H100|h100|h200|A100|A40|RTXA6000"
 ic_hours() {  # GPU-hours this user's pool workers have used on IllinoisComputes-GPU
   sacct -n -X -P -u $USER --name=vgc-pool -r IllinoisComputes-GPU -S 2026-10-28 -o ElapsedRaw,AllocTRES 2>/dev/null \
     | awk -F'|' '{n = 1; if (match($2, /gres\/gpu=[0-9]+/)) n = substr($2, RSTART + 9, RLENGTH - 9); s += $1 * n}
@@ -31,6 +33,8 @@ else
   ANY_GPU=(-p secondary --gres=gpu:1 --constraint="$GPUS")
 fi
 H100=(-p secondary --gres=gpu:H100:1)
+BAD=$POOL/bad_nodes  # nodes where CUDA did not start (one per line); later workers are kept off them
+if [ -s $BAD ]; then ANY_GPU+=(--exclude="$(sort -u $BAD | paste -sd,)"); H100+=(--exclude="$(sort -u $BAD | paste -sd,)"); fi
 LOCK=environment.lock.campuscluster.json
 pool() { /usr/bin/python3 examples/campuscluster_pool.py $POOL "$@"; }
 top_up() {  # keep MIXED + SCORERS workers pending while units remain (scorers only while scoring is not done)
@@ -73,6 +77,15 @@ server=$!
 trap 'kill $server 2>/dev/null' EXIT
 for i in $(seq 60); do curl -s $OLLAMA_HOST_URL/api/version > /dev/null && break; sleep 1; done
 log "ollama serve $($OLLAMA_BIN --version 2>&1 | grep -o '[0-9][0-9.]*' | tail -1) on port $port"
+for i in $(seq 60); do grep -q 'msg="inference compute"' $L/ollama/ollama-$SLURM_JOB_ID.log && break; sleep 1; done
+if ! grep -qi 'msg="inference compute".*library=cuda' $L/ollama/ollama-$SLURM_JOB_ID.log; then
+  # Ollama found no CUDA GPU and would run on the CPU: claim nothing, keep this and later workers off the node.
+  log "no CUDA GPU found by ollama on $(hostname -s); no unit claimed"
+  hostname -s >> $BAD
+  for job in $(squeue -h -u $USER -n vgc-pool -t PENDING -o %i); do
+    scontrol update jobid=$job ExcNodeList="$(sort -u $BAD | paste -sd,)" 2>/dev/null; done
+  exit 1
+fi
 HF_HUB_OFFLINE=1 /usr/bin/python3 examples/check_environment.py --lock $LOCK || { log "environment check failed"; exit 1; }
 
 commit() {  # one job at a time commits the unit's own files, the summaries and its log, and pushes

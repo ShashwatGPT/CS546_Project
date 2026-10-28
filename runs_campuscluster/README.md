@@ -45,6 +45,13 @@ grep -h "rotbench_noisy/" runs_campuscluster/logs/units/*.log     # one line per
 
 A unit that fails three times is given up (`/scratch/sg129/vgc-pool/failed/<unit>`) and needs a look.
 
+A worker whose Ollama finds no CUDA GPU claims nothing and exits; its node goes into
+`/scratch/sg129/vgc-pool/bad_nodes` and later workers are submitted with `--exclude`. The first two workers
+(2026-10-28, jobs 11887982 and 11887983) landed on ccc0390 and ccc0388, HGX A100 nodes (feature
+`AE7763_100g_512G_A100`) where the NVSwitch fabric manager had failed and `cuInit` found no device. Ollama fell back to
+the CPU, and the runs were stopped after 8 rows per condition. Those rows were deleted; the CPU produced no row in
+`runs/`. That node feature is no longer requested.
+
 Why not only IllinoisComputes-GPU (ag175-ic's allocation): job priority there is queue age plus partition only
 (fair-share weight 0), and about 125 GPU jobs, many of them multi-day, are pending ahead, so a new 1-GPU job was
 estimated to start on Nov 14, even with a 2 h limit. Workers ask for both partitions and start wherever a GPU frees
