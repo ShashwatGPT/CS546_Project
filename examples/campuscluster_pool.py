@@ -47,6 +47,8 @@ CLEAN = ("metatool", "bfcl", "rotbench")
 E15B = tuple(f"{m}_j70b@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))
 E11 = tuple(f"vgc_k3@{t:g}" for t in (0.95, 0.9, 0.8, 0.7, 0.5))
 E13 = tuple(f"vgc_contrast@{t:g}" for t in (0.95, 0.8, 0.5))
+E16 = ("opaque_none",) + tuple(f"opaque_vgc@{t:g}" for t in (0.95, 0.8, 0.5))
+E22 = tuple(f"bm25top{k}{s}" for k in (5, 10) for s in ("", "_vgc_text@0.8"))
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
 SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge")  # units that judge atoms: SCORING_GPU only
 HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
@@ -94,6 +96,10 @@ def units():
     out += [(f"e13_{m}_{c}", ("e13build",)) for c in E13 for m in MODELS]
     out += [(f"e14_{m}_{c}", ()) for c in HIST for m in MODELS]  # tables from build_tier1 (clean) and t1nbuild (noisy)
     out += [(f"e14n_{m}_{c}", ("t1nbuild",)) for c in HIST for m in MODELS]
+    # E16 opaque names (BFCL, MetaTool) and E22 BM25 retrieval (MetaTool): t3build adds their token counts
+    out += [("t3build", ())]
+    out += [(f"e16_{m}_{c}", ("t3build",)) for c in E16 for m in MODELS]
+    out += [(f"e22_{m}_{c}", ("t3build",)) for c in E22 for m in MODELS]
     return out
 
 
@@ -123,6 +129,11 @@ def unit_paths(unit):
         return [f"runs/peakedness/{model}.jsonl"]
     if kind in ("base", "vgc"):
         return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
+    if kind in ("e16", "e22"):
+        return [f"runs/baselines/{model}/{d}/{condition}.jsonl"
+                for d in (("bfcl", "metatool") if kind == "e16" else ("metatool",))] + meta
+    if kind == "t3build":
+        return [f"runs/vgc/{m}/token_counts_extra.json" for m in MODELS.values()]
     if kind == "e13":
         return [f"runs/baselines/{model}/metatool/{condition}.jsonl"] + meta
     if kind == "e13contrast":

@@ -40,7 +40,8 @@ class PoolTest(unittest.TestCase):
         # E15b: 2 judge + build + 12; E11: 2 judge + build + 10
         # E24: selective context + 2 rewrites + build + 8
         # E13: 2 contrast + build + 6
-        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9)
+        # E16: 8, E22: 8, after t3build
+        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9 + 17)
         self.assertEqual(units["e24_llama_easytool"], ("e24build",))
         self.assertEqual(units["e24_llama_selective_context@0.25"], ("e24sc",))
         self.assertEqual(units["e11_qwen_vgc_k3@0.7"], ("e11build",))

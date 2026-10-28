@@ -33,7 +33,11 @@ HIST_METHODS = ("hist_vgc", "hist_vgc_text")
 ALT_SCORE_METHODS = ("vgc_j70b", "vgc_text_j70b", "vgc_k3", "vgc_contrast")  # E13: vgc_contrast, MetaTool
 # E24: `easytool`, descriptions rewritten by the target model (a fingerprint table, examples/build_tier1.py), and
 # `selective_context@r`, a text table like the other baselines (examples/build_selective_context.py).
-TABLE_METHODS = VGC_METHODS + ("drop",) + TIER1_METHODS + HIST_METHODS + ALT_SCORE_METHODS + ("easytool",)  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
+# Tier 3, per-task views in examples/run_baselines.py: E16 `opaque_<condition>` (tool names replaced by tool_<k> in the
+# schemas and the gold), E22 `bm25top<k>` / `bm25top<k>_<condition>` (only the k tools BM25 ranks highest for the query).
+VIEW_METHODS = ("opaque", "bm25top")
+TABLE_METHODS = (VGC_METHODS + ("drop",) + TIER1_METHODS + HIST_METHODS + ALT_SCORE_METHODS + ("easytool",)
+                 + VIEW_METHODS)  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
 
 
 class Tokenizer(Protocol):
@@ -72,6 +76,15 @@ def parse_condition(name: str):
         return "vgc_kind", 0.0
     if name == "easytool":
         return "easytool", 1.0
+    if name.startswith("opaque_"):
+        return "opaque", parse_condition(name[len("opaque_"):])[1]
+    if name.startswith("bm25top"):
+        k, _, inner = name[len("bm25top"):].partition("_")
+        if not k.isdigit():
+            raise ValueError(f"Unknown baseline condition: {name!r}")
+        if inner:
+            parse_condition(inner)
+        return "bm25top", float(k)
     method, _, ratio = name.partition("@")
     if method == "random" and "_s" in ratio:  # random@0.8_s1: matched to vgc@0.8's saving, seed 1
         ratio, _, seed = ratio.partition("_s")

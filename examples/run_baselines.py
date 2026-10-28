@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import copy
+import dataclasses
 import fcntl
 from datetime import datetime, timezone
 import json
@@ -79,14 +80,43 @@ def task_tools(task, condition: str, table) -> list:
     return [apply_table(tool, condition, table) for tool in task.tools]
 
 
+_BM25 = {}
+
+
+def task_view(task, condition: str, table):
+    """(task, tools) as the model sees them under `condition`: E16 opaque names and E22 BM25 retrieval change the task
+    itself (its tool list and, for opaque names, its gold); every other condition only compresses the schemas."""
+    method, _ = parse_condition(condition)
+    if method == "opaque":
+        tools = task_tools(task, condition[len("opaque_"):], table)
+        rename = {t["name"]: f"tool_{i}" for i, t in enumerate(task.tools, 1)}
+        tools = [{**t, "name": rename[t["name"]]} for t in tools]
+        if isinstance(task.gold, str):
+            gold = rename.get(task.gold, task.gold)
+        else:
+            gold = [{rename.get(name, name): args for name, args in call.items()} for call in task.gold]
+        return dataclasses.replace(task, tools=tuple(tools), gold=gold), tools
+    if method == "bm25top":
+        from examples.score_contrast import BM25, query_words
+        k, _, inner = condition[len("bm25top"):].partition("_")
+        key = tuple(t["name"] for t in task.tools)
+        if key not in _BM25:
+            _BM25[key] = BM25(task.tools)
+        keep = _BM25[key].rank(query_words(task.query))[:int(k)]
+        subset = [t for name in keep for t in task.tools if t["name"] == name]
+        view = dataclasses.replace(task, tools=tuple(subset))
+        return view, task_tools(view, inner or "none", table)
+    return task, task_tools(task, condition, table)
+
+
 def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str, table, counts, workers: int,
                   checkpoint: Path = None):
     """Rows for `tasks`; each finished row is also appended to `checkpoint`, if given, so a killed run can resume."""
     budget = dict(HYPERPARAMETERS.eval_max_tokens)[dataset]
 
     def one(task):
-        tools = task_tools(task, condition, table)
-        system, user = messages(task, tools)
+        view, tools = task_view(task, condition, table)
+        system, user = messages(view, tools)
         purpose = f"{dataset}/{condition}/{task.id}"
         start = time.perf_counter()
         error, reply = None, ""
@@ -101,7 +131,7 @@ def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str,
             client.records.remove(record)
         timing = record.get("timing") or {}
         schema_tokens, prompt_tokens = counts[task.id]
-        return {"id": task.id, "category": task.category, **score(task, reply), "reply": reply,
+        return {"id": task.id, "category": task.category, **score(view, reply), "reply": reply,
                 "status": record["status"], "error": error, "wall_s": round(wall, 4),
                 "server_prompt_tokens": (record.get("usage") or {}).get("prompt_tokens"),
                 "completion_tokens": (record.get("usage") or {}).get("completion_tokens"),

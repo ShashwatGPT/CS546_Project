@@ -94,6 +94,20 @@ class Tier1Test(unittest.TestCase):
         self.assertIn("ResearchFinder", near["ResearchHelper"])
         self.assertNotIn("ResearchHelper", near["ResearchHelper"])
 
+    def test_opaque_names_and_retrieval_views(self):
+        from examples.run_baselines import task_view
+        from vgc.benchmarks import score
+        task = next(t for t in load_tasks("bfcl", ROOT / "data") if len(t.tools) > 1)
+        view, tools = task_view(task, "opaque_none", {})
+        self.assertEqual([t["name"] for t in tools], [f"tool_{i}" for i in range(1, len(task.tools) + 1)])
+        name = next(iter(view.gold[0]))
+        self.assertTrue(score(view, json.dumps({"name": name, "arguments": {}}))["selection"])
+        meta = load_tasks("metatool", ROOT / "data")[0]
+        view, tools = task_view(meta, "bm25top5", {})
+        self.assertEqual(len(tools), 5)
+        self.assertEqual(view.gold, meta.gold)
+        self.assertEqual(parse_condition("bm25top10_vgc_text@0.8"), ("bm25top", 10.0))
+
     def test_score_bins(self):
         self.assertEqual([score_bin(s) for s in (0.0, 0.49, 0.5, 0.8, 0.95, 1.0)],
                          ["<0.5", "<0.5", "0.5-0.8", "0.8-0.95", ">=0.95", ">=0.95"])

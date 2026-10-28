@@ -51,6 +51,31 @@ def words(tool):
     return [w for w in _WORD.findall(text) if w not in STOPWORDS]
 
 
+class BM25:
+    """BM25 over tools (name and description words); `rank(query)` gives tool names, best first, ties by name."""
+
+    def __init__(self, tools, k1=1.5, b=0.75):
+        self.docs = {t["name"]: Counter(words(t)) for t in tools}
+        self.avg = sum(sum(c.values()) for c in self.docs.values()) / len(self.docs)
+        df = Counter(w for c in self.docs.values() for w in c)
+        n = len(self.docs)
+        self.idf = {w: math.log(1 + (n - d + 0.5) / (d + 0.5)) for w, d in df.items()}
+        self.k1, self.b = k1, b
+
+    def score(self, query, name):
+        doc = self.docs[name]
+        length = sum(doc.values())
+        return sum(self.idf[w] * doc[w] * (self.k1 + 1) / (doc[w] + self.k1 * (1 - self.b + self.b * length / self.avg))
+                   for w in query if w in doc)
+
+    def rank(self, query):
+        return sorted(self.docs, key=lambda name: (-self.score(query, name), name))
+
+
+def query_words(text):
+    return [w for w in _WORD.findall(text.lower()) if w not in STOPWORDS]
+
+
 def bm25_neighbours(tools, k=NEIGHBOURS, k1=1.5, b=0.75):
     """{name: the k other tools most similar to it}, BM25 with each tool's text as the query against the others."""
     docs = {t["name"]: Counter(words(t)) for t in tools}
