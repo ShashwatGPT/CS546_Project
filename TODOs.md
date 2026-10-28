@@ -210,31 +210,50 @@ minutes).
 Any new experiment from this section uses the same setting (section "The rule") unless it is reported as a separate
 experiment with its own lock file.
 
-## 3b. Toward an ACL submission: claims, hypotheses, experiments (added 2026-10-28)
+## 3b. Experiment plan for the paper (updated 2026-10-28)
 
-Novelty and the full argument are on the status page (ACL section). In brief: prior tool-doc compression either needs
-training and model internals (soft tokens, Xu et al., ACL Findings 2024), rewrites docs the same way for every model
-(EASYTOOL, NAACL 2025), ignores the target model (LLMLingua-2), works on format only (TSCG, 2026), or sends fewer tools
-(gating and lazy loading). VGC deletes only what the target model can rebuild, needs no training, and keeps the call
-contract. The current evidence is too thin: VGC wins only on BFCL, uses two 7-8B models and an unvalidated 4B judge, and
-has no random-deletion control.
+Goal: defend two claims. **C1**: what the target model can rebuild is safe to delete. **C2**: that redundancy depends on
+the model. Then show generality (C3: model size) and usefulness (C4). Everything runs on Campus Cluster, in this order.
+Novelty and the reviewer-style assessment are on the status page.
 
-| Claim | Hypothesis | Experiment | Tier |
-|---|---|---|---|
-| C1 reconstructability predicts deletability | judge-passed deletions hurt less than random or lowest-scored deletions at equal savings | **E18** random (3 seeds) and inverse VGC at savings matched to each `vgc@τ`; **E19** single-atom interventions, AUC | must (E18) |
-| C2 redundancy depends on the model | each model is best on schemas compressed with its own scores | **E20** cross-model transfer: Qwen on Llama's VGC schemas and the reverse | must |
-| C3 larger models need less schema | savings@A grow with size | **E21** Qwen2.5-14B/32B, Llama-3.3-70B (4-bit) on IC A100/H200; one API model on 200 tasks per benchmark | strong |
-| C4 useful in practice | kind-aware VGC matches the best baseline everywhere; VGC plus tool retrieval beats either alone | **E12** kind-aware τ; **E22** top-k retrieval with and without VGC, real MCP catalogue, tokens, latency and cost; **E17** stacking with LLMLingua-2 | must (E12) |
-| C5 adapts to schema quality | on noisy schemas VGC deletes less and loses less than blind baselines | experiment 10, by level and turn | running |
-| credibility | the judge agrees with people; the conclusions do not depend on the judge | **E15** 200 hand-labelled atoms (κ); **E23** embedding or exact-match verifier; **E24** EASYTOOL-style rewrite and Selective-Context baselines | must (E15) |
+**Running**
 
-Further extensions: E11 continuous judge scores (the τ grid collapses to three points), E13 contrastive verifier for
-MetaTool, E14 history-aware compression for third-turn tasks, E16 opaque tool names (RQ3, causal).
+| Id | What | Why it is needed |
+|---|---|---|
+| E18 | Random deletion (3 seeds) and lowest-score-first, at VGC's savings (±0.1 pp) | Without it, the BFCL win could come from which kinds VGC may delete, not from the verifier (C1) |
+| E20 | Each model on the other model's VGC schemas, compared at matched savings | Tests C2, the most novel claim; free, since both models' scores exist |
+| E12 | Kind-aware VGC (never enums or optional content) | Removes the losses that full VGC takes on BFCL; the practical operating point (C4) |
+| E15 | 200 atoms labelled by two people; κ against the judge | The judge is the weakest link; reviewers will ask |
+| E15b | Re-judge every clean atom with Llama-3.3-70B, then rerun `vgc@τ` on its scores | Shows the conclusions hold with a stronger judge from another model family (the current judge is a Qwen) |
+| E21 | Qwen2.5-14B, Qwen2.5-32B, Llama-3.3-70B: scoring, baselines, VGC, clean datasets | Two 7-8B models are too narrow; tests whether larger models need less schema (C3) |
+| E24 | EASYTOOL-style rewrite by the target model; Selective-Context | The prior methods reviewers will name, at matched savings |
+| E11 | Judge scores averaged over 3 samples, then re-sweep τ | The τ grid collapses to three points; costs re-judging only |
+| E13 | Contrastive verifier on MetaTool (keep an atom unless the model still picks the right tool among the 5 most similar) | VGC loses on MetaTool; a fix or an explained limit, not an unexplained loss |
+| E14 | Leave the schemas of tools already called in the history uncompressed (RoTBench third turn, clean and noisy) | Tests the third-turn fragility; noisy RoTBench adds 490 third-turn tasks for power |
+| E16 | Opaque tool names (`tool_k`) on BFCL and MetaTool | RQ3 is near-null; this either shows a causal effect or justifies cutting RQ3 to a paragraph |
+| E22 | BM25 top-k tool retrieval (k = 5, 10) with and without `vgc_text@0.8` on MetaTool: tokens, latency, accuracy | Positions VGC as a complement to tool gating (70-97% savings elsewhere), not a competitor |
+| exp 10 | Noisy RoTBench (running) | C5, robustness; more third-turn data |
 
-- [ ] E18, E20, E12: new conditions only, no new scoring. Queue on Campus Cluster after experiment 10 (about 10 GPU-h).
-- [ ] E15: label 200 atoms (stratified by kind and score); two annotators.
-- [ ] E21: larger models; uses the Illinois Computes allocation (about 150-300 GPU-h).
-- [ ] E24, E11, E14, then the rest.
+**Not running, and why**
+
+| What | Why not |
+|---|---|
+| E17 stacking with LLMLingua-2 | E22 already makes the complementarity point, with a more realistic partner |
+| E19 single-atom interventions | E18's lowest-score-first control tests the same link at far lower cost |
+| E23 embedding or exact-match verifier | E15b (stronger judge) answers "does it depend on the judge" more convincingly |
+| API model (GPT-4.1-mini or others) | No keys or budget; the 70B open model covers scale; out of scope since Oct 25 |
+| Real MCP catalogue | Needs data collection; E22 on MetaTool's 199 tools makes the point |
+| Soft-token compression (Xu et al., ACL Findings 2024) | Needs a trained compressor and model internals; a different output type. Compare in related work |
+| TSCG schema compilation | Format-level and model-agnostic, so it complements VGC; compare in related work |
+| A fourth benchmark (API-Bank, τ-bench) | The three cover selection, arguments and multi-turn; spend compute on models instead |
+
+**Analysis rules:** paired CIs with Holm correction across conditions; E18 and E20 compared at matched savings;
+report prompt tokens and latency, not only schema tokens; release scores, compressed schemas and code.
+
+- [ ] Tier 1 (E18, E20, E12 code merged in 2867bfc; E15 sheet ready): run on Campus Cluster.
+- [ ] E15: two annotators label `runs/labels/e15_sheet.csv`.
+- [ ] Tier 2, in order: E21, E15b, E24, E11, E13.
+- [ ] Tier 3, in order: E14, E16, E22.
 
 ## 4. How every committed result was produced (for reference; do not rerun)
 
