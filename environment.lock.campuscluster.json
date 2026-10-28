@@ -34,7 +34,10 @@
     "models": {
       "qwen2.5:7b-instruct-q8_0": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
       "llama3.1:8b-instruct-q8_0": "b158ded76fa05be6bce8a682099ce5df8c5571340a04cf63a2923464679db576",
-      "qwen3.5:4b-nvfp4": "61aa3858e9d3022e8fca725550089addd9289c4446f33bd09dfd12f95f2a6792"
+      "qwen3.5:4b-nvfp4": "61aa3858e9d3022e8fca725550089addd9289c4446f33bd09dfd12f95f2a6792",
+      "qwen2.5:14b-instruct-q8_0": "985c5f25dfe9efc35ddc56609db52f45e66482d3c43da39ee89ab2a9b8c8ffbf",
+      "qwen2.5:32b-instruct-q8_0": "3782905437606471a76043fbd222a166f6a5c67e5d330b87ed2f692d33985dd3",
+      "llama3.3:70b-instruct-q4_K_M": "a6eb4748fd2990ad2952b2335a95a7f952d1a06119a0aa6a2df6cd052a93a3fa"
     }
   },
   "paths": {
@@ -63,5 +66,13 @@
   "git": {
     "branch": "shashwat_baselines",
     "remote": "origin"
+  },
+  "e21": {
+    "_comment": "E21 larger models (TODOs.md 3b): same server settings (OLLAMA_NUM_PARALLEL=4, context 8192); token counts use the Qwen2.5 tokenizer for Qwen2.5-14B/32B and the Llama-3.1 tokenizer for Llama-3.3-70B (same vocabulary). Units need at least this much GPU memory (examples/campuscluster_pool.py LARGE); scoring on H100 with the same judge.",
+    "min_gpu_mib": {
+      "qwen2.5:14b-instruct-q8_0": 40000,
+      "qwen2.5:32b-instruct-q8_0": 45000,
+      "llama3.3:70b-instruct-q4_K_M": 79000
+    }
   }
 }

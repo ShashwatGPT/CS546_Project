@@ -7,10 +7,11 @@ happens under one flock. A claim is stale, and the unit claimable again, when it
 requeued since (secondary preempts by requeueing). Scoring units only go to a worker on SCORING_GPU, so each model's
 noisy atoms are all judged on one GPU type. Standard library only.
 
-    python3 examples/campuscluster_pool.py POOL claim JOBID RESTARTS GPU    # prints the unit claimed, or nothing
+    python3 examples/campuscluster_pool.py POOL claim JOBID RESTARTS GPU [MEM_MIB]   # prints the unit claimed, or nothing
     python3 examples/campuscluster_pool.py POOL done|release|fail UNIT
     python3 examples/campuscluster_pool.py POOL paths UNIT                  # the files the unit writes (to commit)
     python3 examples/campuscluster_pool.py POOL datasets UNIT               # the datasets of a tier-1 unit
+    python3 examples/campuscluster_pool.py POOL remaining KIND...           # units of these kinds still to do
     python3 examples/campuscluster_pool.py POOL status                      # counts; exit 0 while work remains
 """
 from __future__ import annotations
@@ -22,6 +23,10 @@ import sys
 
 MODELS = {"qwen": "qwen2.5_7b-instruct-q8_0", "llama": "llama3.1_8b-instruct-q8_0"}
 SCORING_GPU = "H100"
+# E21 (TODOs.md 3b), larger models, in this order; the GPU memory each needs (weights, KV for 4 x 8,192 tokens, judge).
+LARGE = {"q14": ("qwen2.5_14b-instruct-q8_0", 40000), "q32": ("qwen2.5_32b-instruct-q8_0", 45000),
+         "l70": ("llama3.3_70b-instruct-q4_K_M", 79000)}
+SLUGS = {**MODELS, **{k: v[0] for k, v in LARGE.items()}}
 BASE = ("none", "first@0.75", "first@0.5", "first@0.25", "last@0.75", "last@0.5", "last@0.25", "llmlingua2@0.75",
         "llmlingua2@0.5", "llmlingua2@0.25", "no_desc")
 VGC = ("vgc@0.95", "vgc@0.9", "vgc@0.8", "vgc@0.7", "vgc@0.5", "vgc_text@0.95", "vgc_text@0.9", "vgc_text@0.8",
@@ -39,6 +44,7 @@ TIER1 = tuple([f"random@{t:g}_s{s}" for t in (0.95, 0.8, 0.5) for s in (0, 1, 2)
               + [f"xfer_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5)]
               + ["vgc_kind_a", "vgc_kind_b"])
 CLEAN = ("metatool", "bfcl", "rotbench")
+HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
 
 
 def tier1_datasets(condition, noisy=False):
@@ -63,17 +69,43 @@ def units():
     t1 = [(f"t1_{m}_{c}", ()) for c in TIER1 for m in MODELS]
     t1n = [("t1nbuild", ("score_qwen", "score_llama"))] + [(f"t1n_{m}_{c}", ("t1nbuild",)) for c in TIER1 for m in MODELS]
     tier1 = tuple(u for u, _ in t1 + t1n)
-    return out + t1 + t1n + [("t1rerun", tier1)]
+    out += t1 + t1n + [("t1rerun", tier1)]
+    for key in LARGE:  # E21: the clean datasets; VGC scoring of their tools with the same judge
+        out += [(f"e21score_{key}", ())]
+        out += [(f"e21base_{key}_{c}", ()) for c in BASE]
+        out += [(f"e21vgc_{key}_{c}", (f"e21score_{key}",)) for c in VGC[:10]]
+        out += [(f"e21peak_{key}", ())]
+    out += [(f"e14_{m}_{c}", ()) for c in HIST for m in MODELS]  # tables from build_tier1 (clean) and t1nbuild (noisy)
+    out += [(f"e14n_{m}_{c}", ("t1nbuild",)) for c in HIST for m in MODELS]
+    return out
+
+
+def fits(unit, gpu, memory):
+    """Whether a worker on `gpu` with `memory` MiB may run `unit`: scoring on SCORING_GPU only, E21 by model size."""
+    kind, _, rest = unit.partition("_")
+    if kind in ("score", "e21score") and SCORING_GPU not in gpu:
+        return False
+    if kind.startswith("e21"):
+        return memory >= LARGE[rest.partition("_")[0]][1]
+    return True
 
 
 def unit_paths(unit):
     """The files a unit writes, to commit when it finishes."""
     kind, _, rest = unit.partition("_")
     key, _, condition = rest.partition("_")
-    model = MODELS.get(key)
+    model = SLUGS.get(key)
     meta = [f"runs/baselines/{model}/run_meta.json"]
+    if kind in ("e21base", "e21vgc"):
+        return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in CLEAN] + meta
+    if kind == "e21score":
+        return [f"runs/vgc/{model}"]
+    if kind == "e21peak":
+        return [f"runs/peakedness/{model}.jsonl"]
     if kind in ("base", "vgc"):
         return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
+    if kind in ("e14", "e14n"):
+        return [f"runs/baselines/{model}/{'rotbench_noisy' if kind == 'e14n' else 'rotbench'}/{condition}.jsonl"] + meta
     if kind in ("t1", "t1n"):
         return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in tier1_datasets(condition, kind == "t1n")] + meta
     if kind == "score":
@@ -107,11 +139,12 @@ def main(argv) -> int:
         done = {p.name for p in (pool / "done").iterdir()}
         failures = {p.name: len(p.read_text().splitlines()) for p in (pool / "failed").iterdir()}
         if command == "claim":
-            job, restarts, gpu = args
+            job, restarts, gpu = args[:3]
+            memory = int(float(args[3])) if len(args) > 3 else 0
             for unit, deps in units():
                 if unit in done or failures.get(unit, 0) >= MAX_FAILURES or not all(d in done for d in deps):
                     continue
-                if unit.startswith("score_") and SCORING_GPU not in gpu:
+                if not fits(unit, gpu, memory):
                     continue
                 claim = pool / "claims" / unit
                 if claim.exists():
@@ -135,6 +168,10 @@ def main(argv) -> int:
             (pool / "claims" / unit).unlink(missing_ok=True)
         elif command == "paths":
             print(" ".join(unit_paths(unit)))
+        elif command == "remaining":  # how many units of these kinds are not done (and not given up)
+            kinds = set(args)
+            print(sum(1 for u, _ in units() if u.partition("_")[0] in kinds and u not in done
+                      and failures.get(u, 0) < MAX_FAILURES))
         elif command == "datasets":  # the datasets a tier-1 unit runs on
             kind, _, rest = unit.partition("_")
             print(" ".join(tier1_datasets(rest.partition("_")[2], kind == "t1n")))

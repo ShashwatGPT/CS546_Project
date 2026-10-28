@@ -36,14 +36,15 @@ class PoolTest(unittest.TestCase):
         units = dict(pool.units())
         # experiment 10: 2 scoring, 13 missing baselines, 26 VGC, 2 peakedness, rerun, check; tier 1: 40 clean,
         # the noisy build and 40 noisy, and their rerun
-        self.assertEqual(len(units), 45 + 40 + 41 + 1)
+        # E21: 3 models x (scoring, 11, 10 VGC, peakedness); E14: 6 conditions x 2 models, clean and noisy RoTBench
+        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 3 * 23 + 24)
         self.assertEqual(units["t1n_qwen_vgc_kind_a"], ("t1nbuild",))
         self.assertEqual(units["t1nbuild"], ("score_qwen", "score_llama"))
         self.assertNotIn("base_qwen_none", units)
         self.assertIn("base_llama_none", units)
         self.assertEqual(units["vgc_qwen_vgc@0.9"], ("score_qwen",))
         for unit in units:
-            if unit not in ("rerun", "check") and not unit.startswith("t1"):
+            if unit not in ("rerun", "check") and not unit.startswith(("t1", "e21", "e14")):
                 run(self.root, "done", unit)
         self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA H100 80GB HBM3")[1], "rerun")
         self.assertEqual(run(self.root, "claim", "11", "0", "NVIDIA H100 80GB HBM3")[1], "t1_qwen_random@0.95_s0")
@@ -60,6 +61,15 @@ class PoolTest(unittest.TestCase):
         self.assertEqual(run(self.root, "paths", "vgc_llama_vgc@0.9")[1],
                          "runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.9.jsonl "
                          "runs/baselines/llama3.1_8b-instruct-q8_0/run_meta.json")
+
+    def test_large_models_need_enough_gpu_memory(self):
+        from examples.campuscluster_pool import fits
+        self.assertFalse(fits("e21base_l70_none", "NVIDIA A40", 46068))
+        self.assertTrue(fits("e21base_l70_none", "NVIDIA A100-SXM4-80GB", 81920))
+        self.assertTrue(fits("e21base_q32_none", "NVIDIA A40", 46068))
+        self.assertFalse(fits("e21score_q14", "NVIDIA A100-SXM4-80GB", 81920))
+        self.assertTrue(fits("e21score_q14", "NVIDIA H100 80GB HBM3", 81559))
+        self.assertTrue(fits("base_llama_none", "NVIDIA A40", 46068))
 
     def test_a_unit_is_given_up_after_three_failures(self):
         for _ in range(3):

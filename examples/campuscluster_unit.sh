@@ -19,6 +19,16 @@
 #   t1n_<m>_<cond>     a tier-1 condition on rotbench_noisy (after t1nbuild)
 #   t1rerun            drop failed rows of the tier-1 files and run them again
 #
+# E14 (hist_vgc@τ, hist_vgc_text@τ: tools called in the history stay uncompressed), RoTBench:
+#
+#   e14_<m>_<cond>     on rotbench; e14n_<m>_<cond> on rotbench_noisy (after t1nbuild)
+#
+# E21, larger models (<m> = q14, q32, l70: Qwen2.5-14B/32B q8_0, Llama-3.3-70B q4_K_M), on the clean datasets:
+#
+#   e21score_<m>       VGC scoring of every clean tool (H100, same judge), compress and token counts
+#   e21base_<m>_<cond> one of the 11 baselines; e21vgc_<m>_<cond> vgc@τ / vgc_text@τ (after e21score_<m>)
+#   e21peak_<m>        name peakedness of the clean tools
+#
 # Resumable: finished condition files, checkpointed rows (<cond>.rows.tmp), scored tools and measured tools are skipped.
 # <m> is `qwen` or `llama`.
 #
@@ -30,38 +40,43 @@ export VGC_OLLAMA_SETTINGS="ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATT
 export HF_HUB_OFFLINE=1
 PY=/usr/bin/python3; VENV=.venv-baselines/bin/python
 JUDGE=$($PY -c "import json; print(json.load(open('$LOCK'))['ollama']['judge'])")
-typeset -A MODEL; MODEL=(qwen qwen2.5:7b-instruct-q8_0 llama llama3.1:8b-instruct-q8_0)
+typeset -A MODEL; MODEL=(qwen qwen2.5:7b-instruct-q8_0 llama llama3.1:8b-instruct-q8_0
+                         q14 qwen2.5:14b-instruct-q8_0 q32 qwen2.5:32b-instruct-q8_0 l70 llama3.3:70b-instruct-q4_K_M)
+CLEAN=(metatool bfcl rotbench)
 BASE=(none first@0.75 first@0.5 first@0.25 last@0.75 last@0.5 last@0.25 llmlingua2@0.75 llmlingua2@0.5 llmlingua2@0.25 no_desc)
 VGCC=(vgc@0.95 vgc@0.9 vgc@0.8 vgc@0.7 vgc@0.5 vgc_text@0.95 vgc_text@0.9 vgc_text@0.8 vgc_text@0.7 vgc_text@0.5
       drop_description drop_param_description drop_optional_property)
 kind=${unit%%_*}; rest=${unit#*_}; key=${rest%%_*}; m=${MODEL[$key]}; cond=${rest#*_}
 set -e -o pipefail
-echo "=== $(date '+%F %T') unit $unit on $(hostname -s), job ${SLURM_JOB_ID:-none} (${SLURM_JOB_PARTITION:-}), ${VGC_GPU:-}"
-case $kind in
-  base|vgc) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
-  score)
-    # Smoke test first, in a scratch folder: the judge must load on this GPU and give non-constant verdicts on the atoms
-    # of 2 noisy tools, or no atom is judged (the judge must not change once scoring has started).
-    echo "judge $JUDGE: smoke test"
-    smoke=$(mktemp -d)
-    $PY examples/score_vgc.py --phase regenerate --model $m --datasets rotbench_noisy --limit 2 --out $smoke
-    $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets rotbench_noisy --limit 2 --out $smoke
-    $PY - $smoke/${m//:/_} <<'PYEOF'
+smoke_test() {  # <model> <dataset>
+  # Smoke test first, in a scratch folder: the judge must load on this GPU and give non-constant verdicts on the atoms
+  # of 2 tools of dataset $2, or no atom is judged (the judge must not change once scoring has started).
+  echo "judge $JUDGE: smoke test"
+  smoke=$(mktemp -d)
+  $PY examples/score_vgc.py --phase regenerate --model $1 --datasets $2 --limit 2 --out $smoke
+  $PY examples/score_vgc.py --phase judge --model $1 --judge-model $JUDGE --datasets $2 --limit 2 --out $smoke
+  $PY - $smoke/${1//:/_} <<'PYEOF'
 import json, sys
 regen = {r["fingerprint"]: {tuple(a["atom"]["path"]): a["regenerated"] for a in r["atoms"]}
-         for r in map(json.loads, open(sys.argv[1] + "/regenerations.jsonl"))}
+       for r in map(json.loads, open(sys.argv[1] + "/regenerations.jsonl"))}
 rows = [json.loads(line) for line in open(sys.argv[1] + "/scores.jsonl")]
 for r in rows:
-    print(f"{r['name']}: {len(r['scores'])} atoms, judge failures {r['judge_failures']}")
-    for j in r["judgements"][:6]:
-        print(f"  {j['score']:.2f} {'/'.join(map(str, j['path']))}: {regen[r['fingerprint']].get(tuple(j['path']), '')[:80]!r}"
-              f" -- {j['reason'][:140]}")
+  print(f"{r['name']}: {len(r['scores'])} atoms, judge failures {r['judge_failures']}")
+  for j in r["judgements"][:6]:
+      print(f"  {j['score']:.2f} {'/'.join(map(str, j['path']))}: {regen[r['fingerprint']].get(tuple(j['path']), '')[:80]!r}"
+            f" -- {j['reason'][:140]}")
 scores = [s["score"] for r in rows for s in r["scores"]]
 ok = len(rows) == 2 and scores and len(set(scores)) > 1
 print("judge smoke test", "passed" if ok else "FAILED")
 sys.exit(0 if ok else 1)
 PYEOF
-    rm -rf $smoke
+  rm -rf $smoke
+}
+echo "=== $(date '+%F %T') unit $unit on $(hostname -s), job ${SLURM_JOB_ID:-none} (${SLURM_JOB_PARTITION:-}), ${VGC_GPU:-}"
+case $kind in
+  base|vgc) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
+  score)
+    smoke_test $m rotbench_noisy
     $PY examples/score_vgc.py --phase regenerate --model $m --datasets rotbench_noisy
     $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets rotbench_noisy
     $PY examples/score_vgc.py --phase compress --model $m
@@ -91,6 +106,16 @@ PYEOF
   t1|t1n)
     $PY examples/run_baselines.py --model $m --conditions $cond \
       --datasets $($PY examples/campuscluster_pool.py /scratch/sg129/vgc-pool datasets $unit) ;;
+  e14) $PY examples/run_baselines.py --model $m --datasets rotbench --conditions $cond ;;
+  e14n) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
+  e21base|e21vgc) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;
+  e21score)
+    smoke_test $m bfcl
+    $PY examples/score_vgc.py --phase regenerate --model $m --datasets $CLEAN
+    $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets $CLEAN
+    $PY examples/score_vgc.py --phase compress --model $m --datasets $CLEAN
+    $VENV examples/build_vgc.py --model $m --datasets $CLEAN ;;
+  e21peak) $PY examples/run_peakedness.py --model $m --datasets $CLEAN ;;
   t1nbuild) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench rotbench_noisy ;;
   t1rerun)
     T1=($($PY -c "from examples.campuscluster_pool import TIER1; print(' '.join(TIER1))"))

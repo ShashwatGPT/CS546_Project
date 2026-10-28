@@ -11,12 +11,14 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import copy
 import fcntl
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import time
@@ -27,7 +29,7 @@ if __package__ in (None, ""):
 
 from examples.score_vgc import repair_tail
 from vgc import HYPERPARAMETERS, OllamaChatClient
-from vgc.baselines import TABLE_METHODS, apply_table, conditions, parse_condition
+from vgc.baselines import HIST_METHODS, TABLE_METHODS, apply_table, conditions, parse_condition
 from vgc.benchmarks import DATASETS, history_messages, load_tasks, messages, score
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,13 +64,28 @@ def server_info(base_url: str, model: str) -> dict:
             "git_commit": sh("git", "rev-parse", "HEAD"), "git_dirty": bool(sh("git", "status", "--porcelain", "--", "vgc", "examples"))}
 
 
+def called_tools(task) -> set:
+    """Names of the tools the assistant called in a RoTBench task's history (`Action: <name>`)."""
+    return {m.group(1) for role, content in task.history if role == "assistant"
+            for m in re.finditer(r"Action:\s*([A-Za-z0-9_.\-]+)", content)}
+
+
+def task_tools(task, condition: str, table) -> list:
+    """The task's tools under `condition`; hist_* conditions keep the tools called in the history as they are (E14)."""
+    method, _ = parse_condition(condition)
+    if method in HIST_METHODS:
+        called, inner = called_tools(task), condition[len("hist_"):]
+        return [copy.deepcopy(t) if t["name"] in called else apply_table(t, inner, table) for t in task.tools]
+    return [apply_table(tool, condition, table) for tool in task.tools]
+
+
 def run_condition(client: OllamaChatClient, tasks, dataset: str, condition: str, table, counts, workers: int,
                   checkpoint: Path = None):
     """Rows for `tasks`; each finished row is also appended to `checkpoint`, if given, so a killed run can resume."""
     budget = dict(HYPERPARAMETERS.eval_max_tokens)[dataset]
 
     def one(task):
-        tools = [apply_table(tool, condition, table) for tool in task.tools]
+        tools = task_tools(task, condition, table)
         system, user = messages(task, tools)
         purpose = f"{dataset}/{condition}/{task.id}"
         start = time.perf_counter()

@@ -42,6 +42,17 @@ class Tier1Test(unittest.TestCase):
             self.assertEqual(set(new.get("parameters", {}).get("properties", {})), set(props))
             self.assertEqual(new.get("parameters", {}).get("required"), tool.get("parameters", {}).get("required"))
 
+    def test_history_aware_conditions_keep_called_tools(self):
+        from examples.run_baselines import called_tools, task_tools
+        task = next(t for t in load_tasks("rotbench", ROOT / "data") if t.history)
+        called = called_tools(task)
+        self.assertTrue(called)
+        table = {"vgc@0.5": {ToolSchema(t).fingerprint(): {"name": t["name"]} for t in task.tools}}
+        out = task_tools(task, "hist_vgc@0.5", table)
+        for original, new in zip(task.tools, out):
+            self.assertEqual(new, original if original["name"] in called else {"name": original["name"]})
+        self.assertEqual(parse_condition("hist_vgc_text@0.8"), ("hist_vgc_text", 0.8))
+
     def test_score_bins(self):
         self.assertEqual([score_bin(s) for s in (0.0, 0.49, 0.5, 0.8, 0.95, 1.0)],
                          ["<0.5", "<0.5", "0.5-0.8", "0.8-0.95", ">=0.95", ">=0.95"])

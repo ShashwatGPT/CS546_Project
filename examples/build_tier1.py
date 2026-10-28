@@ -8,6 +8,8 @@ Needs `transformers` (the .venv-baselines environment), for token counts with ea
     xfer_vgc_text@<τ> E20: the other model's vgc_text@<τ> schemas
     vgc_kind_a        E12: (param_)description(_sentence) atoms at τ = 0.5 / 0.9, enums, defaults, optional properties never
     vgc_kind_b        E12: the same with descriptions at τ = 0.8
+    hist_vgc@<τ>      E14 (token counts only, RoTBench): tools called in the history stay uncompressed
+    hist_vgc_text@<τ> E14: the same over vgc_text@<τ>
 
 Random and inverse deletion use the same atoms vgc@τ may delete (every scored atom), the same atomizer and the same
 parent/child rules (`coarsest`, then `spare_weakest_child`, with the deletion order standing in for the score), so the
@@ -36,7 +38,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from examples.build_baselines import HFTokenizer
-from examples.run_baselines import slug, tokenizer_label
+from examples.run_baselines import slug, task_tools, tokenizer_label
 from examples.score_vgc import atom_from, read_lines, unique_tools
 from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at
 from vgc.baselines import apply_table
@@ -198,18 +200,22 @@ def main(argv=None):
                     chosen.update(match_dataset(d, mine, uses, steps, target, tokens, rng))
                 table[name] = {fp: steps[fp]["schemas"][k] for fp, k in chosen.items()}
 
-        # Token counts, exactly as examples/build_vgc.py counts them
+        # Token counts, exactly as examples/build_vgc.py counts them; E14's hist_* conditions on RoTBench only (their
+        # schemas are per task, from the vgc@τ tables, so they have no table entries of their own).
         counts = {}
+        hist = [f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in TAUS]
+        lookup = {**vgc[model], **table}
         for d in args.datasets:
             counts[d] = {}
-            for condition in table:
+            for condition in list(table) + (hist if d.startswith("rotbench") else []):
                 if condition.startswith("xfer_vgc_text") and d == "metatool":
                     continue
-                if any(ToolSchema(tool).fingerprint() not in table[condition] for t in tasks[d] for tool in t.tools):
+                needed = condition[len("hist_"):] if condition.startswith("hist_") else condition
+                if any(ToolSchema(tool).fingerprint() not in lookup[needed] for t in tasks[d] for tool in t.tools):
                     continue
                 rows = {}
                 for task in tasks[d]:
-                    compressed = [apply_table(tool, condition, table) for tool in task.tools]
+                    compressed = task_tools(task, condition, lookup)
                     system, user = messages(task, compressed)
                     rows[task.id] = [len(tokenizer.encode(tool_block(task, compressed))),
                                      len(tokenizer.encode(system)) + len(tokenizer.encode(user))

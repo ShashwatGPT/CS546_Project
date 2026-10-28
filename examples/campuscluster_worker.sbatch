@@ -10,14 +10,26 @@
 # of at least 40 GB with its own `ollama serve` (the server settings of environment.lock.campuscluster.json, on a free
 # port). It claims units whose dependencies are done, runs each with examples/campuscluster_unit.sh, commits the files
 # that unit wrote, and stops claiming when less than 25 min of its 4 h remain. While units remain it keeps MIXED
-# workers pending on any allowed GPU in IllinoisComputes-GPU or secondary, plus SCORERS on secondary H100s (the only
-# GPU that scoring units are given to); the last worker cancels the pending rest. Submit from the repo root:
+# workers pending on any allowed GPU in IllinoisComputes-GPU or secondary (secondary only once IC_HOURS_CAP is used),
+# plus SCORERS on secondary H100s (the only GPU that scoring units are given to) while scoring remains; the last worker
+# cancels the pending rest. Units needing more GPU memory (E21) only go to workers that have it. Submit from the repo root:
 #
 #   mkdir -p /scratch/sg129/vgc-pool/slurm && bash examples/campuscluster_worker.sbatch --top-up
 set -u
 POOL=/scratch/sg129/vgc-pool
 MIXED=6; SCORERS=2
-ANY_GPU=(-p IllinoisComputes-GPU,secondary --gres=gpu:1 --constraint="H100|h100|h200|A100|AE7763_100g_512G_A100|A40|RTXA6000")
+IC_HOURS_CAP=350  # GPU-hours on IllinoisComputes-GPU (the group's allocation) before workers go to secondary only
+GPUS="H100|h100|h200|A100|AE7763_100g_512G_A100|A40|RTXA6000"
+ic_hours() {  # GPU-hours this user's pool workers have used on IllinoisComputes-GPU
+  sacct -n -X -P -u $USER --name=vgc-pool -r IllinoisComputes-GPU -S 2026-10-28 -o ElapsedRaw,AllocTRES 2>/dev/null \
+    | awk -F'|' '{n = 1; if (match($2, /gres\/gpu=[0-9]+/)) n = substr($2, RSTART + 9, RLENGTH - 9); s += $1 * n}
+                 END {printf "%d", s / 3600}'
+}
+if [ "$(ic_hours)" -lt $IC_HOURS_CAP ]; then
+  ANY_GPU=(-p IllinoisComputes-GPU,secondary --gres=gpu:1 --constraint="$GPUS")
+else
+  ANY_GPU=(-p secondary --gres=gpu:1 --constraint="$GPUS")
+fi
 H100=(-p secondary --gres=gpu:H100:1)
 LOCK=environment.lock.campuscluster.json
 pool() { /usr/bin/python3 examples/campuscluster_pool.py $POOL "$@"; }
@@ -26,7 +38,7 @@ top_up() {  # keep MIXED + SCORERS workers pending while units remain (scorers o
   local mixed=$(squeue -h -u $USER -n vgc-pool -t PENDING -o "%b" | grep -vc "H100" || true)
   local scorers=$(squeue -h -u $USER -n vgc-pool -t PENDING -o "%b" | grep -c "H100" || true)
   for i in $(seq $((MIXED - mixed))); do sbatch --parsable "${ANY_GPU[@]}" examples/campuscluster_worker.sbatch; done
-  if [ ! -e $POOL/done/score_qwen ] || [ ! -e $POOL/done/score_llama ]; then
+  if [ "$(pool remaining score e21score)" -gt 0 ]; then
     for i in $(seq $((SCORERS - scorers))); do sbatch --parsable "${H100[@]}" examples/campuscluster_worker.sbatch; done
   fi
 }
@@ -35,6 +47,7 @@ if [ "${1:-}" = "--top-up" ]; then mkdir -p $POOL/slurm; top_up; exit 0; fi
 cd "$SLURM_SUBMIT_DIR"
 restarts=${SLURM_RESTART_COUNT:-0}
 export VGC_GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
+VGC_GPU_MEM=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1)
 log() { echo "$(date '+%F %T') job $SLURM_JOB_ID ($(hostname -s), $SLURM_JOB_PARTITION, $VGC_GPU): $*"; }
 log "worker start, restarts $restarts, $(nvidia-smi --query-gpu=name,driver_version,memory.total,uuid --format=csv,noheader | head -1)"
 log "pool: $(pool status)"
@@ -92,7 +105,7 @@ Claude-Session: https://claude.ai/code/session_019eRdBpe6yaZzioUX2R4Emf" -- "${p
 while :; do
   left=$(( end - $(date +%s) ))
   [ $left -lt 1500 ] && { log "less than 25 min left; no new unit"; break; }
-  unit=$(pool claim $SLURM_JOB_ID $restarts "$VGC_GPU")
+  unit=$(pool claim $SLURM_JOB_ID $restarts "$VGC_GPU" "$VGC_GPU_MEM")
   [ -n "$unit" ] || { log "no claimable unit"; break; }
   log "claimed $unit"
   timeout $(( left - 600 )) zsh examples/campuscluster_unit.sh $unit >> $L/units/$unit.log 2>&1
