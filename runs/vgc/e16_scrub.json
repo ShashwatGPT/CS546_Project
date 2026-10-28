@@ -1,0 +1,12 @@
+{
+  "bfcl": {
+    "tools": 753,
+    "tools_mentioning_their_name": 44,
+    "replacements": 67
+  },
+  "metatool": {
+    "tools": 199,
+    "tools_mentioning_their_name": 29,
+    "replacements": 33
+  }
+}
