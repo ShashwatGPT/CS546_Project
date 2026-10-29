@@ -1,0 +1,33 @@
+=== 2026-10-29 10:03:11 unit check on ccc0423, job 11904265 (secondary), NVIDIA H100 80GB HBM3
+OK
+runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/none.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/first@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed row(s) kept (--keep)
+52 files, rows per file: [1223, 1224, 1225], failed rows: 0
+=== 2026-10-29 10:03:15 unit check on ccc0423, job 11904265 (secondary), NVIDIA H100 80GB HBM3
+OK
+runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/none.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/first@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed row(s) kept (--keep)
+52 files, rows per file: [1223, 1224, 1225], failed rows: 0
+=== 2026-10-29 10:03:19 unit check on ccc0423, job 11904265 (secondary), NVIDIA H100 80GB HBM3
+OK
+runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/none.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/first@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed row(s) kept (--keep)
+52 files, rows per file: [1223, 1224, 1225], failed rows: 0
+=== 2026-10-29 10:37:42 unit check on ccc0423, job 11904265 (secondary), NVIDIA H100 80GB HBM3
+OK
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/last@0.5.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.5.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/no_desc.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/drop_description.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.9.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.5.jsonl: 1 failed row(s) kept (--keep)
+48 files, rows per file: [1225], failed rows: 0
+=== 2026-10-29 10:37:46 unit check finished
