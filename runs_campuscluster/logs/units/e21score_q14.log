@@ -1,0 +1,101 @@
+=== 2026-10-29 04:46:46 unit e21score_q14 on ccc0423, job 11901326 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:14b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+math.factorial: 2 atoms, judge failures 0
+  1.00 description: 'Calculate the factorial of a given number.' -- Exact text match.
+  1.00 parameters/properties/number/description: 'The number for which the factorial is to be calculated.' -- The candidate preserves all semantic meaning of the reference, with only a minor grammatical adjustment ('needs' to 'is to') that does not a
+calculate_triangle_area: 5 atoms, judge failures 0
+  1.00 description: 'Calculate the area of a triangle given its base and height.' -- Exact text match.
+  0.50 parameters/properties/base/description: 'The length of the base of the triangle' -- Candidate adds an unsupported claim ('length') not present in reference; reference only specifies 'base' without implying it is a length.
+  1.00 parameters/properties/height/description: 'The height of the triangle.' -- Exact text match.
+  0.50 parameters/properties/unit/description: 'The unit of measurement for the base and height.' -- Candidate correctly identifies the subject (unit of measurement) and applies it to specific dimensions (base and height), which is a valid p
+judge smoke test passed
+regenerate with qwen2.5:14b-instruct-q8_0: 0 done, 1270 to go
+  50/1270 tools
+  100/1270 tools
+  150/1270 tools
+  200/1270 tools
+  250/1270 tools
+  300/1270 tools
+  350/1270 tools
+  400/1270 tools
+  450/1270 tools
+  500/1270 tools
+  550/1270 tools
+  600/1270 tools
+  650/1270 tools
+  700/1270 tools
+  750/1270 tools
+  800/1270 tools
+  850/1270 tools
+  900/1270 tools
+  950/1270 tools
+  1000/1270 tools
+  1050/1270 tools
+  1100/1270 tools
+  1150/1270 tools
+  1200/1270 tools
+  1250/1270 tools
+  1270/1270 tools
+regenerate done: 1270 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 1270 to go
+  50/1270 tools
+  100/1270 tools
+  150/1270 tools
+  200/1270 tools
+  250/1270 tools
+  300/1270 tools
+  350/1270 tools
+  400/1270 tools
+  450/1270 tools
+  500/1270 tools
+  550/1270 tools
+  600/1270 tools
+  650/1270 tools
+  700/1270 tools
+  750/1270 tools
+  800/1270 tools
+  850/1270 tools
+  900/1270 tools
+  950/1270 tools
+  1000/1270 tools
+  1050/1270 tools
+  1100/1270 tools
+  1150/1270 tools
+  1200/1270 tools
+  1250/1270 tools
+  1270/1270 tools
+judge done: 1270 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs/vgc/qwen2.5_14b-instruct-q8_0/compressed_tools.json and atom reports for 1270 tools
+Wrote /scratch/sg129/CS546_Project/runs/vgc/qwen2.5_14b-instruct-q8_0/token_counts.json
+=== 2026-10-29 06:09:33 unit e21score_q14 finished
+examples/campuscluster_unit.sh:186: parse error near `}'
+=== 2026-10-29 07:50:32 unit e21score_q14 on ccc0423, job 11904047 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:14b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+math.factorial: 2 atoms, judge failures 0
+  1.00 description: 'Calculate the factorial of a given number.' -- Exact text match.
+  1.00 parameters/properties/number/description: 'The number for which the factorial is to be calculated.' -- The candidate preserves all semantic meaning of the reference, with only a minor grammatical adjustment ('needs' to 'is to') that does not a
+calculate_triangle_area: 5 atoms, judge failures 0
+  1.00 description: 'Calculate the area of a triangle given its base and height.' -- Exact text match.
+  0.50 parameters/properties/base/description: 'The length of the base of the triangle' -- Candidate adds an unsupported claim ('length') not present in reference; reference only specifies 'base' without implying it is a length.
+  1.00 parameters/properties/height/description: 'The height of the triangle.' -- Exact text match.
+  0.50 parameters/properties/unit/description: 'The unit of measurement for the base and height.' -- Candidate correctly identifies the subject (unit of measurement) and applies it to specific dimensions (base and height), which is a valid p
+judge smoke test passed
+regenerate with qwen2.5:14b-instruct-q8_0: 1270 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 1270 done, 0 to go
+judge done: 0 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs/vgc/qwen2.5_14b-instruct-q8_0/compressed_tools.json and atom reports for 1270 tools
+Wrote /scratch/sg129/CS546_Project/runs/vgc/qwen2.5_14b-instruct-q8_0/token_counts.json
+=== 2026-10-29 07:56:08 unit e21score_q14 finished
