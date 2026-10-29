@@ -6,8 +6,8 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 
 | model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | 1270 | 52416 | 52416 | 5886 | 0.008 | 0.000 | 29127722 | 1677399 | 59953.710 | 28428.480 |
-| qwen2.5_7b-instruct-q8_0 | 1270 | 58164 | 58164 | 6131 | 0.008 | 0.000 | 32490618 | 1908191 | 53993.860 | 28323.920 |
+| llama3.1_8b-instruct-q8_0 | 1270 | 53046 | 53046 | 5886 | 0.008 | 0.000 | 29412384 | 1696449 | 60444.370 | 28428.480 |
+| qwen2.5_7b-instruct-q8_0 | 1330 | 58164 | 58164 | 6360 | 0.008 | 0.000 | 32540185 | 1924767 | 53993.860 | 28852.200 |
 
 ## RQ1: redundancy by component (per-atom fidelity scores)
 
@@ -50,11 +50,11 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | qwen2.5_7b-instruct-q8_0 | rotbench | optional_property | 868 | 0.072 | 0.000 | 0.000 | 1.000 | 0.068 | 0.068 | 0.068 | 0.074 | 87.583 |
 | qwen2.5_7b-instruct-q8_0 | rotbench | param_description | 1187 | 0.563 | 0.500 | 0.000 | 1.000 | 0.250 | 0.250 | 0.310 | 0.794 | 86.966 |
 | qwen2.5_7b-instruct-q8_0 | rotbench | param_description_sentence | 576 | 0.466 | 0.500 | 0.000 | 1.000 | 0.094 | 0.094 | 0.179 | 0.729 | 63.778 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | description | 285 | 0.592 | 0.500 | 0.000 | 1.000 | 0.179 | 0.179 | 0.312 | 0.825 | 93.635 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | description | 341 | 0.596 | 0.500 | 0.000 | 1.000 | 0.179 | 0.179 | 0.317 | 0.839 | 93.267 |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | description_sentence | 126 | 0.486 | 0.500 | 0.000 | 1.000 | 0.048 | 0.048 | 0.127 | 0.794 | 64.103 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | optional_property | 770 | 0.080 | 0.000 | 0.000 | 1.000 | 0.075 | 0.075 | 0.075 | 0.082 | 85.431 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description | 1066 | 0.562 | 0.500 | 0.000 | 1.000 | 0.252 | 0.252 | 0.308 | 0.790 | 85.762 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 548 | 0.466 | 0.500 | 0.000 | 1.000 | 0.095 | 0.095 | 0.177 | 0.726 | 63.912 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | optional_property | 829 | 0.076 | 0.000 | 0.000 | 1.000 | 0.071 | 0.071 | 0.071 | 0.077 | 87.258 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description | 1205 | 0.560 | 0.500 | 0.000 | 1.000 | 0.254 | 0.254 | 0.317 | 0.778 | 88.815 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 601 | 0.473 | 0.500 | 0.000 | 1.000 | 0.093 | 0.093 | 0.191 | 0.734 | 64.657 |
 
 ## RQ3: name peakedness against savings at a fixed accuracy
 
