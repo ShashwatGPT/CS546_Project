@@ -25,7 +25,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | vgc_text@0.8 |  |  | 0.870 (-0.025) | 19% | 0.200 (-0.023) | 10% | 0.148 (+0.007) | 8% |
 | llama3.1_8b-instruct-q8_0 | vgc_text@0.7 |  |  | 0.868 (-0.027) | 19% | 0.200 (-0.023) | 10% | 0.144 (+0.004) | 8% |
 | llama3.1_8b-instruct-q8_0 | vgc_text@0.5 |  |  | 0.850 (-0.045) | 29% | 0.189 (-0.034) | 20% | 0.121 (-0.020) | 19% |
-| llama3.1_8b-instruct-q8_0 | drop_description |  |  | 0.890 (-0.005) | 11% | 0.177 (-0.046) | 14% |  |  |
+| llama3.1_8b-instruct-q8_0 | drop_description |  |  | 0.890 (-0.005) | 11% | 0.177 (-0.046) | 14% | 0.116 (-0.024) | 14% |
 | llama3.1_8b-instruct-q8_0 | drop_param_description |  |  | 0.723 (-0.172) | 27% | 0.200 (-0.023) | 43% |  |  |
 | llama3.1_8b-instruct-q8_0 | drop_optional_property |  |  | 0.753 (-0.142) | 12% | 0.206 (-0.017) | 28% |  |  |
 | llama3.1_8b-instruct-q8_0 | drop_enum |  |  | 0.868 (-0.027) | 2% |  |  |  |  |
@@ -162,6 +162,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | llama3.1_8b-instruct-q8_0 | rotbench | description | 305 | 0.579 | 0.334 | 0.139 | -0.046 | [-0.097, +0.006] | 14 | 6 | 0.115 | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | param_description | 1187 | 0.542 | 0.297 | 0.433 | -0.023 | [-0.074, +0.029] | 13 | 9 | 0.523 | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | optional_property | 868 | 0.041 | 0.024 | 0.281 | -0.017 | [-0.063, +0.023] | 9 | 6 | 0.607 | yes |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | description | 5601 | 0.453 | 0.207 | 0.136 | -0.024 | [-0.040, -0.009] | 61 | 31 | 0.002 | no |
 | qwen2.5_7b-instruct-q8_0 | bfcl | description | 753 | 0.821 | 0.776 | 0.114 | 0.000 | [-0.010, +0.010] | 5 | 5 | 1.000 | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | param_description | 2146 | 0.698 | 0.503 | 0.271 | -0.127 | [-0.157, -0.097] | 86 | 10 | 0.000 | no |
 | qwen2.5_7b-instruct-q8_0 | bfcl | optional_property | 547 | 0.064 | 0.026 | 0.118 | -0.092 | [-0.117, -0.068] | 58 | 3 | 0.000 | no |
@@ -484,6 +485,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text@0.8 | 0.478 [0.448, 0.505] | 0.219 [0.193, 0.241] | 0.148 [0.127, 0.167] | 1225 | 1046.931 | 0.078 | 0.961 | 0.033 | 0.129 | 3.274 | 11.376 | 44.062 | 0.007 | -0.006 | 0.021 | 40 | 31 | 0.342 |
 | vgc_text@0.7 | 0.481 [0.452, 0.509] | 0.217 [0.193, 0.239] | 0.144 [0.123, 0.163] | 1225 | 1046.884 | 0.078 | 0.961 | 0.032 | 0.131 | 3.203 | 11.668 | 44.066 | 0.004 | -0.009 | 0.017 | 35 | 30 | 0.620 |
 | vgc_text@0.5 | 0.438 [0.411, 0.465] | 0.196 [0.173, 0.218] | 0.121 [0.103, 0.139] | 1225 | 922.181 | 0.188 | 0.965 | 0.033 | 0.131 | 2.853 | 11.150 | 46.338 | -0.020 | -0.034 | -0.005 | 30 | 54 | 0.012 |
+| drop_description | 0.403 [0.376, 0.430] | 0.176 [0.154, 0.198] | 0.116 [0.099, 0.134] | 1225 | 980.850 | 0.136 | 0.958 | 0.033 | 0.148 | 2.809 | 11.552 | 44.962 | -0.024 | -0.040 | -0.009 | 31 | 61 | 0.002 |
 
 ## qwen2.5_14b-instruct-q8_0 · metatool
 
