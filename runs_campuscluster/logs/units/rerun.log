@@ -1,0 +1,86 @@
+=== 2026-10-29 08:01:30 unit rerun on ccc0423, job 11904047 (secondary), NVIDIA H100 80GB HBM3
+--- attempt 1
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 2 failed: rotbench_medium_144, rotbench_union_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.25.jsonl: 1 failed: rotbench_slight_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.5.jsonl: 2 failed: rotbench_slight_60, rotbench_medium_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed: rotbench_slight_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/no_desc.jsonl: 1 failed: rotbench_heavy_165
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.5.jsonl: 1 failed: rotbench_medium_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.9.jsonl: 1 failed: rotbench_heavy_165
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.95.jsonl: 1 failed: rotbench_heavy_205
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/drop_description.jsonl: 1 failed: rotbench_medium_57
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/last@0.5.jsonl: 1 failed: rotbench_heavy_57
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/vgc_text@0.5.jsonl: 1 failed: rotbench_medium_129
+skip rotbench_noisy/none (done)
+skip rotbench_noisy/first@0.75 (done)
+skip rotbench_noisy/first@0.5 (done)
+skip rotbench_noisy/first@0.25 (done)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/last@0.75: cf=0.125 errors=1 13s
+skip rotbench_noisy/last@0.5 (done)
+skip rotbench_noisy/last@0.25 (done)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/llmlingua2@0.75: cf=0.136 errors=1 3s
+every request failed: Ollama returned HTTP 500; check the server and model name
+=== 2026-10-29 08:01:49 unit rerun on ccc0423, job 11904047 (secondary), NVIDIA H100 80GB HBM3
+--- attempt 1
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed: rotbench_union_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed: rotbench_slight_60
+skip rotbench_noisy/none (done)
+skip rotbench_noisy/first@0.75 (done)
+skip rotbench_noisy/first@0.5 (done)
+skip rotbench_noisy/first@0.25 (done)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/last@0.75: cf=0.125 errors=1 3s
+every request failed: Ollama returned HTTP 500; check the server and model name
+=== 2026-10-29 08:01:55 unit rerun on ccc0423, job 11904047 (secondary), NVIDIA H100 80GB HBM3
+--- attempt 1
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed: rotbench_union_60
+skip rotbench_noisy/none (done)
+skip rotbench_noisy/first@0.75 (done)
+skip rotbench_noisy/first@0.5 (done)
+skip rotbench_noisy/first@0.25 (done)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/last@0.75: cf=0.125 errors=1 3s
+every request failed: Ollama returned HTTP 500; check the server and model name
+=== 2026-10-29 08:18:05 unit rerun on ccc0423, job 11904047 (secondary), NVIDIA H100 80GB HBM3
+--- attempt 1
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 2 failed: rotbench_medium_144, rotbench_union_60
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/last@0.5.jsonl: 1 failed: rotbench_heavy_57
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed: rotbench_slight_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.5.jsonl: 2 failed: rotbench_slight_60, rotbench_medium_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.25.jsonl: 1 failed: rotbench_slight_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/no_desc.jsonl: 1 failed: rotbench_heavy_165
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.95.jsonl: 1 failed: rotbench_heavy_205
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.9.jsonl: 1 failed: rotbench_heavy_165
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.5.jsonl: 1 failed: rotbench_medium_60
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/vgc_text@0.5.jsonl: 1 failed: rotbench_medium_129
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/drop_description.jsonl: 1 failed: rotbench_medium_57
+skip rotbench_noisy/none (done)
+skip rotbench_noisy/first@0.75 (done)
+skip rotbench_noisy/first@0.5 (done)
+skip rotbench_noisy/first@0.25 (done)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/last@0.75: cf=0.125 errors=1 7s
+skip rotbench_noisy/last@0.5 (done)
+skip rotbench_noisy/last@0.25 (done)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/llmlingua2@0.75: cf=0.136 errors=1 2s
+every request failed: Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/none: cf=0.242 errors=1 1183s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/first@0.75: cf=0.217 errors=1 1152s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/first@0.5: cf=0.211 errors=0 1133s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/first@0.25: cf=0.206 errors=0 1063s
+=== 2026-10-29 09:58:38 unit rerun on ccc0423, job 11904265 (secondary), NVIDIA H100 80GB HBM3
+--- attempt 1
+runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/none.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/first@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed row(s) kept (--keep)
+=== 2026-10-29 09:58:39 unit rerun finished
