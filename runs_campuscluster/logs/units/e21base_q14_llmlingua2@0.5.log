@@ -1,0 +1,5 @@
+=== 2026-10-29 13:56:13 unit e21base_q14_llmlingua2@0.5 on ccc0423, job 11904786 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:14b-instruct-q8_0 metatool/llmlingua2@0.5: selection=0.648 errors=0 230s
+qwen2.5:14b-instruct-q8_0 bfcl/llmlingua2@0.5: arguments=0.942 errors=0 201s
+qwen2.5:14b-instruct-q8_0 rotbench/llmlingua2@0.5: cf=0.309 errors=0 138s
+=== 2026-10-29 14:05:43 unit e21base_q14_llmlingua2@0.5 finished
