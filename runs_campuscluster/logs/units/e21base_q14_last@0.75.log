@@ -1,0 +1,5 @@
+=== 2026-10-29 08:02:02 unit e21base_q14_last@0.75 on ccc0423, job 11904047 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:14b-instruct-q8_0 metatool/last@0.75: selection=0.671 errors=0 298s
+qwen2.5:14b-instruct-q8_0 bfcl/last@0.75: arguments=0.962 errors=0 232s
+qwen2.5:14b-instruct-q8_0 rotbench/last@0.75: cf=0.343 errors=0 163s
+=== 2026-10-29 08:13:35 unit e21base_q14_last@0.75 finished
