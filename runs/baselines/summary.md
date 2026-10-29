@@ -30,6 +30,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | drop_optional_property |  |  | 0.753 (-0.142) | 12% | 0.206 (-0.017) | 28% |  |  |
 | llama3.1_8b-instruct-q8_0 | drop_enum |  |  | 0.868 (-0.027) | 2% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | drop_default |  |  | 0.887 (-0.008) | 1% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | random@0.95_s0 | 0.578 (+0.014) | 2% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | none | 0.587 (+0.000) | 0% | 0.957 (+0.000) | 0% | 0.297 (+0.000) | 0% | 0.213 (+0.000) | 0% |
 | qwen2.5_7b-instruct-q8_0 | first@0.75 | 0.590 (+0.003) | 14% | 0.897 (-0.060) | 5% | 0.303 (+0.006) | 10% | 0.186 (-0.027) | 10% |
 | qwen2.5_7b-instruct-q8_0 | first@0.5 | 0.566 (-0.021) | 29% | 0.873 (-0.083) | 11% | 0.280 (-0.017) | 21% | 0.170 (-0.043) | 21% |
@@ -56,6 +57,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | drop_optional_property |  |  | 0.865 (-0.092) | 12% | 0.269 (-0.029) | 28% |  |  |
 | qwen2.5_7b-instruct-q8_0 | drop_enum |  |  | 0.923 (-0.033) | 2% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | drop_default |  |  | 0.947 (-0.010) | 1% |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | random@0.95_s0 | 0.583 (-0.004) | 1% | 0.882 (-0.075) | 15% | 0.291 (-0.006) | 8% |  |  |
 
 ## Savings at no significant accuracy loss
 
@@ -190,7 +192,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | model | dataset | pareto_frontier |
 |---|---|---|
 | llama3.1_8b-instruct-q8_0 | bfcl | none (0%, 0.895), last@0.75 (7%, 0.888), vgc_text@0.9 (14%, 0.885), vgc@0.9 (15%, 0.873), vgc_text@0.8 (19%, 0.870), vgc@0.8 (20%, 0.852), vgc_text@0.5 (29%, 0.850), vgc@0.5 (30%, 0.832), no_desc (38%, 0.717) |
-| llama3.1_8b-instruct-q8_0 | metatool | vgc@0.95 (2%, 0.573), vgc@0.9 (2%, 0.573), vgc@0.8 (5%, 0.563), vgc@0.7 (5%, 0.563), last@0.75 (14%, 0.550), llmlingua2@0.75 (18%, 0.546), llmlingua2@0.5 (32%, 0.516), llmlingua2@0.25 (45%, 0.497), no_desc (74%, 0.344) |
+| llama3.1_8b-instruct-q8_0 | metatool | random@0.95_s0 (2%, 0.578), vgc@0.8 (5%, 0.563), vgc@0.7 (5%, 0.563), last@0.75 (14%, 0.550), llmlingua2@0.75 (18%, 0.546), llmlingua2@0.5 (32%, 0.516), llmlingua2@0.25 (45%, 0.497), no_desc (74%, 0.344) |
 | llama3.1_8b-instruct-q8_0 | rotbench | none (0%, 0.223), last@0.75 (11%, 0.200), vgc@0.5 (21%, 0.189), llmlingua2@0.5 (23%, 0.177), last@0.25 (34%, 0.160), llmlingua2@0.25 (35%, 0.154), no_desc (57%, 0.149) |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | none (0%, 0.140), llmlingua2@0.75 (11%, 0.136), llmlingua2@0.5 (23%, 0.124), first@0.25 (32%, 0.122), llmlingua2@0.25 (34%, 0.107) |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.960), vgc_text@0.9 (14%, 0.943), vgc_text@0.7 (21%, 0.942), vgc@0.7 (22%, 0.925), vgc_text@0.5 (31%, 0.910), vgc@0.5 (31%, 0.893), no_desc (38%, 0.833) |
@@ -259,6 +261,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc@0.8 | 0.563 [0.533, 0.594] | 1000 | 5823.000 | 0.050 | 0.981 | 0.073 | 0.011 | 4.245 | 11.234 | 4.367 | -0.001 | -0.019 | 0.017 | 41 | 42 | 1.000 |
 | vgc@0.7 | 0.563 [0.533, 0.594] | 1000 | 5823.000 | 0.050 | 0.981 | 0.073 | 0.011 | 4.629 | 11.426 | 4.651 | -0.001 | -0.019 | 0.017 | 41 | 42 | 1.000 |
 | vgc@0.5 | 0.477 [0.446, 0.508] | 1000 | 4205.000 | 0.314 | 0.978 | 0.097 | 0.014 | 3.464 | 7.636 | 5.500 | -0.087 | -0.113 | -0.061 | 49 | 136 | 0.000 |
+| random@0.95_s0 | 0.578 [0.548, 0.608] | 1000 | 6014.000 | 0.019 | 0.979 | 0.062 | 0.010 | 0.855 | 1.464 | 29.696 | 0.014 | 0.000 | 0.028 | 32 | 18 | 0.065 |
 
 ## llama3.1_8b-instruct-q8_0 · bfcl
 
@@ -355,6 +358,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc@0.8 | 0.554 [0.523, 0.585] | 1000 | 5648.000 | 0.081 | 1.000 | 0.051 | 0.000 | 2.580 | 5.465 | 6.344 | -0.033 | -0.055 | -0.011 | 47 | 80 | 0.004 |
 | vgc@0.7 | 0.552 [0.521, 0.583] | 1000 | 5648.000 | 0.081 | 1.000 | 0.052 | 0.000 | 2.704 | 5.984 | 7.505 | -0.035 | -0.057 | -0.012 | 47 | 82 | 0.003 |
 | vgc@0.5 | 0.486 [0.456, 0.517] | 1000 | 3601.000 | 0.414 | 1.000 | 0.048 | 0.000 | 1.816 | 3.961 | 8.144 | -0.101 | -0.130 | -0.072 | 63 | 164 | 0.000 |
+| random@0.95_s0 | 0.583 [0.553, 0.614] | 1000 | 6069.000 | 0.012 | 1.000 | 0.071 | 0.000 | 0.711 | 0.979 | 57.053 | -0.004 | -0.016 | 0.008 | 17 | 21 | 0.627 |
 
 ## qwen2.5_7b-instruct-q8_0 · bfcl
 
@@ -386,6 +390,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | drop_optional_property | 0.993 [0.987, 0.998] | 0.865 [0.838, 0.892] | 600 | 235.412 | 0.118 | 0.995 | 0.000 | 0.000 | 2.875 | 4.668 | 15.190 | -0.092 | -0.117 | -0.068 | 3 | 58 | 0.000 |
 | drop_enum | 0.992 [0.983, 0.998] | 0.923 [0.900, 0.943] | 600 | 260.327 | 0.024 | 0.993 | 0.000 | 0.000 | 2.604 | 4.710 | 16.109 | -0.033 | -0.050 | -0.018 | 2 | 22 | 0.000 |
 | drop_default | 0.995 [0.988, 1.000] | 0.947 [0.928, 0.963] | 600 | 265.022 | 0.007 | 0.997 | 0.000 | 0.000 | 2.279 | 4.071 | 18.018 | -0.010 | -0.020 | -0.002 | 1 | 7 | 0.070 |
+| random@0.95_s0 | 0.990 [0.982, 0.997] | 0.882 [0.855, 0.907] | 600 | 226.738 | 0.150 | 0.992 | 0.002 | 0.000 | 0.977 | 1.672 | 43.467 | -0.075 | -0.098 | -0.053 | 3 | 48 | 0.000 |
 
 ## qwen2.5_7b-instruct-q8_0 · rotbench
 
@@ -415,6 +420,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | drop_description | 0.651 [0.577, 0.720] | 0.309 [0.240, 0.377] | 0.263 [0.200, 0.326] | 175 | 962.143 | 0.139 | 0.943 | 0.006 | 0.011 | 6.085 | 29.394 | 10.952 | -0.034 | -0.074 | 0.000 | 3 | 9 | 0.146 |
 | drop_param_description | 0.629 [0.560, 0.697] | 0.309 [0.240, 0.377] | 0.257 [0.194, 0.320] | 175 | 629.571 | 0.436 | 0.954 | 0.000 | 0.017 | 5.584 | 21.182 | 13.047 | -0.040 | -0.086 | 0.006 | 5 | 12 | 0.143 |
 | drop_optional_property | 0.680 [0.606, 0.749] | 0.349 [0.280, 0.417] | 0.269 [0.206, 0.331] | 175 | 801.274 | 0.283 | 0.943 | 0.000 | 0.023 | 5.397 | 22.807 | 12.189 | -0.029 | -0.069 | 0.006 | 3 | 8 | 0.227 |
+| random@0.95_s0 | 0.680 [0.611, 0.749] | 0.354 [0.286, 0.429] | 0.291 [0.223, 0.360] | 175 | 1027.737 | 0.080 | 0.937 | 0.000 | 0.017 | 1.833 | 6.337 | 38.013 | -0.006 | -0.051 | 0.040 | 8 | 9 | 1.000 |
 
 ## qwen2.5_7b-instruct-q8_0 · rotbench_noisy
 
@@ -685,6 +691,8 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | qwen2.5_7b-instruct-q8_0 | drop_param_description | 3 | 70 | 0.386 | 0.433 | -0.057 | [-0.143, +0.014] | 2 | 6 | 0.289 |
 | qwen2.5_7b-instruct-q8_0 | drop_optional_property | 1 | 105 | 0.200 | 0.288 | 0.000 | [-0.038, +0.038] | 2 | 2 | 1.000 |
 | qwen2.5_7b-instruct-q8_0 | drop_optional_property | 3 | 70 | 0.371 | 0.275 | -0.071 | [-0.143, +0.000] | 1 | 6 | 0.125 |
+| qwen2.5_7b-instruct-q8_0 | random@0.95_s0 | 1 | 105 | 0.248 | 0.079 | 0.048 | [-0.010, +0.114] | 8 | 3 | 0.227 |
+| qwen2.5_7b-instruct-q8_0 | random@0.95_s0 | 3 | 70 | 0.357 | 0.081 | -0.086 | [-0.157, -0.029] | 0 | 6 | 0.031 |
 
 ## BFCL failures by kind
 
@@ -744,3 +752,4 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | qwen2.5_7b-instruct-q8_0 | drop_optional_property | 81 | 1 | 2 | 0 | 4 | 71 | 3 |
 | qwen2.5_7b-instruct-q8_0 | drop_enum | 46 | 1 | 2 | 0 | 1 | 38 | 4 |
 | qwen2.5_7b-instruct-q8_0 | drop_default | 32 | 1 | 2 | 0 | 1 | 26 | 2 |
+| qwen2.5_7b-instruct-q8_0 | random@0.95_s0 | 71 | 1 | 3 | 0 | 1 | 61 | 5 |
