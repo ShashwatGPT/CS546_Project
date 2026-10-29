@@ -1,0 +1,5 @@
+=== 2026-10-29 03:27:28 unit t1_qwen_inverse@0.5 on ccc0423, job 11892500 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 metatool/inverse@0.5: selection=0.484 errors=0 153s
+qwen2.5:7b-instruct-q8_0 bfcl/inverse@0.5: arguments=0.785 errors=0 160s
+qwen2.5:7b-instruct-q8_0 rotbench/inverse@0.5: cf=0.274 errors=0 102s
+=== 2026-10-29 03:34:25 unit t1_qwen_inverse@0.5 finished
