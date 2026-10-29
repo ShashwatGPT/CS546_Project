@@ -1,0 +1,4 @@
+=== 2026-10-28 17:30:19 unit base_llama_none on ccc0390, job 11887982 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+=== 2026-10-28 23:51:16 unit base_llama_none on ccc0423, job 11892498 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy/none: cf=0.140 errors=0 1403s
+=== 2026-10-29 00:14:39 unit base_llama_none finished
