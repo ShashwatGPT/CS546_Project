@@ -1,0 +1,782 @@
+=== 2026-10-29 14:13:00 unit t1rerun on ccc0423, job 11904786 (secondary), NVIDIA H100 80GB HBM3
+--- attempt 1
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/random@0.95_s0.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/random@0.8_s0.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/random@0.8_s1.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/inverse@0.95.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench/inverse@0.5.jsonl: 1 failed: rotbench_60
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc@0.95.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc@0.8.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc@0.5.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc_text@0.95.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc_text@0.8.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc_text@0.5.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc_kind_a.jsonl: 1 failed row(s) kept (--keep)
+skip metatool/random@0.95_s0 (done)
+skip bfcl/random@0.95_s0 (done)
+skip rotbench/random@0.95_s0 (done)
+skip rotbench_noisy/random@0.95_s0 (done)
+skip metatool/random@0.95_s1 (done)
+skip bfcl/random@0.95_s1 (done)
+skip rotbench/random@0.95_s1 (done)
+skip rotbench_noisy/random@0.95_s1 (done)
+skip metatool/random@0.95_s2 (done)
+skip bfcl/random@0.95_s2 (done)
+skip rotbench/random@0.95_s2 (done)
+skip rotbench_noisy/random@0.95_s2 (done)
+skip metatool/random@0.8_s0 (done)
+skip bfcl/random@0.8_s0 (done)
+skip rotbench/random@0.8_s0 (done)
+skip rotbench_noisy/random@0.8_s0 (done)
+skip metatool/random@0.8_s1 (done)
+skip bfcl/random@0.8_s1 (done)
+skip rotbench/random@0.8_s1 (done)
+skip rotbench_noisy/random@0.8_s1 (done)
+skip metatool/random@0.8_s2 (done)
+skip bfcl/random@0.8_s2 (done)
+skip rotbench/random@0.8_s2 (done)
+skip rotbench_noisy/random@0.8_s2 (done)
+skip metatool/random@0.5_s0 (done)
+skip bfcl/random@0.5_s0 (done)
+skip rotbench/random@0.5_s0 (done)
+skip rotbench_noisy/random@0.5_s0 (done)
+skip metatool/random@0.5_s1 (done)
+skip bfcl/random@0.5_s1 (done)
+skip rotbench/random@0.5_s1 (done)
+skip rotbench_noisy/random@0.5_s1 (done)
+skip metatool/random@0.5_s2 (done)
+skip bfcl/random@0.5_s2 (done)
+skip rotbench/random@0.5_s2 (done)
+skip rotbench_noisy/random@0.5_s2 (done)
+skip metatool/inverse@0.95 (done)
+skip bfcl/inverse@0.95 (done)
+skip rotbench/inverse@0.95 (done)
+skip rotbench_noisy/inverse@0.95 (done)
+skip metatool/inverse@0.8 (done)
+skip bfcl/inverse@0.8 (done)
+skip rotbench/inverse@0.8 (done)
+skip rotbench_noisy/inverse@0.8 (done)
+skip metatool/inverse@0.5 (done)
+skip bfcl/inverse@0.5 (done)
+llama3.1:8b-instruct-q8_0 rotbench/inverse@0.5: cf=0.166 errors=1 3s
+every request failed: Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)
+skip metatool/xfer_vgc@0.95 (done)
+skip bfcl/xfer_vgc@0.95 (done)
+skip rotbench/xfer_vgc@0.95 (done)
+skip rotbench_noisy/xfer_vgc@0.95 (done)
+skip metatool/xfer_vgc@0.8 (done)
+skip bfcl/xfer_vgc@0.8 (done)
+skip rotbench/xfer_vgc@0.8 (done)
+skip rotbench_noisy/xfer_vgc@0.8 (done)
+skip metatool/xfer_vgc@0.5 (done)
+skip bfcl/xfer_vgc@0.5 (done)
+skip rotbench/xfer_vgc@0.5 (done)
+skip rotbench_noisy/xfer_vgc@0.5 (done)
+skip bfcl/xfer_vgc_text@0.95 (done)
+skip rotbench/xfer_vgc_text@0.95 (done)
+skip rotbench_noisy/xfer_vgc_text@0.95 (done)
+skip bfcl/xfer_vgc_text@0.8 (done)
+skip rotbench/xfer_vgc_text@0.8 (done)
+skip rotbench_noisy/xfer_vgc_text@0.8 (done)
+skip bfcl/xfer_vgc_text@0.5 (done)
+skip rotbench/xfer_vgc_text@0.5 (done)
+skip rotbench_noisy/xfer_vgc_text@0.5 (done)
+skip metatool/vgc_kind_a (done)
+skip bfcl/vgc_kind_a (done)
+skip rotbench/vgc_kind_a (done)
+skip rotbench_noisy/vgc_kind_a (done)
+skip metatool/vgc_kind_b (done)
+skip bfcl/vgc_kind_b (done)
+skip rotbench/vgc_kind_b (done)
+skip rotbench_noisy/vgc_kind_b (done)
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.95_s0'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.95_s1'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.95_s2'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.8_s0'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.8_s1'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.8_s2'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.5_s0'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.5_s1'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'random@0.5_s2'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'inverse@0.95'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'inverse@0.8'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'inverse@0.5'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'xfer_vgc@0.95'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'xfer_vgc@0.8'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'xfer_vgc@0.5'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'xfer_vgc_text@0.95'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'xfer_vgc_text@0.8'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'xfer_vgc_text@0.5'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'vgc_kind_a'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 248, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'vgc_kind_b'
+skip metatool/random@0.95_s0 (done)
+skip bfcl/random@0.95_s0 (done)
+skip rotbench/random@0.95_s0 (done)
+skip rotbench_noisy/random@0.95_s0 (done)
+skip metatool/random@0.95_s1 (done)
+skip bfcl/random@0.95_s1 (done)
+skip rotbench/random@0.95_s1 (done)
+skip rotbench_noisy/random@0.95_s1 (done)
+skip metatool/random@0.95_s2 (done)
+skip bfcl/random@0.95_s2 (done)
+skip rotbench/random@0.95_s2 (done)
+skip rotbench_noisy/random@0.95_s2 (done)
+skip metatool/random@0.8_s0 (done)
+skip bfcl/random@0.8_s0 (done)
+skip rotbench/random@0.8_s0 (done)
+skip rotbench_noisy/random@0.8_s0 (done)
+skip metatool/random@0.8_s1 (done)
+skip bfcl/random@0.8_s1 (done)
+skip rotbench/random@0.8_s1 (done)
+skip rotbench_noisy/random@0.8_s1 (done)
+skip metatool/random@0.8_s2 (done)
+skip bfcl/random@0.8_s2 (done)
+skip rotbench/random@0.8_s2 (done)
+skip rotbench_noisy/random@0.8_s2 (done)
+skip metatool/random@0.5_s0 (done)
+skip bfcl/random@0.5_s0 (done)
+skip rotbench/random@0.5_s0 (done)
+skip rotbench_noisy/random@0.5_s0 (done)
+skip metatool/random@0.5_s1 (done)
+skip bfcl/random@0.5_s1 (done)
+skip rotbench/random@0.5_s1 (done)
+skip rotbench_noisy/random@0.5_s1 (done)
+skip metatool/random@0.5_s2 (done)
+skip bfcl/random@0.5_s2 (done)
+skip rotbench/random@0.5_s2 (done)
+skip rotbench_noisy/random@0.5_s2 (done)
+skip metatool/inverse@0.95 (done)
+skip bfcl/inverse@0.95 (done)
+skip rotbench/inverse@0.95 (done)
+skip rotbench_noisy/inverse@0.95 (done)
+skip metatool/inverse@0.8 (done)
+skip bfcl/inverse@0.8 (done)
+skip rotbench/inverse@0.8 (done)
+skip rotbench_noisy/inverse@0.8 (done)
+skip metatool/inverse@0.5 (done)
+skip bfcl/inverse@0.5 (done)
+skip rotbench/inverse@0.5 (done)
+skip rotbench_noisy/inverse@0.5 (done)
+skip metatool/xfer_vgc@0.95 (done)
+skip bfcl/xfer_vgc@0.95 (done)
+skip rotbench/xfer_vgc@0.95 (done)
+skip rotbench_noisy/xfer_vgc@0.95 (done)
+skip metatool/xfer_vgc@0.8 (done)
+skip bfcl/xfer_vgc@0.8 (done)
+skip rotbench/xfer_vgc@0.8 (done)
+skip rotbench_noisy/xfer_vgc@0.8 (done)
+skip metatool/xfer_vgc@0.5 (done)
+skip bfcl/xfer_vgc@0.5 (done)
+skip rotbench/xfer_vgc@0.5 (done)
+skip rotbench_noisy/xfer_vgc@0.5 (done)
+skip bfcl/xfer_vgc_text@0.95 (done)
+skip rotbench/xfer_vgc_text@0.95 (done)
+skip rotbench_noisy/xfer_vgc_text@0.95 (done)
+skip bfcl/xfer_vgc_text@0.8 (done)
+skip rotbench/xfer_vgc_text@0.8 (done)
+skip rotbench_noisy/xfer_vgc_text@0.8 (done)
+skip bfcl/xfer_vgc_text@0.5 (done)
+skip rotbench/xfer_vgc_text@0.5 (done)
+skip rotbench_noisy/xfer_vgc_text@0.5 (done)
+skip metatool/vgc_kind_a (done)
+skip bfcl/vgc_kind_a (done)
+skip rotbench/vgc_kind_a (done)
+skip rotbench_noisy/vgc_kind_a (done)
+skip metatool/vgc_kind_b (done)
+skip bfcl/vgc_kind_b (done)
+skip rotbench/vgc_kind_b (done)
+skip rotbench_noisy/vgc_kind_b (done)
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 281, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 211, in main
+    table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json'
+--- attempt 2
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/random@0.95_s0.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/random@0.8_s0.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/random@0.8_s1.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/inverse@0.95.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench/inverse@0.5.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc@0.95.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc@0.8.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc@0.5.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc_text@0.95.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc_text@0.8.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/xfer_vgc_text@0.5.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc_kind_a.jsonl: 1 failed row(s) kept (--keep)
+=== 2026-10-29 14:15:20 unit t1rerun finished
