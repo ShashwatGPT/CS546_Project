@@ -1,0 +1,3 @@
+=== 2026-10-29 13:45:12 unit t1n_qwen_vgc_kind_b on ccc0423, job 11904538 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/vgc_kind_b: cf=0.207 errors=0 616s
+=== 2026-10-29 13:55:31 unit t1n_qwen_vgc_kind_b finished
