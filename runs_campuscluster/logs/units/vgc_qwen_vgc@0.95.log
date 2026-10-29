@@ -1,0 +1,7 @@
+=== 2026-10-29 05:13:53 unit vgc_qwen_vgc@0.95 on ccc0423, job 11902836 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/vgc@0.95: cf=0.208 errors=0 785s
+=== 2026-10-29 05:27:01 unit vgc_qwen_vgc@0.95 finished
+examples/campuscluster_unit.sh:186: parse error near `}'
+=== 2026-10-29 05:27:01 unit vgc_qwen_vgc@0.95 on ccc0423, job 11902836 (secondary), NVIDIA H100 80GB HBM3
+skip rotbench_noisy/vgc@0.95 (done)
+=== 2026-10-29 05:27:03 unit vgc_qwen_vgc@0.95 finished
