@@ -64,6 +64,12 @@ rerun units drop and rerun failed rows up to three times but keep rows with that
 and the check does not count them: they stay in the files, scored as wrong answers. The first `rerun` gave up after
 three tries on 2026-10-29, because a rerun whose only rows fail again exits 1; it had dropped the failed rows of 11
 files first, which were restored from git (nothing was committed) before it was queued again.
+The second `rerun` (jobs 11904047, 11904265) also went wrong: one `run_baselines.py` call ran all 26 conditions, so a
+condition whose only rerun row failed again stopped it before the later conditions, and the loop over models had grown
+E21's models, so it scored Qwen 14B `none` and `first@*` on rotbench_noisy (committed in 44b6479; not part of any plan)
+before its time ran out. The next job found nothing left to drop and stopped, leaving 10 rows missing from 9 files, and
+the check failed three times. Since then rerun and check use only experiment 10's 48 files (`E10FILES`), run one
+condition per call, and retry until the check passes.
 
 Why not only IllinoisComputes-GPU (ag175-ic's allocation): job priority there is queue age plus partition only
 (fair-share weight 0), and about 125 GPU jobs, many of them multi-day, are pending ahead, so a new 1-GPU job was

@@ -69,6 +69,10 @@ KEEP=(--keep "token repeat limit reached")
 BASE=(none first@0.75 first@0.5 first@0.25 last@0.75 last@0.5 last@0.25 llmlingua2@0.75 llmlingua2@0.5 llmlingua2@0.25 no_desc)
 VGCC=(vgc@0.95 vgc@0.9 vgc@0.8 vgc@0.7 vgc@0.5 vgc_text@0.95 vgc_text@0.9 vgc_text@0.8 vgc_text@0.7 vgc_text@0.5
       drop_description drop_param_description drop_optional_property)
+# Experiment 10's result files: its models and conditions only (MODEL also holds E21's; the tier-1 and E14 files in
+# rotbench_noisy are t1rerun's)
+E10DIRS=(runs/baselines/${MODEL[qwen]//:/_}/rotbench_noisy runs/baselines/${MODEL[llama]//:/_}/rotbench_noisy)
+E10FILES=(${^E10DIRS}/${^BASE}.jsonl ${^E10DIRS}/${^VGCC}.jsonl)
 kind=${unit%%_*}; rest=${unit#*_}; key=${rest%%_*}; m=${MODEL[$key]}; cond=${rest#*_}
 set -e -o pipefail
 smoke_test() {  # <model> <dataset>
@@ -173,21 +177,19 @@ PYEOF
       done
     done ;;
   rerun)
+    # One condition per run: a run whose only rows fail again exits 1, and must not skip the other conditions
     for attempt in 1 2 3; do  # a failed request (e.g. Ollama HTTP 500) is stored with an error; drop it, run it again
       echo "--- attempt $attempt"
-      # experiment 10's conditions only: the tier-1 and E14 files in rotbench_noisy are t1rerun's
-      $PY examples/drop_failed_rows.py $KEEP runs/baselines/*/rotbench_noisy/${^BASE}.jsonl \
-        runs/baselines/*/rotbench_noisy/${^VGCC}.jsonl || break
-      for m in ${(v)MODEL}; do  # a run whose only rows fail again exits 1; the next attempt (or the check) sees them
-        $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $BASE $VGCC || true
+      $PY examples/drop_failed_rows.py $KEEP $E10FILES || true
+      for m in ${MODEL[qwen]} ${MODEL[llama]}; do
+        for c in $BASE $VGCC; do $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $c || true; done
       done
+      $PY examples/drop_failed_rows.py --check $KEEP $E10FILES && break
     done ;;
   check)
     $PY -m unittest discover -s tests -t . 2>&1 | tail -1
-    $PY examples/drop_failed_rows.py --check $KEEP runs/baselines/*/rotbench_noisy/${^BASE}.jsonl \
-      runs/baselines/*/rotbench_noisy/${^VGCC}.jsonl
-    setopt null_glob
-    files=(runs/baselines/*/rotbench_noisy/${^BASE}.jsonl runs/baselines/*/rotbench_noisy/${^VGCC}.jsonl)
+    $PY examples/drop_failed_rows.py --check $KEEP $E10FILES
+    files=(${^E10FILES}(N))
     [ ${#files} -eq 48 ] || { echo "expected 48 result files, found ${#files}"; exit 1; }
     $PY examples/check_environment.py --lock $LOCK >/dev/null || { echo "environment changed during the run"; exit 1; } ;;
   *) echo "unknown unit $unit"; exit 2 ;;
