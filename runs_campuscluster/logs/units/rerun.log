@@ -84,3 +84,71 @@ runs/baselines/qwen2.5_14b-instruct-q8_0/rotbench_noisy/first@0.75.jsonl: 1 fail
 runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed row(s) kept (--keep)
 runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed row(s) kept (--keep)
 === 2026-10-29 09:58:39 unit rerun finished
+=== 2026-10-29 10:30:46 unit rerun on ccc0423, job 11904265 (secondary), NVIDIA H100 80GB HBM3
+--- attempt 1
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed row(s) kept (--keep)
+skip rotbench_noisy/none (done)
+skip rotbench_noisy/first@0.75 (done)
+skip rotbench_noisy/first@0.5 (done)
+skip rotbench_noisy/first@0.25 (done)
+skip rotbench_noisy/last@0.75 (done)
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/last@0.5: cf=0.189 errors=1 10s
+every request failed: Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)
+skip rotbench_noisy/last@0.25 (done)
+skip rotbench_noisy/llmlingua2@0.75 (done)
+skip rotbench_noisy/llmlingua2@0.5 (done)
+skip rotbench_noisy/llmlingua2@0.25 (done)
+skip rotbench_noisy/no_desc (done)
+skip rotbench_noisy/vgc@0.95 (done)
+skip rotbench_noisy/vgc@0.9 (done)
+skip rotbench_noisy/vgc@0.8 (done)
+skip rotbench_noisy/vgc@0.7 (done)
+skip rotbench_noisy/vgc@0.5 (done)
+skip rotbench_noisy/vgc_text@0.95 (done)
+skip rotbench_noisy/vgc_text@0.9 (done)
+skip rotbench_noisy/vgc_text@0.8 (done)
+skip rotbench_noisy/vgc_text@0.7 (done)
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/vgc_text@0.5: cf=0.190 errors=0 1s
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/drop_description: cf=0.184 errors=1 3s
+every request failed: Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)
+skip rotbench_noisy/drop_param_description (done)
+skip rotbench_noisy/drop_optional_property (done)
+skip rotbench_noisy/none (done)
+skip rotbench_noisy/first@0.75 (done)
+skip rotbench_noisy/first@0.5 (done)
+skip rotbench_noisy/first@0.25 (done)
+skip rotbench_noisy/last@0.75 (done)
+skip rotbench_noisy/last@0.5 (done)
+skip rotbench_noisy/last@0.25 (done)
+skip rotbench_noisy/llmlingua2@0.75 (done)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/llmlingua2@0.5: cf=0.124 errors=2 2s
+every request failed: Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/llmlingua2@0.25: cf=0.107 errors=0 6s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/no_desc: cf=0.087 errors=1 2s
+every request failed: Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc@0.95: cf=0.148 errors=0 7s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc@0.9: cf=0.144 errors=1 3s
+every request failed: Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)
+skip rotbench_noisy/vgc@0.8 (done)
+skip rotbench_noisy/vgc@0.7 (done)
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc@0.5: cf=0.126 errors=1 3s
+every request failed: Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)
+skip rotbench_noisy/vgc_text@0.95 (done)
+skip rotbench_noisy/vgc_text@0.9 (done)
+skip rotbench_noisy/vgc_text@0.8 (done)
+skip rotbench_noisy/vgc_text@0.7 (done)
+skip rotbench_noisy/vgc_text@0.5 (done)
+skip rotbench_noisy/drop_description (done)
+skip rotbench_noisy/drop_param_description (done)
+skip rotbench_noisy/drop_optional_property (done)
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/last@0.5.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/last@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.75.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/llmlingua2@0.5.jsonl: 2 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/no_desc.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/qwen2.5_7b-instruct-q8_0/rotbench_noisy/drop_description.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.9.jsonl: 1 failed row(s) kept (--keep)
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench_noisy/vgc@0.5.jsonl: 1 failed row(s) kept (--keep)
+48 files, rows per file: [1225], failed rows: 0
+=== 2026-10-29 10:32:54 unit rerun finished
