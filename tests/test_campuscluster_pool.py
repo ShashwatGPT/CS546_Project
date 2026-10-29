@@ -42,7 +42,7 @@ class PoolTest(unittest.TestCase):
         # E13: 2 contrast + build + 6
         # E16: 8, E22: 8, after t3build
         # E16 scrubbed: 8, E22 dense: 10, after t3bbuild
-        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9 + 17 + 19)
+        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9 + 17 + 19)
         self.assertEqual(units["e22_qwen_dense10_vgc@0.5"], ("t3bbuild",))
         self.assertEqual(units["e24_llama_easytool"], ("e24build",))
         self.assertEqual(units["e24_llama_selective_context@0.25"], ("e24sc",))

@@ -79,6 +79,7 @@ def units():
     t1n = [("t1nbuild", ("score_qwen", "score_llama"))] + [(f"t1n_{m}_{c}", ("t1nbuild",)) for c in TIER1 for m in MODELS]
     tier1 = tuple(u for u, _ in t1 + t1n)
     out += t1 + t1n + [("t1rerun", tier1)]
+    out += [("e18stats", tier1 + ("t1rerun",))]  # E18/E20 paired tests (CPU, examples/e18_paired.py)
     for key in LARGE:  # E21: the clean datasets; VGC scoring of their tools with the same judge
         out += [(f"e21score_{key}", ())]
         out += [(f"e21base_{key}_{c}", ()) for c in BASE]
@@ -175,6 +176,8 @@ def unit_paths(unit):
     if kind == "t1nbuild":
         return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
                 for f in ("compressed_tools_extra.json", "token_counts_extra.json", "tier1_matching.json")]
+    if kind == "e18stats":
+        return ["runs/baselines/e18_paired.csv", "runs/baselines/e20_matched.csv"]
     if kind in ("rerun", "t1rerun"):
         return ["runs/baselines"]
     return []

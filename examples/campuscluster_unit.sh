@@ -18,6 +18,7 @@
 #   t1nbuild           tier-1 tables for rotbench_noisy (after both scoring units), appended to the clean ones
 #   t1n_<m>_<cond>     a tier-1 condition on rotbench_noisy (after t1nbuild)
 #   t1rerun            drop failed rows of the tier-1 files and run them again
+#   e18stats           E18/E20 paired tests at matched savings (examples/e18_paired.py; CPU, after t1rerun)
 #
 # E15b (vgc_j70b@τ, vgc_text_j70b@τ: the clean atoms re-judged by Llama-3.3-70B) and E11 (vgc_k3@τ: mean of 3
 # judgements at temperature 0.7), both on the clean datasets:
@@ -152,6 +153,7 @@ PYEOF
     $PY examples/score_vgc.py --phase compress --model $m --datasets $CLEAN
     $VENV examples/build_vgc.py --model $m --datasets $CLEAN ;;
   e21peak) $PY examples/run_peakedness.py --model $m --datasets $CLEAN ;;
+  e18stats) $PY examples/e18_paired.py ;;
   t1nbuild) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench rotbench_noisy ;;
   t1rerun)
     T1=($($PY -c "from examples.campuscluster_pool import TIER1; print(' '.join(TIER1))"))
