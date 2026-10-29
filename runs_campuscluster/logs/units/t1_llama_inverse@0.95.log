@@ -1,0 +1,5 @@
+=== 2026-10-29 03:12:08 unit t1_llama_inverse@0.95 on ccc0423, job 11892503 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 metatool/inverse@0.95: selection=0.563 errors=0 219s
+llama3.1:8b-instruct-q8_0 bfcl/inverse@0.95: arguments=0.767 errors=0 166s
+llama3.1:8b-instruct-q8_0 rotbench/inverse@0.95: cf=0.211 errors=0 171s
+=== 2026-10-29 03:21:25 unit t1_llama_inverse@0.95 finished
