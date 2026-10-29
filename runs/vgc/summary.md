@@ -6,8 +6,8 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 
 | model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | 1270 | 40979 | 40979 | 5886 | 0.008 | 0.000 | 22728525 | 1391778 | 50930.620 | 28428.480 |
-| qwen2.5_7b-instruct-q8_0 | 1270 | 45811 | 45811 | 6131 | 0.009 | 0.000 | 25764271 | 1580782 | 45012.090 | 28323.920 |
+| llama3.1_8b-instruct-q8_0 | 1270 | 45472 | 45472 | 5886 | 0.008 | 0.000 | 25382781 | 1502343 | 54578.340 | 28428.480 |
+| qwen2.5_7b-instruct-q8_0 | 1270 | 50886 | 50886 | 6131 | 0.008 | 0.000 | 28367077 | 1716702 | 48692.880 | 28323.920 |
 
 ## RQ1: redundancy by component (per-atom fidelity scores)
 
