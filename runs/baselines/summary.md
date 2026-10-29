@@ -68,7 +68,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | vgc@0.9 | 0.581 (-0.006) | 1% | 0.925 (-0.032) | 15% | 0.269 (-0.029) | 8% | 0.211 (-0.002) | 7% |
 | qwen2.5_7b-instruct-q8_0 | vgc@0.8 | 0.554 (-0.033) | 8% | 0.925 (-0.032) | 21% | 0.274 (-0.023) | 10% | 0.207 (-0.007) | 9% |
 | qwen2.5_7b-instruct-q8_0 | vgc@0.7 | 0.552 (-0.035) | 8% | 0.925 (-0.032) | 22% | 0.269 (-0.029) | 10% | 0.202 (-0.011) | 9% |
-| qwen2.5_7b-instruct-q8_0 | vgc@0.5 | 0.486 (-0.101) | 41% | 0.893 (-0.063) | 31% | 0.240 (-0.057) | 25% |  |  |
+| qwen2.5_7b-instruct-q8_0 | vgc@0.5 | 0.486 (-0.101) | 41% | 0.893 (-0.063) | 31% | 0.240 (-0.057) | 25% | 0.185 (-0.028) | 24% |
 | qwen2.5_7b-instruct-q8_0 | vgc_text@0.95 |  |  | 0.943 (-0.013) | 14% | 0.274 (-0.023) | 6% |  |  |
 | qwen2.5_7b-instruct-q8_0 | vgc_text@0.9 |  |  | 0.943 (-0.013) | 14% | 0.274 (-0.023) | 6% |  |  |
 | qwen2.5_7b-instruct-q8_0 | vgc_text@0.8 |  |  | 0.942 (-0.015) | 21% | 0.274 (-0.023) | 8% |  |  |
@@ -239,6 +239,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | vgc@0.9 | 0.066 | 0.211 | 0.196 | 0.015 | 0.204 | 0.007 | 0.207 | 0.003 |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | vgc@0.8 | 0.088 | 0.207 | 0.190 | 0.017 | 0.201 | 0.006 | 0.205 | 0.001 |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | vgc@0.7 | 0.089 | 0.202 | 0.190 | 0.012 | 0.201 | 0.001 | 0.205 | -0.004 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | vgc@0.5 | 0.235 | 0.185 | 0.168 | 0.017 | 0.187 | -0.001 | 0.187 | -0.002 |
 
 ### Pareto frontier (schema saving against main metric, all methods)
 
@@ -254,7 +255,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.960), vgc_kind_a (21%, 0.945), vgc@0.7 (22%, 0.925), vgc_text@0.5 (31%, 0.910), vgc@0.5 (31%, 0.893), no_desc (38%, 0.833) |
 | qwen2.5_7b-instruct-q8_0 | metatool | first@0.75 (14%, 0.590), llmlingua2@0.75 (18%, 0.588), llmlingua2@0.5 (32%, 0.582), llmlingua2@0.25 (45%, 0.540), no_desc (74%, 0.431) |
 | qwen2.5_7b-instruct-q8_0 | rotbench | inverse@0.8 (10%, 0.314), first@0.75 (10%, 0.303), last@0.5 (23%, 0.286), random@0.5_s1 (25%, 0.280), first@0.25 (32%, 0.257), no_desc (58%, 0.240) |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | none (0%, 0.213), vgc@0.9 (7%, 0.211), vgc@0.8 (9%, 0.207), llmlingua2@0.75 (11%, 0.203), llmlingua2@0.5 (23%, 0.189), last@0.25 (34%, 0.167), llmlingua2@0.25 (34%, 0.166), no_desc (57%, 0.146) |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | none (0%, 0.213), vgc@0.9 (7%, 0.211), vgc@0.8 (9%, 0.207), llmlingua2@0.75 (11%, 0.203), llmlingua2@0.5 (23%, 0.189), vgc@0.5 (24%, 0.185), last@0.25 (34%, 0.167), llmlingua2@0.25 (34%, 0.166), no_desc (57%, 0.146) |
 
 ### Monotonicity
 
@@ -300,7 +301,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | last | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 4 | -1.000 | 0 | 0.000 | no | yes |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | vgc | 5 | -0.900 | 1 | 0.002 | no | no |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | vgc | 6 | -0.943 | 1 | 0.002 | no | no |
 
 ## llama3.1_8b-instruct-q8_0 · metatool
 
@@ -640,6 +641,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc@0.9 | 0.589 [0.560, 0.616] | 0.286 [0.260, 0.311] | 0.211 [0.188, 0.233] | 1225 | 1068.131 | 0.066 | 0.939 | 0.023 | 0.017 | 1.648 | 5.715 | 44.174 | -0.002 | -0.016 | 0.011 | 33 | 36 | 0.810 |
 | vgc@0.8 | 0.580 [0.552, 0.607] | 0.286 [0.260, 0.313] | 0.207 [0.183, 0.229] | 1225 | 1042.384 | 0.088 | 0.946 | 0.020 | 0.016 | 1.546 | 5.228 | 46.199 | -0.007 | -0.020 | 0.007 | 34 | 42 | 0.422 |
 | vgc@0.7 | 0.570 [0.541, 0.597] | 0.276 [0.251, 0.303] | 0.202 [0.179, 0.224] | 1225 | 1042.198 | 0.089 | 0.945 | 0.020 | 0.017 | 1.639 | 5.372 | 44.366 | -0.011 | -0.026 | 0.003 | 34 | 48 | 0.151 |
+| vgc@0.5 | 0.519 [0.490, 0.546] | 0.256 [0.230, 0.279] | 0.185 [0.162, 0.207] | 1225 | 874.397 | 0.235 | 0.945 | 0.029 | 0.020 | 1.803 | 6.009 | 40.136 | -0.028 | -0.046 | -0.010 | 47 | 81 | 0.003 |
 
 ## Main metric by category (no compression)
 
