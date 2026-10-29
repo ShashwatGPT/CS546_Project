@@ -1,0 +1,5 @@
+=== 2026-10-29 03:49:00 unit t1_qwen_xfer_vgc@0.5 on ccc0423, job 11892503 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 metatool/xfer_vgc@0.5: selection=0.494 errors=0 133s
+qwen2.5:7b-instruct-q8_0 bfcl/xfer_vgc@0.5: arguments=0.867 errors=0 115s
+qwen2.5:7b-instruct-q8_0 rotbench/xfer_vgc@0.5: cf=0.269 errors=0 77s
+=== 2026-10-29 03:54:27 unit t1_qwen_xfer_vgc@0.5 finished
