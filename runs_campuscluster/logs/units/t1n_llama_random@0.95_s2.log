@@ -1,0 +1,3 @@
+=== 2026-10-29 10:45:36 unit t1n_llama_random@0.95_s2 on ccc0423, job 11904787 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy/random@0.95_s2: cf=0.137 errors=0 1210s
+=== 2026-10-29 11:05:49 unit t1n_llama_random@0.95_s2 finished
