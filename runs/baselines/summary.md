@@ -18,7 +18,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | vgc@0.95 | 0.573 (+0.009) | 2% | 0.873 (-0.022) | 15% | 0.189 (-0.034) | 8% | 0.148 (+0.007) | 7% |
 | llama3.1_8b-instruct-q8_0 | vgc@0.9 | 0.573 (+0.009) | 2% | 0.873 (-0.022) | 15% | 0.189 (-0.034) | 8% | 0.144 (+0.004) | 7% |
 | llama3.1_8b-instruct-q8_0 | vgc@0.8 | 0.563 (-0.001) | 5% | 0.852 (-0.043) | 20% | 0.189 (-0.034) | 10% | 0.144 (+0.004) | 8% |
-| llama3.1_8b-instruct-q8_0 | vgc@0.7 | 0.563 (-0.001) | 5% | 0.852 (-0.043) | 20% | 0.189 (-0.034) | 10% |  |  |
+| llama3.1_8b-instruct-q8_0 | vgc@0.7 | 0.563 (-0.001) | 5% | 0.852 (-0.043) | 20% | 0.189 (-0.034) | 10% | 0.144 (+0.004) | 8% |
 | llama3.1_8b-instruct-q8_0 | vgc@0.5 | 0.477 (-0.087) | 31% | 0.832 (-0.063) | 30% | 0.189 (-0.034) | 21% |  |  |
 | llama3.1_8b-instruct-q8_0 | vgc_text@0.95 |  |  | 0.885 (-0.010) | 14% | 0.200 (-0.023) | 8% |  |  |
 | llama3.1_8b-instruct-q8_0 | vgc_text@0.9 |  |  | 0.885 (-0.010) | 14% | 0.200 (-0.023) | 8% |  |  |
@@ -123,7 +123,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | first | none | none |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | last | none | none |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 11% (llmlingua2@0.75) | 11% (llmlingua2@0.75) |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc | 8% (vgc@0.8) | 8% (vgc@0.8) |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc | 8% (vgc@0.7) | 8% (vgc@0.7) |
 | qwen2.5_14b-instruct-q8_0 | bfcl | first | none | none |
 | qwen2.5_14b-instruct-q8_0 | metatool | first | none | none |
 | qwen2.5_14b-instruct-q8_0 | rotbench | first | 21% (first@0.5) | none |
@@ -210,6 +210,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc@0.95 | 0.066 | 0.148 | 0.125 | 0.023 | 0.131 | 0.016 | 0.138 | 0.010 |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc@0.9 | 0.066 | 0.144 | 0.125 | 0.019 | 0.131 | 0.013 | 0.138 | 0.007 |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc@0.8 | 0.083 | 0.144 | 0.121 | 0.023 | 0.129 | 0.015 | 0.137 | 0.008 |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc@0.7 | 0.083 | 0.144 | 0.121 | 0.023 | 0.129 | 0.015 | 0.137 | 0.008 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.95 | 0.012 | 0.581 | 0.587 | -0.006 | 0.586 | -0.005 | 0.587 | -0.006 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.9 | 0.012 | 0.581 | 0.587 | -0.006 | 0.586 | -0.005 | 0.587 | -0.006 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.8 | 0.081 | 0.554 | 0.589 | -0.035 | 0.582 | -0.028 | 0.587 | -0.033 |
@@ -248,7 +249,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | llama3.1_8b-instruct-q8_0 | bfcl | none (0%, 0.895), last@0.75 (7%, 0.888), vgc_text@0.9 (14%, 0.885), vgc_kind_b (16%, 0.883), vgc_kind_a (20%, 0.880), xfer_vgc_text@0.8 (21%, 0.863), xfer_vgc@0.8 (21%, 0.853), vgc_text@0.5 (29%, 0.850), xfer_vgc_text@0.5 (31%, 0.842), xfer_vgc@0.5 (31%, 0.838), no_desc (38%, 0.717) |
 | llama3.1_8b-instruct-q8_0 | metatool | random@0.95_s1 (2%, 0.580), xfer_vgc@0.8 (8%, 0.579), last@0.75 (14%, 0.550), llmlingua2@0.75 (18%, 0.546), llmlingua2@0.5 (32%, 0.516), llmlingua2@0.25 (45%, 0.497), no_desc (74%, 0.344) |
 | llama3.1_8b-instruct-q8_0 | rotbench | xfer_vgc@0.8 (10%, 0.234), random@0.5_s0 (21%, 0.211), random@0.5_s1 (21%, 0.200), llmlingua2@0.5 (23%, 0.177), xfer_vgc@0.5 (25%, 0.171), last@0.25 (34%, 0.160), llmlingua2@0.25 (35%, 0.154), no_desc (57%, 0.149) |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc@0.95 (7%, 0.148), vgc@0.8 (8%, 0.144), llmlingua2@0.75 (11%, 0.136), llmlingua2@0.5 (23%, 0.124), first@0.25 (32%, 0.122), llmlingua2@0.25 (34%, 0.107), no_desc (57%, 0.087) |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc@0.95 (7%, 0.148), vgc@0.7 (8%, 0.144), llmlingua2@0.75 (11%, 0.136), llmlingua2@0.5 (23%, 0.124), first@0.25 (32%, 0.122), llmlingua2@0.25 (34%, 0.107), no_desc (57%, 0.087) |
 | qwen2.5_14b-instruct-q8_0 | bfcl | none (0%, 0.963), first@0.75 (5%, 0.917), first@0.5 (11%, 0.883) |
 | qwen2.5_14b-instruct-q8_0 | metatool | none (0%, 0.698), first@0.75 (14%, 0.653), first@0.5 (29%, 0.620) |
 | qwen2.5_14b-instruct-q8_0 | rotbench | none (0%, 0.360), first@0.5 (21%, 0.320) |
@@ -280,7 +281,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | first | 4 | -0.400 | 1 | 0.007 | no | no |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | last | 4 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 4 | -1.000 | 0 | 0.000 | no | yes |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc | 4 | 0.316 | 1 | 0.007 | no | no |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc | 5 | 0.224 | 1 | 0.007 | no | no |
 | qwen2.5_14b-instruct-q8_0 | bfcl | first | 3 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_14b-instruct-q8_0 | metatool | first | 3 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_14b-instruct-q8_0 | rotbench | first | 3 | -0.500 | 1 | 0.029 | no | no |
@@ -459,6 +460,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc@0.95 | 0.482 [0.453, 0.510] | 0.215 [0.190, 0.238] | 0.148 [0.127, 0.167] | 1225 | 1060.141 | 0.066 | 0.963 | 0.033 | 0.119 | 3.366 | 11.711 | 42.699 | 0.007 | -0.004 | 0.020 | 33 | 24 | 0.289 |
 | vgc@0.9 | 0.478 [0.448, 0.506] | 0.214 [0.189, 0.236] | 0.144 [0.123, 0.164] | 1225 | 1059.817 | 0.066 | 0.959 | 0.035 | 0.127 | 3.183 | 11.414 | 44.883 | 0.004 | -0.008 | 0.016 | 31 | 26 | 0.597 |
 | vgc@0.8 | 0.479 [0.451, 0.508] | 0.212 [0.188, 0.236] | 0.144 [0.124, 0.163] | 1225 | 1041.134 | 0.083 | 0.960 | 0.033 | 0.144 | 3.308 | 11.668 | 44.215 | 0.004 | -0.009 | 0.017 | 36 | 31 | 0.625 |
+| vgc@0.7 | 0.476 [0.447, 0.504] | 0.213 [0.189, 0.236] | 0.144 [0.124, 0.164] | 1225 | 1041.087 | 0.083 | 0.962 | 0.035 | 0.143 | 3.335 | 11.903 | 43.046 | 0.004 | -0.009 | 0.017 | 36 | 31 | 0.625 |
 
 ## qwen2.5_14b-instruct-q8_0 · metatool
 
