@@ -1,0 +1,5 @@
+=== 2026-10-29 03:39:30 unit t1_llama_xfer_vgc@0.95 on ccc0333, job 11892501 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 metatool/xfer_vgc@0.95: selection=0.564 errors=0 716s
+llama3.1:8b-instruct-q8_0 bfcl/xfer_vgc@0.95: arguments=0.865 errors=0 311s
+llama3.1:8b-instruct-q8_0 rotbench/xfer_vgc@0.95: cf=0.211 errors=0 453s
+=== 2026-10-29 04:04:11 unit t1_llama_xfer_vgc@0.95 finished
