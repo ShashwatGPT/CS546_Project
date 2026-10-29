@@ -38,13 +38,17 @@ if [ -s $BAD ]; then ANY_GPU+=(--exclude="$(sort -u $BAD | paste -sd,)"); H100+=
 LOCK=environment.lock.campuscluster.json
 pool() { /usr/bin/python3 examples/campuscluster_pool.py $POOL "$@"; }
 top_up() {  # keep MIXED + SCORERS workers pending while units remain (scorers only while scoring is not done)
-  pool status > /dev/null || return 0
+  # one at a time: workers that start together each counted the pending jobs before the others submitted, and each
+  # filled the gap (2026-10-29: 18 pending instead of 6)
+  exec 8> $POOL/top_up.lock; flock 8
+  pool status > /dev/null || { flock -u 8; return 0; }
   local mixed=$(squeue -h -u $USER -n vgc-pool -t PENDING -o "%b" | grep -vc "H100" || true)
   local scorers=$(squeue -h -u $USER -n vgc-pool -t PENDING -o "%b" | grep -c "H100" || true)
   for i in $(seq $((MIXED - mixed))); do sbatch --parsable "${ANY_GPU[@]}" examples/campuscluster_worker.sbatch; done
   if [ "$(pool remaining score e21score)" -gt 0 ]; then
     for i in $(seq $((SCORERS - scorers))); do sbatch --parsable "${H100[@]}" examples/campuscluster_worker.sbatch; done
   fi
+  flock -u 8
 }
 if [ "${1:-}" = "--top-up" ]; then mkdir -p $POOL/slurm; top_up; exit 0; fi
 
