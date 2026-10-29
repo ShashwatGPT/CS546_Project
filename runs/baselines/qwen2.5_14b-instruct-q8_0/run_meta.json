@@ -314,6 +314,66 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "llmlingua2@0.75",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 280.3,
+      "finished": "2026-10-29T13:31:37.465324+00:00",
+      "slurm": {
+        "job": "11902836",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.75",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 229.5,
+      "finished": "2026-10-29T13:35:27.046993+00:00",
+      "slurm": {
+        "job": "11902836",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "none",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 1,
+      "seconds": 1182.6,
+      "finished": "2026-10-29T13:38:00.521398+00:00",
+      "slurm": {
+        "job": "11904047",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "llmlingua2@0.75",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 160.2,
+      "finished": "2026-10-29T13:38:07.303153+00:00",
+      "slurm": {
+        "job": "11902836",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
     }
   ],
   "server": {
@@ -335,8 +395,8 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "a84359638690006e5bddaebf0083c6a929490400",
-    "git_dirty": true
+    "git_commit": "9a231c81cdf9b5ff04be73d231a911eb299e5daf",
+    "git_dirty": false
   },
   "settings": {
     "temperature": 0.0,
