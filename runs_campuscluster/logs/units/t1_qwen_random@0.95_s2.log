@@ -1,0 +1,5 @@
+=== 2026-10-29 01:59:57 unit t1_qwen_random@0.95_s2 on ccc0423, job 11892499 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 metatool/random@0.95_s2: selection=0.580 errors=0 181s
+qwen2.5:7b-instruct-q8_0 bfcl/random@0.95_s2: arguments=0.898 errors=0 148s
+qwen2.5:7b-instruct-q8_0 rotbench/random@0.95_s2: cf=0.303 errors=0 101s
+=== 2026-10-29 02:07:08 unit t1_qwen_random@0.95_s2 finished

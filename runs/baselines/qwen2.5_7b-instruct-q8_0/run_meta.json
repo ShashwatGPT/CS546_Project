@@ -1337,6 +1337,36 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "random@0.95_s2",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 148.0,
+      "finished": "2026-10-29T07:05:27.344425+00:00",
+      "slurm": {
+        "job": "11892499",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "random@0.95_s2",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 100.8,
+      "finished": "2026-10-29T07:07:08.259286+00:00",
+      "slurm": {
+        "job": "11892499",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
     }
   ],
   "server": {
