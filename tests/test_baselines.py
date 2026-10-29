@@ -234,6 +234,7 @@ class RunnerTest(unittest.TestCase):
             summary = json.loads((Path(folder) / "summary.json").read_text())
             no_desc = next(r for r in summary if r["condition"] == "no_desc")
             self.assertGreater(no_desc["schema_saved"], 0.5)
+            self.assertEqual(no_desc["repeat_aborted"], 0)
 
 
 class AccuracyStatsTest(unittest.TestCase):

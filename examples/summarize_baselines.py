@@ -1,7 +1,8 @@
 """Summarize runs/baselines into accuracy, compression and cost tables (summary.md, summary.csv, summary.json).
 
 Per (model, dataset, condition): each metric with a 95% bootstrap interval; schema tokens and the share saved against
-no compression; the share of replies that parsed, named a tool that was not offered, or hit the token limit; latency
+no compression; the share of replies that parsed, named a tool that was not offered, or hit the token limit, and the
+number Ollama aborted because the model repeated itself (`repeat_aborted`, kept and scored wrong); latency
 and throughput; and, for the dataset's main metric, the paired change against no compression with the tasks gained and
 lost, its paired 95% bootstrap interval and an exact McNemar p-value. Also the RQ1 per-kind ablations (`drop_<kind>`)
 beside the judge's fidelity for that kind, and for RQ2 accuracy at matched savings, Pareto membership and monotonicity.
@@ -28,6 +29,7 @@ from vgc.benchmarks import DATASETS, METRICS, load_tasks, score
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 MAIN = {"metatool": "selection", "bfcl": "arguments", "rotbench": "cf", "rotbench_noisy": "cf"}
+REPEAT_ABORTED = "token repeat limit reached"
 BASELINES = ("first", "last", "llmlingua2")
 VGC = ("vgc", "vgc_text")
 ORDER = {c: i for i, c in enumerate(conditions() + vgc_conditions() + drop_conditions())}
@@ -64,6 +66,8 @@ def summarize(model, dataset, condition, rows, baseline):
     row["hallucinated"] = fmean(float(r["hallucinated"]) for r in rows)
     row["truncated"] = fmean(float(r["status"] == "truncated") for r in rows)
     row["errors"] = sum(r["error"] is not None for r in rows)
+    # replies Ollama aborted because the model repeated itself (in the error since f7003a1): kept, scored wrong
+    row["repeat_aborted"] = sum(REPEAT_ABORTED in (r["error"] or "") for r in rows)
     row["latency_p50_s"] = median(r["wall_s"] for r in rows)
     row["latency_p95_s"] = percentile([r["wall_s"] for r in rows], 0.95)
     evals = [(r["completion_tokens"], r["eval_duration_ms"]) for r in rows if r.get("eval_duration_ms")]
@@ -266,7 +270,7 @@ def main(argv=None):
     stats.to_csv(rows, str(args.runs / "summary.csv"))
     (args.runs / "summary.json").write_text(json.dumps(rows, indent=1) + "\n")
     detail_cols = ["condition", "n", "schema_tokens", "schema_saved", "parsed", "hallucinated", "truncated",
-                   "latency_p50_s", "latency_p95_s", "gen_tok_per_s", "delta_main", "delta_lo", "delta_hi", "gained",
+                   "repeat_aborted", "latency_p50_s", "latency_p95_s", "gen_tok_per_s", "delta_main", "delta_lo", "delta_hi", "gained",
                    "lost", "mcnemar_p"]
     parts = ["# Baseline results", "",
              "Main metric per dataset (change against no compression) and the share of schema tokens saved. "
