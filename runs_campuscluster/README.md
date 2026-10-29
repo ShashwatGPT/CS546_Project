@@ -52,6 +52,11 @@ A worker whose Ollama finds no CUDA GPU claims nothing and exits; its node goes 
 the CPU, and the runs were stopped after 8 rows per condition. Those rows were deleted; the CPU produced no row in
 `runs/`. That node feature is no longer requested.
 
+Edit `examples/campuscluster_unit.sh` only by writing a new file and renaming it over the old one (`mv`). zsh reads a
+script as it runs, so an edit in place reaches units already running: on 2026-10-29 one finished unit
+(`vgc_qwen_vgc@0.95`) hit a parse error that way after its rows were written. It was claimed again, found its rows done
+and was committed; the pool keeps the one failure on record.
+
 Why not only IllinoisComputes-GPU (ag175-ic's allocation): job priority there is queue age plus partition only
 (fair-share weight 0), and about 125 GPU jobs, many of them multi-day, are pending ahead, so a new 1-GPU job was
 estimated to start on Nov 14, even with a 2 h limit. Workers ask for both partitions and start wherever a GPU frees
