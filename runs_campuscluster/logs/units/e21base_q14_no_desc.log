@@ -1,0 +1,5 @@
+=== 2026-10-29 14:07:23 unit e21base_q14_no_desc on ccc0423, job 11905216 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:14b-instruct-q8_0 metatool/no_desc: selection=0.503 errors=0 165s
+qwen2.5:14b-instruct-q8_0 bfcl/no_desc: arguments=0.852 errors=0 192s
+qwen2.5:14b-instruct-q8_0 rotbench/no_desc: cf=0.354 errors=0 129s
+=== 2026-10-29 14:15:30 unit e21base_q14_no_desc finished
