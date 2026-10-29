@@ -24,7 +24,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | vgc_text@0.9 |  |  | 0.885 (-0.010) | 14% | 0.200 (-0.023) | 8% | 0.141 (+0.001) | 6% |
 | llama3.1_8b-instruct-q8_0 | vgc_text@0.8 |  |  | 0.870 (-0.025) | 19% | 0.200 (-0.023) | 10% | 0.148 (+0.007) | 8% |
 | llama3.1_8b-instruct-q8_0 | vgc_text@0.7 |  |  | 0.868 (-0.027) | 19% | 0.200 (-0.023) | 10% | 0.144 (+0.004) | 8% |
-| llama3.1_8b-instruct-q8_0 | vgc_text@0.5 |  |  | 0.850 (-0.045) | 29% | 0.189 (-0.034) | 20% |  |  |
+| llama3.1_8b-instruct-q8_0 | vgc_text@0.5 |  |  | 0.850 (-0.045) | 29% | 0.189 (-0.034) | 20% | 0.121 (-0.020) | 19% |
 | llama3.1_8b-instruct-q8_0 | drop_description |  |  | 0.890 (-0.005) | 11% | 0.177 (-0.046) | 14% |  |  |
 | llama3.1_8b-instruct-q8_0 | drop_param_description |  |  | 0.723 (-0.172) | 27% | 0.200 (-0.023) | 43% |  |  |
 | llama3.1_8b-instruct-q8_0 | drop_optional_property |  |  | 0.753 (-0.142) | 12% | 0.206 (-0.017) | 28% |  |  |
@@ -219,6 +219,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text@0.9 | 0.061 | 0.141 | 0.126 | 0.015 | 0.132 | 0.009 | 0.138 | 0.003 |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text@0.8 | 0.078 | 0.148 | 0.122 | 0.025 | 0.130 | 0.018 | 0.137 | 0.011 |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text@0.7 | 0.078 | 0.144 | 0.122 | 0.022 | 0.130 | 0.015 | 0.137 | 0.007 |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text@0.5 | 0.188 | 0.121 | 0.115 | 0.006 | 0.118 | 0.002 | 0.128 | -0.007 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.95 | 0.012 | 0.581 | 0.587 | -0.006 | 0.586 | -0.005 | 0.587 | -0.006 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.9 | 0.012 | 0.581 | 0.587 | -0.006 | 0.586 | -0.005 | 0.587 | -0.006 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.8 | 0.081 | 0.554 | 0.589 | -0.035 | 0.582 | -0.028 | 0.587 | -0.033 |
@@ -295,7 +296,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | last | 4 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 4 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc | 6 | -0.334 | 1 | 0.007 | no | no |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text | 5 | 0.872 | 2 | 0.007 | no | no |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text | 6 | 0.058 | 2 | 0.007 | no | no |
 | qwen2.5_14b-instruct-q8_0 | bfcl | first | 3 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_14b-instruct-q8_0 | metatool | first | 3 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_14b-instruct-q8_0 | rotbench | first | 3 | -0.500 | 1 | 0.029 | no | no |
@@ -481,6 +482,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text@0.9 | 0.481 [0.452, 0.509] | 0.211 [0.188, 0.233] | 0.141 [0.122, 0.161] | 1225 | 1065.601 | 0.061 | 0.958 | 0.030 | 0.136 | 3.254 | 11.430 | 44.657 | 0.001 | -0.011 | 0.013 | 28 | 27 | 1.000 |
 | vgc_text@0.8 | 0.478 [0.448, 0.505] | 0.219 [0.193, 0.241] | 0.148 [0.127, 0.167] | 1225 | 1046.931 | 0.078 | 0.961 | 0.033 | 0.129 | 3.274 | 11.376 | 44.062 | 0.007 | -0.006 | 0.021 | 40 | 31 | 0.342 |
 | vgc_text@0.7 | 0.481 [0.452, 0.509] | 0.217 [0.193, 0.239] | 0.144 [0.123, 0.163] | 1225 | 1046.884 | 0.078 | 0.961 | 0.032 | 0.131 | 3.203 | 11.668 | 44.066 | 0.004 | -0.009 | 0.017 | 35 | 30 | 0.620 |
+| vgc_text@0.5 | 0.438 [0.411, 0.465] | 0.196 [0.173, 0.218] | 0.121 [0.103, 0.139] | 1225 | 922.181 | 0.188 | 0.965 | 0.033 | 0.131 | 2.853 | 11.150 | 46.338 | -0.020 | -0.034 | -0.005 | 30 | 54 | 0.012 |
 
 ## qwen2.5_14b-instruct-q8_0 · metatool
 
