@@ -5,7 +5,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | model | condition | metatool | metatool_saved | bfcl | bfcl_saved | rotbench | rotbench_saved | rotbench_noisy | rotbench_noisy_saved |
 |---|---|---|---|---|---|---|---|---|---|
 | llama3.1_8b-instruct-q8_0 | none | 0.564 (+0.000) | 0% | 0.895 (+0.000) | 0% | 0.223 (+0.000) | 0% | 0.140 (+0.000) | 0% |
-| llama3.1_8b-instruct-q8_0 | first@0.75 | 0.545 (-0.019) | 14% | 0.825 (-0.070) | 5% | 0.177 (-0.046) | 10% |  |  |
+| llama3.1_8b-instruct-q8_0 | first@0.75 | 0.545 (-0.019) | 14% | 0.825 (-0.070) | 5% | 0.177 (-0.046) | 10% | 0.118 (-0.023) | 10% |
 | llama3.1_8b-instruct-q8_0 | first@0.5 | 0.496 (-0.068) | 29% | 0.783 (-0.112) | 11% | 0.177 (-0.046) | 21% |  |  |
 | llama3.1_8b-instruct-q8_0 | first@0.25 | 0.414 (-0.150) | 43% | 0.753 (-0.142) | 18% | 0.154 (-0.069) | 32% |  |  |
 | llama3.1_8b-instruct-q8_0 | last@0.75 | 0.550 (-0.014) | 14% | 0.888 (-0.007) | 7% | 0.200 (-0.023) | 11% |  |  |
@@ -77,6 +77,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | llama3.1_8b-instruct-q8_0 | rotbench | llmlingua2 | 23% (llmlingua2@0.5) | none |
 | llama3.1_8b-instruct-q8_0 | rotbench | vgc | 21% (vgc@0.5) | none |
 | llama3.1_8b-instruct-q8_0 | rotbench | vgc_text | 20% (vgc_text@0.5) | none |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | first | none | none |
 | qwen2.5_7b-instruct-q8_0 | bfcl | first | none | none |
 | qwen2.5_7b-instruct-q8_0 | bfcl | last | 13% (last@0.5) | 7% (last@0.75) |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2 | 7% (llmlingua2@0.75) | 7% (llmlingua2@0.75) |
@@ -189,7 +190,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | llama3.1_8b-instruct-q8_0 | bfcl | none (0%, 0.895), last@0.75 (7%, 0.888), vgc_text@0.9 (14%, 0.885), vgc@0.9 (15%, 0.873), vgc_text@0.8 (19%, 0.870), vgc@0.8 (20%, 0.852), vgc_text@0.5 (29%, 0.850), vgc@0.5 (30%, 0.832), no_desc (38%, 0.717) |
 | llama3.1_8b-instruct-q8_0 | metatool | vgc@0.95 (2%, 0.573), vgc@0.9 (2%, 0.573), vgc@0.8 (5%, 0.563), vgc@0.7 (5%, 0.563), last@0.75 (14%, 0.550), llmlingua2@0.75 (18%, 0.546), llmlingua2@0.5 (32%, 0.516), llmlingua2@0.25 (45%, 0.497), no_desc (74%, 0.344) |
 | llama3.1_8b-instruct-q8_0 | rotbench | none (0%, 0.223), last@0.75 (11%, 0.200), vgc@0.5 (21%, 0.189), llmlingua2@0.5 (23%, 0.177), last@0.25 (34%, 0.160), llmlingua2@0.25 (35%, 0.154), no_desc (57%, 0.149) |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | none (0%, 0.140) |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | none (0%, 0.140), first@0.75 (10%, 0.118) |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.960), vgc_text@0.9 (14%, 0.943), vgc_text@0.7 (21%, 0.942), vgc@0.7 (22%, 0.925), vgc_text@0.5 (31%, 0.910), vgc@0.5 (31%, 0.893), no_desc (38%, 0.833) |
 | qwen2.5_7b-instruct-q8_0 | metatool | first@0.75 (14%, 0.590), llmlingua2@0.75 (18%, 0.588), llmlingua2@0.5 (32%, 0.582), llmlingua2@0.25 (45%, 0.540), no_desc (74%, 0.431) |
 | qwen2.5_7b-instruct-q8_0 | rotbench | first@0.75 (10%, 0.303), last@0.5 (23%, 0.286), llmlingua2@0.5 (23%, 0.263), first@0.25 (32%, 0.257), no_desc (58%, 0.240) |
@@ -215,6 +216,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | llama3.1_8b-instruct-q8_0 | rotbench | llmlingua2 | 4 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | vgc | 6 | -0.674 | 0 | 0.000 | no | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench | vgc_text | 6 | -0.870 | 0 | 0.000 | no | yes |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | first | 2 |  | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | last | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2 | 4 | -0.800 | 1 | 0.003 | no | no |
@@ -319,6 +321,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | condition | ts | pi | cf | n | schema_tokens | schema_saved | parsed | hallucinated | truncated | latency_p50_s | latency_p95_s | gen_tok_per_s | delta_main | delta_lo | delta_hi | gained | lost | mcnemar_p |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | none | 0.478 [0.450, 0.507] | 0.208 [0.184, 0.230] | 0.140 [0.121, 0.160] | 1225 | 1135.073 | 0.000 | 0.960 | 0.031 | 0.129 | 3.095 | 11.149 | 45.836 | 0.000 | 0.000 | 0.000 | 0 | 0 | 1.000 |
+| first@0.75 | 0.443 [0.416, 0.470] | 0.185 [0.163, 0.207] | 0.118 [0.099, 0.136] | 1225 | 1022.726 | 0.099 | 0.959 | 0.031 | 0.116 | 3.212 | 11.527 | 44.440 | -0.023 | -0.038 | -0.008 | 28 | 56 | 0.003 |
 
 ## qwen2.5_7b-instruct-q8_0 · metatool
 
