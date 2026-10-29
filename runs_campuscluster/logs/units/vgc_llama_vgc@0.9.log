@@ -1,0 +1,3 @@
+=== 2026-10-29 05:30:54 unit vgc_llama_vgc@0.9 on ccc0423, job 11902836 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc@0.9: cf=0.144 errors=1 1419s
+=== 2026-10-29 05:54:35 unit vgc_llama_vgc@0.9 finished

@@ -7,7 +7,7 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
 |---|---|---|---|---|---|---|---|---|---|---|
 | llama3.1_8b-instruct-q8_0 | 6988 | 58164 | 58164 | 40587 | 0.008 | 0.000 | 39396603 | 4226870 | 64618.600 | 78425.440 |
-| qwen2.5_14b-instruct-q8_0 | 1047 | 8597 | 8597 | 4382 | 0.001 | 0.000 | 4647435 | 449437 | 9740.610 | 6211.610 |
+| qwen2.5_14b-instruct-q8_0 | 1141 | 8597 | 8597 | 5039 | 0.001 | 0.000 | 4783124 | 495673 | 9740.610 | 7191.860 |
 | qwen2.5_7b-instruct-q8_0 | 6988 | 58164 | 58164 | 41416 | 0.008 | 0.000 | 39931695 | 4462810 | 53993.860 | 81458.790 |
 
 ## RQ1: redundancy by component (per-atom fidelity scores)
@@ -46,16 +46,16 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | qwen2.5_14b-instruct-q8_0 | bfcl | optional_property | 547 | 0.060 | 0.000 | 0.000 | 1.000 | 0.020 | 0.020 | 0.020 | 0.088 | 104.463 |
 | qwen2.5_14b-instruct-q8_0 | bfcl | param_description | 2146 | 0.739 | 0.800 | 0.000 | 1.000 | 0.447 | 0.450 | 0.580 | 0.929 | 67.355 |
 | qwen2.5_14b-instruct-q8_0 | bfcl | param_description_sentence | 1065 | 0.691 | 0.600 | 0.000 | 1.000 | 0.353 | 0.353 | 0.479 | 0.939 | 35.173 |
-| qwen2.5_14b-instruct-q8_0 | rotbench | description | 82 | 0.664 | 0.600 | 0.000 | 1.000 | 0.220 | 0.220 | 0.451 | 0.890 | 91.915 |
-| qwen2.5_14b-instruct-q8_0 | rotbench | description_sentence | 8 | 0.406 | 0.400 | 0.250 | 0.600 | 0.000 | 0.000 | 0.000 | 0.500 | 158.875 |
-| qwen2.5_14b-instruct-q8_0 | rotbench | optional_property | 153 | 0.039 | 0.000 | 0.000 | 1.000 | 0.039 | 0.039 | 0.039 | 0.039 | 85.863 |
-| qwen2.5_14b-instruct-q8_0 | rotbench | param_description | 252 | 0.582 | 0.500 | 0.000 | 1.000 | 0.266 | 0.266 | 0.341 | 0.798 | 101.917 |
-| qwen2.5_14b-instruct-q8_0 | rotbench | param_description_sentence | 130 | 0.505 | 0.500 | 0.000 | 1.000 | 0.077 | 0.077 | 0.215 | 0.785 | 86.777 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | description | 76 | 0.667 | 0.600 | 0.000 | 1.000 | 0.237 | 0.237 | 0.447 | 0.895 | 91.474 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | description_sentence | 8 | 0.406 | 0.400 | 0.250 | 0.600 | 0.000 | 0.000 | 0.000 | 0.500 | 158.875 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | optional_property | 133 | 0.045 | 0.000 | 0.000 | 1.000 | 0.045 | 0.045 | 0.045 | 0.045 | 82.677 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | param_description | 226 | 0.575 | 0.500 | 0.000 | 1.000 | 0.274 | 0.274 | 0.323 | 0.788 | 102.137 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 121 | 0.515 | 0.500 | 0.000 | 1.000 | 0.083 | 0.083 | 0.223 | 0.793 | 88.669 |
+| qwen2.5_14b-instruct-q8_0 | rotbench | description | 176 | 0.655 | 0.600 | 0.000 | 1.000 | 0.199 | 0.199 | 0.432 | 0.886 | 89.977 |
+| qwen2.5_14b-instruct-q8_0 | rotbench | description_sentence | 33 | 0.511 | 0.500 | 0.000 | 1.000 | 0.091 | 0.091 | 0.242 | 0.697 | 98.000 |
+| qwen2.5_14b-instruct-q8_0 | rotbench | optional_property | 447 | 0.053 | 0.000 | 0.000 | 1.000 | 0.051 | 0.051 | 0.051 | 0.054 | 83.597 |
+| qwen2.5_14b-instruct-q8_0 | rotbench | param_description | 671 | 0.619 | 0.500 | 0.000 | 1.000 | 0.314 | 0.316 | 0.395 | 0.836 | 85.352 |
+| qwen2.5_14b-instruct-q8_0 | rotbench | param_description_sentence | 282 | 0.519 | 0.500 | 0.000 | 1.000 | 0.113 | 0.113 | 0.245 | 0.798 | 69.816 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | description | 162 | 0.659 | 0.600 | 0.000 | 1.000 | 0.210 | 0.210 | 0.432 | 0.889 | 90.481 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | description_sentence | 29 | 0.478 | 0.500 | 0.000 | 1.000 | 0.103 | 0.103 | 0.172 | 0.655 | 103.655 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | optional_property | 403 | 0.056 | 0.000 | 0.000 | 1.000 | 0.055 | 0.055 | 0.055 | 0.057 | 83.337 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | param_description | 610 | 0.615 | 0.500 | 0.000 | 1.000 | 0.310 | 0.311 | 0.384 | 0.836 | 85.979 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 267 | 0.523 | 0.500 | 0.000 | 1.000 | 0.116 | 0.116 | 0.251 | 0.801 | 70.390 |
 | qwen2.5_7b-instruct-q8_0 | metatool | description | 199 | 0.428 | 0.500 | 0.000 | 1.000 | 0.025 | 0.025 | 0.126 | 0.573 | 110.221 |
 | qwen2.5_7b-instruct-q8_0 | metatool | description_sentence | 92 | 0.420 | 0.500 | 0.000 | 1.000 | 0.011 | 0.011 | 0.109 | 0.630 | 55.413 |
 | qwen2.5_7b-instruct-q8_0 | bfcl | default | 107 | 0.505 | 1.000 | 0.000 | 1.000 | 0.505 | 0.505 | 0.505 | 0.505 | 18.206 |
@@ -89,8 +89,8 @@ savings@A: per tool, the largest share of its schema characters deleted by any `
 | llama3.1_8b-instruct-q8_0 | metatool | 0.900 | 149 | 44 | 859 | 0.196 | 0.175 | [+0.04, +0.32] | 0.165 | [-0.01, +0.34] |
 | llama3.1_8b-instruct-q8_0 | rotbench | 1.000 | 22 | 70 | 85 | 0.186 | 0.300 | [-0.17, +0.67] | 0.277 | [-0.16, +0.65] |
 | llama3.1_8b-instruct-q8_0 | rotbench | 0.900 | 22 | 70 | 85 | 0.186 | 0.300 | [-0.17, +0.67] | 0.277 | [-0.16, +0.65] |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | 1.000 | 128 | 1047 | 316 | 0.072 | -0.045 | [-0.23, +0.14] | 0.115 | [-0.08, +0.31] |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | 0.900 | 128 | 1047 | 316 | 0.072 | -0.045 | [-0.23, +0.14] | 0.115 | [-0.08, +0.31] |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | 1.000 | 128 | 1047 | 316 | 0.073 | -0.032 | [-0.21, +0.15] | 0.108 | [-0.09, +0.30] |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | 0.900 | 128 | 1047 | 316 | 0.073 | -0.032 | [-0.21, +0.15] | 0.108 | [-0.09, +0.30] |
 | qwen2.5_7b-instruct-q8_0 | bfcl | 1.000 | 512 | 21 | 577 | 0.434 | 0.077 | [-0.01, +0.17] | 0.005 | [-0.08, +0.09] |
 | qwen2.5_7b-instruct-q8_0 | bfcl | 0.900 | 512 | 21 | 577 | 0.434 | 0.077 | [-0.01, +0.17] | 0.005 | [-0.08, +0.09] |
 | qwen2.5_7b-instruct-q8_0 | metatool | 1.000 | 164 | 29 | 903 | 0.204 | 0.151 | [+0.01, +0.30] | 0.033 | [-0.09, +0.17] |
