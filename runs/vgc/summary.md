@@ -6,8 +6,8 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 
 | model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | 5140 | 58164 | 58164 | 28969 | 0.008 | 0.000 | 37020900 | 3426899 | 64618.600 | 61969.300 |
-| qwen2.5_7b-instruct-q8_0 | 5405 | 58164 | 58164 | 31478 | 0.008 | 0.000 | 37833399 | 3745009 | 53993.860 | 66573.500 |
+| llama3.1_8b-instruct-q8_0 | 5223 | 58164 | 58164 | 29523 | 0.008 | 0.000 | 37132795 | 3464820 | 64618.600 | 62758.670 |
+| qwen2.5_7b-instruct-q8_0 | 5517 | 58164 | 58164 | 32027 | 0.008 | 0.000 | 37952703 | 3786650 | 53993.860 | 67421.970 |
 
 ## RQ1: redundancy by component (per-atom fidelity scores)
 
@@ -30,11 +30,11 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | llama3.1_8b-instruct-q8_0 | rotbench | optional_property | 868 | 0.041 | 0.000 | 0.000 | 1.000 | 0.024 | 0.024 | 0.024 | 0.026 | 87.583 |
 | llama3.1_8b-instruct-q8_0 | rotbench | param_description | 1187 | 0.542 | 0.500 | 0.000 | 1.000 | 0.265 | 0.265 | 0.297 | 0.759 | 86.966 |
 | llama3.1_8b-instruct-q8_0 | rotbench | param_description_sentence | 576 | 0.420 | 0.500 | 0.000 | 1.000 | 0.115 | 0.116 | 0.156 | 0.658 | 63.778 |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | description | 3864 | 0.464 | 0.500 | 0.000 | 1.000 | 0.116 | 0.120 | 0.214 | 0.690 | 91.226 |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | description_sentence | 1483 | 0.344 | 0.500 | 0.000 | 1.000 | 0.051 | 0.051 | 0.074 | 0.566 | 57.701 |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | optional_property | 9775 | 0.038 | 0.000 | 0.000 | 1.000 | 0.023 | 0.023 | 0.023 | 0.026 | 85.625 |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | param_description | 14147 | 0.473 | 0.500 | 0.000 | 1.000 | 0.210 | 0.210 | 0.236 | 0.686 | 85.134 |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 6577 | 0.430 | 0.500 | 0.000 | 1.000 | 0.111 | 0.112 | 0.165 | 0.674 | 62.132 |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | description | 3944 | 0.467 | 0.500 | 0.000 | 1.000 | 0.118 | 0.122 | 0.215 | 0.694 | 90.952 |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | description_sentence | 1490 | 0.344 | 0.500 | 0.000 | 1.000 | 0.051 | 0.051 | 0.074 | 0.565 | 57.917 |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | optional_property | 9998 | 0.038 | 0.000 | 0.000 | 1.000 | 0.023 | 0.023 | 0.023 | 0.025 | 85.603 |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | param_description | 14516 | 0.468 | 0.500 | 0.000 | 1.000 | 0.207 | 0.207 | 0.233 | 0.680 | 84.955 |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 6692 | 0.429 | 0.500 | 0.000 | 1.000 | 0.110 | 0.111 | 0.164 | 0.673 | 61.960 |
 | qwen2.5_7b-instruct-q8_0 | metatool | description | 199 | 0.428 | 0.500 | 0.000 | 1.000 | 0.025 | 0.025 | 0.126 | 0.573 | 110.221 |
 | qwen2.5_7b-instruct-q8_0 | metatool | description_sentence | 92 | 0.420 | 0.500 | 0.000 | 1.000 | 0.011 | 0.011 | 0.109 | 0.630 | 55.413 |
 | qwen2.5_7b-instruct-q8_0 | bfcl | default | 107 | 0.505 | 1.000 | 0.000 | 1.000 | 0.505 | 0.505 | 0.505 | 0.505 | 18.206 |
@@ -50,11 +50,11 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | qwen2.5_7b-instruct-q8_0 | rotbench | optional_property | 868 | 0.072 | 0.000 | 0.000 | 1.000 | 0.068 | 0.068 | 0.068 | 0.074 | 87.583 |
 | qwen2.5_7b-instruct-q8_0 | rotbench | param_description | 1187 | 0.563 | 0.500 | 0.000 | 1.000 | 0.250 | 0.250 | 0.310 | 0.794 | 86.966 |
 | qwen2.5_7b-instruct-q8_0 | rotbench | param_description_sentence | 576 | 0.466 | 0.500 | 0.000 | 1.000 | 0.094 | 0.094 | 0.179 | 0.729 | 63.778 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | description | 4126 | 0.513 | 0.500 | 0.000 | 1.000 | 0.119 | 0.119 | 0.220 | 0.771 | 90.696 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | description_sentence | 1586 | 0.442 | 0.500 | 0.000 | 1.000 | 0.027 | 0.027 | 0.089 | 0.747 | 57.381 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | optional_property | 10525 | 0.064 | 0.000 | 0.000 | 1.000 | 0.061 | 0.061 | 0.061 | 0.064 | 85.529 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description | 15325 | 0.492 | 0.500 | 0.000 | 1.000 | 0.207 | 0.207 | 0.261 | 0.706 | 84.722 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 6937 | 0.490 | 0.500 | 0.000 | 1.000 | 0.093 | 0.093 | 0.196 | 0.769 | 61.990 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | description | 4223 | 0.509 | 0.500 | 0.000 | 1.000 | 0.117 | 0.117 | 0.217 | 0.766 | 90.878 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | description_sentence | 1606 | 0.440 | 0.500 | 0.000 | 1.000 | 0.027 | 0.027 | 0.088 | 0.743 | 57.850 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | optional_property | 10671 | 0.063 | 0.000 | 0.000 | 1.000 | 0.061 | 0.061 | 0.061 | 0.063 | 85.689 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description | 15591 | 0.491 | 0.500 | 0.000 | 1.000 | 0.206 | 0.206 | 0.260 | 0.705 | 84.991 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 7113 | 0.488 | 0.500 | 0.000 | 1.000 | 0.092 | 0.092 | 0.193 | 0.767 | 62.287 |
 
 ## RQ3: name peakedness against savings at a fixed accuracy
 
@@ -85,24 +85,24 @@ Peakedness (N=32, t=0.4, α=0.2): share of sampled names within normalized edit 
 
 | model | dataset | tools | mean_peakedness | mean_name_agreement | mean_exact_name | spearman_peakedness_vs_compressibility | spearman_peakedness_vs_mean_score | spearman_name_agreement_vs_compressibility | spearman_name_agreement_vs_mean_score |
 |---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | all | 5140 | 0.790 | 0.097 | 0.070 | -0.073 | -0.005 | 0.137 | 0.136 |
+| llama3.1_8b-instruct-q8_0 | all | 5223 | 0.790 | 0.099 | 0.071 | -0.070 | -0.003 | 0.137 | 0.135 |
 | llama3.1_8b-instruct-q8_0 | metatool | 199 | 0.695 | 0.068 | 0.051 | 0.154 | 0.169 | 0.081 | 0.089 |
 | llama3.1_8b-instruct-q8_0 | bfcl | 753 | 0.784 | 0.166 | 0.126 | 0.023 | 0.021 | -0.015 | 0.010 |
 | llama3.1_8b-instruct-q8_0 | rotbench | 318 | 0.801 | 0.172 | 0.142 | 0.026 | 0.082 | 0.095 | 0.183 |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | 4168 | 0.795 | 0.086 | 0.060 | -0.075 | -0.004 | 0.129 | 0.115 |
-| qwen2.5_7b-instruct-q8_0 | all | 5405 | 0.893 | 0.103 | 0.081 | 0.053 | 0.079 | 0.099 | 0.078 |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | 4251 | 0.795 | 0.088 | 0.062 | -0.072 | -0.000 | 0.131 | 0.117 |
+| qwen2.5_7b-instruct-q8_0 | all | 5517 | 0.892 | 0.102 | 0.080 | 0.055 | 0.079 | 0.101 | 0.079 |
 | qwen2.5_7b-instruct-q8_0 | metatool | 199 | 0.876 | 0.022 | 0.017 | -0.016 | -0.019 | 0.136 | 0.101 |
 | qwen2.5_7b-instruct-q8_0 | bfcl | 753 | 0.924 | 0.210 | 0.176 | 0.097 | 0.072 | 0.041 | 0.080 |
 | qwen2.5_7b-instruct-q8_0 | rotbench | 318 | 0.905 | 0.188 | 0.159 | 0.093 | 0.155 | 0.038 | 0.067 |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | 4433 | 0.888 | 0.089 | 0.068 | 0.018 | 0.053 | 0.067 | 0.030 |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | 4545 | 0.888 | 0.088 | 0.067 | 0.022 | 0.054 | 0.069 | 0.031 |
 
 ### By peakedness tercile
 
 | model | tercile | tools | peakedness_range | mean_score | compressibility | saved@0.95 | saved@0.9 | saved@0.8 | saved@0.7 | saved@0.5 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1_8b-instruct-q8_0 | low | 1713 | 0.06–0.72 | 0.414 | 0.233 | 0.079 | 0.079 | 0.111 | 0.111 | 0.300 |
-| llama3.1_8b-instruct-q8_0 | middle | 1713 | 0.72–0.97 | 0.397 | 0.219 | 0.078 | 0.078 | 0.109 | 0.109 | 0.279 |
-| llama3.1_8b-instruct-q8_0 | high | 1714 | 0.97–1.00 | 0.400 | 0.203 | 0.085 | 0.086 | 0.110 | 0.110 | 0.249 |
-| qwen2.5_7b-instruct-q8_0 | low | 1801 | 0.12–0.91 | 0.411 | 0.229 | 0.063 | 0.064 | 0.096 | 0.096 | 0.307 |
-| qwen2.5_7b-instruct-q8_0 | middle | 1802 | 0.91–1.00 | 0.477 | 0.270 | 0.107 | 0.108 | 0.164 | 0.164 | 0.340 |
-| qwen2.5_7b-instruct-q8_0 | high | 1802 | 1.00–1.00 | 0.397 | 0.201 | 0.067 | 0.067 | 0.095 | 0.095 | 0.265 |
+| llama3.1_8b-instruct-q8_0 | low | 1741 | 0.06–0.72 | 0.413 | 0.232 | 0.078 | 0.079 | 0.111 | 0.111 | 0.299 |
+| llama3.1_8b-instruct-q8_0 | middle | 1741 | 0.72–0.97 | 0.394 | 0.217 | 0.077 | 0.078 | 0.108 | 0.108 | 0.277 |
+| llama3.1_8b-instruct-q8_0 | high | 1741 | 0.97–1.00 | 0.399 | 0.203 | 0.085 | 0.086 | 0.110 | 0.110 | 0.249 |
+| qwen2.5_7b-instruct-q8_0 | low | 1839 | 0.12–0.91 | 0.410 | 0.228 | 0.063 | 0.063 | 0.095 | 0.096 | 0.306 |
+| qwen2.5_7b-instruct-q8_0 | middle | 1839 | 0.91–1.00 | 0.475 | 0.267 | 0.106 | 0.107 | 0.162 | 0.162 | 0.337 |
+| qwen2.5_7b-instruct-q8_0 | high | 1839 | 1.00–1.00 | 0.395 | 0.200 | 0.065 | 0.066 | 0.093 | 0.093 | 0.265 |
