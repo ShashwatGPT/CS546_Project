@@ -75,7 +75,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | vgc_text@0.7 |  |  | 0.942 (-0.015) | 21% | 0.280 (-0.017) | 8% | 0.209 (-0.004) | 7% |
 | qwen2.5_7b-instruct-q8_0 | vgc_text@0.5 |  |  | 0.910 (-0.047) | 31% | 0.251 (-0.046) | 23% | 0.190 (-0.023) | 22% |
 | qwen2.5_7b-instruct-q8_0 | drop_description |  |  | 0.957 (+0.000) | 11% | 0.263 (-0.034) | 14% | 0.184 (-0.029) | 14% |
-| qwen2.5_7b-instruct-q8_0 | drop_param_description |  |  | 0.830 (-0.127) | 27% | 0.257 (-0.040) | 44% |  |  |
+| qwen2.5_7b-instruct-q8_0 | drop_param_description |  |  | 0.830 (-0.127) | 27% | 0.257 (-0.040) | 44% | 0.176 (-0.037) | 43% |
 | qwen2.5_7b-instruct-q8_0 | drop_optional_property |  |  | 0.865 (-0.092) | 12% | 0.269 (-0.029) | 28% |  |  |
 | qwen2.5_7b-instruct-q8_0 | drop_enum |  |  | 0.923 (-0.033) | 2% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | drop_default |  |  | 0.947 (-0.010) | 1% |  |  |  |  |
@@ -171,6 +171,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | qwen2.5_7b-instruct-q8_0 | rotbench | param_description | 1187 | 0.563 | 0.310 | 0.436 | -0.040 | [-0.086, +0.006] | 12 | 5 | 0.143 | yes |
 | qwen2.5_7b-instruct-q8_0 | rotbench | optional_property | 868 | 0.072 | 0.068 | 0.283 | -0.029 | [-0.069, +0.006] | 8 | 3 | 0.227 | yes |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | description | 5601 | 0.496 | 0.205 | 0.136 | -0.029 | [-0.047, -0.012] | 79 | 43 | 0.001 | no |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | param_description | 20919 | 0.479 | 0.252 | 0.434 | -0.037 | [-0.055, -0.019] | 88 | 43 | 0.000 | no |
 
 | model | dataset | kinds | spearman_judge_mean_vs_delta |
 |---|---|---|---|
@@ -672,6 +673,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text@0.7 | 0.577 [0.549, 0.604] | 0.286 [0.260, 0.312] | 0.209 [0.184, 0.231] | 1225 | 1059.393 | 0.074 | 0.946 | 0.018 | 0.017 | 1.795 | 6.187 | 41.281 | -0.004 | -0.018 | 0.009 | 32 | 37 | 0.630 |
 | vgc_text@0.5 | 0.525 [0.496, 0.553] | 0.260 [0.234, 0.283] | 0.190 [0.167, 0.211] | 1225 | 892.113 | 0.220 | 0.945 | 0.023 | 0.018 | 1.763 | 5.877 | 41.219 | -0.023 | -0.041 | -0.006 | 48 | 76 | 0.015 |
 | drop_description | 0.522 [0.493, 0.549] | 0.247 [0.223, 0.271] | 0.184 [0.162, 0.206] | 1225 | 988.469 | 0.136 | 0.950 | 0.025 | 0.016 | 1.895 | 6.145 | 37.804 | -0.029 | -0.047 | -0.012 | 43 | 79 | 0.001 |
+| drop_param_description | 0.542 [0.513, 0.570] | 0.274 [0.249, 0.300] | 0.176 [0.154, 0.197] | 1225 | 647.574 | 0.434 | 0.950 | 0.017 | 0.011 | 1.751 | 6.346 | 40.197 | -0.037 | -0.055 | -0.019 | 43 | 88 | 0.000 |
 
 ## Main metric by category (no compression)
 
