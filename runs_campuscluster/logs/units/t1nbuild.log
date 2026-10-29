@@ -1,0 +1,11 @@
+=== 2026-10-29 07:45:53 unit t1nbuild on ccc0423, job 11901888 (secondary), NVIDIA H100 80GB HBM3
+=== 2026-10-29 08:22:21 unit t1nbuild on ccc0423, job 11904265 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 metatool: 34 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 bfcl: 28 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 rotbench: 26 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: 26 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 metatool: 34 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 bfcl: 28 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 rotbench: 26 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 26 conditions, largest saving gap 0.10 pp
+=== 2026-10-29 08:50:16 unit t1nbuild finished
