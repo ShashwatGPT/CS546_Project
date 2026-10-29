@@ -1,0 +1,286 @@
+=== 2026-10-28 22:50:24 unit score_llama on ccc0423, job 11892497 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.1:8b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  1.00 description: 'This tool allows users to translate text from one language to another using the ' -- The candidate preserves all functional claims (translation capability, source/target languages, API usage) and maintains equivalent scope wi
+  1.00 parameters/properties/text/description: 'The text to be translated.' -- The candidate description 'The text to be translated.' is a direct paraphrase of the reference 'The given text you would like to translate.'
+  0.50 parameters/properties/tgt_lang/description: 'The target language you would like to translate the text into.' -- Candidate correctly identifies the purpose (translation target) but fails to preserve critical constraints: it omits the requirement for a s
+  0.50 parameters/properties/tgt_lang/description/0: "The language code, such as 'en', 'zh', 'jp', 'kor', 'dan' and so on." -- Candidate correctly identifies the target concept (language) but fails to preserve the critical negation/limitation found in the reference: 
+  0.50 parameters/properties/tgt_lang/description/1: 'It should be "the language you want to translate to."' -- The candidate correctly identifies the purpose (language code for translation) but fails to preserve specific examples ('en', 'zh', etc.) an
+  0.50 parameters/properties/appid/description: 'The secret key for using BAIDU translate api.' -- Candidate correctly identifies the purpose (using Baidu Translate API) but incorrectly substitutes 'secret key' for 'appid'. These are disti
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.90 description: 'This tool allows you to translate text from one language to another.' -- Candidate preserves core functionality (translation between languages) but omits the specific implementation detail ('NLLB model'). This is 
+  1.00 parameters/properties/input_text/description: 'The text to be translated.' -- Candidate accurately preserves the core capability (translation) and input format (text/list of texts) from the reference without adding uns
+  1.00 parameters/properties/tgt_lang/description: "The target language should be a string representing the language code, such as '" -- The candidate preserves all claims from the reference regarding the data type (string), format (language code examples), and structure witho
+  0.50 parameters/properties/tgt_lang/description/0: "It should be a string representing the language code, such as 'eng_Latn', 'zho_H" -- Candidate correctly identifies the data type (string) and provides valid examples of language codes matching the reference's intent. However
+  1.00 parameters/properties/tgt_lang/description/1: 'The target language. It should be a string representing the language code, such ' -- The candidate preserves all specific examples ('eng_Latn', 'zho_Hans', etc.), the data type (string), and the purpose (representing language
+  0.50 parameters/properties/src_lang/description: 'The source language should be the language from which you are translating.' -- Candidate correctly identifies the purpose (source language) but fails to preserve specific constraints found in the reference: it omits the
+judge smoke test passed
+regenerate with llama3.1:8b-instruct-q8_0: 1270 done, 5718 to go
+  50/5718 tools
+  100/5718 tools
+  150/5718 tools
+  200/5718 tools
+  250/5718 tools
+  300/5718 tools
+  350/5718 tools
+  400/5718 tools
+  450/5718 tools
+  500/5718 tools
+  550/5718 tools
+  600/5718 tools
+  650/5718 tools
+  700/5718 tools
+  750/5718 tools
+  800/5718 tools
+  850/5718 tools
+  900/5718 tools
+  950/5718 tools
+  1000/5718 tools
+  1050/5718 tools
+  1100/5718 tools
+  1150/5718 tools
+  1200/5718 tools
+  1250/5718 tools
+  1300/5718 tools
+  1350/5718 tools
+  1400/5718 tools
+  1450/5718 tools
+  1500/5718 tools
+  1550/5718 tools
+  1600/5718 tools
+  1650/5718 tools
+  1700/5718 tools
+  1750/5718 tools
+  1800/5718 tools
+  1850/5718 tools
+  1900/5718 tools
+  1950/5718 tools
+  2000/5718 tools
+  2050/5718 tools
+  2100/5718 tools
+  2150/5718 tools
+  2200/5718 tools
+  2250/5718 tools
+  2300/5718 tools
+  2350/5718 tools
+  2400/5718 tools
+  2450/5718 tools
+  2500/5718 tools
+  2550/5718 tools
+  2600/5718 tools
+  2650/5718 tools
+  2700/5718 tools
+  2750/5718 tools
+  2800/5718 tools
+  2850/5718 tools
+  2900/5718 tools
+  2950/5718 tools
+  3000/5718 tools
+  3050/5718 tools
+  3100/5718 tools
+  3150/5718 tools
+  3200/5718 tools
+  3250/5718 tools
+  3300/5718 tools
+  3350/5718 tools
+  3400/5718 tools
+  3450/5718 tools
+  3500/5718 tools
+  3550/5718 tools
+  3600/5718 tools
+  3650/5718 tools
+  3700/5718 tools
+  3750/5718 tools
+  3800/5718 tools
+  3850/5718 tools
+  3900/5718 tools
+  3950/5718 tools
+  4000/5718 tools
+  4050/5718 tools
+  4100/5718 tools
+  4150/5718 tools
+  4200/5718 tools
+  4250/5718 tools
+  4300/5718 tools
+  4350/5718 tools
+  4400/5718 tools
+  4450/5718 tools
+  4500/5718 tools
+  4550/5718 tools
+  4600/5718 tools
+  4650/5718 tools
+  4700/5718 tools
+  4750/5718 tools
+  4800/5718 tools
+  4850/5718 tools
+  4900/5718 tools
+  4950/5718 tools
+  5000/5718 tools
+  5050/5718 tools
+  5100/5718 tools
+  5150/5718 tools
+  5200/5718 tools
+  5250/5718 tools
+  5300/5718 tools
+  5350/5718 tools
+  5400/5718 tools
+  5450/5718 tools
+  5500/5718 tools
+  5550/5718 tools
+  5600/5718 tools
+  5650/5718 tools
+  5700/5718 tools
+  5718/5718 tools
+regenerate done: 5718 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 1270 done, 5718 to go
+  50/5718 tools
+  100/5718 tools
+  150/5718 tools
+  200/5718 tools
+  250/5718 tools
+  300/5718 tools
+  350/5718 tools
+  400/5718 tools
+  450/5718 tools
+  500/5718 tools
+  550/5718 tools
+  600/5718 tools
+  650/5718 tools
+  700/5718 tools
+  750/5718 tools
+  800/5718 tools
+  850/5718 tools
+  900/5718 tools
+  950/5718 tools
+  1000/5718 tools
+  1050/5718 tools
+  1100/5718 tools
+  1150/5718 tools
+  1200/5718 tools
+  1250/5718 tools
+  1300/5718 tools
+  1350/5718 tools
+  1400/5718 tools
+  1450/5718 tools
+  1500/5718 tools
+  1550/5718 tools
+  1600/5718 tools
+  1650/5718 tools
+=== 2026-10-29 02:41:07 unit score_llama on ccc0423, job 11892502 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.1:8b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  1.00 description: 'This tool allows users to translate text from one language to another using the ' -- The candidate preserves all functional claims (translation capability, source/target languages, API usage) and maintains equivalent scope wi
+  1.00 parameters/properties/text/description: 'The text to be translated.' -- The candidate description 'The text to be translated.' is a direct paraphrase of the reference 'The given text you would like to translate.'
+  0.50 parameters/properties/tgt_lang/description: 'The target language you would like to translate to.' -- Candidate preserves the core intent (defining a target language for translation) but fails to capture specific constraints and examples pres
+  0.50 parameters/properties/tgt_lang/description/0: "It should be a string representing the language code, such as 'en', 'zh', 'jp', " -- The candidate correctly identifies the data type (string) and provides valid examples of language codes found in the reference. However, it 
+  0.50 parameters/properties/tgt_lang/description/1: 'It should be "the language you want to translate to."' -- The candidate correctly identifies the purpose (language code for translation) but fails to preserve specific examples ('en', 'zh', etc.) an
+  0.50 parameters/properties/appid/description: 'The secret key for using BAIDU translate api.' -- Candidate correctly identifies the purpose (using Baidu Translate API) but incorrectly substitutes 'secret key' for 'appid'. These are disti
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.90 description: 'This tool allows you to translate text from one language to another.' -- Candidate preserves core functionality (translation between languages) but omits the specific implementation detail ('NLLB model'). This is 
+  1.00 parameters/properties/input_text/description: 'The text to be translated.' -- Candidate accurately preserves the core capability (translation) and input format (text/list of texts) from the reference without adding uns
+  1.00 parameters/properties/tgt_lang/description: 'The target language. It should be a string representing the language code, such ' -- Exact text match.
+  0.50 parameters/properties/tgt_lang/description/0: "It should be a string representing the language code, such as 'eng_Latn', 'zho_H" -- Candidate correctly identifies the data type (string) and provides valid examples of language codes matching the reference's intent. However
+  1.00 parameters/properties/tgt_lang/description/1: 'It should be "a string representing the target language code, such as \'eng_Latn\'' -- The candidate preserves all claims from the reference, including the data type (string), the specific examples ('eng_Latn', 'zho_Hans', etc.
+  1.00 parameters/properties/src_lang/description: "The source language should be a string representing the language code, such as '" -- The candidate preserves all claims from the reference regarding the data type (string), format (language code examples), and structure witho
+judge smoke test passed
+regenerate with llama3.1:8b-instruct-q8_0: 6988 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 2965 done, 4023 to go
+  50/4023 tools
+  100/4023 tools
+  150/4023 tools
+  200/4023 tools
+  250/4023 tools
+  300/4023 tools
+  350/4023 tools
+  400/4023 tools
+  450/4023 tools
+  500/4023 tools
+  550/4023 tools
+  600/4023 tools
+  650/4023 tools
+  700/4023 tools
+  750/4023 tools
+  800/4023 tools
+  850/4023 tools
+  900/4023 tools
+  950/4023 tools
+  1000/4023 tools
+  1050/4023 tools
+  1100/4023 tools
+  1150/4023 tools
+  1200/4023 tools
+  1250/4023 tools
+  1300/4023 tools
+  1350/4023 tools
+  1400/4023 tools
+  1450/4023 tools
+  1500/4023 tools
+  1550/4023 tools
+  1600/4023 tools
+  1650/4023 tools
+  1700/4023 tools
+  1750/4023 tools
+  1800/4023 tools
+  1850/4023 tools
+  1900/4023 tools
+  1950/4023 tools
+  2000/4023 tools
+  2050/4023 tools
+  2100/4023 tools
+  2150/4023 tools
+  2200/4023 tools
+  2250/4023 tools
+  2300/4023 tools
+  2350/4023 tools
+  2400/4023 tools
+  2450/4023 tools
+  2500/4023 tools
+  2550/4023 tools
+  2600/4023 tools
+  2650/4023 tools
+  2700/4023 tools
+  2750/4023 tools
+  2800/4023 tools
+  2850/4023 tools
+  2900/4023 tools
+  2950/4023 tools
+  3000/4023 tools
+  3050/4023 tools
+  3100/4023 tools
+  3150/4023 tools
+  3200/4023 tools
+  3250/4023 tools
+  3300/4023 tools
+  3350/4023 tools
+  3400/4023 tools
+  3450/4023 tools
+  3500/4023 tools
+  3550/4023 tools
+  3600/4023 tools
+  3650/4023 tools
+  3700/4023 tools
+  3750/4023 tools
+  3800/4023 tools
+  3850/4023 tools
+  3900/4023 tools
+  3950/4023 tools
+  4000/4023 tools
+  4023/4023 tools
+judge done: 4023 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs/vgc/llama3.1_8b-instruct-q8_0/compressed_tools.json and atom reports for 6988 tools
+Wrote /scratch/sg129/CS546_Project/runs/vgc/llama3.1_8b-instruct-q8_0/token_counts.json
+clean VGC outputs unchanged
+=== 2026-10-29 05:15:51 unit score_llama finished
