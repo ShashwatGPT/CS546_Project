@@ -1,0 +1,34 @@
+=== 2026-10-29 14:18:41 unit e18stats on ccc0423, job 11904787 (secondary), NVIDIA H100 80GB HBM3
+E18: 216 rows; E20: 35 rows
+  skipped llama3.1_8b-instruct-q8_0 metatool xfer_vgc@0.5: saving 0.4144 outside the own curve
+  skipped llama3.1_8b-instruct-q8_0 bfcl xfer_vgc@0.5: saving 0.3113 outside the own curve
+  skipped llama3.1_8b-instruct-q8_0 bfcl xfer_vgc_text@0.5: saving 0.3054 outside the own curve
+  skipped llama3.1_8b-instruct-q8_0 rotbench xfer_vgc@0.5: saving 0.2497 outside the own curve
+  skipped llama3.1_8b-instruct-q8_0 rotbench xfer_vgc_text@0.5: saving 0.2313 outside the own curve
+  skipped llama3.1_8b-instruct-q8_0 rotbench_noisy xfer_vgc@0.5: saving 0.2338 outside the own curve
+  skipped llama3.1_8b-instruct-q8_0 rotbench_noisy xfer_vgc_text@0.5: saving 0.2195 outside the own curve
+  qwen2 metatool       τ=0.95 vgc 0.581 random 0.581 diff +0.000 [-0.005, +0.005] p_holm 1
+  qwen2 metatool       τ=0.8  vgc 0.554 random 0.553 diff +0.001 [-0.009, +0.010] p_holm 1
+  qwen2 metatool       τ=0.5  vgc 0.486 random 0.484 diff +0.002 [-0.009, +0.013] p_holm 1
+  qwen2 bfcl           τ=0.95 vgc 0.925 random 0.885 diff +0.040 [+0.021, +0.059] p_holm 0.0024
+  qwen2 bfcl           τ=0.8  vgc 0.925 random 0.871 diff +0.054 [+0.033, +0.074] p_holm 0.0024
+  qwen2 bfcl           τ=0.5  vgc 0.893 random 0.825 diff +0.068 [+0.047, +0.089] p_holm 0.0024
+  qwen2 rotbench       τ=0.95 vgc 0.274 random 0.301 diff -0.027 [-0.059, +0.004] p_holm 1 SAVING MISMATCH
+  qwen2 rotbench       τ=0.8  vgc 0.274 random 0.282 diff -0.008 [-0.038, +0.025] p_holm 1 SAVING MISMATCH
+  qwen2 rotbench       τ=0.5  vgc 0.240 random 0.269 diff -0.029 [-0.059, +0.000] p_holm 1
+  qwen2 rotbench_noisy τ=0.95 vgc 0.208 random 0.206 diff +0.002 [-0.008, +0.013] p_holm 1 SAVING MISMATCH
+  qwen2 rotbench_noisy τ=0.8  vgc 0.207 random 0.194 diff +0.012 [+0.001, +0.024] p_holm 0.677 SAVING MISMATCH
+  qwen2 rotbench_noisy τ=0.5  vgc 0.185 random 0.187 diff -0.002 [-0.014, +0.010] p_holm 1 SAVING MISMATCH
+  llama metatool       τ=0.95 vgc 0.573 random 0.578 diff -0.005 [-0.014, +0.003] p_holm 1
+  llama metatool       τ=0.8  vgc 0.563 random 0.566 diff -0.003 [-0.011, +0.005] p_holm 1
+  llama metatool       τ=0.5  vgc 0.477 random 0.468 diff +0.009 [-0.002, +0.020] p_holm 1
+  llama bfcl           τ=0.95 vgc 0.873 random 0.827 diff +0.047 [+0.025, +0.068] p_holm 0.0038
+  llama bfcl           τ=0.8  vgc 0.852 random 0.802 diff +0.049 [+0.026, +0.073] p_holm 0.0024
+  llama bfcl           τ=0.5  vgc 0.832 random 0.747 diff +0.085 [+0.059, +0.111] p_holm 0.0024
+  llama rotbench       τ=0.95 vgc 0.189 random 0.213 diff -0.025 [-0.050, -0.002] p_holm 0.928
+  llama rotbench       τ=0.8  vgc 0.189 random 0.200 diff -0.011 [-0.036, +0.011] p_holm 1
+  llama rotbench       τ=0.5  vgc 0.189 random 0.202 diff -0.013 [-0.046, +0.017] p_holm 1
+  llama rotbench_noisy τ=0.95 vgc 0.148 random 0.136 diff +0.011 [+0.002, +0.021] p_holm 0.337 SAVING MISMATCH
+  llama rotbench_noisy τ=0.8  vgc 0.144 random 0.136 diff +0.009 [+0.000, +0.018] p_holm 0.931 SAVING MISMATCH
+  llama rotbench_noisy τ=0.5  vgc 0.126 random 0.127 diff -0.001 [-0.011, +0.008] p_holm 1 SAVING MISMATCH
+=== 2026-10-29 14:20:55 unit e18stats finished
