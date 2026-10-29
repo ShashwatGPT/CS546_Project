@@ -3,6 +3,10 @@ examples/run_baselines.py runs just those tasks again. Exit status 0 if rows wer
 
     python3 examples/drop_failed_rows.py runs/baselines/*/rotbench_noisy/*.jsonl
     python3 examples/drop_failed_rows.py --check FILES   # only report; exit 1 if any row failed or a file is short
+
+--keep TEXT leaves alone (neither drops nor counts) rows whose error contains TEXT: failures that a rerun reproduces
+exactly, such as Ollama's "token repeat limit reached" (the model repeats itself at temperature 0 until Ollama aborts
+the reply). Such a row stays in the file, scored as a wrong answer.
 """
 from __future__ import annotations
 
@@ -16,17 +20,26 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--check", action="store_true", help="report failed rows and row counts; change nothing")
+    parser.add_argument("--keep", action="append", default=[], metavar="TEXT",
+                        help="leave rows whose error contains TEXT (repeatable)")
     args = parser.parse_args(argv)
     removed, counts = 0, {}
+
+    def drop(r):
+        return bool(r.get("error")) and not any(text in r["error"] for text in args.keep)
+
     for path in args.files:
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-        failed = [r["id"] for r in rows if r.get("error")]
+        failed = [r["id"] for r in rows if drop(r)]
+        kept_failed = sum(1 for r in rows if r.get("error") and not drop(r))
+        if kept_failed:
+            print(f"{path}: {kept_failed} failed row(s) kept (--keep)", flush=True)
         counts[str(path)] = len(rows)
         if failed:
             print(f"{path}: {len(failed)} failed: {', '.join(failed)}", flush=True)
             removed += len(failed)
             if not args.check:
-                kept = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows if not r.get("error"))
+                kept = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows if not drop(r))
                 path.write_text(kept, encoding="utf-8")
     if args.check:
         sizes = sorted(set(counts.values()))

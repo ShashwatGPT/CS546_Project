@@ -57,6 +57,14 @@ script as it runs, so an edit in place reaches units already running: on 2026-10
 (`vgc_qwen_vgc@0.95`) hit a parse error that way after its rows were written. It was claimed again, found its rows done
 and was committed; the pool keeps the one failure on record.
 
+Some replies fail the same way on every rerun: the model repeats itself at temperature 0 until Ollama aborts the reply
+(HTTP 500, `{"error":"prediction aborted, token repeat limit reached"}`, reproduced on 2026-10-29 for Llama `last@0.75`
+`rotbench_union_60` and `llmlingua2@0.75` `rotbench_slight_60`). Since then the row's error carries Ollama's reason. The
+rerun units drop and rerun failed rows up to three times but keep rows with that reason (`drop_failed_rows.py --keep`),
+and the check does not count them: they stay in the files, scored as wrong answers. The first `rerun` gave up after
+three tries on 2026-10-29, because a rerun whose only rows fail again exits 1; it had dropped the failed rows of 11
+files first, which were restored from git (nothing was committed) before it was queued again.
+
 Why not only IllinoisComputes-GPU (ag175-ic's allocation): job priority there is queue age plus partition only
 (fair-share weight 0), and about 125 GPU jobs, many of them multi-day, are pending ahead, so a new 1-GPU job was
 estimated to start on Nov 14, even with a 2 h limit. Workers ask for both partitions and start wherever a GPU frees

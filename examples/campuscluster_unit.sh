@@ -63,6 +63,9 @@ JUDGE=$($PY -c "import json; print(json.load(open('$LOCK'))['ollama']['judge'])"
 typeset -A MODEL; MODEL=(qwen qwen2.5:7b-instruct-q8_0 llama llama3.1:8b-instruct-q8_0
                          q14 qwen2.5:14b-instruct-q8_0 q32 qwen2.5:32b-instruct-q8_0 l70 llama3.3:70b-instruct-q4_K_M)
 CLEAN=(metatool bfcl rotbench)
+# A reply Ollama aborts because the model repeats itself ("token repeat limit reached") fails the same way on every
+# rerun at temperature 0: such rows are kept, scored as wrong answers, and not counted as failed by the check.
+KEEP=(--keep "token repeat limit reached")
 BASE=(none first@0.75 first@0.5 first@0.25 last@0.75 last@0.5 last@0.25 llmlingua2@0.75 llmlingua2@0.5 llmlingua2@0.25 no_desc)
 VGCC=(vgc@0.95 vgc@0.9 vgc@0.8 vgc@0.7 vgc@0.5 vgc_text@0.95 vgc_text@0.9 vgc_text@0.8 vgc_text@0.7 vgc_text@0.5
       drop_description drop_param_description drop_optional_property)
@@ -161,26 +164,31 @@ PYEOF
     files=(runs/baselines/*/{metatool,bfcl,rotbench,rotbench_noisy}/${^T1}.jsonl)
     for attempt in 1 2 3; do
       echo "--- attempt $attempt"
-      $PY examples/drop_failed_rows.py $files || break
+      $PY examples/drop_failed_rows.py $KEEP $files || break
       for m in ${(v)MODEL}; do
-        for c in $T1; do
+        for c in $T1; do  # a run whose only rows fail again exits 1; the next attempt (or the check) sees them
           $PY examples/run_baselines.py --model $m --conditions $c --datasets $($PY -c \
-            "from examples.campuscluster_pool import tier1_datasets as t; print(' '.join(t('$c') + t('$c', True)))")
+            "from examples.campuscluster_pool import tier1_datasets as t; print(' '.join(t('$c') + t('$c', True)))") || true
         done
       done
     done ;;
   rerun)
     for attempt in 1 2 3; do  # a failed request (e.g. Ollama HTTP 500) is stored with an error; drop it, run it again
       echo "--- attempt $attempt"
-      $PY examples/drop_failed_rows.py runs/baselines/*/rotbench_noisy/*.jsonl || break
-      for m in ${(v)MODEL}; do
-        $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $BASE $VGCC
+      # experiment 10's conditions only: the tier-1 and E14 files in rotbench_noisy are t1rerun's
+      $PY examples/drop_failed_rows.py $KEEP runs/baselines/*/rotbench_noisy/${^BASE}.jsonl \
+        runs/baselines/*/rotbench_noisy/${^VGCC}.jsonl || break
+      for m in ${(v)MODEL}; do  # a run whose only rows fail again exits 1; the next attempt (or the check) sees them
+        $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $BASE $VGCC || true
       done
     done ;;
   check)
     $PY -m unittest discover -s tests -t . 2>&1 | tail -1
-    $PY examples/drop_failed_rows.py --check runs/baselines/*/rotbench_noisy/*.jsonl
-    [ $(ls runs/baselines/*/rotbench_noisy/*.jsonl | wc -l) -eq 48 ] || { echo "expected 48 result files"; exit 1; }
+    $PY examples/drop_failed_rows.py --check $KEEP runs/baselines/*/rotbench_noisy/${^BASE}.jsonl \
+      runs/baselines/*/rotbench_noisy/${^VGCC}.jsonl
+    setopt null_glob
+    files=(runs/baselines/*/rotbench_noisy/${^BASE}.jsonl runs/baselines/*/rotbench_noisy/${^VGCC}.jsonl)
+    [ ${#files} -eq 48 ] || { echo "expected 48 result files, found ${#files}"; exit 1; }
     $PY examples/check_environment.py --lock $LOCK >/dev/null || { echo "environment changed during the run"; exit 1; } ;;
   *) echo "unknown unit $unit"; exit 2 ;;
 esac

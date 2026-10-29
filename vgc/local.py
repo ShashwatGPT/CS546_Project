@@ -205,9 +205,15 @@ class OllamaChatClient(LocalChatClient):
                 with urlopen(request, timeout=self.timeout) as response:
                     data = strict_json_loads(response.read())
             except HTTPError as exc:
-                if exc.fp is not None:
+                detail = ""
+                if exc.fp is not None:  # Ollama's reason, e.g. "prediction aborted, token repeat limit reached"
+                    try:
+                        detail = str(json.loads(exc.read() or b"{}").get("error") or "")
+                    except (ValueError, OSError, AttributeError):
+                        pass
                     exc.close()
-                raise RuntimeError(f"Ollama returned HTTP {exc.code}; check the server and model name") from exc
+                raise RuntimeError(f"Ollama returned HTTP {exc.code}; check the server and model name"
+                                   + (f" ({detail})" if detail else "")) from exc
             except (URLError, OSError, HTTPException) as exc:
                 raise RuntimeError(f"Cannot reach Ollama at {self.base_url}; start `ollama serve`") from exc
             except ValueError as exc:
