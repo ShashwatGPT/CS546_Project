@@ -1997,6 +1997,51 @@
         "partition": "secondary",
         "gpu": "NVIDIA A40"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc_kind_a",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 141.4,
+      "finished": "2026-10-29T09:20:59.936005+00:00",
+      "slurm": {
+        "job": "11892503",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_kind_a",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 129.4,
+      "finished": "2026-10-29T09:23:09.484749+00:00",
+      "slurm": {
+        "job": "11892503",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_kind_a",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 77.3,
+      "finished": "2026-10-29T09:24:26.932156+00:00",
+      "slurm": {
+        "job": "11892503",
+        "node": "ccc0423.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
     }
   ],
   "server": {
@@ -2018,7 +2063,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "cd7229d1de8aec278ba2678b748c68b1a12ddd6f",
+    "git_commit": "c2e81be3d5264705647a6c0e828294fb65af43a6",
     "git_dirty": false
   },
   "settings": {
@@ -2033,6 +2078,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA A40)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
   }
 }

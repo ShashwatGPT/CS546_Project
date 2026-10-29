@@ -1,0 +1,4 @@
+=== 2026-10-29 04:11:44 unit t1_qwen_xfer_vgc_text@0.5 on ccc0333, job 11892501 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 bfcl/xfer_vgc_text@0.5: arguments=0.910 errors=0 184s
+qwen2.5:7b-instruct-q8_0 rotbench/xfer_vgc_text@0.5: cf=0.280 errors=0 119s
+=== 2026-10-29 04:16:48 unit t1_qwen_xfer_vgc_text@0.5 finished
