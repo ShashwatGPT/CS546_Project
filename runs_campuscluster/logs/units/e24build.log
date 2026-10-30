@@ -1,0 +1,14 @@
+=== 2026-10-30 01:11:57 unit e24build on ccc0333, job 11908852 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0: 114360 existing entries would change, e.g. [('vgc_kind_a', '25e73abb6161e0b49dd6cb7bba084d055e5bc849a236c4815286a75054b982c6'), ('vgc_kind_a', '8ade54dfaa1868cafc934c303f9e22eb91a937b511e4166a9fee1b71c6eea0d6'), ('vgc_kind_a', '6c194168eff8c134e7e586ba377296b86cf78dc5408d7312ed472be3343b1b34')]
+=== 2026-10-30 01:22:09 unit e24build on ccc0333, job 11908852 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0: 114360 existing entries would change, e.g. [('vgc_kind_a', '25e73abb6161e0b49dd6cb7bba084d055e5bc849a236c4815286a75054b982c6'), ('vgc_kind_a', '8ade54dfaa1868cafc934c303f9e22eb91a937b511e4166a9fee1b71c6eea0d6'), ('vgc_kind_a', '6c194168eff8c134e7e586ba377296b86cf78dc5408d7312ed472be3343b1b34')]
+=== 2026-10-30 01:32:12 unit e24build on ccc0333, job 11908852 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0: 114360 existing entries would change, e.g. [('vgc_kind_a', '25e73abb6161e0b49dd6cb7bba084d055e5bc849a236c4815286a75054b982c6'), ('vgc_kind_a', '8ade54dfaa1868cafc934c303f9e22eb91a937b511e4166a9fee1b71c6eea0d6'), ('vgc_kind_a', '6c194168eff8c134e7e586ba377296b86cf78dc5408d7312ed472be3343b1b34')]
+=== 2026-10-30 01:57:25 unit e24build on ccc0333, job 11908852 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 metatool: 35 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 bfcl: 29 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 rotbench: 27 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 metatool: 35 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 bfcl: 29 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 rotbench: 27 conditions, largest saving gap 0.10 pp
+=== 2026-10-30 02:17:07 unit e24build finished
