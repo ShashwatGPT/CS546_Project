@@ -1,0 +1,3 @@
+=== 2026-10-30 08:59:37 unit e21k_q32_drop_enum on ccc0333, job 11914325 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 bfcl/drop_enum: arguments=0.943 errors=0 662s
+=== 2026-10-30 09:10:40 unit e21k_q32_drop_enum finished
