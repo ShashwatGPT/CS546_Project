@@ -1,0 +1,9 @@
+=== 2026-10-29 22:06:10 unit e21base_q32_first@0.25 on ccc0333, job 11905226 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 metatool/first@0.25: selection=0.581 errors=0 483s
+qwen2.5:32b-instruct-q8_0 bfcl/first@0.25: arguments=0.895 errors=0 637s
+=== 2026-10-29 22:38:43 unit e21base_q32_first@0.25 on ccc0333, job 11908851 (secondary), NVIDIA A40
+skip metatool/first@0.25 (done)
+skip bfcl/first@0.25 (done)
+resume rotbench/first@0.25: 174 rows from first@0.25.rows.tmp
+qwen2.5:32b-instruct-q8_0 rotbench/first@0.25: cf=0.366 errors=0 77s
+=== 2026-10-29 22:40:01 unit e21base_q32_first@0.25 finished
