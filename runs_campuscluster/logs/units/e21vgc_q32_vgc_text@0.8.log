@@ -1,0 +1,5 @@
+=== 2026-10-30 03:15:12 unit e21vgc_q32_vgc_text@0.8 on ccc0424, job 11906857 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:32b-instruct-q8_0 metatool/vgc_text@0.8: selection=0.663 errors=0 316s
+qwen2.5:32b-instruct-q8_0 bfcl/vgc_text@0.8: arguments=0.945 errors=0 271s
+qwen2.5:32b-instruct-q8_0 rotbench/vgc_text@0.8: cf=0.360 errors=0 224s
+=== 2026-10-30 03:28:44 unit e21vgc_q32_vgc_text@0.8 finished
