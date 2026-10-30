@@ -1,0 +1,4 @@
+=== 2026-10-30 15:12:29 unit e16_qwen_opaque_none on ccc0333, job 11920540 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 bfcl/opaque_none: arguments=0.950 errors=0 194s
+qwen2.5:7b-instruct-q8_0 metatool/opaque_none: selection=0.366 errors=0 207s
+=== 2026-10-30 15:19:14 unit e16_qwen_opaque_none finished
