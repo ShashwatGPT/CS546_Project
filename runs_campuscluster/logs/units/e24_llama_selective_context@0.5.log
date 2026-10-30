@@ -1,0 +1,5 @@
+=== 2026-10-30 04:39:31 unit e24_llama_selective_context@0.5 on ccc0333, job 11908854 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 metatool/selective_context@0.5: selection=0.500 errors=0 245s
+llama3.1:8b-instruct-q8_0 bfcl/selective_context@0.5: arguments=0.845 errors=0 292s
+llama3.1:8b-instruct-q8_0 rotbench/selective_context@0.5: cf=0.137 errors=0 291s
+=== 2026-10-30 04:53:18 unit e24_llama_selective_context@0.5 finished
