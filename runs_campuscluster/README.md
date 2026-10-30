@@ -76,6 +76,13 @@ Why not only IllinoisComputes-GPU (ag175-ic's allocation): job priority there is
 estimated to start on Nov 14, even with a 2 h limit. Workers ask for both partitions and start wherever a GPU frees
 first. `ic-express` has only 20 GB MIG slices, and `scavenger` is preemptible with a different GPU mix.
 
+Each finished unit commits its own files and its log under `.git/campuscluster.lock`. Rebuilding the summaries
+(`summarize_baselines.py`, `plot_baselines.py`, `summarize_vgc.py`) took about 8 min per commit by 2026-10-30, longer
+than most units, while the other workers waited for the lock. Since then a worker rebuilds them only when the last
+rebuild (`$POOL/summaries.stamp`) is over an hour old, and after the last unit. Between rebuilds, `runs/baselines/summary.*`
+can lag the result files by up to an hour. H100 workers stay pending while any unit an A40 cannot run remains
+(`campuscluster_pool.py <pool> large`: scoring, and the 70B units of E21, E15b and E11), not only while scoring remains.
+
 ## Tier 1 of TODOs.md 3b, queued after experiment 10
 
 `examples/build_tier1.py` (CPU, no model calls) builds the control schemas from the stored scores into

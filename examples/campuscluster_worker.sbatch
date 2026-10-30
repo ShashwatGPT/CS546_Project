@@ -95,9 +95,15 @@ HF_HUB_OFFLINE=1 /usr/bin/python3 examples/check_environment.py --lock $LOCK || 
 commit() {  # one job at a time commits the unit's own files, the summaries and its log, and pushes
   local unit=$1; local paths=($(pool paths $unit))
   ( flock 9
-    /usr/bin/python3 examples/summarize_baselines.py > /dev/null 2>&1 || echo "summary failed: summarize_baselines"
-    .venv-baselines/bin/python examples/plot_baselines.py > /dev/null 2>&1 || echo "summary failed: plot_baselines"
-    /usr/bin/python3 examples/summarize_vgc.py > /dev/null 2>&1 || echo "summary failed: summarize_vgc"
+    # The summaries take about 8 min under this lock by now (2026-10-30), longer than most units, so they are rebuilt
+    # at most hourly, and after the last unit (`pool done` comes first, so status then reports nothing left)
+    local stamp=$POOL/summaries.stamp
+    if [ ! -e $stamp ] || [ $(( $(date +%s) - $(stat -c %Y $stamp) )) -gt 3600 ] || ! pool status > /dev/null; then
+      /usr/bin/python3 examples/summarize_baselines.py > /dev/null 2>&1 || echo "summary failed: summarize_baselines"
+      .venv-baselines/bin/python examples/plot_baselines.py > /dev/null 2>&1 || echo "summary failed: plot_baselines"
+      /usr/bin/python3 examples/summarize_vgc.py > /dev/null 2>&1 || echo "summary failed: summarize_vgc"
+      touch $stamp
+    fi
     local summaries=(runs/baselines/summary.md runs/baselines/summary.csv runs/baselines/summary.json
                      runs/baselines/accuracy_vs_savings.png runs/vgc/summary.md runs/vgc/rq3_tools.csv
                      runs/vgc/rq3_savings_at_accuracy.csv)
