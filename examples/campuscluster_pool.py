@@ -55,6 +55,9 @@ E22D = tuple(f"dense{k}{s}" for k in (5, 10) for s in ("", "_vgc_text@0.8")) + (
 E21K = ("drop_description", "drop_param_description", "drop_optional_property", "drop_enum", "drop_default",
         "vgc_kind_b", "vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21K_MODELS = ("q14", "q32")
+# keepstruct for the reference models and Llama 70B (BFCL only: RoTBench has no enum or default atoms to keep)
+E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
+E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
 SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge")  # units that judge atoms: SCORING_GPU only
 HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
@@ -92,14 +95,19 @@ def units():
     # e21kbuild: vgc_kind_b and vgc_keepstruct@τ tables (examples/build_e21_kinds.py); drop_<kind> come from e21score
     out += [("e21kbuild", tuple(f"e21score_{key}" for key in E21K_MODELS))]
     out += [(f"e21k_{key}_{c}", ("e21kbuild",)) for c in E21K for key in E21K_MODELS]
+    # e21ksbuild writes the 7B/8B extra tables, as e15bbuild and e11build do: those wait for it
+    out += [("e21ksbuild", ("e21score_l70",))]
+    out += [(f"e21ks_{key}_{c}", ("e21ksbuild",)) for c in E21KS for key in E21KS_MODELS]
     # E15b: the clean atoms re-judged by Llama-3.3-70B (same regenerations); E11: 3 sampled judgements by the same judge
-    out += [(f"e15bjudge_{m}", ()) for m in MODELS] + [("e15bbuild", tuple(f"e15bjudge_{m}" for m in MODELS))]
+    out += [(f"e15bjudge_{m}", ()) for m in MODELS]
+    out += [("e15bbuild", tuple(f"e15bjudge_{m}" for m in MODELS) + ("e21ksbuild",))]
     out += [(f"e15b_{m}_{c}", ("e15bbuild",)) for c in E15B for m in MODELS]
     # E24: EASYTOOL-style rewrites by each target model, and Selective-Context (GPT-2 self-information)
     out += [("e24sc", ())] + [(f"e24rewrite_{m}", ()) for m in MODELS]
     out += [("e24build", tuple(f"e24rewrite_{m}" for m in MODELS))]
     out += [(f"e24_{m}_{c}", ("e24build",) if c == "easytool" else ("e24sc",)) for c in E24 for m in MODELS]
-    out += [(f"e11judge_{m}", ()) for m in MODELS] + [("e11build", tuple(f"e11judge_{m}" for m in MODELS))]
+    out += [(f"e11judge_{m}", ()) for m in MODELS]
+    out += [("e11build", tuple(f"e11judge_{m}" for m in MODELS) + ("e21ksbuild",))]
     out += [(f"e11_{m}_{c}", ("e11build",)) for c in E11 for m in MODELS]
     # E13 (MetaTool): the contrastive test by each target model, then vgc_contrast@τ
     out += [(f"e13contrast_{m}", ()) for m in MODELS] + [("e13build", tuple(f"e13contrast_{m}" for m in MODELS))]
@@ -124,10 +132,11 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind == "e21kbuild":  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild"):  # CPU only (tables and token counts)
         return True
     if kind.startswith("e21"):
-        return memory >= LARGE[rest.partition("_")[0]][1]
+        key = rest.partition("_")[0]
+        return key not in LARGE or memory >= LARGE[key][1]
     return True
 
 
@@ -142,8 +151,11 @@ def unit_paths(unit):
     if kind == "e21kbuild":
         return [f"runs/vgc/{LARGE[k][0]}/{f}" for k in E21K_MODELS
                 for f in ("compressed_tools_extra.json", "token_counts_extra.json")]
-    if kind == "e21k":
+    if kind in ("e21k", "e21ks"):
         return [f"runs/baselines/{model}/bfcl/{condition}.jsonl"] + meta
+    if kind == "e21ksbuild":
+        return [f"runs/vgc/{SLUGS[k]}/{f}" for k in E21KS_MODELS
+                for f in ("compressed_tools_extra.json", "token_counts_extra.json")]
     if kind == "e21score":
         return [f"runs/vgc/{model}"]
     if kind == "e21peak":

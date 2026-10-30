@@ -88,6 +88,11 @@ E21 follow-up (2026-10-30), BFCL: `examples/e21_deleted_by_kind.py` (no model ca
 builds `vgc_kind_b` and `vgc_keepstruct@0.8/0.5` (no enum, enum value or default deleted, nor an optional property that
 holds one) for Qwen 14B/32B; 16 units `e21k_<q14|q32>_<cond>` run those and the five `drop_<kind>` on BFCL.
 `examples/e18_paired.py` also writes `e13_matched.csv` and `e21_matched.csv`; every matched row has `interpolated`.
+keepstruct for Qwen 7B, Llama 8B and Llama 70B (BFCL only; RoTBench has no enum or default atoms, so keepstruct is
+plain VGC there): `e21ksbuild` (`build_e21_kinds.py --keepstruct-only`) and 6 units `e21ks_<qwen|llama|l70>_<cond>`;
+e15bbuild and e11build wait for e21ksbuild (same extra-table files). `e21_matched.csv` now has `comparison`
+(`cross_model`: against the small model's curve; `own_curve`: keepstruct against the model's own vgc curve at
+keepstruct's saving) and `ref_method`.
 
 ## Tier 1 of TODOs.md 3b, queued after experiment 10
 

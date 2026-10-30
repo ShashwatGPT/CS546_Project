@@ -20,7 +20,10 @@ vgc_contrast's saving, interpolated exactly as E20; Holm's correction over these
 E21 (runs/baselines/e21_matched.csv, the clean datasets): whether a larger model loses more than the small model of its
 family (Qwen 7B for Qwen 14B/32B, Llama 8B for Llama 70B) at the same saving. Per task, the larger model's drop
 (<method>@τ - none) minus the small model's drop on its own <method> curve interpolated at the larger model's saving
-(the family shares a tokenizer, so savings are comparable). Sign-flip p, no Holm.
+(the family shares a tokenizer, so savings are comparable). Sign-flip p, no Holm. The same rows for vgc_keepstruct@τ
+(VGC with enums and defaults kept) against the small model's vgc curve (comparison cross_model), and keepstruct against
+the model's own vgc curve at keepstruct's saving (comparison own_curve, ref_model = model, every model with keepstruct
+runs; its drop difference is keepstruct minus the interpolated own vgc accuracy).
 
 Every matched row says `interpolated` = 1 when its reference accuracy is interpolated between two run conditions
 (0 < weight < 1) rather than read off one; matched numbers quoted anywhere should carry that label.
@@ -65,7 +68,7 @@ E13_FIELDS = ["model", "dataset", "metric", "arm", "own_method", "saving_arm", "
               "ci_hi", "test", "p", "p_holm", "interpolated"]
 E21_FIELDS = ["model", "ref_model", "dataset", "metric", "arm", "saving_arm", "acc_none", "acc_arm", "drop", "ref_lower",
               "saving_lower", "ref_upper", "saving_upper", "weight", "ref_acc_none", "ref_drop_interp", "n", "diff",
-              "ci_lo", "ci_hi", "test", "p", "interpolated"]
+              "ci_lo", "ci_hi", "test", "p", "interpolated", "comparison", "ref_method"]
 E21_REFS = {"qwen2.5_14b-instruct-q8_0": "qwen2.5_7b-instruct-q8_0", "qwen2.5_32b-instruct-q8_0": "qwen2.5_7b-instruct-q8_0",
             "llama3.3_70b-instruct-q4_K_M": "llama3.1_8b-instruct-q8_0"}
 
@@ -217,42 +220,53 @@ def e13(runs, missing):
 
 
 def e21(runs, missing):
+    """Cross-model rows (vgc, vgc_text, vgc_keepstruct against the small model), then keepstruct against its own vgc."""
     out = []
     for model, ref in E21_REFS.items():
-        for dataset, metric in MAIN.items():
-            folder = runs / "baselines" / model / dataset
-            none, ref_none = load_rows(runs, model, dataset, "none"), load_rows(runs, ref, dataset, "none")
-            if not folder.is_dir() or none is None or ref_none is None:
+        for arm_method, ref_method in (("vgc", "vgc"), ("vgc_text", "vgc_text"), ("vgc_keepstruct", "vgc")):
+            out += e21_rows(runs, model, ref, arm_method, ref_method, "cross_model", missing)
+    for model in MODELS + tuple(E21_REFS):
+        out += e21_rows(runs, model, model, "vgc_keepstruct", "vgc", "own_curve", missing)
+    return out
+
+
+def e21_rows(runs, model, ref, arm_method, ref_method, comparison, missing):
+    """Per dataset and <arm_method>@τ of `model`: its drop minus `ref`'s <ref_method> drop interpolated at its saving."""
+    out = []
+    for dataset, metric in MAIN.items():
+        folder = runs / "baselines" / model / dataset
+        none, ref_none = load_rows(runs, model, dataset, "none"), load_rows(runs, ref, dataset, "none")
+        if not folder.is_dir() or none is None or ref_none is None:
+            continue
+        ref_curve = own_curve(runs, ref, dataset, ref_method)
+        for condition, arm in sorted(own_curve(runs, model, dataset, arm_method).items()):
+            if not ref_curve:
+                missing.append(f"{model} {dataset} {condition}: no {ref} {ref_method} curve")
                 continue
-            for method in ("vgc", "vgc_text"):
-                ref_curve = own_curve(runs, ref, dataset, method)
-                for condition, arm in sorted(own_curve(runs, model, dataset, method).items()):
-                    if not ref_curve:
-                        missing.append(f"{model} {dataset} {condition}: no {ref} {method} curve")
-                        continue
-                    ids = sorted(set(none).intersection(arm, ref_none, *ref_curve.values()))
-                    target = saving(arm, none, ids)
-                    ref_save = {"none": 0.0, **{k: saving(v, ref_none, ids) for k, v in ref_curve.items()}}
-                    found = bracket(ref_save, list(ref_save), target)
-                    if found is None:
-                        missing.append(f"{model} {dataset} {condition}: saving {target:.4f} outside {ref}'s curve")
-                        continue
-                    k0, k1, w = found
-                    ref_arms = {"none": ref_none, **ref_curve}
-                    x_none, x_arm, r_none = (outcome(v, metric, ids) for v in (none, arm, ref_none))
-                    r0, r1 = (outcome(ref_arms[k], metric, ids) for k in (k0, k1))
-                    drop = [a - b for a, b in zip(x_arm, x_none)]
-                    ref_drop = [(1 - w) * a + w * b - c for a, b, c in zip(r0, r1, r_none)]
-                    diffs = [a - b for a, b in zip(drop, ref_drop)]
-                    lo, hi = stats.paired_delta_ci(drop, ref_drop, samples=SAMPLES, seed=SEED)
-                    n = len(ids)
-                    out.append({"model": model, "ref_model": ref, "dataset": dataset, "metric": metric,
-                                "arm": condition, "saving_arm": target, "acc_none": sum(x_none) / n,
-                                "acc_arm": sum(x_arm) / n, "drop": sum(drop) / n, "ref_lower": k0,
-                                "saving_lower": ref_save[k0], "ref_upper": k1, "saving_upper": ref_save[k1],
-                                "weight": w, "ref_acc_none": sum(r_none) / n, "ref_drop_interp": sum(ref_drop) / n,
-                                "n": n, "diff": sum(diffs) / n, "ci_lo": lo, "ci_hi": hi, "test": "sign_flip",
-                                "p": sign_flip_p(diffs), "interpolated": int(0 < w < 1)})
+            ids = sorted(set(none).intersection(arm, ref_none, *ref_curve.values()))
+            target = saving(arm, none, ids)
+            ref_save = {"none": 0.0, **{k: saving(v, ref_none, ids) for k, v in ref_curve.items()}}
+            found = bracket(ref_save, list(ref_save), target)
+            if found is None:
+                missing.append(f"{model} {dataset} {condition}: saving {target:.4f} outside {ref}'s {ref_method} curve")
+                continue
+            k0, k1, w = found
+            ref_arms = {"none": ref_none, **ref_curve}
+            x_none, x_arm, r_none = (outcome(v, metric, ids) for v in (none, arm, ref_none))
+            r0, r1 = (outcome(ref_arms[k], metric, ids) for k in (k0, k1))
+            drop = [a - b for a, b in zip(x_arm, x_none)]
+            ref_drop = [(1 - w) * a + w * b - c for a, b, c in zip(r0, r1, r_none)]
+            diffs = [a - b for a, b in zip(drop, ref_drop)]
+            lo, hi = stats.paired_delta_ci(drop, ref_drop, samples=SAMPLES, seed=SEED)
+            n = len(ids)
+            out.append({"model": model, "ref_model": ref, "dataset": dataset, "metric": metric,
+                        "arm": condition, "saving_arm": target, "acc_none": sum(x_none) / n,
+                        "acc_arm": sum(x_arm) / n, "drop": sum(drop) / n, "ref_lower": k0,
+                        "saving_lower": ref_save[k0], "ref_upper": k1, "saving_upper": ref_save[k1],
+                        "weight": w, "ref_acc_none": sum(r_none) / n, "ref_drop_interp": sum(ref_drop) / n,
+                        "n": n, "diff": sum(diffs) / n, "ci_lo": lo, "ci_hi": hi, "test": "sign_flip",
+                        "p": sign_flip_p(diffs), "interpolated": int(0 < w < 1), "comparison": comparison,
+                        "ref_method": ref_method})
     return out
 
 

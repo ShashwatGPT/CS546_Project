@@ -10,6 +10,9 @@ append only, as build_tier1 does (entries already there must come out unchanged)
 (the .venv-baselines environment).
 
     .venv-baselines/bin/python examples/build_e21_kinds.py --models qwen2.5:14b-instruct-q8_0 qwen2.5:32b-instruct-q8_0
+
+--keepstruct-only builds only vgc_keepstruct@τ (for models whose vgc_kind_b examples/build_tier1.py already built).
+RoTBench has no enum or default atoms, so keepstruct is plain VGC there; BFCL only.
 """
 from __future__ import annotations
 
@@ -58,6 +61,7 @@ def tables(scores, tools, atomizer):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", required=True)
+    parser.add_argument("--keepstruct-only", action="store_true", help="skip vgc_kind_b")
     args = parser.parse_args(argv)
     atomizer, tools, tasks = ToolSchemaAtomizer(), unique_tools([DATASET]), load_tasks(DATASET, ROOT / "data")
     for model in args.models:
@@ -67,6 +71,8 @@ def main(argv=None):
         if set(tools) - set(scores):
             raise SystemExit(f"{model}: {len(set(tools) - set(scores))} BFCL tools are not scored")
         table = tables(scores, tools, atomizer)
+        if args.keepstruct_only:
+            table = {c: v for c, v in table.items() if c.startswith("vgc_keepstruct")}
         tokenizer = HFTokenizer(dict(HYPERPARAMETERS.count_tokenizers)[tokenizer_label(model)])
         counts = {DATASET: {}}
         for condition in table:

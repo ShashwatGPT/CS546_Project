@@ -42,7 +42,10 @@ class PoolTest(unittest.TestCase):
         # E13: 2 contrast + build + 6
         # E16: 8, E22: 8, after t3build
         # E16 scrubbed: 8, E22 dense: 10, after t3bbuild
-        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9 + 17 + 19 + 1 + 16)
+        # E21K: build + 16; keepstruct for 7B/8B/70B: build + 6, and the 7B/8B table builds wait for its build
+        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9 + 17 + 19 + 1 + 16 + 1 + 6)
+        self.assertIn("e21ksbuild", units["e15bbuild"])
+        self.assertIn("e21ksbuild", units["e11build"])
         self.assertEqual(units["e22_qwen_dense10_vgc@0.5"], ("t3bbuild",))
         self.assertEqual(units["e24_llama_easytool"], ("e24build",))
         self.assertEqual(units["e24_llama_selective_context@0.25"], ("e24sc",))
@@ -79,6 +82,9 @@ class PoolTest(unittest.TestCase):
         self.assertFalse(fits("e21score_q14", "NVIDIA A100-SXM4-80GB", 81920))
         self.assertTrue(fits("e21score_q14", "NVIDIA H100 80GB HBM3", 81559))
         self.assertTrue(fits("base_llama_none", "NVIDIA A40", 46068))
+        self.assertTrue(fits("e21ks_qwen_vgc_keepstruct@0.8", "NVIDIA A40", 46068))
+        self.assertFalse(fits("e21ks_l70_vgc_keepstruct@0.8", "NVIDIA A40", 46068))
+        self.assertTrue(fits("e21ksbuild", "NVIDIA A40", 46068))
         self.assertFalse(fits("e15bjudge_qwen", "NVIDIA H100 80GB HBM3", 46068))
         self.assertTrue(fits("e15bjudge_qwen", "NVIDIA H100 80GB HBM3", 81559))
         self.assertFalse(fits("e11judge_qwen", "NVIDIA A100-SXM4-80GB", 81920))
