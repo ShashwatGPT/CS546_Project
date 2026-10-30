@@ -120,3 +120,10 @@ counts, a dataset/condition) is in two shards. build_tier1 and build_e21_kinds k
 only shards that change, and put new conditions in the newest shard, or a new one once it would pass 80 MB. Existing
 files are unchanged. `pool paths` lists every shard. Workers submitted from now on check before each push: a tracked
 file over 95 MB in HEAD prints `PUSH REFUSED` and nothing is pushed.
+
+Noise floor (2026-10-30, no model calls): `examples/noise_floor.py` rebuilds every row's prompt as run_baselines does,
+hashes it, and pairs conditions of one model and dataset whose prompts for a task are byte-identical (E14's hist_* on
+tasks whose called tools VGC leaves alone, τ points or vgc/vgc_text tables that coincide, ...). Writes
+`runs/baselines/noise_floor.csv` (per condition pair: where each ran from run_meta, setting same_node / different_node /
+mac / mac_vs_cluster / mixed, n_identical, flips of the main metric, replies_differ, server_tokens_differ as a check,
+acc and diff) and `noise_floor_summary.csv` (pooled per model, dataset and setting; pairs share tasks).
