@@ -1,0 +1,3 @@
+=== 2026-10-30 09:28:14 unit e21k_q14_vgc_kind_b on ccc0333, job 11914617 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 bfcl/vgc_kind_b: arguments=0.945 errors=0 324s
+=== 2026-10-30 09:33:38 unit e21k_q14_vgc_kind_b finished
