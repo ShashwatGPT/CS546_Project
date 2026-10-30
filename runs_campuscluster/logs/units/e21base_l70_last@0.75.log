@@ -1,0 +1,5 @@
+=== 2026-10-30 16:09:33 unit e21base_l70_last@0.75 on ccc0421, job 11918845 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M metatool/last@0.75: selection=0.657 errors=0 390s
+llama3.3:70b-instruct-q4_K_M bfcl/last@0.75: arguments=0.937 errors=0 477s
+llama3.3:70b-instruct-q4_K_M rotbench/last@0.75: cf=0.251 errors=0 367s
+=== 2026-10-30 16:30:08 unit e21base_l70_last@0.75 finished
