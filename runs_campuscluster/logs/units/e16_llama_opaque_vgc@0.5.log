@@ -1,0 +1,4 @@
+=== 2026-10-30 16:27:21 unit e16_llama_opaque_vgc@0.5 on ccc0324, job 11923618 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 bfcl/opaque_vgc@0.5: arguments=0.750 errors=0 163s
+llama3.1:8b-instruct-q8_0 metatool/opaque_vgc@0.5: selection=0.242 errors=0 117s
+=== 2026-10-30 16:32:04 unit e16_llama_opaque_vgc@0.5 finished
