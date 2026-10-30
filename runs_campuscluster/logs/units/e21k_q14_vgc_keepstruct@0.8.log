@@ -1,0 +1,3 @@
+=== 2026-10-30 09:47:23 unit e21k_q14_vgc_keepstruct@0.8 on ccc0333, job 11914617 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 bfcl/vgc_keepstruct@0.8: arguments=0.930 errors=0 323s
+=== 2026-10-30 09:52:46 unit e21k_q14_vgc_keepstruct@0.8 finished
