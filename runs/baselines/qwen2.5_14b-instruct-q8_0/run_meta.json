@@ -599,6 +599,81 @@
         "partition": "secondary",
         "gpu": "NVIDIA A40"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.9",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 374.0,
+      "finished": "2026-10-30T00:12:06.834901+00:00",
+      "slurm": {
+        "job": "11905226",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.9",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 324.9,
+      "finished": "2026-10-30T00:17:31.784490+00:00",
+      "slurm": {
+        "job": "11905226",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.8",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 324.8,
+      "finished": "2026-10-30T00:20:46.563641+00:00",
+      "slurm": {
+        "job": "11905232",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.9",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 229.1,
+      "finished": "2026-10-30T00:21:20.908078+00:00",
+      "slurm": {
+        "job": "11905226",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.8",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 304.1,
+      "finished": "2026-10-30T00:25:50.797394+00:00",
+      "slurm": {
+        "job": "11905232",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
     }
   ],
   "server": {
@@ -620,7 +695,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "746b35dc1f55d8b6675058ccaba57fe4cbc48245",
+    "git_commit": "dcb94d74472dcb477731796c0e8161c5cdce754a",
     "git_dirty": false
   },
   "settings": {
