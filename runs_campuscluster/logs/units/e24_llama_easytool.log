@@ -1,0 +1,5 @@
+=== 2026-10-30 04:00:24 unit e24_llama_easytool on ccc0333, job 11908853 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 metatool/easytool: selection=0.590 errors=0 269s
+llama3.1:8b-instruct-q8_0 bfcl/easytool: arguments=0.858 errors=0 295s
+llama3.1:8b-instruct-q8_0 rotbench/easytool: cf=0.194 errors=0 284s
+=== 2026-10-30 04:14:36 unit e24_llama_easytool finished
