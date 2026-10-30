@@ -929,6 +929,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA A40"
       }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_text@0.7",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 523.7,
+      "finished": "2026-10-30T08:52:02.463261+00:00",
+      "slurm": {
+        "job": "11908853",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
     }
   ],
   "server": {
