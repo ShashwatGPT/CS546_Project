@@ -115,6 +115,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_32b-instruct-q8_0 | drop_param_description |  |  | 0.895 (-0.078) | 27% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | drop_optional_property |  |  | 0.927 (-0.047) | 12% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | drop_enum |  |  | 0.943 (-0.030) | 2% |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | drop_default |  |  | 0.962 (-0.012) | 1% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | none | 0.587 (+0.000) | 0% | 0.957 (+0.000) | 0% | 0.297 (+0.000) | 0% | 0.213 (+0.000) | 0% |
 | qwen2.5_7b-instruct-q8_0 | first@0.75 | 0.590 (+0.003) | 14% | 0.897 (-0.060) | 5% | 0.303 (+0.006) | 10% | 0.186 (-0.027) | 10% |
 | qwen2.5_7b-instruct-q8_0 | first@0.5 | 0.566 (-0.021) | 29% | 0.873 (-0.083) | 11% | 0.280 (-0.017) | 21% | 0.170 (-0.043) | 21% |
@@ -278,6 +279,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | qwen2.5_32b-instruct-q8_0 | bfcl | param_description | 2146 | 0.748 | 0.595 | 0.271 | -0.078 | [-0.102, -0.057] | 48 | 1 | 0.000 | no |
 | qwen2.5_32b-instruct-q8_0 | bfcl | optional_property | 547 | 0.076 | 0.026 | 0.118 | -0.047 | [-0.063, -0.030] | 28 | 0 | 0.000 | no |
 | qwen2.5_32b-instruct-q8_0 | bfcl | enum | 124 | 0.161 | 0.161 | 0.024 | -0.030 | [-0.045, -0.017] | 18 | 0 | 0.000 | no |
+| qwen2.5_32b-instruct-q8_0 | bfcl | default | 107 | 0.551 | 0.551 | 0.007 | -0.012 | [-0.022, -0.003] | 7 | 0 | 0.016 | no |
 | qwen2.5_7b-instruct-q8_0 | bfcl | description | 753 | 0.821 | 0.776 | 0.114 | 0.000 | [-0.010, +0.010] | 5 | 5 | 1.000 | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | param_description | 2146 | 0.698 | 0.503 | 0.271 | -0.127 | [-0.157, -0.097] | 86 | 10 | 0.000 | no |
 | qwen2.5_7b-instruct-q8_0 | bfcl | optional_property | 547 | 0.064 | 0.026 | 0.118 | -0.092 | [-0.117, -0.068] | 58 | 3 | 0.000 | no |
@@ -296,7 +298,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | llama3.1_8b-instruct-q8_0 | rotbench | 3 | -1.000 |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | 3 | -1.000 |
 | qwen2.5_14b-instruct-q8_0 | bfcl | 5 | 0.400 |
-| qwen2.5_32b-instruct-q8_0 | bfcl | 4 | 0.400 |
+| qwen2.5_32b-instruct-q8_0 | bfcl | 5 | 0.400 |
 | qwen2.5_7b-instruct-q8_0 | bfcl | 5 | 0.400 |
 | qwen2.5_7b-instruct-q8_0 | rotbench | 3 | -0.500 |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | 3 | -0.500 |
@@ -916,6 +918,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | drop_param_description | 0.997 [0.992, 1.000] | 0.895 [0.870, 0.918] | 600 | 194.582 | 0.271 | 1.000 | 0.000 | 0.000 | 0 | 4.109 | 6.181 | 10.302 | -0.078 | -0.102 | -0.057 | 1 | 48 | 0.000 |
 | drop_optional_property | 0.998 [0.995, 1.000] | 0.927 [0.905, 0.947] | 600 | 235.412 | 0.118 | 1.000 | 0.002 | 0.000 | 0 | 4.158 | 6.472 | 10.119 | -0.047 | -0.063 | -0.030 | 0 | 28 | 0.000 |
 | drop_enum | 0.998 [0.995, 1.000] | 0.943 [0.923, 0.962] | 600 | 260.327 | 0.024 | 1.000 | 0.000 | 0.000 | 0 | 4.223 | 6.586 | 9.953 | -0.030 | -0.045 | -0.017 | 0 | 18 | 0.000 |
+| drop_default | 0.998 [0.995, 1.000] | 0.962 [0.945, 0.977] | 600 | 265.022 | 0.007 | 1.000 | 0.000 | 0.000 | 0 | 4.212 | 6.784 | 9.891 | -0.012 | -0.022 | -0.003 | 0 | 7 | 0.016 |
 
 ## qwen2.5_32b-instruct-q8_0 · rotbench
 
@@ -1820,6 +1823,7 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | qwen2.5_32b-instruct-q8_0 | drop_param_description | 63 | 2 | 2 | 0 | 2 | 57 | 0 |
 | qwen2.5_32b-instruct-q8_0 | drop_optional_property | 44 | 1 | 3 | 0 | 3 | 37 | 0 |
 | qwen2.5_32b-instruct-q8_0 | drop_enum | 34 | 1 | 2 | 0 | 0 | 31 | 0 |
+| qwen2.5_32b-instruct-q8_0 | drop_default | 23 | 1 | 2 | 0 | 0 | 20 | 0 |
 | qwen2.5_7b-instruct-q8_0 | none | 26 | 1 | 2 | 0 | 1 | 20 | 2 |
 | qwen2.5_7b-instruct-q8_0 | first@0.75 | 62 | 1 | 2 | 1 | 0 | 55 | 3 |
 | qwen2.5_7b-instruct-q8_0 | first@0.5 | 76 | 2 | 1 | 0 | 0 | 71 | 2 |
