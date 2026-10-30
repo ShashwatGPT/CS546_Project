@@ -1,0 +1,18 @@
+{
+  "scorer": "openai-community/gpt2",
+  "device": "cuda",
+  "units": "words (GPT-2 tokens merged at word starts), self-information summed",
+  "log_probs": "GPT-2 (not the target model)",
+  "ratio_counted_with": "Qwen/Qwen2.5-7B-Instruct",
+  "ratios": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "texts": 3423,
+  "datasets": [
+    "metatool",
+    "bfcl",
+    "rotbench"
+  ]
+}

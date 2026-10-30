@@ -1,0 +1,10 @@
+=== 2026-10-30 00:34:20 unit e24sc on ccc0333, job 11908852 (secondary), NVIDIA A40
+3423 distinct descriptions; GPT-2 on cuda
+compressed in 26s
+qwen2.5 metatool selective_context@0.75=0.137 selective_context@0.5=0.281 selective_context@0.25=0.417
+qwen2.5 bfcl selective_context@0.75=0.065 selective_context@0.5=0.124 selective_context@0.25=0.182
+qwen2.5 rotbench selective_context@0.75=0.109 selective_context@0.5=0.210 selective_context@0.25=0.302
+llama3.1 metatool selective_context@0.75=0.137 selective_context@0.5=0.281 selective_context@0.25=0.417
+llama3.1 bfcl selective_context@0.75=0.065 selective_context@0.5=0.124 selective_context@0.25=0.182
+llama3.1 rotbench selective_context@0.75=0.110 selective_context@0.5=0.211 selective_context@0.25=0.301
+=== 2026-10-30 00:36:53 unit e24sc finished
