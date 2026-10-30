@@ -1,0 +1,3 @@
+=== 2026-10-30 08:40:11 unit e21k_q32_drop_optional_property on ccc0333, job 11914325 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 bfcl/drop_optional_property: arguments=0.927 errors=0 653s
+=== 2026-10-30 08:51:05 unit e21k_q32_drop_optional_property finished
