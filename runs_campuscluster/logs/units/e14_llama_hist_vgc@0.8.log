@@ -1,0 +1,3 @@
+=== 2026-10-30 07:02:11 unit e14_llama_hist_vgc@0.8 on ccc0333, job 11914617 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 rotbench/hist_vgc@0.8: cf=0.217 errors=0 308s
+=== 2026-10-30 07:07:23 unit e14_llama_hist_vgc@0.8 finished
