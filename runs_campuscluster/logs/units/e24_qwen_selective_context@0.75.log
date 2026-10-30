@@ -1,0 +1,5 @@
+=== 2026-10-30 01:42:10 unit e24_qwen_selective_context@0.75 on ccc0333, job 11908852 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 metatool/selective_context@0.75: selection=0.592 errors=0 168s
+qwen2.5:7b-instruct-q8_0 bfcl/selective_context@0.75: arguments=0.937 errors=0 176s
+qwen2.5:7b-instruct-q8_0 rotbench/selective_context@0.75: cf=0.291 errors=0 124s
+=== 2026-10-30 01:49:59 unit e24_qwen_selective_context@0.75 finished
