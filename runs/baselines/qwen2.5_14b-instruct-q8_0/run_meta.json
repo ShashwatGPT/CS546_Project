@@ -704,6 +704,81 @@
         "partition": "secondary",
         "gpu": "NVIDIA A40"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.7",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 324.4,
+      "finished": "2026-10-30T00:38:45.441453+00:00",
+      "slurm": {
+        "job": "11905226",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc@0.5",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 249.6,
+      "finished": "2026-10-30T00:40:26.611607+00:00",
+      "slurm": {
+        "job": "11905232",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.7",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 256.1,
+      "finished": "2026-10-30T00:43:01.611275+00:00",
+      "slurm": {
+        "job": "11905226",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc@0.5",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 312.8,
+      "finished": "2026-10-30T00:45:39.549853+00:00",
+      "slurm": {
+        "job": "11905232",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc@0.5",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 230.1,
+      "finished": "2026-10-30T00:49:29.675072+00:00",
+      "slurm": {
+        "job": "11905232",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
     }
   ],
   "server": {
@@ -725,7 +800,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "bc75f7102a21169c0f8ef6eb49c5f5e381b54e41",
+    "git_commit": "880dd92825a6fb4602ff66cf5a3783dce61d5375",
     "git_dirty": false
   },
   "settings": {
