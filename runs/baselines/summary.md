@@ -75,7 +75,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_32b-instruct-q8_0 | first@0.75 | 0.648 (-0.031) | 14% | 0.935 (-0.038) | 5% | 0.389 (+0.051) | 10% |  |  |
 | qwen2.5_32b-instruct-q8_0 | first@0.5 | 0.618 (-0.061) | 29% | 0.915 (-0.058) | 11% | 0.377 (+0.040) | 21% |  |  |
 | qwen2.5_32b-instruct-q8_0 | first@0.25 | 0.581 (-0.098) | 43% | 0.895 (-0.078) | 18% | 0.366 (+0.029) | 32% |  |  |
-| qwen2.5_32b-instruct-q8_0 | last@0.75 | 0.661 (-0.018) | 14% | 0.967 (-0.007) | 7% |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | last@0.75 | 0.661 (-0.018) | 14% | 0.967 (-0.007) | 7% | 0.377 (+0.040) | 11% |  |  |
 | qwen2.5_7b-instruct-q8_0 | none | 0.587 (+0.000) | 0% | 0.957 (+0.000) | 0% | 0.297 (+0.000) | 0% | 0.213 (+0.000) | 0% |
 | qwen2.5_7b-instruct-q8_0 | first@0.75 | 0.590 (+0.003) | 14% | 0.897 (-0.060) | 5% | 0.303 (+0.006) | 10% | 0.186 (-0.027) | 10% |
 | qwen2.5_7b-instruct-q8_0 | first@0.5 | 0.566 (-0.021) | 29% | 0.873 (-0.083) | 11% | 0.280 (-0.017) | 21% | 0.170 (-0.043) | 21% |
@@ -169,6 +169,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | qwen2.5_32b-instruct-q8_0 | metatool | first | none | none |
 | qwen2.5_32b-instruct-q8_0 | metatool | last | 14% (last@0.75) | none |
 | qwen2.5_32b-instruct-q8_0 | rotbench | first | 32% (first@0.25) | 32% (first@0.25) |
+| qwen2.5_32b-instruct-q8_0 | rotbench | last | 11% (last@0.75) | 11% (last@0.75) |
 | qwen2.5_7b-instruct-q8_0 | bfcl | first | none | none |
 | qwen2.5_7b-instruct-q8_0 | bfcl | last | 13% (last@0.5) | 7% (last@0.75) |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2 | 7% (llmlingua2@0.75) | 7% (llmlingua2@0.75) |
@@ -400,6 +401,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | qwen2.5_32b-instruct-q8_0 | metatool | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_32b-instruct-q8_0 | metatool | last | 2 |  | 0 | 0.000 | no | yes |
 | qwen2.5_32b-instruct-q8_0 | rotbench | first | 4 | 0.200 | 1 | 0.051 | no | no |
+| qwen2.5_32b-instruct-q8_0 | rotbench | last | 2 |  | 1 | 0.040 | no | no |
 | qwen2.5_7b-instruct-q8_0 | bfcl | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | last | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2 | 4 | -0.800 | 1 | 0.003 | no | no |
@@ -722,6 +724,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | first@0.75 | 0.720 [0.651, 0.783] | 0.480 [0.406, 0.554] | 0.389 [0.314, 0.463] | 175 | 1003.177 | 0.102 | 0.989 | 0.006 | 0.006 | 0 | 8.537 | 32.290 | 8.589 | 0.051 | -0.006 | 0.109 | 19 | 10 | 0.136 |
 | first@0.5 | 0.686 [0.617, 0.754] | 0.486 [0.411, 0.560] | 0.377 [0.303, 0.451] | 175 | 877.994 | 0.214 | 0.977 | 0.006 | 0.006 | 0 | 8.268 | 30.362 | 8.784 | 0.040 | -0.017 | 0.097 | 16 | 9 | 0.230 |
 | first@0.25 | 0.663 [0.594, 0.737] | 0.463 [0.389, 0.537] | 0.366 [0.297, 0.440] | 175 | 756.434 | 0.323 | 0.989 | 0.000 | 0.006 | 0 | 7.545 | 29.313 | 9.361 | 0.029 | -0.029 | 0.086 | 16 | 11 | 0.442 |
+| last@0.75 | 0.737 [0.669, 0.800] | 0.469 [0.394, 0.543] | 0.377 [0.309, 0.451] | 175 | 989.320 | 0.114 | 1.000 | 0.006 | 0.000 | 0 | 8.487 | 29.827 | 8.508 | 0.040 | -0.011 | 0.091 | 14 | 7 | 0.189 |
 
 ## qwen2.5_7b-instruct-q8_0 · metatool
 
@@ -1295,6 +1298,8 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | qwen2.5_32b-instruct-q8_0 | first@0.5 | 3 | 70 | 0.471 | 0.212 | 0.029 | [-0.057, +0.114] | 6 | 4 | 0.754 |
 | qwen2.5_32b-instruct-q8_0 | first@0.25 | 1 | 105 | 0.295 | 0.325 | 0.029 | [-0.038, +0.095] | 9 | 6 | 0.607 |
 | qwen2.5_32b-instruct-q8_0 | first@0.25 | 3 | 70 | 0.471 | 0.320 | 0.029 | [-0.071, +0.129] | 7 | 5 | 0.774 |
+| qwen2.5_32b-instruct-q8_0 | last@0.75 | 1 | 105 | 0.267 | 0.115 | 0.000 | [-0.067, +0.067] | 6 | 6 | 1.000 |
+| qwen2.5_32b-instruct-q8_0 | last@0.75 | 3 | 70 | 0.543 | 0.114 | 0.100 | [+0.029, +0.186] | 8 | 1 | 0.039 |
 | qwen2.5_7b-instruct-q8_0 | none | 1 | 105 | 0.200 | 0.000 | 0.000 | [+0.000, +0.000] | 0 | 0 | 1.000 |
 | qwen2.5_7b-instruct-q8_0 | none | 3 | 70 | 0.443 | 0.000 | 0.000 | [+0.000, +0.000] | 0 | 0 | 1.000 |
 | qwen2.5_7b-instruct-q8_0 | first@0.75 | 1 | 105 | 0.210 | 0.103 | 0.010 | [-0.048, +0.067] | 5 | 4 | 1.000 |
