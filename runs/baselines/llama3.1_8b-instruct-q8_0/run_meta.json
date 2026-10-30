@@ -3176,6 +3176,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA A40"
       }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "hist_vgc@0.95",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 1996.2,
+      "finished": "2026-10-30T17:30:21.170994+00:00",
+      "slurm": {
+        "job": "11917363",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
     }
   ],
   "server": {
@@ -3197,7 +3212,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "1780eb5ce202cd1f42c93f0d45989f06b11d748d",
+    "git_commit": "2802ae44a49586b3b934825bb5d18c04d1015e0a",
     "git_dirty": false
   },
   "settings": {
