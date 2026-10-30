@@ -1,0 +1,4 @@
+=== 2026-10-30 15:30:32 unit e16_llama_opaque_none on ccc0333, job 11920540 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 bfcl/opaque_none: arguments=0.893 errors=0 253s
+llama3.1:8b-instruct-q8_0 metatool/opaque_none: selection=0.503 errors=0 274s
+=== 2026-10-30 15:39:22 unit e16_llama_opaque_none finished
