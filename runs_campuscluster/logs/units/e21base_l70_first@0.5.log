@@ -1,0 +1,9 @@
+=== 2026-10-30 04:15:40 unit e21base_l70_first@0.5 on ccc0424, job 11906857 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M metatool/first@0.5: selection=0.626 errors=0 340s
+llama3.3:70b-instruct-q4_K_M bfcl/first@0.5: arguments=0.888 errors=0 476s
+=== 2026-10-30 15:09:52 unit e21base_l70_first@0.5 on ccc0421, job 11918845 (secondary), NVIDIA H100 80GB HBM3
+skip metatool/first@0.5 (done)
+skip bfcl/first@0.5 (done)
+resume rotbench/first@0.5: 115 rows from first@0.5.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench/first@0.5: cf=0.211 errors=0 221s
+=== 2026-10-30 15:13:33 unit e21base_l70_first@0.5 finished
