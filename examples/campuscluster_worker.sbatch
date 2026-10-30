@@ -37,7 +37,7 @@ BAD=$POOL/bad_nodes  # nodes where CUDA did not start (one per line); later work
 if [ -s $BAD ]; then ANY_GPU+=(--exclude="$(sort -u $BAD | paste -sd,)"); H100+=(--exclude="$(sort -u $BAD | paste -sd,)"); fi
 LOCK=environment.lock.campuscluster.json
 pool() { /usr/bin/python3 examples/campuscluster_pool.py $POOL "$@"; }
-top_up() {  # keep MIXED + SCORERS workers pending while units remain (scorers only while scoring is not done)
+top_up() {  # keep MIXED + SCORERS workers pending while units remain (H100 ones while units an A40 can't run remain)
   # one at a time: workers that start together each counted the pending jobs before the others submitted, and each
   # filled the gap (2026-10-29: 18 pending instead of 6)
   exec 8> $POOL/top_up.lock; flock 8
@@ -45,7 +45,7 @@ top_up() {  # keep MIXED + SCORERS workers pending while units remain (scorers o
   local mixed=$(squeue -h -u $USER -n vgc-pool -t PENDING -o "%b" | grep -vc "H100" || true)
   local scorers=$(squeue -h -u $USER -n vgc-pool -t PENDING -o "%b" | grep -c "H100" || true)
   for i in $(seq $((MIXED - mixed))); do sbatch --parsable "${ANY_GPU[@]}" examples/campuscluster_worker.sbatch; done
-  if [ "$(pool remaining score e21score)" -gt 0 ]; then
+  if [ "$(pool large)" -gt 0 ]; then  # scoring, and E21/E15b/E11 with the 70B model (was: scoring units only)
     for i in $(seq $((SCORERS - scorers))); do sbatch --parsable "${H100[@]}" examples/campuscluster_worker.sbatch; done
   fi
   flock -u 8

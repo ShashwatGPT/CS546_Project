@@ -235,6 +235,9 @@ def main(argv) -> int:
             kinds = set(args)
             print(sum(1 for u, _ in units() if u.partition("_")[0] in kinds and u not in done
                       and failures.get(u, 0) < MAX_FAILURES))
+        elif command == "large":  # units left (not done, not given up) that a 48 GB A40 cannot run: keep H100s coming
+            print(sum(1 for u, _ in units() if u not in done and failures.get(u, 0) < MAX_FAILURES
+                      and not fits(u, "NVIDIA A40", 46068)))
         elif command == "datasets":  # the datasets a tier-1 unit runs on
             kind, _, rest = unit.partition("_")
             print(" ".join(tier1_datasets(rest.partition("_")[2], kind == "t1n")))

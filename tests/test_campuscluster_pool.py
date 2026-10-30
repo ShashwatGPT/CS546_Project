@@ -83,6 +83,14 @@ class PoolTest(unittest.TestCase):
         self.assertTrue(fits("e15bjudge_qwen", "NVIDIA H100 80GB HBM3", 81559))
         self.assertFalse(fits("e11judge_qwen", "NVIDIA A100-SXM4-80GB", 81920))
 
+    def test_large_counts_units_an_a40_cannot_run(self):
+        from examples.campuscluster_pool import fits, units
+        left = int(run(self.root, "large")[1])
+        self.assertEqual(left, sum(1 for u, _ in units() if not fits(u, "NVIDIA A40", 46068)))
+        self.assertGreater(left, 0)
+        run(self.root, "done", "e21base_l70_none")
+        self.assertEqual(int(run(self.root, "large")[1]), left - 1)
+
     def test_a_unit_is_given_up_after_three_failures(self):
         for _ in range(3):
             self.assertEqual(run(self.root, "claim", "10", "0", "NVIDIA H100 80GB HBM3")[1], "score_qwen")
