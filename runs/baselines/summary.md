@@ -174,6 +174,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | xfer_vgc@0.5 | 0.494 (-0.093) | 31% | 0.867 (-0.090) | 30% | 0.269 (-0.029) | 21% | 0.186 (-0.027) | 19% |
 | qwen2.5_7b-instruct-q8_0 | xfer_vgc@0.8 | 0.558 (-0.029) | 5% | 0.902 (-0.055) | 20% | 0.274 (-0.023) | 10% | 0.201 (-0.012) | 8% |
 | qwen2.5_7b-instruct-q8_0 | xfer_vgc@0.95 | 0.569 (-0.018) | 2% | 0.905 (-0.052) | 15% | 0.286 (-0.011) | 8% | 0.207 (-0.007) | 7% |
+| qwen2.5_7b-instruct-q8_0 | vgc_keepstruct@0.5 |  |  | 0.912 (-0.045) | 31% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | vgc_keepstruct@0.8 |  |  | 0.943 (-0.013) | 21% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | xfer_vgc_text@0.5 |  |  | 0.910 (-0.047) | 29% | 0.280 (-0.017) | 20% | 0.182 (-0.031) | 19% |
 | qwen2.5_7b-instruct-q8_0 | xfer_vgc_text@0.8 |  |  | 0.938 (-0.018) | 19% | 0.286 (-0.011) | 9% | 0.202 (-0.011) | 8% |
@@ -468,7 +469,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | qwen2.5_32b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.977), vgc_kind_b (21%, 0.963), vgc_keepstruct@0.8 (24%, 0.947), vgc_keepstruct@0.5 (31%, 0.923), no_desc (38%, 0.877) |
 | qwen2.5_32b-instruct-q8_0 | metatool | vgc_text@0.9 (2%, 0.680), llmlingua2@0.75 (18%, 0.668), llmlingua2@0.5 (32%, 0.650), llmlingua2@0.25 (45%, 0.627), no_desc (74%, 0.495) |
 | qwen2.5_32b-instruct-q8_0 | rotbench | last@0.25 (34%, 0.423), no_desc (58%, 0.394) |
-| qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.960), vgc_kind_a (21%, 0.945), vgc@0.7 (22%, 0.925), vgc_text@0.5 (31%, 0.910), vgc@0.5 (31%, 0.893), no_desc (38%, 0.833) |
+| qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.960), vgc_kind_a (21%, 0.945), vgc@0.7 (22%, 0.925), vgc_keepstruct@0.5 (31%, 0.912), vgc@0.5 (31%, 0.893), no_desc (38%, 0.833) |
 | qwen2.5_7b-instruct-q8_0 | metatool | easytool (18%, 0.594), llmlingua2@0.5 (32%, 0.582), llmlingua2@0.25 (45%, 0.540), no_desc (74%, 0.431) |
 | qwen2.5_7b-instruct-q8_0 | rotbench | inverse@0.8 (10%, 0.314), first@0.75 (10%, 0.303), selective_context@0.75 (11%, 0.291), last@0.5 (23%, 0.286), random@0.5_s1 (25%, 0.280), first@0.25 (32%, 0.257), no_desc (58%, 0.240) |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | none (0%, 0.213), random@0.95_s0 (6%, 0.211), vgc@0.9 (7%, 0.211), inverse@0.8 (9%, 0.210), vgc@0.8 (9%, 0.207), llmlingua2@0.75 (11%, 0.203), vgc_kind_a (14%, 0.191), vgc_text@0.5 (22%, 0.190), random@0.5_s2 (23%, 0.189), random@0.5_s0 (23%, 0.187), vgc@0.5 (24%, 0.185), last@0.25 (34%, 0.167), llmlingua2@0.25 (34%, 0.166), no_desc (57%, 0.146) |
@@ -1055,6 +1056,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | selective_context@0.25 | 0.985 [0.975, 0.993] | 0.865 [0.838, 0.892] | 600 | 218.210 | 0.182 | 0.988 | 0.000 | 0.000 | 0 | 1.418 | 2.231 | 30.314 | -0.092 | -0.118 | -0.067 | 8 | 63 | 0.000 |
 | selective_context@0.5 | 0.995 [0.988, 1.000] | 0.903 [0.880, 0.928] | 600 | 233.752 | 0.124 | 0.997 | 0.000 | 0.000 | 0 | 1.497 | 2.210 | 28.649 | -0.053 | -0.077 | -0.032 | 8 | 40 | 0.000 |
 | selective_context@0.75 | 0.993 [0.987, 0.998] | 0.937 [0.917, 0.955] | 600 | 249.557 | 0.065 | 0.997 | 0.000 | 0.000 | 0 | 1.096 | 1.824 | 37.833 | -0.020 | -0.037 | -0.005 | 5 | 17 | 0.017 |
+| vgc_keepstruct@0.5 | 0.992 [0.983, 0.998] | 0.912 [0.888, 0.935] | 600 | 184.390 | 0.309 | 0.995 | 0.003 | 0.000 | 0 | 1.218 | 1.800 | 35.259 | -0.045 | -0.068 | -0.022 | 12 | 39 | 0.000 |
 | vgc_keepstruct@0.8 | 0.997 [0.992, 1.000] | 0.943 [0.923, 0.962] | 600 | 210.812 | 0.210 | 0.998 | 0.002 | 0.000 | 0 | 1.047 | 1.663 | 40.235 | -0.013 | -0.030 | 0.003 | 8 | 16 | 0.152 |
 | vgc_kind_a | 0.995 [0.988, 1.000] | 0.945 [0.925, 0.963] | 600 | 210.778 | 0.210 | 0.997 | 0.002 | 0.000 | 0 | 0.824 | 1.292 | 52.419 | -0.012 | -0.027 | 0.003 | 6 | 13 | 0.167 |
 | vgc_kind_b | 0.995 [0.988, 1.000] | 0.945 [0.925, 0.963] | 600 | 217.542 | 0.185 | 0.997 | 0.002 | 0.000 | 0 | 0.864 | 1.338 | 49.981 | -0.012 | -0.025 | 0.002 | 4 | 11 | 0.118 |
@@ -1897,6 +1899,7 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | qwen2.5_7b-instruct-q8_0 | selective_context@0.25 | 81 | 2 | 4 | 0 | 0 | 68 | 7 |
 | qwen2.5_7b-instruct-q8_0 | selective_context@0.5 | 58 | 1 | 2 | 0 | 2 | 51 | 2 |
 | qwen2.5_7b-instruct-q8_0 | selective_context@0.75 | 38 | 2 | 2 | 0 | 0 | 32 | 2 |
+| qwen2.5_7b-instruct-q8_0 | vgc_keepstruct@0.5 | 53 | 2 | 2 | 0 | 0 | 46 | 3 |
 | qwen2.5_7b-instruct-q8_0 | vgc_keepstruct@0.8 | 34 | 1 | 3 | 0 | 0 | 29 | 1 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_a | 33 | 1 | 2 | 0 | 0 | 28 | 2 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_b | 33 | 1 | 3 | 0 | 0 | 27 | 2 |
