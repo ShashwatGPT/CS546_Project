@@ -161,6 +161,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | drop_optional_property |  |  | 0.865 (-0.092) | 12% | 0.269 (-0.029) | 28% | 0.220 (+0.007) | 28% |
 | qwen2.5_7b-instruct-q8_0 | drop_enum |  |  | 0.923 (-0.033) | 2% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | drop_default |  |  | 0.947 (-0.010) | 1% |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | bm25top10 | 0.529 (-0.058) | 95% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top5 | 0.494 (-0.093) | 97% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top5_vgc_text@0.8 | 0.494 (-0.093) | 98% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | easytool | 0.594 (+0.007) | 18% | 0.915 (-0.042) | 8% | 0.286 (-0.011) | 18% |  |  |
@@ -491,7 +492,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | qwen2.5_32b-instruct-q8_0 | metatool | vgc_text@0.9 (2%, 0.680), llmlingua2@0.75 (18%, 0.668), llmlingua2@0.5 (32%, 0.650), llmlingua2@0.25 (45%, 0.627), no_desc (74%, 0.495) |
 | qwen2.5_32b-instruct-q8_0 | rotbench | last@0.25 (34%, 0.423), no_desc (58%, 0.394) |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.960), vgc_kind_a (21%, 0.945), vgc@0.7 (22%, 0.925), vgc_keepstruct@0.5 (31%, 0.912), vgc@0.5 (31%, 0.893), no_desc (38%, 0.833) |
-| qwen2.5_7b-instruct-q8_0 | metatool | easytool (18%, 0.594), llmlingua2@0.5 (32%, 0.582), llmlingua2@0.25 (45%, 0.540), bm25top5_vgc_text@0.8 (98%, 0.494) |
+| qwen2.5_7b-instruct-q8_0 | metatool | easytool (18%, 0.594), llmlingua2@0.5 (32%, 0.582), llmlingua2@0.25 (45%, 0.540), bm25top10 (95%, 0.529), bm25top5_vgc_text@0.8 (98%, 0.494) |
 | qwen2.5_7b-instruct-q8_0 | rotbench | inverse@0.8 (10%, 0.314), first@0.75 (10%, 0.303), selective_context@0.75 (11%, 0.291), last@0.5 (23%, 0.286), random@0.5_s1 (25%, 0.280), first@0.25 (32%, 0.257), no_desc (58%, 0.240) |
 | qwen2.5_7b-instruct-q8_0 | rotbench_noisy | hist_vgc_text@0.8 (7%, 0.216), inverse@0.8 (9%, 0.210), vgc@0.8 (9%, 0.207), llmlingua2@0.75 (11%, 0.203), hist_vgc_text@0.5 (20%, 0.198), hist_vgc@0.5 (22%, 0.192), vgc_text@0.5 (22%, 0.190), random@0.5_s2 (23%, 0.189), random@0.5_s0 (23%, 0.187), vgc@0.5 (24%, 0.185), last@0.25 (34%, 0.167), llmlingua2@0.25 (34%, 0.166), no_desc (57%, 0.146) |
 
@@ -1037,6 +1038,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc@0.8 | 0.554 [0.523, 0.585] | 1000 | 5648.000 | 0.081 | 1.000 | 0.051 | 0.000 | 0 | 2.580 | 5.465 | 6.344 | -0.033 | -0.055 | -0.011 | 47 | 80 | 0.004 |
 | vgc@0.7 | 0.552 [0.521, 0.583] | 1000 | 5648.000 | 0.081 | 1.000 | 0.052 | 0.000 | 0 | 2.704 | 5.984 | 7.505 | -0.035 | -0.057 | -0.012 | 47 | 82 | 0.003 |
 | vgc@0.5 | 0.486 [0.456, 0.517] | 1000 | 3601.000 | 0.414 | 1.000 | 0.048 | 0.000 | 0 | 1.816 | 3.961 | 8.144 | -0.101 | -0.130 | -0.072 | 63 | 164 | 0.000 |
+| bm25top10 | 0.529 [0.497, 0.562] | 1000 | 314.009 | 0.949 | 0.998 | 0.033 | 0.000 | 0 | 0.694 | 0.960 | 20.031 | -0.058 | -0.087 | -0.030 | 80 | 138 | 0.000 |
 | bm25top5 | 0.494 [0.463, 0.526] | 1000 | 155.934 | 0.975 | 0.992 | 0.034 | 0.000 | 0 | 0.567 | 0.815 | 23.062 | -0.093 | -0.123 | -0.064 | 73 | 166 | 0.000 |
 | bm25top5_vgc_text@0.8 | 0.494 [0.462, 0.525] | 1000 | 145.053 | 0.976 | 0.990 | 0.032 | 0.000 | 0 | 0.343 | 0.462 | 37.979 | -0.093 | -0.124 | -0.063 | 77 | 170 | 0.000 |
 | easytool | 0.594 [0.563, 0.625] | 1000 | 5037.000 | 0.180 | 1.000 | 0.037 | 0.000 | 0 | 0.701 | 0.990 | 26.342 | 0.007 | -0.012 | 0.027 | 53 | 46 | 0.547 |

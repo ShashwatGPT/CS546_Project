@@ -224,6 +224,66 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.5",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 364.5,
+      "finished": "2026-10-30T22:00:07.910595+00:00",
+      "slurm": {
+        "job": "11918845",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.5",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 489.5,
+      "finished": "2026-10-30T22:08:17.531710+00:00",
+      "slurm": {
+        "job": "11918845",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "last@0.5",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 337.5,
+      "finished": "2026-10-30T22:13:55.084767+00:00",
+      "slurm": {
+        "job": "11918845",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.25",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 371.9,
+      "finished": "2026-10-30T22:35:32.505203+00:00",
+      "slurm": {
+        "job": "11923661",
+        "node": "ccc0420.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
     }
   ],
   "server": {
@@ -245,8 +305,8 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "4745cba87e27fa2bf1cf9a405a785bbfdb6732d5",
-    "git_dirty": true
+    "git_commit": "4cff1584087acedc692cbdda0bd86cc39d37aff1",
+    "git_dirty": false
   },
   "settings": {
     "temperature": 0.0,
