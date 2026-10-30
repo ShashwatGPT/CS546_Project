@@ -1,0 +1,85 @@
+{
+  "runs": [
+    {
+      "dataset": "metatool",
+      "condition": "none",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 637.6,
+      "finished": "2026-10-30T02:04:30.221459+00:00",
+      "slurm": {
+        "job": "11905226",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "none",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 667.8,
+      "finished": "2026-10-30T02:15:38.078625+00:00",
+      "slurm": {
+        "job": "11905226",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "none",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 528.6,
+      "finished": "2026-10-30T02:24:26.728684+00:00",
+      "slurm": {
+        "job": "11905226",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    }
+  ],
+  "server": {
+    "ollama_version": "0.40.8",
+    "model": "qwen2.5:32b-instruct-q8_0",
+    "digest": "3782905437606471a76043fbd222a166f6a5c67e5d330b87ed2f692d33985dd3",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "32.8B",
+      "quantization_level": "Q8_0"
+    },
+    "machine": {
+      "platform": "Linux-5.14.0-687.58.1.el9_8.x86_64-x86_64-with-glibc2.34",
+      "cpu": null,
+      "memory_bytes": null
+    },
+    "git_commit": "9a878acff27a58b2f55f5f4f80b42fd4dd036b9c",
+    "git_dirty": false
+  },
+  "settings": {
+    "temperature": 0.0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "max_tokens": {
+      "metatool": 64,
+      "bfcl": 512,
+      "rotbench": 512,
+      "rotbench_noisy": 512
+    },
+    "workers": 4,
+    "tokenizer": "qwen2.5",
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA A40)"
+  }
+}

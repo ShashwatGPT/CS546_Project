@@ -1,0 +1,5 @@
+=== 2026-10-29 20:53:51 unit e21base_q32_none on ccc0333, job 11905226 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 metatool/none: selection=0.679 errors=0 638s
+qwen2.5:32b-instruct-q8_0 bfcl/none: arguments=0.973 errors=0 668s
+qwen2.5:32b-instruct-q8_0 rotbench/none: cf=0.337 errors=0 529s
+=== 2026-10-29 21:24:26 unit e21base_q32_none finished
