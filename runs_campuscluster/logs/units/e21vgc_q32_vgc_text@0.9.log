@@ -1,0 +1,5 @@
+=== 2026-10-30 03:08:25 unit e21vgc_q32_vgc_text@0.9 on ccc0333, job 11908854 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 metatool/vgc_text@0.9: selection=0.680 errors=0 524s
+qwen2.5:32b-instruct-q8_0 bfcl/vgc_text@0.9: arguments=0.963 errors=0 653s
+qwen2.5:32b-instruct-q8_0 rotbench/vgc_text@0.9: cf=0.343 errors=0 529s
+=== 2026-10-30 03:36:50 unit e21vgc_q32_vgc_text@0.9 finished
