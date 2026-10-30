@@ -1019,6 +1019,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA A40"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_param_description",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 347.2,
+      "finished": "2026-10-30T13:15:14.733481+00:00",
+      "slurm": {
+        "job": "11914617",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
     }
   ],
   "server": {
@@ -1040,7 +1055,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "a09efe2c28b28d758c9613f8987bdb2145f05b67",
+    "git_commit": "ce19a411b0986e71929be3d11bee4824c7e3d0e7",
     "git_dirty": false
   },
   "settings": {
