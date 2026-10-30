@@ -1,0 +1,76 @@
+=== 2026-10-30 00:38:20 unit e21score_q32 on ccc0424, job 11905688 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:32b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+calculate_triangle_area: 5 atoms, judge failures 0
+  1.00 description: 'Calculate the area of a triangle given its base and height.' -- Exact text match.
+  1.00 parameters/properties/base/description: 'The base of the triangle.' -- Exact text match.
+  1.00 parameters/properties/height/description: 'The height of the triangle.' -- Exact text match.
+  0.50 parameters/properties/unit/description: "The unit of measurement for the base and height, such as 'meters', 'centimeters'" -- Candidate correctly identifies that units apply to base and height but fails to capture the critical default behavior ('defaults to units') 
+math.factorial: 2 atoms, judge failures 0
+  1.00 description: 'Calculate the factorial of a given number' -- The candidate description is identical to the reference, preserving all capabilities and conditions without any missing or changed claims.
+  1.00 parameters/properties/number/description: 'The non-negative integer to calculate the factorial for.' -- Candidate accurately captures the reference's intent by specifying 'non-negative integer' (which implies zero and positive integers) as the 
+judge smoke test passed
+regenerate with qwen2.5:32b-instruct-q8_0: 0 done, 1270 to go
+  50/1270 tools
+  100/1270 tools
+  150/1270 tools
+  200/1270 tools
+  250/1270 tools
+  300/1270 tools
+  350/1270 tools
+  400/1270 tools
+  450/1270 tools
+  500/1270 tools
+  550/1270 tools
+  600/1270 tools
+  650/1270 tools
+  700/1270 tools
+  750/1270 tools
+  800/1270 tools
+  850/1270 tools
+  900/1270 tools
+  950/1270 tools
+  1000/1270 tools
+  1050/1270 tools
+  1100/1270 tools
+  1150/1270 tools
+  1200/1270 tools
+  1250/1270 tools
+  1270/1270 tools
+regenerate done: 1270 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 1270 to go
+  50/1270 tools
+  100/1270 tools
+  150/1270 tools
+  200/1270 tools
+  250/1270 tools
+  300/1270 tools
+  350/1270 tools
+  400/1270 tools
+  450/1270 tools
+  500/1270 tools
+  550/1270 tools
+  600/1270 tools
+  650/1270 tools
+  700/1270 tools
+  750/1270 tools
+  800/1270 tools
+  850/1270 tools
+  900/1270 tools
+  950/1270 tools
+  1000/1270 tools
+  1050/1270 tools
+  1100/1270 tools
+  1150/1270 tools
+  1200/1270 tools
+  1250/1270 tools
+  1270/1270 tools
+judge done: 1270 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json and atom reports for 1270 tools
+Wrote /scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/token_counts.json
+=== 2026-10-30 02:10:40 unit e21score_q32 finished
