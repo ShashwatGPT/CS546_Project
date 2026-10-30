@@ -1,0 +1,4 @@
+=== 2026-10-30 15:30:54 unit e16_qwen_opaque_vgc@0.95 on ccc0324, job 11923618 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 bfcl/opaque_vgc@0.95: arguments=0.895 errors=0 129s
+qwen2.5:7b-instruct-q8_0 metatool/opaque_vgc@0.95: selection=0.387 errors=0 109s
+=== 2026-10-30 15:34:55 unit e16_qwen_opaque_vgc@0.95 finished
