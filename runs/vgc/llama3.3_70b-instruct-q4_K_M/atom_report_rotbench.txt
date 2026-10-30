@@ -1,0 +1,395 @@
+== Scored atoms
+tools  atoms  model_calls
+-----  -----  -----------
+318    3068   3068
+
+== RQ1  by component kind
+kind                        n     mean  median  min   max   pass@0.95  pass@0.9  pass@0.8  pass@0.5  mean_chars
+--------------------------  ----  ----  ------  ----  ----  ---------  --------  --------  --------  ----------
+description                 305   0.63  0.50    0.00  1.00  0.23       0.23      0.37      0.86      93.25
+description_sentence        132   0.38  0.50    0.00  1.00  0.07       0.07      0.13      0.60      64.00
+optional_property           868   0.08  0.00    0.00  1.00  0.08       0.08      0.08      0.08      87.58
+param_description           1187  0.60  0.50    0.00  1.00  0.27       0.28      0.34      0.84      86.97
+param_description_sentence  576   0.52  0.50    0.00  1.00  0.15       0.15      0.24      0.77      63.78
+
+== RQ1  by tree level
+level  n     mean  median  min   max   pass@0.95  pass@0.9  pass@0.8  pass@0.5
+-----  ----  ----  ------  ----  ----  ---------  --------  --------  --------
+0      1492  0.30  0.00    0.00  1.00  0.16       0.16      0.20      0.39
+1      1112  0.56  0.50    0.00  1.00  0.22       0.22      0.29      0.81
+2      464   0.53  0.50    0.00  1.00  0.16       0.16      0.25      0.78
+
+== RQ1  score distribution
+from  to    n     share
+----  ----  ----  -----
+0.00  0.10  1070  0.35
+0.10  0.20  0     0.00
+0.20  0.30  56    0.02
+0.30  0.40  92    0.03
+0.40  0.50  1     0.00
+0.50  0.60  962   0.31
+0.60  0.70  148   0.05
+0.70  0.80  3     0.00
+0.80  0.90  176   0.06
+0.90  1.00  560   0.18
+
+== RQ1  parent against children (leak: every child passes, parent fails)
+parent_kind        n    mean_parent  mean_children  leak@0.95  leak@0.9  leak@0.8  leak@0.5
+-----------------  ---  -----------  -------------  ---------  --------  --------  --------
+description        64   0.44         0.39           1          1         1         3
+optional_property  868  0.08         0.60           166        167       221       679
+param_description  245  0.49         0.51           1          1         6         28
+
+== RQ2  compression along the tau sweep
+tau   tools  atoms_deleted  chars_before  chars_after  saved  mean_tool_saved  deleted_description  deleted_description_sentence  deleted_optional_property  deleted_param_description  deleted_param_description_sentence
+----  -----  -------------  ------------  -----------  -----  ---------------  -------------------  ----------------------------  -------------------------  -------------------------  ----------------------------------
+1.00  318    307            201956        185643       0.08   0.09             69                   7                             66                         98                         67
+0.95  318    308            201956        185589       0.08   0.09             70                   7                             66                         99                         66
+0.90  318    309            201956        185549       0.08   0.09             70                   7                             66                         99                         67
+0.85  318    345            201956        182142       0.10   0.10             89                   7                             66                         103                        80
+0.80  318    407            201956        177956       0.12   0.13             112                  11                            66                         118                        100
+0.75  318    405            201956        178074       0.12   0.13             112                  11                            66                         118                        98
+0.70  318    404            201956        178089       0.12   0.13             112                  11                            66                         118                        97
+0.65  318    403            201956        177499       0.12   0.13             116                  12                            66                         119                        90
+0.60  318    429            201956        173755       0.14   0.15             144                  19                            66                         126                        74
+0.55  318    429            201956        173755       0.14   0.15             144                  19                            66                         126                        74
+0.50  318    678            201956        154585       0.23   0.28             261                  17                            66                         255                        79
+0.45  318    678            201956        154585       0.23   0.28             261                  17                            66                         255                        79
+0.40  318    678            201956        154497       0.23   0.28             261                  17                            66                         256                        78
+0.35  318    677            201956        153942       0.24   0.28             264                  16                            66                         256                        75
+0.30  318    677            201956        149930       0.26   0.30             287                  4                             67                         264                        55
+0.25  318    675            201956        147307       0.27   0.31             291                  4                             67                         272                        41
+0.20  318    674            201956        145747       0.28   0.32             292                  4                             67                         277                        34
+0.15  318    674            201956        145747       0.28   0.32             292                  4                             67                         277                        34
+0.10  318    674            201956        145747       0.28   0.32             292                  4                             67                         277                        34
+0.05  318    674            201956        145747       0.28   0.32             292                  4                             67                         277                        34
+0.00  318    1492           201956        70286        0.65   0.59             305                  0                             868                        319                        0
+
+== RQ2  flat stretches of the sweep
+tau_from  tau_to  steps  chars_after
+--------  ------  -----  -----------
+0.60      0.55    2      173755
+0.50      0.45    2      154585
+0.20      0.05    4      145747
+
+== RQ3  per tool
+tool                                     atoms  mean_score  saved@0.95  saved@0.9  saved@0.8  saved@0.5  compressibility
+---------------------------------------  -----  ----------  ----------  ---------  ---------  ---------  ---------------
+get_translation_baidu                    9      0.87        0.38        0.38       0.38       0.65       0.45
+ask_to_user                              2      0.75        0.16        0.16       0.16       0.62       0.28
+get_random_event                         1      1.00        0.28        0.28       0.28       0.28       0.28
+get_translation_nllb                     11     0.76        0.44        0.44       0.55       0.62       0.51
+finish                                   2      0.25        0.00        0.00       0.00       0.25       0.06
+get_activity_by_key                      2      0.75        0.20        0.20       0.20       0.45       0.26
+get_activity_by_type                     2      0.25        0.00        0.00       0.00       0.17       0.04
+get_activity_by_participants             2      0.50        0.00        0.00       0.00       0.50       0.13
+get_activity_by_price                    2      0.80        0.21        0.21       0.21       0.52       0.29
+get_activity_by_accessibility_range      3      0.83        0.45        0.45       0.45       0.61       0.49
+get_activity_by_price_range              3      0.87        0.41        0.41       0.41       0.60       0.45
+random_advice                            1      0.50        0.00        0.00       0.00       0.41       0.10
+get_activity_by_accessibility            2      0.25        0.00        0.00       0.00       0.19       0.05
+advice_by_id                             2      0.50        0.00        0.00       0.00       0.55       0.14
+search_advice                            2      0.25        0.00        0.00       0.00       0.14       0.03
+google_autocomplete_search               4      0.38        0.00        0.00       0.00       0.37       0.09
+google_related_question_search           4      0.38        0.00        0.00       0.00       0.42       0.11
+get_further_contents                     2      0.50        0.00        0.00       0.00       0.43       0.11
+fake_data_custom                         13     0.21        0.03        0.03       0.03       0.03       0.03
+yandex_videos_search                     5      0.42        0.00        0.00       0.00       0.36       0.09
+bing_image_search                        14     0.46        0.00        0.00       0.11       0.17       0.07
+yahoo_image_search                       14     0.42        0.14        0.14       0.14       0.30       0.18
+pubmed_query_run                         2      0.68        0.11        0.11       0.11       0.11       0.11
+fake_data                                35     0.30        0.00        0.00       0.03       0.03       0.02
+google_search                            5      0.40        0.15        0.15       0.15       0.15       0.15
+youtube_search                           9      0.28        0.00        0.00       0.19       0.19       0.10
+baidu_search                             7      0.40        0.00        0.00       0.17       0.29       0.12
+naver_search                             3      0.50        0.00        0.00       0.00       0.24       0.06
+yahoo_search                             3      0.33        0.00        0.00       0.00       0.24       0.06
+duckduckgo_search                        6      0.33        0.00        0.00       0.00       0.45       0.11
+yelp_search                              7      0.36        0.00        0.00       0.00       0.16       0.04
+bing_search                              11     0.47        0.14        0.14       0.14       0.18       0.15
+baidu_news_search                        10     0.42        0.00        0.00       0.15       0.32       0.12
+current_weather                          10     0.34        0.00        0.00       0.00       0.26       0.06
+bing_news_search                         16     0.43        0.05        0.05       0.09       0.29       0.12
+future                                   9      0.43        0.00        0.00       0.18       0.37       0.14
+marine                                   12     0.31        0.00        0.00       0.00       0.04       0.01
+forecast                                 28     0.28        0.03        0.03       0.03       0.05       0.04
+search                                   8      0.30        0.00        0.00       0.00       0.11       0.03
+ip_lookup                                8      0.39        0.00        0.00       0.00       0.20       0.05
+history                                  27     0.27        0.00        0.00       0.00       0.00       0.00
+astronomy_info                           8      0.35        0.00        0.00       0.00       0.06       0.01
+time_zone                                8      0.33        0.00        0.00       0.00       0.16       0.04
+sports                                   8      0.25        0.00        0.00       0.00       0.06       0.01
+google_autocomplete_search               4      0.50        0.21        0.21       0.21       0.36       0.24
+get_wolfram_results                      6      0.33        0.15        0.15       0.15       0.25       0.17
+google_related_question_search           4      0.38        0.00        0.00       0.00       0.36       0.09
+arxiv_query                              11     0.44        0.10        0.10       0.27       0.17       0.16
+bing_shopping_search                     4      0.62        0.19        0.19       0.19       0.35       0.23
+ebay_search                              4      0.62        0.34        0.34       0.34       0.34       0.34
+yahoo_shopping_search                    4      0.50        0.20        0.20       0.20       0.35       0.24
+walmart_search                           4      0.62        0.35        0.35       0.35       0.35       0.35
+walmart_review_search                    4      0.62        0.35        0.35       0.35       0.35       0.35
+google_events_search                     2      0.50        0.00        0.00       0.00       0.50       0.12
+yelp_reviews_search                      4      0.62        0.35        0.35       0.35       0.35       0.35
+get_nobel_results                        5      0.50        0.17        0.17       0.17       0.17       0.17
+wiki_search                              4      0.50        0.15        0.15       0.15       0.41       0.21
+google_patents_search                    4      0.46        0.00        0.00       0.18       0.45       0.16
+google_local_services_search             6      0.42        0.14        0.14       0.14       0.26       0.17
+predict_age                              4      0.62        0.19        0.19       0.19       0.40       0.24
+predict_gender                           4      0.45        0.00        0.00       0.22       0.41       0.16
+predict_nationality                      2      0.68        0.00        0.00       0.29       0.55       0.21
+sentiment_analysis                       4      0.25        0.00        0.00       0.00       0.25       0.06
+get_categorization                       6      0.25        0.00        0.00       0.00       0.15       0.04
+get_topics                               6      0.25        0.00        0.00       0.00       0.22       0.05
+linguistic_analysis                      3      0.33        0.00        0.00       0.00       0.42       0.10
+text_cluster                             4      0.38        0.15        0.15       0.15       0.15       0.15
+summarization                            6      0.33        0.13        0.13       0.13       0.13       0.13
+get_definition                           4      0.75        0.32        0.32       0.32       0.32       0.32
+document_structure                       7      0.14        0.00        0.00       0.00       0.18       0.04
+get_synonyms                             4      0.62        0.14        0.14       0.14       0.30       0.18
+get_antonyms                             4      0.50        0.14        0.14       0.14       0.30       0.18
+get_examples                             4      0.38        0.00        0.00       0.00       0.32       0.08
+google_scholar_search                    23     0.39        0.00        0.00       0.17       0.15       0.08
+get_pronunciation                        4      0.62        0.17        0.17       0.17       0.32       0.21
+get_rhymes                               4      0.38        0.14        0.14       0.14       0.30       0.18
+profanity_detect                         2      0.25        0.00        0.00       0.00       0.37       0.09
+get_frequency                            4      0.45        0.00        0.00       0.17       0.32       0.12
+analyze_scan                             2      0.55        0.00        0.00       0.00       0.58       0.14
+check_phone_number                       5      0.60        0.26        0.26       0.26       0.40       0.29
+get_scan_results                         4      0.30        0.00        0.00       0.00       0.21       0.05
+get_recent_scans                         3      0.50        0.00        0.00       0.00       0.54       0.13
+get_grade_distribution                   1      1.00        0.31        0.31       0.31       0.31       0.31
+get_host_history                         2      0.65        0.00        0.00       0.24       0.44       0.17
+search_word                              27     0.50        0.19        0.19       0.19       0.23       0.20
+search_country                           6      0.50        0.17        0.17       0.17       0.31       0.20
+search_city                              6      0.61        0.14        0.14       0.46       0.30       0.26
+search_airport                           6      0.58        0.00        0.00       0.46       0.31       0.19
+search_airline                           6      0.52        0.00        0.00       0.31       0.31       0.15
+get_sites                                3      0.33        0.00        0.00       0.00       0.16       0.04
+search_alliance                          6      0.33        0.15        0.15       0.15       0.46       0.23
+search_airplane                          6      0.57        0.00        0.00       0.46       0.31       0.19
+get_meta_data                            4      0.38        0.00        0.00       0.00       0.33       0.08
+search_routes                            17     0.52        0.19        0.19       0.19       0.15       0.18
+search_locations                         10     0.39        0.00        0.00       0.00       0.24       0.06
+resolve_url                              14     0.29        0.00        0.00       0.00       0.28       0.07
+get_reviews_summary                      16     0.39        0.08        0.08       0.08       0.08       0.08
+get_property_offers                      25     0.55        0.21        0.21       0.22       0.28       0.23
+search_job_by_id                         2      0.75        0.19        0.19       0.19       0.51       0.27
+search_company_by_id                     2      0.75        0.19        0.19       0.19       0.51       0.27
+generate_music                           1      0.50        0.00        0.00       0.00       0.34       0.09
+generate_story                           1      0.50        0.00        0.00       0.00       0.46       0.11
+search_companies                         13     0.47        0.09        0.09       0.09       0.25       0.13
+search_jobs                              15     0.31        0.03        0.03       0.03       0.03       0.03
+lodgingProducts                          8      0.42        0.00        0.00       0.00       0.15       0.04
+search_itunes                            15     0.35        0.04        0.04       0.04       0.15       0.07
+flightProducts                           20     0.57        0.26        0.26       0.35       0.34       0.30
+landscapeProducts                        8      0.45        0.08        0.08       0.08       0.29       0.13
+carProducts                              8      0.53        0.09        0.09       0.23       0.30       0.18
+apps_related_searches                    4      0.38        0.00        0.00       0.00       0.38       0.10
+games_related_searches                   4      0.57        0.11        0.11       0.35       0.35       0.23
+movies_related_searches                  4      0.25        0.00        0.00       0.00       0.36       0.09
+books_related_searches                   8      0.31        0.08        0.08       0.08       0.34       0.15
+list_properties                          70     0.33        0.03        0.03       0.05       0.16       0.07
+get_attraction_details                   11     0.55        0.12        0.12       0.19       0.13       0.14
+get_event_details                        13     0.45        0.06        0.06       0.06       0.20       0.09
+get_claasificatioin_details              11     0.48        0.07        0.07       0.25       0.22       0.15
+attraction_search                        41     0.40        0.02        0.02       0.07       0.09       0.05
+classification_search                    28     0.34        0.00        0.00       0.06       0.07       0.03
+get_venue_details                        11     0.49        0.05        0.05       0.19       0.19       0.12
+event_search                             71     0.45        0.10        0.10       0.13       0.13       0.11
+autocomplete_recipe_search               6      0.27        0.00        0.00       0.00       0.28       0.07
+summarize_recipe                         4      0.50        0.09        0.09       0.09       0.40       0.17
+venue_search                             38     0.38        0.04        0.04       0.07       0.06       0.05
+analyze_recipe_instructions              7      0.19        0.00        0.00       0.12       0.12       0.06
+classify_cuisine                         7      0.50        0.16        0.16       0.16       0.34       0.21
+analyze_recipe                           17     0.46        0.12        0.12       0.12       0.25       0.15
+analyze_a_recipe_search_query            4      0.59        0.12        0.12       0.34       0.34       0.23
+guess_nutrition_by_dish_name             4      0.50        0.22        0.22       0.22       0.33       0.25
+find_suggest                             36     0.39        0.05        0.05       0.09       0.06       0.06
+get_ingredient_information               8      0.39        0.00        0.00       0.07       0.31       0.09
+convert_amounts                          11     0.67        0.09        0.09       0.44       0.59       0.30
+compute_ingredient_amount                12     0.54        0.25        0.25       0.33       0.48       0.32
+parse_ingredients                        8      0.44        0.12        0.12       0.12       0.41       0.19
+compute_glycemic_load                    6      0.33        0.00        0.00       0.00       0.32       0.08
+get_ingredient_substitutes               4      0.62        0.34        0.34       0.34       0.34       0.34
+get_ingredient_substitutes_by_id         4      0.50        0.19        0.19       0.19       0.37       0.23
+get_daily_calory_requirement             8      0.88        0.40        0.40       0.40       0.40       0.40
+autocomplete_ingredient_search           15     0.44        0.06        0.11       0.16       0.22       0.14
+ingredient_search                        39     0.60        0.25        0.25       0.32       0.32       0.28
+get_calories_burned                      6      0.80        0.27        0.27       0.41       0.41       0.34
+get_bmi                                  6      0.75        0.27        0.27       0.27       0.39       0.30
+get_food_info                            4      0.62        0.12        0.12       0.12       0.30       0.17
+get_macro_nutrients_amount               9      0.78        0.25        0.25       0.25       0.50       0.31
+get_ideal_weight                         5      0.80        0.37        0.37       0.37       0.37       0.37
+get_body_fat_percentage                  10     0.88        0.37        0.37       0.45       0.45       0.41
+get_maintable_names                      3      0.45        0.00        0.00       0.30       0.30       0.15
+get_foodtable_ids                        5      0.40        0.00        0.00       0.00       0.24       0.06
+get_subtable_names                       4      0.46        0.00        0.00       0.22       0.34       0.14
+get_acitcity_met_values                  4      0.62        0.16        0.16       0.16       0.32       0.20
+get_auto_suggestion                      4      0.57        0.00        0.00       0.22       0.39       0.15
+get_similar_recipes                      4      0.75        0.39        0.39       0.39       0.39       0.39
+list_tags                                3      0.67        0.18        0.18       0.18       0.18       0.18
+get_more_info                            4      0.50        0.22        0.22       0.22       0.42       0.27
+get_recipes                              11     0.36        0.08        0.08       0.08       0.16       0.10
+load_tips                                6      0.58        0.23        0.23       0.23       0.33       0.26
+list_feeds                               7      0.64        0.17        0.17       0.17       0.51       0.26
+get_country_details                      2      0.50        0.00        0.00       0.00       0.47       0.12
+find_countries                           15     0.37        0.08        0.08       0.08       0.30       0.13
+find_regions                             10     0.48        0.07        0.07       0.07       0.30       0.13
+get_place_details                        2      0.75        0.09        0.09       0.09       0.53       0.20
+get_region_details                       3      0.60        0.00        0.00       0.14       0.49       0.16
+get_locales                              5      0.50        0.13        0.13       0.13       0.13       0.13
+get_time_zone_date_time                  2      0.75        0.15        0.15       0.15       0.39       0.21
+get_time_zones                           5      0.30        0.14        0.14       0.14       0.14       0.14
+get_currencies                           9      0.50        0.13        0.13       0.13       0.26       0.16
+find_places                              23     0.44        0.12        0.12       0.17       0.26       0.17
+get_university_infomation                5      0.50        0.00        0.00       0.00       0.20       0.05
+execute_pycode                           2      0.80        0.15        0.15       0.15       0.58       0.26
+exectue_pycode_REPL                      4      0.62        0.19        0.19       0.19       0.32       0.22
+exectue_pycode_REPL_Ast                  4      0.50        0.09        0.09       0.09       0.52       0.20
+execute_mysql_query                      9      0.48        0.17        0.17       0.17       0.31       0.21
+list_zapier_NLA_actions                  5      0.30        0.00        0.00       0.00       0.23       0.06
+shorten_url                              2      1.00        0.45        0.45       0.45       0.45       0.45
+execute_bash_code                        10     0.30        0.08        0.08       0.08       0.24       0.12
+paper_rank                               4      0.71        0.16        0.16       0.38       0.38       0.27
+run_zapier_NLA_action                    11     0.35        0.00        0.00       0.00       0.28       0.07
+compress                                 8      0.31        0.10        0.10       0.10       0.18       0.12
+image_to_pdf                             8      0.44        0.09        0.09       0.09       0.18       0.11
+merge                                    8      0.44        0.11        0.11       0.11       0.19       0.13
+office_to_pdf                            8      0.44        0.11        0.11       0.11       0.19       0.13
+add_page_number                          8      0.38        0.00        0.00       0.00       0.17       0.04
+pdf_to_img                               8      0.56        0.18        0.18       0.18       0.18       0.18
+add_password                             10     0.40        0.07        0.07       0.07       0.14       0.09
+rotate                                   9      0.42        0.08        0.08       0.08       0.15       0.10
+unlock                                   8      0.31        0.12        0.12       0.12       0.20       0.14
+calculator                               2      0.75        0.32        0.32       0.32       0.53       0.37
+split                                    14     0.38        0.03        0.03       0.03       0.08       0.05
+wolfram_alpha_calculator                 4      0.47        0.00        0.00       0.00       0.42       0.10
+add_watermark                            9      0.44        0.15        0.15       0.15       0.15       0.15
+timezone                                 3      0.17        0.00        0.00       0.00       0.00       0.00
+seasons                                  6      0.17        0.00        0.00       0.00       0.09       0.02
+circuits                                 11     0.27        0.00        0.00       0.00       0.09       0.02
+competition                              13     0.35        0.00        0.00       0.00       0.08       0.02
+newton_calculator                        10     0.58        0.02        0.02       0.41       0.47       0.23
+drivers                                  9      0.32        0.00        0.00       0.00       0.00       0.00
+drivers                                  9      0.34        0.00        0.00       0.00       0.00       0.00
+pit_stops                                8      0.56        0.09        0.09       0.09       0.33       0.15
+rankings_drivers                         8      0.60        0.21        0.21       0.30       0.30       0.25
+rankings_races                           8      0.75        0.28        0.28       0.28       0.37       0.30
+races                                    21     0.45        0.08        0.08       0.08       0.14       0.09
+get_boards                               9      0.37        0.08        0.08       0.08       0.29       0.13
+get_threads                              8      0.40        0.00        0.00       0.00       0.42       0.11
+get_archive                              6      0.42        0.00        0.00       0.00       0.62       0.16
+get_posts                                7      0.40        0.00        0.00       0.00       0.49       0.12
+get_catalog                              18     0.44        0.02        0.02       0.07       0.28       0.10
+season_list                              21     0.50        0.15        0.15       0.15       0.22       0.17
+get_threads_with_preview                 16     0.44        0.02        0.02       0.15       0.40       0.15
+qualifying_results                       21     0.45        0.17        0.17       0.17       0.17       0.17
+lap_times                                6      0.43        0.09        0.09       0.09       0.31       0.15
+constructor_information                  19     0.39        0.12        0.12       0.12       0.12       0.12
+Driver_Standings                         9      0.26        0.00        0.00       0.12       0.12       0.06
+constructor_Standings                    9      0.17        0.00        0.00       0.00       0.12       0.03
+race_schedule                            19     0.45        0.12        0.12       0.12       0.19       0.13
+pit_stops                                9      0.44        0.08        0.08       0.08       0.32       0.14
+circuit_information                      19     0.44        0.12        0.12       0.12       0.18       0.13
+race_results                             17     0.45        0.11        0.11       0.11       0.24       0.14
+find_entity                              5      0.36        0.00        0.00       0.00       0.47       0.12
+driver_information                       21     0.42        0.10        0.10       0.10       0.10       0.10
+get_relation_id                          2      0.75        0.29        0.29       0.29       0.51       0.34
+finishing_status                         19     0.45        0.11        0.11       0.11       0.11       0.11
+find_entity_by_tail                      5      0.42        0.00        0.00       0.00       0.66       0.16
+get_entity_id                            4      0.57        0.00        0.00       0.19       0.67       0.22
+search_by_code                           2      0.25        0.00        0.00       0.00       0.35       0.09
+cat_breed                                3      0.43        0.00        0.00       0.22       0.22       0.11
+dog_breed                                1      0.50        0.00        0.00       0.00       0.35       0.09
+random_dog_image                         3      0.50        0.29        0.29       0.29       0.29       0.29
+cat_facts                                4      0.62        0.17        0.17       0.17       0.33       0.21
+dog_facts                                3      0.50        0.24        0.24       0.24       0.24       0.24
+all_dog_image_by_breed                   2      0.50        0.00        0.00       0.00       0.45       0.11
+dog_sub_breed                            2      0.65        0.00        0.00       0.31       0.45       0.19
+all_dog_image_by_sub_breed               3      0.83        0.32        0.32       0.32       0.44       0.35
+random_dog_image_by_breed                4      0.50        0.23        0.23       0.23       0.32       0.25
+random_dog_image_by_sub_breed            5      0.60        0.24        0.24       0.24       0.33       0.27
+get_collective_info                      2      0.50        0.00        0.00       0.00       0.42       0.10
+list_events                              6      0.42        0.14        0.14       0.14       0.25       0.17
+get_members                              10     0.43        0.04        0.04       0.04       0.30       0.10
+get_event_info                           3      0.77        0.12        0.12       0.26       0.43       0.23
+get_members_per_tier                     11     0.61        0.28        0.28       0.28       0.24       0.27
+leagues                                  3      0.33        0.00        0.00       0.00       0.23       0.06
+get_attendees_list                       7      0.64        0.17        0.17       0.17       0.26       0.19
+seasons                                  5      0.10        0.00        0.00       0.00       0.00       0.00
+get_transactions                         17     0.43        0.08        0.08       0.08       0.13       0.10
+game_statistics                          4      0.50        0.11        0.11       0.11       0.33       0.17
+team_statistics                          5      0.69        0.37        0.37       0.37       0.37       0.37
+games                                    17     0.38        0.05        0.05       0.05       0.13       0.07
+teams                                    17     0.27        0.00        0.00       0.04       0.04       0.02
+players                                  15     0.34        0.00        0.00       0.00       0.06       0.02
+player_statistics                        11     0.42        0.08        0.08       0.08       0.19       0.11
+standings                                11     0.42        0.00        0.00       0.07       0.12       0.05
+get_resource_by_id                       4      0.50        0.00        0.00       0.00       0.34       0.08
+get_resource_in_iiif                     3      0.78        0.11        0.11       0.38       0.51       0.27
+ip_country                               2      0.75        0.31        0.31       0.31       0.46       0.35
+ip_details                               2      0.40        0.00        0.00       0.00       0.12       0.03
+get_ip                                   1      1.00        0.37        0.37       0.37       0.37       0.37
+ip_more                                  2      0.38        0.00        0.00       0.00       0.12       0.03
+gutendex                                 24     0.28        0.00        0.00       0.04       0.04       0.02
+poetry                                   20     0.31        0.00        0.00       0.10       0.06       0.04
+company_name_match                       30     0.23        0.00        0.00       0.00       0.07       0.02
+rent_estimate                            25     0.61        0.21        0.21       0.24       0.34       0.25
+get_cryptocurrency_category              15     0.38        0.00        0.00       0.00       0.34       0.08
+get_cryptocurrency_categories            24     0.48        0.00        0.00       0.00       0.27       0.07
+search_resource                          82     0.35        0.02        0.02       0.02       0.04       0.03
+get_cryptocurrency_coinmarketcap_id_map  31     0.39        0.01        0.01       0.01       0.10       0.03
+get_cryptocurrency_quotes_latest_v2      28     0.36        0.00        0.00       0.04       0.17       0.05
+get_cryptocurrency_metadata_v2           34     0.45        0.05        0.05       0.22       0.31       0.16
+get_coinmarketmap_id_map_fiat            20     0.33        0.00        0.00       0.00       0.00       0.00
+get_exchange_assets                      9      0.28        0.00        0.00       0.00       0.46       0.11
+get_autocomplete                         10     0.37        0.03        0.03       0.03       0.33       0.10
+get_exchange_metadata                    18     0.36        0.00        0.00       0.14       0.09       0.06
+get_cryptocurrency_listing_latest        78     0.61        0.38        0.38       0.40       0.37       0.38
+get_summary                              9      0.37        0.04        0.04       0.04       0.12       0.06
+get_quotes                               12     0.41        0.03        0.03       0.03       0.19       0.07
+get_tickers_by_quote_type                9      0.42        0.04        0.04       0.13       0.22       0.11
+get_trending_tickers                     9      0.38        0.04        0.04       0.14       0.24       0.11
+get_spark                                16     0.33        0.08        0.08       0.08       0.25       0.12
+get_coinmarketmap_id_map_exchange        35     0.35        0.01        0.01       0.08       0.08       0.04
+get_earnings                             16     0.45        0.10        0.10       0.10       0.19       0.12
+get_popular_watchlists                   5      0.46        0.14        0.14       0.29       0.29       0.21
+get_recommendations                      6      0.33        0.00        0.00       0.00       0.43       0.11
+get_summary                              10     0.40        0.03        0.03       0.09       0.16       0.08
+get_upgrades_downgrades                  10     0.34        0.03        0.03       0.03       0.21       0.07
+get_analysis                             10     0.35        0.03        0.03       0.03       0.06       0.04
+get_statistics                           10     0.38        0.03        0.03       0.03       0.16       0.06
+get_historical_data                      10     0.40        0.03        0.03       0.10       0.16       0.08
+get_profile                              10     0.34        0.03        0.03       0.07       0.13       0.07
+get_financials                           10     0.36        0.03        0.03       0.03       0.18       0.07
+get_cash_flow                            10     0.34        0.03        0.03       0.03       0.21       0.07
+get_balance_sheet                        10     0.36        0.03        0.03       0.03       0.18       0.07
+get_options                              10     0.35        0.03        0.03       0.03       0.16       0.06
+get_holdings                             6      0.22        0.00        0.00       0.00       0.19       0.05
+get_holders                              10     0.35        0.03        0.03       0.03       0.18       0.07
+get_today_date                           1      0.80        0.00        0.00       0.28       0.28       0.14
+get_insights                             6      0.25        0.00        0.00       0.00       0.22       0.05
+options_data                             6      0.42        0.00        0.00       0.00       0.32       0.08
+add_date                                 5      0.90        0.49        0.49       0.49       0.49       0.49
+get_insider_transactions                 10     0.30        0.03        0.03       0.03       0.19       0.07
+get_daily_prices                         5      0.49        0.00        0.00       0.13       0.43       0.14
+get_open_info                            4      0.40        0.00        0.00       0.00       0.36       0.09
+get_stock_time_series_weekly             6      0.48        0.00        0.00       0.00       0.16       0.04
+get_exchange_rate                        7      0.37        0.08        0.08       0.08       0.58       0.21
+get_stock_time_series_daily              11     0.34        0.00        0.00       0.00       0.08       0.02
+get_stock_time_series_monthly            6      0.38        0.00        0.00       0.00       0.16       0.04
+get_stock_quote_endpoint                 6      0.45        0.00        0.00       0.51       0.51       0.26
+get_stock_time_series_intraday           14     0.41        0.00        0.00       0.13       0.26       0.10
+get_global_market_open_and_close_status  3      0.37        0.00        0.00       0.00       0.45       0.11
+get_stock_symbol_search_endpoint         6      0.52        0.00        0.00       0.00       0.47       0.12
+get_custom_ticker                        12     0.27        0.00        0.00       0.00       0.23       0.06
+get_ticker_per_symbol                    10     0.28        0.00        0.00       0.13       0.17       0.07
+get_ticker_changes                       10     0.35        0.00        0.00       0.00       0.22       0.06
+fetch_latest_nav                         5      0.42        0.00        0.00       0.00       0.46       0.11
+get_short_ticker                         14     0.34        0.00        0.00       0.00       0.28       0.07
+fetch_all_scheme_types                   5      0.36        0.00        0.00       0.00       0.07       0.02
+fetch_all_scheme_names                   5      0.26        0.00        0.00       0.00       0.07       0.02
+get_all_ticker_data                      15     0.45        0.00        0.00       0.29       0.29       0.14
+fetch_all_mutual_fund_families           5      0.41        0.09        0.09       0.09       0.09       0.09
+fetch_scheme_categories_by_scheme_type   5      0.36        0.00        0.00       0.00       0.10       0.03
+fetch_historical_nav                     22     0.37        0.13        0.13       0.22       0.49       0.24
