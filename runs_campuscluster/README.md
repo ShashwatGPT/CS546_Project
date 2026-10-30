@@ -83,6 +83,12 @@ rebuild (`$POOL/summaries.stamp`) is over an hour old, and after the last unit. 
 can lag the result files by up to an hour. H100 workers stay pending while any unit an A40 cannot run remains
 (`campuscluster_pool.py <pool> large`: scoring, and the 70B units of E21, E15b and E11), not only while scoring remains.
 
+E21 follow-up (2026-10-30), BFCL: `examples/e21_deleted_by_kind.py` (no model calls) writes
+`runs/vgc/e21_deleted_by_kind.csv` and `e21_top_templates.csv`; `examples/build_e21_kinds.py` (pool unit `e21kbuild`)
+builds `vgc_kind_b` and `vgc_keepstruct@0.8/0.5` (no enum, enum value or default deleted, nor an optional property that
+holds one) for Qwen 14B/32B; 16 units `e21k_<q14|q32>_<cond>` run those and the five `drop_<kind>` on BFCL.
+`examples/e18_paired.py` also writes `e13_matched.csv` and `e21_matched.csv`; every matched row has `interpolated`.
+
 ## Tier 1 of TODOs.md 3b, queued after experiment 10
 
 `examples/build_tier1.py` (CPU, no model calls) builds the control schemas from the stored scores into

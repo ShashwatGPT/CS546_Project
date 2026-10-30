@@ -1,0 +1,7 @@
+model,dataset,metric,arm,own_method,saving_arm,acc_arm,own_lower,saving_lower,acc_lower,own_upper,saving_upper,acc_upper,weight,acc_own_interp,n,diff,ci_lo,ci_hi,test,p,p_holm,interpolated
+qwen2.5_7b-instruct-q8_0,metatool,selection,vgc_contrast@0.5,vgc,0.207682,0.542,vgc@0.8,0.0807292,0.554,vgc@0.5,0.4139,0.486,0.381045,0.528089,1000,0.0139111,-0.00808891,0.0351954,sign_flip,0.209979,0.859914,1
+qwen2.5_7b-instruct-q8_0,metatool,selection,vgc_contrast@0.8,vgc,0.0449219,0.563,vgc@0.95,0.012207,0.581,vgc@0.7,0.0807292,0.552,0.477435,0.567154,1000,-0.00415439,-0.0185416,0.00971021,sign_flip,0.571043,1,1
+qwen2.5_7b-instruct-q8_0,metatool,selection,vgc_contrast@0.95,vgc,0.00830078,0.581,none,0,0.587,vgc@0.9,0.012207,0.581,0.68,0.58292,1000,-0.00192,-0.01032,0.00672,sign_flip,0.69753,1,1
+llama3.1_8b-instruct-q8_0,metatool,selection,vgc_contrast@0.5,vgc,0.174005,0.536,vgc@0.8,0.0503914,0.563,vgc@0.5,0.314253,0.477,0.46848,0.522711,1000,0.0132892,-0.00580964,0.0324153,sign_flip,0.171983,0.859914,1
+llama3.1_8b-instruct-q8_0,metatool,selection,vgc_contrast@0.8,vgc,0.026908,0.578,vgc@0.95,0.0190802,0.573,vgc@0.7,0.0503914,0.563,0.25,0.5705,1000,0.0075,-0.004,0.019,sign_flip,0.208479,0.859914,1
+llama3.1_8b-instruct-q8_0,metatool,selection,vgc_contrast@0.95,vgc,0.0107632,0.56,none,0,0.564,vgc@0.9,0.0190802,0.573,0.564103,0.569077,1000,-0.00907692,-0.0194359,0.001,sign_flip,0.0858914,0.515348,1
