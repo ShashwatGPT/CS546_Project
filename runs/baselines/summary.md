@@ -43,7 +43,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | random@0.95_s0 | 0.578 (+0.014) | 2% | 0.825 (-0.070) | 15% | 0.229 (+0.006) | 8% | 0.140 (-0.001) | 7% |
 | llama3.1_8b-instruct-q8_0 | random@0.95_s1 | 0.580 (+0.016) | 2% | 0.813 (-0.082) | 15% | 0.200 (-0.023) | 8% | 0.132 (-0.008) | 7% |
 | llama3.1_8b-instruct-q8_0 | random@0.95_s2 | 0.576 (+0.012) | 2% | 0.842 (-0.053) | 15% | 0.211 (-0.011) | 8% | 0.137 (-0.003) | 7% |
-| llama3.1_8b-instruct-q8_0 | selective_context@0.75 | 0.542 (-0.022) | 14% | 0.875 (-0.020) | 6% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | selective_context@0.75 | 0.542 (-0.022) | 14% | 0.875 (-0.020) | 6% | 0.183 (-0.040) | 11% |  |  |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_a | 0.474 (-0.090) | 31% | 0.880 (-0.015) | 20% | 0.177 (-0.046) | 14% | 0.135 (-0.006) | 12% |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_b | 0.560 (-0.004) | 5% | 0.883 (-0.012) | 16% | 0.223 (+0.000) | 9% | 0.144 (+0.004) | 7% |
 | llama3.1_8b-instruct-q8_0 | xfer_vgc@0.5 | 0.449 (-0.115) | 41% | 0.838 (-0.057) | 31% | 0.171 (-0.051) | 25% | 0.120 (-0.020) | 23% |
@@ -54,7 +54,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | xfer_vgc_text@0.95 |  |  | 0.872 (-0.023) | 14% | 0.223 (+0.000) | 6% | 0.140 (+0.000) | 5% |
 | llama3.3_70b-instruct-q4_K_M | none | 0.675 (+0.000) | 0% | 0.952 (+0.000) | 0% | 0.269 (+0.000) | 0% |  |  |
 | llama3.3_70b-instruct-q4_K_M | first@0.75 | 0.655 (-0.020) | 14% | 0.902 (-0.050) | 5% | 0.234 (-0.034) | 10% |  |  |
-| llama3.3_70b-instruct-q4_K_M | first@0.5 | 0.626 (-0.049) | 29% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | first@0.5 | 0.626 (-0.049) | 29% | 0.888 (-0.063) | 11% |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | none | 0.698 (+0.000) | 0% | 0.963 (+0.000) | 0% | 0.360 (+0.000) | 0% | 0.242 (+0.000) | 0% |
 | qwen2.5_14b-instruct-q8_0 | first@0.75 | 0.653 (-0.045) | 14% | 0.917 (-0.047) | 5% | 0.291 (-0.069) | 10% | 0.217 (-0.024) | 10% |
 | qwen2.5_14b-instruct-q8_0 | first@0.5 | 0.620 (-0.078) | 29% | 0.883 (-0.080) | 11% | 0.320 (-0.040) | 21% | 0.211 (-0.030) | 21% |
@@ -408,7 +408,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | llama3.1_8b-instruct-q8_0 | metatool | easytool (12%, 0.590), last@0.75 (14%, 0.550), llmlingua2@0.75 (18%, 0.546), llmlingua2@0.5 (32%, 0.516), llmlingua2@0.25 (45%, 0.497), no_desc (74%, 0.344) |
 | llama3.1_8b-instruct-q8_0 | rotbench | xfer_vgc@0.8 (10%, 0.234), random@0.5_s0 (21%, 0.211), random@0.5_s1 (21%, 0.200), llmlingua2@0.5 (23%, 0.177), xfer_vgc@0.5 (25%, 0.171), last@0.25 (34%, 0.160), llmlingua2@0.25 (35%, 0.154), no_desc (57%, 0.149) |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text@0.8 (8%, 0.148), vgc@0.7 (8%, 0.144), llmlingua2@0.75 (11%, 0.136), vgc_kind_a (12%, 0.135), random@0.5_s1 (19%, 0.131), vgc@0.5 (19%, 0.126), xfer_vgc_text@0.5 (22%, 0.125), llmlingua2@0.5 (23%, 0.124), first@0.25 (32%, 0.122), llmlingua2@0.25 (34%, 0.107), no_desc (57%, 0.087) |
-| llama3.3_70b-instruct-q4_K_M | bfcl | none (0%, 0.952), first@0.75 (5%, 0.902) |
+| llama3.3_70b-instruct-q4_K_M | bfcl | none (0%, 0.952), first@0.75 (5%, 0.902), first@0.5 (11%, 0.888) |
 | llama3.3_70b-instruct-q4_K_M | metatool | none (0%, 0.675), first@0.75 (14%, 0.655), first@0.5 (29%, 0.626) |
 | llama3.3_70b-instruct-q4_K_M | rotbench | none (0%, 0.269), first@0.75 (10%, 0.234) |
 | qwen2.5_14b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.973), last@0.5 (13%, 0.960), vgc_text@0.9 (16%, 0.943), vgc_text@0.8 (24%, 0.932), vgc_text@0.7 (24%, 0.930), vgc_text@0.5 (31%, 0.918), vgc@0.5 (32%, 0.853), no_desc (38%, 0.852) |
@@ -448,7 +448,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 4 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc | 6 | -0.334 | 1 | 0.007 | no | no |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text | 6 | 0.058 | 2 | 0.007 | no | no |
-| llama3.3_70b-instruct-q4_K_M | bfcl | first | 2 |  | 0 | 0.000 | no | yes |
+| llama3.3_70b-instruct-q4_K_M | bfcl | first | 3 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.3_70b-instruct-q4_K_M | metatool | first | 3 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.3_70b-instruct-q4_K_M | rotbench | first | 2 |  | 0 | 0.000 | no | yes |
 | qwen2.5_14b-instruct-q8_0 | bfcl | first | 4 | -1.000 | 0 | 0.000 | no | yes |
@@ -636,6 +636,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | random@0.95_s0 | 0.571 [0.497, 0.646] | 0.274 [0.211, 0.343] | 0.229 [0.166, 0.291] | 175 | 1018.291 | 0.082 | 0.954 | 0.006 | 0.120 | 0 | 3.181 | 10.955 | 46.865 | 0.006 | -0.029 | 0.040 | 6 | 5 | 1.000 |
 | random@0.95_s1 | 0.526 [0.446, 0.600] | 0.246 [0.183, 0.314] | 0.200 [0.143, 0.263] | 175 | 1018.783 | 0.081 | 0.943 | 0.006 | 0.131 | 0 | 2.960 | 11.596 | 44.840 | -0.023 | -0.063 | 0.017 | 4 | 8 | 0.388 |
 | random@0.95_s2 | 0.549 [0.474, 0.623] | 0.257 [0.194, 0.326] | 0.211 [0.149, 0.274] | 175 | 1016.914 | 0.083 | 0.949 | 0.006 | 0.120 | 0 | 3.444 | 13.306 | 41.105 | -0.011 | -0.057 | 0.029 | 6 | 8 | 0.791 |
+| selective_context@0.75 | 0.531 [0.457, 0.600] | 0.234 [0.171, 0.297] | 0.183 [0.126, 0.240] | 175 | 986.863 | 0.110 | 0.943 | 0.000 | 0.131 | 0 | 5.107 | 19.280 | 27.190 | -0.040 | -0.086 | 0.000 | 4 | 11 | 0.118 |
 | vgc_kind_a | 0.531 [0.457, 0.606] | 0.240 [0.177, 0.303] | 0.177 [0.126, 0.234] | 175 | 955.349 | 0.138 | 0.954 | 0.000 | 0.097 | 0 | 3.036 | 11.548 | 42.814 | -0.046 | -0.091 | 0.000 | 5 | 13 | 0.096 |
 | vgc_kind_b | 0.577 [0.497, 0.651] | 0.274 [0.211, 0.343] | 0.223 [0.160, 0.286] | 175 | 1009.651 | 0.089 | 0.937 | 0.000 | 0.154 | 0 | 3.113 | 10.840 | 48.652 | 0.000 | -0.040 | 0.040 | 7 | 7 | 1.000 |
 | xfer_vgc@0.5 | 0.514 [0.440, 0.589] | 0.217 [0.154, 0.280] | 0.171 [0.114, 0.229] | 175 | 831.920 | 0.250 | 0.960 | 0.000 | 0.097 | 0 | 3.187 | 12.835 | 41.378 | -0.051 | -0.103 | 0.000 | 7 | 16 | 0.093 |
@@ -708,6 +709,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | none | 0.998 [0.995, 1.000] | 0.952 [0.933, 0.968] | 600 | 266.408 | 0.000 | 1.000 | 0.000 | 0.000 | 0 | 3.058 | 5.156 | 13.409 | 0.000 | 0.000 | 0.000 | 0 | 0 | 1.000 |
 | first@0.75 | 0.995 [0.988, 1.000] | 0.902 [0.877, 0.925] | 600 | 253.493 | 0.048 | 0.998 | 0.000 | 0.000 | 0 | 3.029 | 4.808 | 13.882 | -0.050 | -0.072 | -0.030 | 5 | 35 | 0.000 |
+| first@0.5 | 0.992 [0.983, 0.998] | 0.888 [0.863, 0.913] | 600 | 236.185 | 0.113 | 0.997 | 0.000 | 0.000 | 0 | 2.976 | 4.472 | 14.114 | -0.063 | -0.087 | -0.042 | 7 | 45 | 0.000 |
 
 ## llama3.3_70b-instruct-q4_K_M · rotbench
 
@@ -1412,6 +1414,8 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | llama3.1_8b-instruct-q8_0 | random@0.95_s1 | 3 | 70 | 0.314 | 0.082 | -0.029 | [-0.100, +0.043] | 2 | 4 | 0.688 |
 | llama3.1_8b-instruct-q8_0 | random@0.95_s2 | 1 | 105 | 0.143 | 0.083 | 0.000 | [-0.048, +0.048] | 3 | 3 | 1.000 |
 | llama3.1_8b-instruct-q8_0 | random@0.95_s2 | 3 | 70 | 0.314 | 0.082 | -0.029 | [-0.114, +0.043] | 3 | 5 | 0.727 |
+| llama3.1_8b-instruct-q8_0 | selective_context@0.75 | 1 | 105 | 0.124 | 0.110 | -0.019 | [-0.067, +0.029] | 2 | 4 | 0.688 |
+| llama3.1_8b-instruct-q8_0 | selective_context@0.75 | 3 | 70 | 0.271 | 0.110 | -0.071 | [-0.157, +0.014] | 2 | 7 | 0.180 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_a | 1 | 105 | 0.124 | 0.137 | -0.019 | [-0.067, +0.029] | 3 | 5 | 0.727 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_a | 3 | 70 | 0.257 | 0.140 | -0.086 | [-0.171, +0.000] | 2 | 8 | 0.109 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_b | 1 | 105 | 0.143 | 0.089 | 0.000 | [-0.048, +0.048] | 3 | 3 | 1.000 |
@@ -1665,6 +1669,7 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | llama3.1_8b-instruct-q8_0 | xfer_vgc_text@0.95 | 77 | 4 | 8 | 0 | 5 | 60 | 0 |
 | llama3.3_70b-instruct-q4_K_M | none | 29 | 1 | 5 | 0 | 4 | 19 | 0 |
 | llama3.3_70b-instruct-q4_K_M | first@0.75 | 59 | 2 | 5 | 0 | 1 | 50 | 1 |
+| llama3.3_70b-instruct-q4_K_M | first@0.5 | 67 | 3 | 5 | 0 | 1 | 56 | 2 |
 | qwen2.5_14b-instruct-q8_0 | none | 22 | 2 | 3 | 0 | 1 | 16 | 0 |
 | qwen2.5_14b-instruct-q8_0 | first@0.75 | 50 | 3 | 2 | 0 | 0 | 45 | 0 |
 | qwen2.5_14b-instruct-q8_0 | first@0.5 | 70 | 4 | 1 | 0 | 1 | 64 | 0 |
