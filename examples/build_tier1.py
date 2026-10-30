@@ -183,6 +183,11 @@ def match_dataset(dataset, home_tools, uses, steps, target_tokens, tokens, rng):
     return count
 
 
+def changed_entries(old: dict, table: dict) -> list:
+    """(condition, fingerprint) of entries in `old` that `table` builds again with a different value. Tools this run
+    does not build (e.g. rotbench_noisy's when only the clean datasets are built) are not compared: they are kept."""
+    return [(c, fp) for c in old for fp in old[c] if fp in table.get(c, {}) and table[c][fp] != old[c][fp]]
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--datasets", nargs="+", default=["metatool", "bfcl", "rotbench"], choices=DATASETS)
@@ -366,7 +371,7 @@ def build(args, atomizer, tools, tasks, home, base_counts, vgc):
         tables_path, counts_path = folder / "compressed_tools_extra.json", folder / "token_counts_extra.json"
         if tables_path.exists():
             old = json.loads(tables_path.read_text(encoding="utf-8"))
-            changed = [(c, fp) for c in old for fp in old[c] if table.get(c, {}).get(fp) != old[c][fp]]
+            changed = changed_entries(old, table)
             if changed:
                 raise SystemExit(f"{model}: {len(changed)} existing entries would change, e.g. {changed[:3]}")
             for c in old:

@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from examples.build_e15_sheet import score_bin
-from examples.build_tier1 import ordered_deletion
+from examples.build_tier1 import changed_entries, ordered_deletion
 from vgc import ToolSchema, ToolSchemaAtomizer
 from vgc.baselines import TABLE_METHODS, parse_condition
 from vgc.benchmarks import load_tasks
@@ -118,6 +118,12 @@ class Tier1Test(unittest.TestCase):
                              ({"name": name, "description": want}, n))
         self.assertEqual(parse_condition("opaque_scrub_vgc@0.5"), ("opaque_scrub", 0.5))
         self.assertEqual(parse_condition("dense10_vgc@0.5"), ("dense", 10.0))
+
+    def test_rebuild_compares_only_rebuilt_tools(self):
+        old = {"vgc_kind_a": {"clean": {"d": 1}, "noisy_only": {"d": 2}}}
+        self.assertEqual(changed_entries(old, {"vgc_kind_a": {"clean": {"d": 1}}}), [])
+        self.assertEqual(changed_entries(old, {}), [])
+        self.assertEqual(changed_entries(old, {"vgc_kind_a": {"clean": {"d": 3}}}), [("vgc_kind_a", "clean")])
 
     def test_score_bins(self):
         self.assertEqual([score_bin(s) for s in (0.0, 0.49, 0.5, 0.8, 0.95, 1.0)],
