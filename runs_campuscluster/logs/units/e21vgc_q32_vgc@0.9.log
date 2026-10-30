@@ -1,0 +1,8 @@
+=== 2026-10-30 02:24:55 unit e21vgc_q32_vgc@0.9 on ccc0333, job 11908852 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 metatool/vgc@0.9: selection=0.678 errors=0 561s
+qwen2.5:32b-instruct-q8_0 bfcl/vgc@0.9: arguments=0.907 errors=0 630s
+=== 2026-10-30 02:45:56 unit e21vgc_q32_vgc@0.9 on ccc0333, job 11908854 (secondary), NVIDIA A40
+skip metatool/vgc@0.9 (done)
+skip bfcl/vgc@0.9 (done)
+qwen2.5:32b-instruct-q8_0 rotbench/vgc@0.9: cf=0.349 errors=0 550s
+=== 2026-10-30 02:55:07 unit e21vgc_q32_vgc@0.9 finished
