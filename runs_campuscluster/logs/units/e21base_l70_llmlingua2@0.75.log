@@ -1,0 +1,5 @@
+=== 2026-10-30 17:38:09 unit e21base_l70_llmlingua2@0.75 on ccc0421, job 11918845 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M metatool/llmlingua2@0.75: selection=0.675 errors=0 387s
+llama3.3:70b-instruct-q4_K_M bfcl/llmlingua2@0.75: arguments=0.957 errors=0 478s
+llama3.3:70b-instruct-q4_K_M rotbench/llmlingua2@0.75: cf=0.246 errors=0 354s
+=== 2026-10-30 17:58:30 unit e21base_l70_llmlingua2@0.75 finished

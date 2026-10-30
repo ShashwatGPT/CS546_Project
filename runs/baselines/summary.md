@@ -81,6 +81,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.3_70b-instruct-q4_K_M | last@0.5 | 0.624 (-0.051) | 29% | 0.932 (-0.020) | 13% | 0.257 (-0.011) | 23% |  |  |
 | llama3.3_70b-instruct-q4_K_M | last@0.25 | 0.576 (-0.099) | 43% | 0.885 (-0.067) | 20% | 0.206 (-0.063) | 34% |  |  |
 | llama3.3_70b-instruct-q4_K_M | llmlingua2@0.75 | 0.675 (+0.000) | 18% | 0.957 (+0.005) | 7% | 0.246 (-0.023) | 12% |  |  |
+| llama3.3_70b-instruct-q4_K_M | llmlingua2@0.5 | 0.661 (-0.014) | 32% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | none | 0.698 (+0.000) | 0% | 0.963 (+0.000) | 0% | 0.360 (+0.000) | 0% | 0.242 (+0.000) | 0% |
 | qwen2.5_14b-instruct-q8_0 | first@0.75 | 0.653 (-0.045) | 14% | 0.917 (-0.047) | 5% | 0.291 (-0.069) | 10% | 0.217 (-0.024) | 10% |
 | qwen2.5_14b-instruct-q8_0 | first@0.5 | 0.620 (-0.078) | 29% | 0.883 (-0.080) | 11% | 0.320 (-0.040) | 21% | 0.211 (-0.030) | 21% |
@@ -239,7 +240,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | llama3.3_70b-instruct-q4_K_M | bfcl | llmlingua2 | 7% (llmlingua2@0.75) | 7% (llmlingua2@0.75) |
 | llama3.3_70b-instruct-q4_K_M | metatool | first | none | none |
 | llama3.3_70b-instruct-q4_K_M | metatool | last | 14% (last@0.75) | none |
-| llama3.3_70b-instruct-q4_K_M | metatool | llmlingua2 | 18% (llmlingua2@0.75) | 18% (llmlingua2@0.75) |
+| llama3.3_70b-instruct-q4_K_M | metatool | llmlingua2 | 32% (llmlingua2@0.5) | 18% (llmlingua2@0.75) |
 | llama3.3_70b-instruct-q4_K_M | rotbench | first | 10% (first@0.75) | none |
 | llama3.3_70b-instruct-q4_K_M | rotbench | last | 23% (last@0.5) | none |
 | llama3.3_70b-instruct-q4_K_M | rotbench | llmlingua2 | 12% (llmlingua2@0.75) | none |
@@ -490,7 +491,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | llama3.1_8b-instruct-q8_0 | rotbench | xfer_vgc@0.8 (10%, 0.234), random@0.5_s0 (21%, 0.211), random@0.5_s1 (21%, 0.200), selective_context@0.25 (30%, 0.177), last@0.25 (34%, 0.160), llmlingua2@0.25 (35%, 0.154), no_desc (57%, 0.149) |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text@0.8 (8%, 0.148), vgc@0.7 (8%, 0.144), llmlingua2@0.75 (11%, 0.136), hist_vgc@0.5 (18%, 0.135), random@0.5_s1 (19%, 0.131), vgc@0.5 (19%, 0.126), xfer_vgc_text@0.5 (22%, 0.125), llmlingua2@0.5 (23%, 0.124), first@0.25 (32%, 0.122), llmlingua2@0.25 (34%, 0.107), no_desc (57%, 0.087) |
 | llama3.3_70b-instruct-q4_K_M | bfcl | llmlingua2@0.75 (7%, 0.957), last@0.5 (13%, 0.932), last@0.25 (20%, 0.885) |
-| llama3.3_70b-instruct-q4_K_M | metatool | llmlingua2@0.75 (18%, 0.675), first@0.5 (29%, 0.626), last@0.5 (29%, 0.624), first@0.25 (43%, 0.579), last@0.25 (43%, 0.576) |
+| llama3.3_70b-instruct-q4_K_M | metatool | llmlingua2@0.75 (18%, 0.675), llmlingua2@0.5 (32%, 0.661), first@0.25 (43%, 0.579), last@0.25 (43%, 0.576) |
 | llama3.3_70b-instruct-q4_K_M | rotbench | none (0%, 0.269), last@0.5 (23%, 0.257), last@0.25 (34%, 0.206) |
 | qwen2.5_14b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.973), last@0.5 (13%, 0.960), vgc_kind_b (21%, 0.945), vgc_text@0.8 (24%, 0.932), vgc_keepstruct@0.8 (24%, 0.930), vgc_keepstruct@0.5 (31%, 0.918), vgc@0.5 (32%, 0.853), no_desc (38%, 0.852) |
 | qwen2.5_14b-instruct-q8_0 | metatool | none (0%, 0.698), vgc_text@0.95 (2%, 0.686), llmlingua2@0.75 (18%, 0.681), llmlingua2@0.5 (32%, 0.648), llmlingua2@0.25 (45%, 0.611), no_desc (74%, 0.503) |
@@ -534,7 +535,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | llama3.3_70b-instruct-q4_K_M | bfcl | llmlingua2 | 2 |  | 1 | 0.005 | no | no |
 | llama3.3_70b-instruct-q4_K_M | metatool | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.3_70b-instruct-q4_K_M | metatool | last | 4 | -1.000 | 0 | 0.000 | no | yes |
-| llama3.3_70b-instruct-q4_K_M | metatool | llmlingua2 | 2 |  | 0 | 0.000 | no | yes |
+| llama3.3_70b-instruct-q4_K_M | metatool | llmlingua2 | 3 | -0.866 | 0 | 0.000 | no | yes |
 | llama3.3_70b-instruct-q4_K_M | rotbench | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | llama3.3_70b-instruct-q4_K_M | rotbench | last | 4 | -0.800 | 1 | 0.006 | no | no |
 | llama3.3_70b-instruct-q4_K_M | rotbench | llmlingua2 | 2 |  | 0 | 0.000 | no | yes |
@@ -829,6 +830,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | last@0.5 | 0.624 [0.595, 0.655] | 1000 | 4361.000 | 0.289 | 0.999 | 0.027 | 0.001 | 0 | 1.346 | 2.046 | 11.485 | -0.051 | -0.075 | -0.028 | 46 | 97 | 0.000 |
 | last@0.25 | 0.576 [0.547, 0.607] | 1000 | 3490.000 | 0.431 | 0.997 | 0.043 | 0.003 | 0 | 1.174 | 1.780 | 12.398 | -0.099 | -0.127 | -0.072 | 51 | 150 | 0.000 |
 | llmlingua2@0.75 | 0.675 [0.646, 0.704] | 1000 | 5027.000 | 0.180 | 0.997 | 0.023 | 0.003 | 0 | 1.462 | 2.158 | 11.098 | 0.000 | -0.016 | 0.016 | 35 | 35 | 1.000 |
+| llmlingua2@0.5 | 0.661 [0.632, 0.691] | 1000 | 4160.000 | 0.322 | 0.998 | 0.020 | 0.002 | 0 | 1.221 | 1.858 | 11.991 | -0.014 | -0.034 | 0.006 | 45 | 59 | 0.202 |
 
 ## llama3.3_70b-instruct-q4_K_M · bfcl
 
