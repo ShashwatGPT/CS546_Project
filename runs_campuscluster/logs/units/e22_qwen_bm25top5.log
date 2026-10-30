@@ -1,0 +1,3 @@
+=== 2026-10-30 16:36:38 unit e22_qwen_bm25top5 on ccc0333, job 11920540 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 metatool/bm25top5: selection=0.494 errors=0 157s
+=== 2026-10-30 16:39:19 unit e22_qwen_bm25top5 finished
