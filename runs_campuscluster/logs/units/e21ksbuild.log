@@ -1,0 +1,10 @@
+=== 2026-10-30 10:46:42 unit e21ksbuild on ccc0333, job 11917363 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 bfcl/vgc_keepstruct@0.5: schema saved 0.309
+qwen2.5:7b-instruct-q8_0 bfcl/vgc_keepstruct@0.8: schema saved 0.210
+qwen2.5:7b-instruct-q8_0 bfcl/vgc_kind_b: schema saved 0.185
+llama3.1:8b-instruct-q8_0 bfcl/vgc_keepstruct@0.5: schema saved 0.296
+llama3.1:8b-instruct-q8_0 bfcl/vgc_keepstruct@0.8: schema saved 0.186
+llama3.1:8b-instruct-q8_0 bfcl/vgc_kind_b: schema saved 0.164
+llama3.3:70b-instruct-q4_K_M bfcl/vgc_keepstruct@0.5: schema saved 0.313
+llama3.3:70b-instruct-q4_K_M bfcl/vgc_keepstruct@0.8: schema saved 0.212
+=== 2026-10-30 10:47:24 unit e21ksbuild finished
