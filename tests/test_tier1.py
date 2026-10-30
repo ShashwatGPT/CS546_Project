@@ -119,6 +119,23 @@ class Tier1Test(unittest.TestCase):
         self.assertEqual(parse_condition("opaque_scrub_vgc@0.5"), ("opaque_scrub", 0.5))
         self.assertEqual(parse_condition("dense10_vgc@0.5"), ("dense", 10.0))
 
+    def test_keepstruct_never_deletes_structural_atoms(self):
+        from examples.build_e21_kinds import tables
+        from vgc.baselines import STRUCT_KINDS, TABLE_METHODS
+        self.assertEqual(parse_condition("vgc_keepstruct@0.8"), ("vgc_keepstruct", 0.8))
+        self.assertIn("vgc_keepstruct", TABLE_METHODS)
+        atomizer = ToolSchemaAtomizer()
+        tool = next(t for task in load_tasks("bfcl", ROOT / "data") for t in task.tools
+                    if any(a.kind in STRUCT_KINDS for a in atomizer.atomize(ToolSchema(t))))
+        schema = ToolSchema(tool)
+        atoms = atomizer.atomize(schema)
+        fp = schema.fingerprint()
+        out = tables({fp: {a: 1.0 for a in atoms}}, {fp: (tool, ["bfcl"])}, atomizer)
+        kept = atomizer.atomize(ToolSchema(out["vgc_keepstruct@0.8"][fp]))
+        self.assertEqual(sorted(a.path for a in kept if a.kind in STRUCT_KINDS),
+                         sorted(a.path for a in atoms if a.kind in STRUCT_KINDS))
+        self.assertLess(len(json.dumps(out["vgc_keepstruct@0.8"][fp])), len(json.dumps(tool)))
+
     def test_rebuild_compares_only_rebuilt_tools(self):
         old = {"vgc_kind_a": {"clean": {"d": 1}, "noisy_only": {"d": 2}}}
         self.assertEqual(changed_entries(old, {"vgc_kind_a": {"clean": {"d": 1}}}), [])

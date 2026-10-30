@@ -51,6 +51,10 @@ E16 = ("opaque_none",) + tuple(f"opaque_vgc@{t:g}" for t in (0.95, 0.8, 0.5))
 E22 = tuple(f"bm25top{k}{s}" for k in (5, 10) for s in ("", "_vgc_text@0.8"))
 E16S = ("opaque_scrub_none",) + tuple(f"opaque_scrub_vgc@{t:g}" for t in (0.95, 0.8, 0.5))
 E22D = tuple(f"dense{k}{s}" for k in (5, 10) for s in ("", "_vgc_text@0.8")) + ("dense10_vgc@0.5",)
+# E21 follow-up (BFCL only, Qwen 14B/32B): RQ1 ablations, E12's vgc_kind_b and VGC with enums/defaults protected
+E21K = ("drop_description", "drop_param_description", "drop_optional_property", "drop_enum", "drop_default",
+        "vgc_kind_b", "vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
+E21K_MODELS = ("q14", "q32")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
 SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge")  # units that judge atoms: SCORING_GPU only
 HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
@@ -85,6 +89,9 @@ def units():
         out += [(f"e21base_{key}_{c}", ()) for c in BASE]
         out += [(f"e21vgc_{key}_{c}", (f"e21score_{key}",)) for c in VGC[:10]]
         out += [(f"e21peak_{key}", ())]
+    # e21kbuild: vgc_kind_b and vgc_keepstruct@τ tables (examples/build_e21_kinds.py); drop_<kind> come from e21score
+    out += [("e21kbuild", tuple(f"e21score_{key}" for key in E21K_MODELS))]
+    out += [(f"e21k_{key}_{c}", ("e21kbuild",)) for c in E21K for key in E21K_MODELS]
     # E15b: the clean atoms re-judged by Llama-3.3-70B (same regenerations); E11: 3 sampled judgements by the same judge
     out += [(f"e15bjudge_{m}", ()) for m in MODELS] + [("e15bbuild", tuple(f"e15bjudge_{m}" for m in MODELS))]
     out += [(f"e15b_{m}_{c}", ("e15bbuild",)) for c in E15B for m in MODELS]
@@ -117,6 +124,8 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
+    if kind == "e21kbuild":  # CPU only (tables and token counts)
+        return True
     if kind.startswith("e21"):
         return memory >= LARGE[rest.partition("_")[0]][1]
     return True
@@ -130,6 +139,11 @@ def unit_paths(unit):
     meta = [f"runs/baselines/{model}/run_meta.json"]
     if kind in ("e21base", "e21vgc"):
         return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in CLEAN] + meta
+    if kind == "e21kbuild":
+        return [f"runs/vgc/{LARGE[k][0]}/{f}" for k in E21K_MODELS
+                for f in ("compressed_tools_extra.json", "token_counts_extra.json")]
+    if kind == "e21k":
+        return [f"runs/baselines/{model}/bfcl/{condition}.jsonl"] + meta
     if kind == "e21score":
         return [f"runs/vgc/{model}"]
     if kind == "e21peak":
@@ -177,7 +191,8 @@ def unit_paths(unit):
         return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
                 for f in ("compressed_tools_extra.json", "token_counts_extra.json", "tier1_matching.json")]
     if kind == "e18stats":
-        return ["runs/baselines/e18_paired.csv", "runs/baselines/e20_matched.csv"]
+        return ["runs/baselines/e18_paired.csv", "runs/baselines/e20_matched.csv", "runs/baselines/e13_matched.csv",
+                "runs/baselines/e21_matched.csv"]
     if kind in ("rerun", "t1rerun"):
         return ["runs/baselines"]
     return []

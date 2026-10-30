@@ -160,6 +160,8 @@ PYEOF
     $PY examples/score_vgc.py --phase compress --model $m --datasets $CLEAN
     $VENV examples/build_vgc.py --model $m --datasets $CLEAN ;;
   e21peak) $PY examples/run_peakedness.py --model $m --datasets $CLEAN ;;
+  e21kbuild) $VENV examples/build_e21_kinds.py --models ${MODEL[q14]} ${MODEL[q32]} ;;
+  e21k) $PY examples/run_baselines.py --model $m --datasets bfcl --conditions $cond ;;
   e18stats) $PY examples/e18_paired.py ;;
   t1nbuild) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench rotbench_noisy ;;
   t1rerun)

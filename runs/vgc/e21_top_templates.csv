@@ -1,0 +1,51 @@
+model,tau,rank,template,count
+qwen2.5:7b-instruct-q8_0,0.8,1,param_description: The radius of the circle.,9
+qwen2.5:7b-instruct-q8_0,0.8,2,default: false,8
+qwen2.5:7b-instruct-q8_0,0.8,3,param_description: The currency to convert from.,8
+qwen2.5:7b-instruct-q8_0,0.8,4,param_description_sentence: Default is false.,8
+qwen2.5:7b-instruct-q8_0,0.8,5,default: 1,7
+qwen2.5:7b-instruct-q8_0,0.8,6,default: 0,7
+qwen2.5:7b-instruct-q8_0,0.8,7,param_description: Constant term.,5
+qwen2.5:7b-instruct-q8_0,0.8,8,param_description: The initial velocity of the object in m/s.,5
+qwen2.5:7b-instruct-q8_0,0.8,9,param_description: The currency to convert to.,5
+qwen2.5:7b-instruct-q8_0,0.8,10,param_description: The first number.,4
+qwen2.5:14b-instruct-q8_0,0.8,1,default: false,11
+qwen2.5:14b-instruct-q8_0,0.8,2,param_description: The radius of the circle.,9
+qwen2.5:14b-instruct-q8_0,0.8,3,default: 0,9
+qwen2.5:14b-instruct-q8_0,0.8,4,param_description: The currency to convert from.,8
+qwen2.5:14b-instruct-q8_0,0.8,5,param_description: The currency to convert to.,8
+qwen2.5:14b-instruct-q8_0,0.8,6,default: 1,7
+qwen2.5:14b-instruct-q8_0,0.8,7,param_description_sentence: Default is false.,6
+qwen2.5:14b-instruct-q8_0,0.8,8,param_description: The name of the game.,6
+qwen2.5:14b-instruct-q8_0,0.8,9,param_description: The initial velocity of the object in m/s.,5
+qwen2.5:14b-instruct-q8_0,0.8,10,param_description_sentence: Default '',5
+qwen2.5:32b-instruct-q8_0,0.8,1,default: false,11
+qwen2.5:32b-instruct-q8_0,0.8,2,param_description: The radius of the circle.,9
+qwen2.5:32b-instruct-q8_0,0.8,3,param_description: The currency to convert from.,8
+qwen2.5:32b-instruct-q8_0,0.8,4,param_description: The currency to convert to.,8
+qwen2.5:32b-instruct-q8_0,0.8,5,param_description_sentence: Default is false.,7
+qwen2.5:32b-instruct-q8_0,0.8,6,param_description_sentence: Default is 0.,6
+qwen2.5:32b-instruct-q8_0,0.8,7,default: 1,6
+qwen2.5:32b-instruct-q8_0,0.8,8,param_description: The initial velocity of the object in m/s.,5
+qwen2.5:32b-instruct-q8_0,0.8,9,default: 0,5
+qwen2.5:32b-instruct-q8_0,0.8,10,param_description: The first number.,4
+llama3.1:8b-instruct-q8_0,0.8,1,param_description: The radius of the circle.,9
+llama3.1:8b-instruct-q8_0,0.8,2,param_description: The currency to convert to.,8
+llama3.1:8b-instruct-q8_0,0.8,3,default: 0,8
+llama3.1:8b-instruct-q8_0,0.8,4,default: 1,6
+llama3.1:8b-instruct-q8_0,0.8,5,param_description: The name of the game.,6
+llama3.1:8b-instruct-q8_0,0.8,6,param_description: The name of the company.,6
+llama3.1:8b-instruct-q8_0,0.8,7,default: true,5
+llama3.1:8b-instruct-q8_0,0.8,8,param_description: Constant term.,5
+llama3.1:8b-instruct-q8_0,0.8,9,param_description: The name of the team.,5
+llama3.1:8b-instruct-q8_0,0.8,10,param_description: The initial velocity of the object in m/s.,5
+llama3.3:70b-instruct-q4_K_M,0.8,1,param_description_sentence: Default is false.,12
+llama3.3:70b-instruct-q4_K_M,0.8,2,default: false,10
+llama3.3:70b-instruct-q4_K_M,0.8,3,param_description: The radius of the circle.,9
+llama3.3:70b-instruct-q4_K_M,0.8,4,default: 1,8
+llama3.3:70b-instruct-q4_K_M,0.8,5,param_description: The currency to convert from.,8
+llama3.3:70b-instruct-q4_K_M,0.8,6,param_description: The currency to convert to.,8
+llama3.3:70b-instruct-q4_K_M,0.8,7,default: 0,6
+llama3.3:70b-instruct-q4_K_M,0.8,8,param_description: Constant term.,5
+llama3.3:70b-instruct-q4_K_M,0.8,9,param_description: The initial velocity of the object in m/s.,5
+llama3.3:70b-instruct-q4_K_M,0.8,10,param_description_sentence: Default is 0.,4
