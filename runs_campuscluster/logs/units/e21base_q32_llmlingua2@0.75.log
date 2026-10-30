@@ -1,0 +1,5 @@
+=== 2026-10-29 23:20:32 unit e21base_q32_llmlingua2@0.75 on ccc0333, job 11908851 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 metatool/llmlingua2@0.75: selection=0.668 errors=0 485s
+qwen2.5:32b-instruct-q8_0 bfcl/llmlingua2@0.75: arguments=0.977 errors=0 646s
+qwen2.5:32b-instruct-q8_0 rotbench/llmlingua2@0.75: cf=0.400 errors=0 483s
+=== 2026-10-29 23:47:28 unit e21base_q32_llmlingua2@0.75 finished
