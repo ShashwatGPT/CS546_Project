@@ -32,7 +32,8 @@ def main(argv=None):
     import matplotlib.pyplot as plt
 
     rows = json.loads((args.runs / "summary.json").read_text())
-    models = sorted({r["model"] for r in rows})
+    # the two main models; E21's larger models do not run every dataset (Qwen 32B has no rotbench_noisy)
+    models = [m for m in MODELS if any(r["model"] == m for r in rows)]
     datasets = [d for d in MAIN if any(r["dataset"] == d for r in rows)]
     plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": MUTED, "xtick.color": MUTED,
                          "ytick.color": MUTED, "text.color": INK})
@@ -44,6 +45,9 @@ def main(argv=None):
             ax.set_facecolor(SURFACE)
             metric, title = MAIN[dataset]
             subset = [r for r in rows if r["model"] == model and r["dataset"] == dataset]
+            if not subset:
+                ax.set_visible(False)
+                continue
             ref = {r["method"]: r for r in subset if r["method"] in {"none", "no_desc"}}
             for method, (label, color) in METHODS.items():
                 points = sorted([r for r in subset if r["method"] == method], key=lambda r: r["schema_saved"])
