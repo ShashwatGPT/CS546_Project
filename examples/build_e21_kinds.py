@@ -29,7 +29,7 @@ from examples.build_baselines import HFTokenizer
 from examples.build_tier1 import DESCRIPTION_KINDS, KIND_TAUS, PARAM_KINDS, changed_entries, write_json
 from examples.run_baselines import slug, tokenizer_label
 from examples.score_vgc import atom_from, read_lines, unique_tools
-from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at
+from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at, shards
 from vgc.baselines import STRUCT_KINDS, apply_table
 from vgc.benchmarks import load_tasks, messages, tool_block
 from vgc.core import coarsest, is_within
@@ -85,22 +85,20 @@ def main(argv=None):
                                  + sum(len(tokenizer.encode(c)) for _, c in task.history)]
             counts[DATASET][condition] = rows
 
-        tables_path, counts_path = folder / "compressed_tools_extra.json", folder / "token_counts_extra.json"
-        if tables_path.exists():  # append only, as examples/build_tier1.py
-            old = json.loads(tables_path.read_text(encoding="utf-8"))
-            changed = changed_entries(old, table)
-            if changed:
-                raise SystemExit(f"{model}: {len(changed)} existing entries would change, e.g. {changed[:3]}")
-            for c in old:
-                table.setdefault(c, {}).update({fp: v for fp, v in old[c].items() if fp not in table[c]})
-        if counts_path.exists():
-            for d, by_condition in json.loads(counts_path.read_text()).items():
-                for c, rows in by_condition.items():
-                    if d in counts and c in counts[d] and counts[d][c] != rows:
-                        raise SystemExit(f"{model}: token counts of {d}/{c} would change")
-                    counts.setdefault(d, {}).setdefault(c, rows)
-        write_json(tables_path, table, ensure_ascii=False)
-        write_json(counts_path, counts)
+        old = shards.load(folder, "compressed_tools_extra")  # append only, as examples/build_tier1.py
+        changed = changed_entries(old, table)
+        if changed:
+            raise SystemExit(f"{model}: {len(changed)} existing entries would change, e.g. {changed[:3]}")
+        for c in old:
+            table.setdefault(c, {}).update({fp: v for fp, v in old[c].items() if fp not in table[c]})
+        for d, by_condition in shards.load(folder, "token_counts_extra", depth=2).items():
+            for c, rows in by_condition.items():
+                if d in counts and c in counts[d] and counts[d][c] != rows:
+                    raise SystemExit(f"{model}: token counts of {d}/{c} would change")
+                counts.setdefault(d, {}).setdefault(c, rows)
+        # over numbered shards (vgc/shards.py): new conditions go to the newest, or a new one past 80 MB
+        shards.write(folder, "compressed_tools_extra", table, ensure_ascii=False)
+        shards.write(folder, "token_counts_extra", counts, depth=2)
         none = {t.id: n for t in tasks for n in [len(tokenizer.encode(tool_block(t, t.tools)))]}
         for condition in sorted(c for c in counts[DATASET] if c.startswith(("vgc_kind_b", "vgc_keepstruct"))):
             saved = 1 - sum(r[0] for r in counts[DATASET][condition].values()) / sum(none.values())

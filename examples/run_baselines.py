@@ -30,6 +30,7 @@ if __package__ in (None, ""):
 
 from examples.score_vgc import repair_tail
 from vgc import HYPERPARAMETERS, OllamaChatClient
+from vgc import shards
 from vgc.baselines import HIST_METHODS, TABLE_METHODS, apply_table, conditions, map_descriptions, parse_condition
 from vgc.benchmarks import DATASETS, history_messages, load_tasks, messages, score
 
@@ -211,10 +212,10 @@ def main(argv=None):
         table.update(json.loads((vgc_dir / "compressed_tools.json").read_text(encoding="utf-8")))
         for dataset, by_condition in json.loads((vgc_dir / "token_counts.json").read_text()).items():
             counts[dataset].update(by_condition)
-        if (vgc_dir / "compressed_tools_extra.json").exists():  # tier-1 controls, examples/build_tier1.py
-            table.update(json.loads((vgc_dir / "compressed_tools_extra.json").read_text(encoding="utf-8")))
-            for dataset, by_condition in json.loads((vgc_dir / "token_counts_extra.json").read_text()).items():
-                counts[dataset].update(by_condition)
+        # tier-1 controls and later tables (examples/build_tier1.py), over numbered shards (vgc/shards.py)
+        table.update(shards.load(vgc_dir, "compressed_tools_extra"))
+        for dataset, by_condition in shards.load(vgc_dir, "token_counts_extra", depth=2).items():
+            counts[dataset].update(by_condition)
     client =OllamaChatClient(args.model, args.base_url, timeout=args.timeout, max_tokens=512)
     out = args.out / slug(args.model)
     out.mkdir(parents=True, exist_ok=True)

@@ -112,3 +112,11 @@ files stay untouched). `tier1_matching.json` has each control's target and achie
 scoring units) and 40 `t1n_<m>_<cond>` on rotbench_noisy; `t1rerun`. E15: `examples/build_e15_sheet.py` wrote
 `runs/labels/e15_sheet.csv`, 200 of Qwen's clean atoms, 8 from each of 25 kind × score-bin strata, with empty label
 columns for two annotators.
+
+Extra tables in shards (2026-10-30): `runs/vgc/<model>/compressed_tools_extra.json` (7B/8B) reached 80 MB, near
+GitHub's 100 MB limit. `vgc/shards.py`: run_baselines reads every `compressed_tools_extra*.json` and
+`token_counts_extra*.json` shard in numeric order (`extra.json`, `extra2.json`, ...) and fails if a condition (for
+counts, a dataset/condition) is in two shards. build_tier1 and build_e21_kinds keep each condition in its shard, rewrite
+only shards that change, and put new conditions in the newest shard, or a new one once it would pass 80 MB. Existing
+files are unchanged. `pool paths` lists every shard. Workers submitted from now on check before each push: a tracked
+file over 95 MB in HEAD prints `PUSH REFUSED` and nothing is pushed.

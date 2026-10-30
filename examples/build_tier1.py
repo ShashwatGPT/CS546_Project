@@ -54,7 +54,7 @@ if __package__ in (None, ""):
 from examples.build_baselines import HFTokenizer
 from examples.run_baselines import scrub_name, slug, task_view, tokenizer_label
 from examples.score_vgc import atom_from, read_lines, unique_tools
-from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at
+from vgc import HYPERPARAMETERS, ToolSchema, ToolSchemaAtomizer, deletions_at, shards
 from vgc.baselines import apply_table
 from vgc.benchmarks import DATASETS, load_tasks, messages, tool_block
 from vgc.baselines import VGC_TEXT_KINDS, map_descriptions
@@ -368,22 +368,20 @@ def build(args, atomizer, tools, tasks, home, base_counts, vgc):
             write_json(RUNS / "vgc/e16_scrub.json", scrub, indent=2)
 
         # Append only: entries written before must not change
-        tables_path, counts_path = folder / "compressed_tools_extra.json", folder / "token_counts_extra.json"
-        if tables_path.exists():
-            old = json.loads(tables_path.read_text(encoding="utf-8"))
-            changed = changed_entries(old, table)
-            if changed:
-                raise SystemExit(f"{model}: {len(changed)} existing entries would change, e.g. {changed[:3]}")
-            for c in old:
-                table.setdefault(c, {}).update({fp: v for fp, v in old[c].items() if fp not in table[c]})
-        if counts_path.exists():
-            for d, by_condition in json.loads(counts_path.read_text()).items():
-                for c, rows in by_condition.items():
-                    if d in counts and c in counts[d] and counts[d][c] != rows:
-                        raise SystemExit(f"{model}: token counts of {d}/{c} would change")
-                    counts.setdefault(d, {}).setdefault(c, rows)
-        write_json(tables_path, table, ensure_ascii=False)
-        write_json(counts_path, counts)
+        old = shards.load(folder, "compressed_tools_extra")
+        changed = changed_entries(old, table)
+        if changed:
+            raise SystemExit(f"{model}: {len(changed)} existing entries would change, e.g. {changed[:3]}")
+        for c in old:
+            table.setdefault(c, {}).update({fp: v for fp, v in old[c].items() if fp not in table[c]})
+        for d, by_condition in shards.load(folder, "token_counts_extra", depth=2).items():
+            for c, rows in by_condition.items():
+                if d in counts and c in counts[d] and counts[d][c] != rows:
+                    raise SystemExit(f"{model}: token counts of {d}/{c} would change")
+                counts.setdefault(d, {}).setdefault(c, rows)
+        # over numbered shards (vgc/shards.py): new conditions go to the newest, or a new one past 80 MB
+        shards.write(folder, "compressed_tools_extra", table, ensure_ascii=False)
+        shards.write(folder, "token_counts_extra", counts, depth=2)
         old_matching = folder / "tier1_matching.json"
         merged = json.loads(old_matching.read_text()) if old_matching.exists() else {}
         merged.update(matching)

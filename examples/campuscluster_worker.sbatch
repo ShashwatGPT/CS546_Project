@@ -92,6 +92,10 @@ if ! grep -qi 'msg="inference compute".*library=cuda' $L/ollama/ollama-$SLURM_JO
 fi
 HF_HUB_OFFLINE=1 /usr/bin/python3 examples/check_environment.py --lock $LOCK || { log "environment check failed"; exit 1; }
 
+oversize() {  # tracked files over 95 MB in HEAD: GitHub refuses a push with a file over 100 MB (vgc/shards.py)
+  git ls-tree -r -l HEAD | awk '$4 > 95000000 {printf "%s (%d bytes) ", $5, $4}'
+}
+
 commit() {  # one job at a time commits the unit's own files, the summaries and its log, and pushes
   local unit=$1; local paths=($(pool paths $unit))
   ( flock 9
@@ -112,12 +116,16 @@ commit() {  # one job at a time commits the unit's own files, the summaries and 
       -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_019eRdBpe6yaZzioUX2R4Emf" -- "${paths[@]}" "${summaries[@]}" $L/units/$unit.log \
       || echo "nothing to commit"
-    if ! timeout 120 git push -q origin shashwat_baselines; then
+    local big=$(oversize)
+    if [ -n "$big" ]; then
+      echo "PUSH REFUSED: tracked files over 95 MB: $big"  # committed locally; not pushed until fixed
+    elif ! timeout 120 git push -q origin shashwat_baselines; then
       # origin got commits (e.g. docs from the Mac): merge them, never rebase or force-push. A merge leaves alone the
       # files other workers are still writing (a rebase refuses a dirty tree, and --autostash would stash them
       # mid-write), and it stops on any conflict. A failed push never fails the unit: the next commit pushes it all,
       # and the bundle lets the Mac fetch it meanwhile.
       { timeout 120 git fetch -q origin && git merge -q --no-edit origin/shashwat_baselines \
+          && { big=$(oversize); [ -z "$big" ] || { echo "PUSH REFUSED: tracked files over 95 MB: $big"; false; }; } \
           && timeout 120 git push -q origin shashwat_baselines; } || {
         git merge --abort 2>/dev/null; echo "PUSH FAILED; retried after the next unit"
         git bundle create -q /scratch/sg129/cs546_cc.bundle origin/shashwat_baselines..shashwat_baselines; }

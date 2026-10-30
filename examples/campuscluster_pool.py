@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import fcntl
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -140,6 +141,18 @@ def fits(unit, gpu, memory):
     return True
 
 
+def extra_files(model, stems=("compressed_tools_extra", "token_counts_extra")):
+    """runs/vgc/<model>/<stem>.json and every further shard there is now (<stem>2.json, ...; vgc/shards.py)."""
+    folder = Path(__file__).resolve().parent.parent / "runs" / "vgc" / model
+    out = []
+    for stem in stems:
+        pattern = re.compile(re.escape(stem) + r"([2-9]|[1-9]\d+)?\.json")
+        found = sorted((int(m.group(1) or 1), p.name) for p in folder.glob(f"{stem}*.json")
+                       for m in [pattern.fullmatch(p.name)] if m)
+        out += [f"runs/vgc/{model}/{name}" for _, name in found] or [f"runs/vgc/{model}/{stem}.json"]
+    return out
+
+
 def unit_paths(unit):
     """The files a unit writes, to commit when it finishes."""
     kind, _, rest = unit.partition("_")
@@ -149,13 +162,11 @@ def unit_paths(unit):
     if kind in ("e21base", "e21vgc"):
         return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in CLEAN] + meta
     if kind == "e21kbuild":
-        return [f"runs/vgc/{LARGE[k][0]}/{f}" for k in E21K_MODELS
-                for f in ("compressed_tools_extra.json", "token_counts_extra.json")]
+        return [f for k in E21K_MODELS for f in extra_files(LARGE[k][0])]
     if kind in ("e21k", "e21ks"):
         return [f"runs/baselines/{model}/bfcl/{condition}.jsonl"] + meta
     if kind == "e21ksbuild":
-        return [f"runs/vgc/{SLUGS[k]}/{f}" for k in E21KS_MODELS
-                for f in ("compressed_tools_extra.json", "token_counts_extra.json")]
+        return [f for k in E21KS_MODELS for f in extra_files(SLUGS[k])]
     if kind == "e21score":
         return [f"runs/vgc/{model}"]
     if kind == "e21peak":
@@ -166,31 +177,28 @@ def unit_paths(unit):
         return [f"runs/baselines/{model}/{d}/{condition}.jsonl"
                 for d in (("bfcl", "metatool") if kind == "e16" else ("metatool",))] + meta
     if kind == "t3bbuild":
-        return ([f"runs/vgc/{m}/token_counts_extra.json" for m in MODELS.values()]
+        return ([f for m in MODELS.values() for f in extra_files(m, ("token_counts_extra",))]
                 + ["runs/vgc/e16_scrub.json", "runs/text_baselines/dense_retrieval.json"])
     if kind == "t3build":
-        return [f"runs/vgc/{m}/token_counts_extra.json" for m in MODELS.values()]
+        return [f for m in MODELS.values() for f in extra_files(m, ("token_counts_extra",))]
     if kind == "e13":
         return [f"runs/baselines/{model}/metatool/{condition}.jsonl"] + meta
     if kind == "e13contrast":
         return [f"runs/vgc/{model}/contrast.jsonl"]
     if kind == "e13build":
-        return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
-                for f in ("compressed_tools_extra.json", "token_counts_extra.json")]
+        return [f for m in MODELS.values() for f in extra_files(m)]
     if kind == "e24sc":
         return ["runs/text_baselines"]
     if kind == "e24rewrite":
         return [f"runs/vgc/{model}/easytool.jsonl"]
     if kind == "e24build":
-        return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
-                for f in ("compressed_tools_extra.json", "token_counts_extra.json")]
+        return [f for m in MODELS.values() for f in extra_files(m)]
     if kind in ("e15b", "e11", "e24"):
         return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in CLEAN] + meta
     if kind in ("e15bjudge", "e11judge"):
         return [f"runs/vgc/{model}/scores_{'j70b' if kind == 'e15bjudge' else 'k3'}.jsonl"]
     if kind in ("e15bbuild", "e11build"):
-        return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
-                for f in ("compressed_tools_extra.json", "token_counts_extra.json")] + ["runs/vgc/judge_agreement.json"]
+        return [f for m in MODELS.values() for f in extra_files(m)] + ["runs/vgc/judge_agreement.json"]
     if kind in ("e14", "e14n"):
         return [f"runs/baselines/{model}/{'rotbench_noisy' if kind == 'e14n' else 'rotbench'}/{condition}.jsonl"] + meta
     if kind in ("t1", "t1n"):
@@ -200,8 +208,7 @@ def unit_paths(unit):
     if kind == "peak":
         return [f"runs/peakedness/{model}.jsonl"]
     if kind == "t1nbuild":
-        return [f"runs/vgc/{m}/{f}" for m in MODELS.values()
-                for f in ("compressed_tools_extra.json", "token_counts_extra.json", "tier1_matching.json")]
+        return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/tier1_matching.json"]]
     if kind == "e18stats":
         return ["runs/baselines/e18_paired.csv", "runs/baselines/e20_matched.csv", "runs/baselines/e13_matched.csv",
                 "runs/baselines/e21_matched.csv"]
