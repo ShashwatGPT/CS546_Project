@@ -31,6 +31,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | drop_enum |  |  | 0.868 (-0.027) | 2% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | drop_default |  |  | 0.887 (-0.008) | 1% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top10 | 0.531 (-0.033) | 95% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | bm25top10_vgc_text@0.8 | 0.525 (-0.039) | 95% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top5 | 0.492 (-0.072) | 97% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top5_vgc_text@0.8 | 0.490 (-0.074) | 98% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | easytool | 0.590 (+0.026) | 12% | 0.858 (-0.037) | 1% | 0.194 (-0.029) | 12% |  |  |
@@ -485,7 +486,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | model | dataset | pareto_frontier |
 |---|---|---|
 | llama3.1_8b-instruct-q8_0 | bfcl | none (0%, 0.895), opaque_none (1%, 0.893), last@0.75 (7%, 0.888), vgc_text@0.9 (14%, 0.885), vgc_kind_b (16%, 0.883), vgc_kind_a (20%, 0.880), xfer_vgc_text@0.8 (21%, 0.863), xfer_vgc@0.8 (21%, 0.853), vgc_text@0.5 (29%, 0.850), vgc_keepstruct@0.5 (30%, 0.845), xfer_vgc_text@0.5 (31%, 0.842), xfer_vgc@0.5 (31%, 0.838), no_desc (38%, 0.717) |
-| llama3.1_8b-instruct-q8_0 | metatool | easytool (12%, 0.590), last@0.75 (14%, 0.550), llmlingua2@0.75 (18%, 0.546), bm25top10 (95%, 0.531), bm25top5 (97%, 0.492), bm25top5_vgc_text@0.8 (98%, 0.490) |
+| llama3.1_8b-instruct-q8_0 | metatool | easytool (12%, 0.590), last@0.75 (14%, 0.550), llmlingua2@0.75 (18%, 0.546), bm25top10 (95%, 0.531), bm25top10_vgc_text@0.8 (95%, 0.525), bm25top5 (97%, 0.492), bm25top5_vgc_text@0.8 (98%, 0.490) |
 | llama3.1_8b-instruct-q8_0 | rotbench | xfer_vgc@0.8 (10%, 0.234), random@0.5_s0 (21%, 0.211), random@0.5_s1 (21%, 0.200), selective_context@0.25 (30%, 0.177), last@0.25 (34%, 0.160), llmlingua2@0.25 (35%, 0.154), no_desc (57%, 0.149) |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text@0.8 (8%, 0.148), vgc@0.7 (8%, 0.144), llmlingua2@0.75 (11%, 0.136), hist_vgc@0.5 (18%, 0.135), random@0.5_s1 (19%, 0.131), vgc@0.5 (19%, 0.126), xfer_vgc_text@0.5 (22%, 0.125), llmlingua2@0.5 (23%, 0.124), first@0.25 (32%, 0.122), llmlingua2@0.25 (34%, 0.107), no_desc (57%, 0.087) |
 | llama3.3_70b-instruct-q4_K_M | bfcl | llmlingua2@0.75 (7%, 0.957), last@0.5 (13%, 0.932), last@0.25 (20%, 0.885) |
@@ -609,6 +610,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc@0.7 | 0.563 [0.533, 0.594] | 1000 | 5823.000 | 0.050 | 0.981 | 0.073 | 0.011 | 0 | 4.629 | 11.426 | 4.651 | -0.001 | -0.019 | 0.017 | 41 | 42 | 1.000 |
 | vgc@0.5 | 0.477 [0.446, 0.508] | 1000 | 4205.000 | 0.314 | 0.978 | 0.097 | 0.014 | 0 | 3.464 | 7.636 | 5.500 | -0.087 | -0.113 | -0.061 | 49 | 136 | 0.000 |
 | bm25top10 | 0.531 [0.501, 0.563] | 1000 | 313.423 | 0.949 | 0.999 | 0.001 | 0.000 | 0 | 0.516 | 0.693 | 27.119 | -0.033 | -0.067 | 0.001 | 135 | 168 | 0.066 |
+| bm25top10_vgc_text@0.8 | 0.525 [0.494, 0.557] | 1000 | 298.366 | 0.951 | 0.998 | 0.002 | 0.000 | 0 | 0.500 | 0.665 | 27.777 | -0.039 | -0.073 | -0.005 | 136 | 175 | 0.031 |
 | bm25top5 | 0.492 [0.462, 0.524] | 1000 | 155.727 | 0.975 | 0.997 | 0.001 | 0.000 | 0 | 0.604 | 0.843 | 21.981 | -0.072 | -0.106 | -0.038 | 119 | 191 | 0.000 |
 | bm25top5_vgc_text@0.8 | 0.490 [0.460, 0.522] | 1000 | 148.970 | 0.976 | 0.994 | 0.001 | 0.000 | 0 | 0.639 | 0.900 | 20.529 | -0.074 | -0.108 | -0.039 | 122 | 196 | 0.000 |
 | easytool | 0.590 [0.561, 0.620] | 1000 | 5386.000 | 0.122 | 0.987 | 0.050 | 0.006 | 0 | 0.932 | 1.539 | 18.719 | 0.026 | 0.004 | 0.048 | 74 | 48 | 0.023 |
