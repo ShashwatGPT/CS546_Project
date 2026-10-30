@@ -1,0 +1,3 @@
+=== 2026-10-30 06:03:06 unit e13_qwen_vgc_contrast@0.95 on ccc0333, job 11908853 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 metatool/vgc_contrast@0.95: selection=0.581 errors=0 221s
+=== 2026-10-30 06:06:52 unit e13_qwen_vgc_contrast@0.95 finished
