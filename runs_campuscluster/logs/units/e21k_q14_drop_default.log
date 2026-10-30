@@ -1,0 +1,3 @@
+=== 2026-10-30 09:08:07 unit e21k_q14_drop_default on ccc0333, job 11914617 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 bfcl/drop_default: arguments=0.953 errors=0 340s
+=== 2026-10-30 09:13:48 unit e21k_q14_drop_default finished
