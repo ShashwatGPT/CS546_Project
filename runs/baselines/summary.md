@@ -54,6 +54,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | xfer_vgc@0.5 | 0.449 (-0.115) | 41% | 0.838 (-0.057) | 31% | 0.171 (-0.051) | 25% | 0.120 (-0.020) | 23% |
 | llama3.1_8b-instruct-q8_0 | xfer_vgc@0.8 | 0.579 (+0.015) | 8% | 0.853 (-0.042) | 21% | 0.234 (+0.011) | 10% | 0.136 (-0.005) | 9% |
 | llama3.1_8b-instruct-q8_0 | xfer_vgc@0.95 | 0.564 (+0.000) | 1% | 0.865 (-0.030) | 15% | 0.211 (-0.011) | 8% | 0.143 (+0.002) | 6% |
+| llama3.1_8b-instruct-q8_0 | vgc_keepstruct@0.5 |  |  | 0.845 (-0.050) | 30% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | vgc_keepstruct@0.8 |  |  | 0.867 (-0.028) | 19% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | xfer_vgc_text@0.5 |  |  | 0.842 (-0.053) | 31% | 0.160 (-0.063) | 23% | 0.125 (-0.016) | 22% |
 | llama3.1_8b-instruct-q8_0 | xfer_vgc_text@0.8 |  |  | 0.863 (-0.032) | 21% | 0.217 (-0.006) | 8% | 0.140 (+0.000) | 7% |
@@ -455,7 +456,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 
 | model | dataset | pareto_frontier |
 |---|---|---|
-| llama3.1_8b-instruct-q8_0 | bfcl | none (0%, 0.895), last@0.75 (7%, 0.888), vgc_text@0.9 (14%, 0.885), vgc_kind_b (16%, 0.883), vgc_kind_a (20%, 0.880), xfer_vgc_text@0.8 (21%, 0.863), xfer_vgc@0.8 (21%, 0.853), vgc_text@0.5 (29%, 0.850), xfer_vgc_text@0.5 (31%, 0.842), xfer_vgc@0.5 (31%, 0.838), no_desc (38%, 0.717) |
+| llama3.1_8b-instruct-q8_0 | bfcl | none (0%, 0.895), last@0.75 (7%, 0.888), vgc_text@0.9 (14%, 0.885), vgc_kind_b (16%, 0.883), vgc_kind_a (20%, 0.880), xfer_vgc_text@0.8 (21%, 0.863), xfer_vgc@0.8 (21%, 0.853), vgc_text@0.5 (29%, 0.850), vgc_keepstruct@0.5 (30%, 0.845), xfer_vgc_text@0.5 (31%, 0.842), xfer_vgc@0.5 (31%, 0.838), no_desc (38%, 0.717) |
 | llama3.1_8b-instruct-q8_0 | metatool | easytool (12%, 0.590), last@0.75 (14%, 0.550), llmlingua2@0.75 (18%, 0.546), llmlingua2@0.5 (32%, 0.516), llmlingua2@0.25 (45%, 0.497), no_desc (74%, 0.344) |
 | llama3.1_8b-instruct-q8_0 | rotbench | xfer_vgc@0.8 (10%, 0.234), random@0.5_s0 (21%, 0.211), random@0.5_s1 (21%, 0.200), selective_context@0.25 (30%, 0.177), last@0.25 (34%, 0.160), llmlingua2@0.25 (35%, 0.154), no_desc (57%, 0.149) |
 | llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_text@0.8 (8%, 0.148), vgc@0.7 (8%, 0.144), llmlingua2@0.75 (11%, 0.136), vgc_kind_a (12%, 0.135), random@0.5_s1 (19%, 0.131), vgc@0.5 (19%, 0.126), xfer_vgc_text@0.5 (22%, 0.125), llmlingua2@0.5 (23%, 0.124), first@0.25 (32%, 0.122), llmlingua2@0.25 (34%, 0.107), no_desc (57%, 0.087) |
@@ -644,6 +645,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | selective_context@0.25 | 0.993 [0.987, 0.998] | 0.797 [0.765, 0.828] | 600 | 217.932 | 0.182 | 0.998 | 0.000 | 0.003 | 0 | 1.817 | 2.695 | 29.637 | -0.098 | -0.130 | -0.067 | 18 | 77 | 0.000 |
 | selective_context@0.5 | 0.997 [0.992, 1.000] | 0.845 [0.815, 0.872] | 600 | 233.392 | 0.124 | 1.000 | 0.000 | 0.000 | 0 | 1.841 | 2.780 | 28.300 | -0.050 | -0.073 | -0.027 | 11 | 41 | 0.000 |
 | selective_context@0.75 | 0.995 [0.988, 1.000] | 0.875 [0.847, 0.900] | 600 | 249.172 | 0.065 | 1.000 | 0.000 | 0.000 | 0 | 1.791 | 2.844 | 29.173 | -0.020 | -0.038 | -0.002 | 10 | 22 | 0.050 |
+| vgc_keepstruct@0.5 | 0.993 [0.987, 0.998] | 0.845 [0.815, 0.872] | 600 | 187.607 | 0.296 | 1.000 | 0.002 | 0.000 | 0 | 1.466 | 2.190 | 35.867 | -0.050 | -0.075 | -0.025 | 14 | 44 | 0.000 |
 | vgc_keepstruct@0.8 | 0.995 [0.988, 1.000] | 0.867 [0.838, 0.890] | 600 | 216.808 | 0.186 | 1.000 | 0.000 | 0.000 | 0 | 1.385 | 2.113 | 38.268 | -0.028 | -0.050 | -0.008 | 13 | 30 | 0.014 |
 | vgc_kind_a | 0.993 [0.987, 0.998] | 0.880 [0.853, 0.903] | 600 | 211.892 | 0.205 | 1.000 | 0.002 | 0.000 | 0 | 1.282 | 2.010 | 41.750 | -0.015 | -0.035 | 0.005 | 15 | 24 | 0.200 |
 | vgc_kind_b | 0.995 [0.988, 1.000] | 0.883 [0.857, 0.907] | 600 | 222.835 | 0.164 | 1.000 | 0.000 | 0.000 | 0 | 1.033 | 1.649 | 52.820 | -0.012 | -0.030 | 0.007 | 14 | 21 | 0.311 |
@@ -1787,6 +1789,7 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | llama3.1_8b-instruct-q8_0 | selective_context@0.25 | 122 | 3 | 12 | 0 | 1 | 105 | 1 |
 | llama3.1_8b-instruct-q8_0 | selective_context@0.5 | 93 | 2 | 8 | 0 | 2 | 81 | 0 |
 | llama3.1_8b-instruct-q8_0 | selective_context@0.75 | 75 | 3 | 9 | 0 | 2 | 61 | 0 |
+| llama3.1_8b-instruct-q8_0 | vgc_keepstruct@0.5 | 93 | 4 | 10 | 0 | 2 | 77 | 0 |
 | llama3.1_8b-instruct-q8_0 | vgc_keepstruct@0.8 | 80 | 3 | 13 | 0 | 4 | 60 | 0 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_a | 72 | 4 | 11 | 0 | 3 | 54 | 0 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_b | 70 | 3 | 11 | 0 | 4 | 52 | 0 |
