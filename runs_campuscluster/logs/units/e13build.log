@@ -1,0 +1,8 @@
+=== 2026-10-30 05:29:08 unit e13build on ccc0333, job 11908854 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 metatool: 38 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 bfcl: 29 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 rotbench: 27 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 metatool: 38 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 bfcl: 29 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 rotbench: 27 conditions, largest saving gap 0.10 pp
+=== 2026-10-30 06:01:20 unit e13build finished
