@@ -1,0 +1,3 @@
+=== 2026-10-30 19:38:06 unit e22_llama_dense10 on ccc0333, job 11925864 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 metatool/dense10: selection=0.648 errors=0 181s
+=== 2026-10-30 19:41:11 unit e22_llama_dense10 finished
