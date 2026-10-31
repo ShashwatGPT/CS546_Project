@@ -1,0 +1,3 @@
+=== 2026-10-30 19:38:58 unit e22_qwen_dense10_vgc_text@0.8 on ccc0324, job 11925903 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 metatool/dense10_vgc_text@0.8: selection=0.658 errors=0 113s
+=== 2026-10-30 19:40:55 unit e22_qwen_dense10_vgc_text@0.8 finished
