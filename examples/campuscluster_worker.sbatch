@@ -97,8 +97,14 @@ oversize() {  # tracked files over 95 MB in HEAD: GitHub refuses a push with a f
 }
 
 commit() {  # one job at a time commits the unit's own files, the summaries and its log, and pushes
-  local unit=$1; local paths=($(pool paths $unit))
+  # A job killed at its time limit while it waits for the lock (the summaries hold it ~8 min) used to leave its
+  # results uncommitted (2026-10-30, two units): the marker stays, and the next commit takes that unit's files too
+  local unit=$1; mkdir -p $POOL/uncommitted; touch $POOL/uncommitted/$unit
   ( flock 9
+    local units=($(ls $POOL/uncommitted)) paths=() u p
+    for u in "${units[@]}"; do
+      for p in $(pool paths $u) $L/units/$u.log; do [ -e "$p" ] && paths+=("$p"); done
+    done
     # The summaries take about 8 min under this lock by now (2026-10-30), longer than most units, so they are rebuilt
     # at most hourly, and after the last unit (`pool done` comes first, so status then reports nothing left)
     local stamp=$POOL/summaries.stamp
@@ -111,11 +117,19 @@ commit() {  # one job at a time commits the unit's own files, the summaries and 
     local summaries=(runs/baselines/summary.md runs/baselines/summary.csv runs/baselines/summary.json
                      runs/baselines/accuracy_vs_savings.png runs/vgc/summary.md runs/vgc/rq3_tools.csv
                      runs/vgc/rq3_savings_at_accuracy.csv)
-    git add -- "${paths[@]}" "${summaries[@]}" $L/units/$unit.log && git commit -q -m "Noisy RoTBench (Campus Cluster): $unit" \
+    git add -- "${paths[@]}" "${summaries[@]}" && git commit -q -m "Noisy RoTBench (Campus Cluster): ${units[*]}" \
       -m "Unit $unit, job $SLURM_JOB_ID on $(hostname -s) ($SLURM_JOB_PARTITION, $VGC_GPU)." \
       -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_019eRdBpe6yaZzioUX2R4Emf" -- "${paths[@]}" "${summaries[@]}" $L/units/$unit.log \
+Claude-Session: https://claude.ai/code/session_019eRdBpe6yaZzioUX2R4Emf" -- "${paths[@]}" "${summaries[@]}" \
       || echo "nothing to commit"
+    for u in "${units[@]}"; do  # a marker goes once all its unit's files are committed, so a failed commit keeps it
+      local clean=1
+      for p in $(pool paths $u) $L/units/$u.log; do
+        [ -e "$p" ] || continue
+        { git ls-files --error-unmatch -- "$p" && git diff --quiet HEAD -- "$p"; } > /dev/null 2>&1 || clean=0
+      done
+      [ $clean = 1 ] && rm -f $POOL/uncommitted/$u
+    done
     local big=$(oversize)
     if [ -n "$big" ]; then
       echo "PUSH REFUSED: tracked files over 95 MB: $big"  # committed locally; not pushed until fixed
