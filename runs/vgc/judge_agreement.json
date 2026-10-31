@@ -1,0 +1,40 @@
+{
+  "qwen2.5:7b-instruct-q8_0": {
+    "judges": [
+      "qwen3.5:4b (scores.jsonl)",
+      "llama3.3:70b-instruct-q4_K_M (scores_j70b.jsonl)"
+    ],
+    "datasets": [
+      "metatool",
+      "bfcl",
+      "rotbench"
+    ],
+    "atoms": 8597,
+    "tools": 1270,
+    "spearman": 0.8641,
+    "kappa@0.8": 0.5864,
+    "pass@0.8": {
+      "judge_4b": 0.3343,
+      "judge_70b": 0.5169
+    }
+  },
+  "llama3.1:8b-instruct-q8_0": {
+    "judges": [
+      "qwen3.5:4b (scores.jsonl)",
+      "llama3.3:70b-instruct-q4_K_M (scores_j70b.jsonl)"
+    ],
+    "datasets": [
+      "metatool",
+      "bfcl",
+      "rotbench"
+    ],
+    "atoms": 8597,
+    "tools": 1270,
+    "spearman": 0.8818,
+    "kappa@0.8": 0.6662,
+    "pass@0.8": {
+      "judge_4b": 0.3253,
+      "judge_70b": 0.4623
+    }
+  }
+}
