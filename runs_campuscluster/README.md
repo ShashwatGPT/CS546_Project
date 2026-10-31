@@ -127,3 +127,12 @@ tasks whose called tools VGC leaves alone, τ points or vgc/vgc_text tables that
 `runs/baselines/noise_floor.csv` (per condition pair: where each ran from run_meta, setting same_node / different_node /
 mac / mac_vs_cluster / mixed, n_identical, flips of the main metric, replies_differ, server_tokens_differ as a check,
 acc and diff) and `noise_floor_summary.csv` (pooled per model, dataset and setting; pairs share tasks).
+
+Uncommitted units (2026-10-30): two jobs hit the time limit while they waited for the commit lock, after their unit
+was marked done (e14n_llama_hist_vgc@0.5, e22_qwen_bm25top10; committed by hand in 91391a6). Workers submitted from now
+on mark a unit in `$POOL/uncommitted/` before waiting; each commit takes every marked unit's files, and a marker goes
+once its unit's files are tracked and clean.
+
+E16 (2026-10-30): `examples/e16_opaque.py` writes `runs/baselines/e16_opaque.csv` (Qwen 7B, Llama 8B; BFCL arguments,
+MetaTool selection): what opaque names cost uncompressed, and VGC's drop with opaque names against its drop with real
+names at each τ (difference of differences, sign-flip p, Holm over the 24 drop rows).
