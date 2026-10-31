@@ -1,0 +1,5 @@
+=== 2026-10-31 13:27:42 unit e21vgc_l70_vgc@0.5 on ccc0421, job 11935471 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M metatool/vgc@0.5: selection=0.550 errors=0 410s
+llama3.3:70b-instruct-q4_K_M bfcl/vgc@0.5: arguments=0.868 errors=0 444s
+llama3.3:70b-instruct-q4_K_M rotbench/vgc@0.5: cf=0.223 errors=0 340s
+=== 2026-10-31 13:47:37 unit e21vgc_l70_vgc@0.5 finished
