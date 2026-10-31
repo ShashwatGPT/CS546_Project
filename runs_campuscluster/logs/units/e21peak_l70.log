@@ -1,0 +1,16 @@
+=== 2026-10-31 14:52:20 unit e21peak_l70 on ccc0421, job 11935473 (secondary), NVIDIA H100 80GB HBM3
+peakedness with llama3.3:70b-instruct-q4_K_M: 0 done, 1270 to go (N=32, t=0.4, alpha=0.2)
+  100/1270 tools
+  200/1270 tools
+  300/1270 tools
+  400/1270 tools
+  500/1270 tools
+  600/1270 tools
+  700/1270 tools
+  800/1270 tools
+  900/1270 tools
+  1000/1270 tools
+  1100/1270 tools
+  1200/1270 tools
+  1270/1270 tools
+=== 2026-10-31 15:48:22 unit e21peak_l70 finished
