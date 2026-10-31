@@ -1,0 +1,4 @@
+=== 2026-10-30 19:13:58 unit e16_qwen_opaque_scrub_vgc@0.5 on ccc0324, job 11925903 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 bfcl/opaque_scrub_vgc@0.5: arguments=0.830 errors=0 123s
+qwen2.5:7b-instruct-q8_0 metatool/opaque_scrub_vgc@0.5: selection=0.199 errors=0 88s
+=== 2026-10-30 19:17:32 unit e16_qwen_opaque_scrub_vgc@0.5 finished
