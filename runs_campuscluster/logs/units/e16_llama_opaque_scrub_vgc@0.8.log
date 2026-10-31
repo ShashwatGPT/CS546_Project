@@ -1,0 +1,4 @@
+=== 2026-10-30 19:13:01 unit e16_llama_opaque_scrub_vgc@0.8 on ccc0333, job 11925864 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 bfcl/opaque_scrub_vgc@0.8: arguments=0.817 errors=0 218s
+llama3.1:8b-instruct-q8_0 metatool/opaque_scrub_vgc@0.8: selection=0.440 errors=0 326s
+=== 2026-10-30 19:22:10 unit e16_llama_opaque_scrub_vgc@0.8 finished
