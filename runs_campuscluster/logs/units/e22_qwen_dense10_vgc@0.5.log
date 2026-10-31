@@ -1,0 +1,3 @@
+=== 2026-10-30 19:41:13 unit e22_qwen_dense10_vgc@0.5 on ccc0333, job 11925864 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 metatool/dense10_vgc@0.5: selection=0.549 errors=0 159s
+=== 2026-10-30 19:43:55 unit e22_qwen_dense10_vgc@0.5 finished
