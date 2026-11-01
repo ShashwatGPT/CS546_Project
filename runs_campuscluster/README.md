@@ -141,3 +141,8 @@ E15b (2026-10-31): `examples/e15b_judge.py` writes `runs/baselines/e15b_judge.cs
 Llama-3.3-70B judge's scores) against <method>@τ (the Qwen 4B judge's) at the same τ, and against the model's own
 <method> curve interpolated at the j70b arm's saving (matched; Holm over the matched rows). The judges' agreement on the
 atoms is in `runs/vgc/judge_agreement.json`.
+
+E11 (2026-11-01): `examples/e11_k3.py` writes `runs/baselines/e11_k3.csv` (vgc_k3@τ, built on the mean of 3 sampled
+judgements, against vgc@τ at the same τ and against the own vgc curve at vgc_k3's saving; Holm over the matched rows)
+and `runs/baselines/e11_k3_savings.csv` (each grid's savings and its number of distinct savings). The pool finished
+2026-11-01 (330/330 units).
