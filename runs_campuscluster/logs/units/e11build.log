@@ -1,0 +1,10 @@
+=== 2026-11-01 00:11:10 unit e11build on ccc0423, job 11947804 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0: judge agreement {'atoms': 8597, 'tools': 1270, 'spearman': 0.8641, 'kappa@0.8': 0.5864, 'pass@0.8': {'judge_4b': 0.3343, 'judge_70b': 0.5169}}
+qwen2.5:7b-instruct-q8_0 metatool: 49 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 bfcl: 42 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 rotbench: 38 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0: judge agreement {'atoms': 8597, 'tools': 1270, 'spearman': 0.8818, 'kappa@0.8': 0.6662, 'pass@0.8': {'judge_4b': 0.3253, 'judge_70b': 0.4623}}
+llama3.1:8b-instruct-q8_0 metatool: 49 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 bfcl: 42 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 rotbench: 38 conditions, largest saving gap 0.10 pp
+=== 2026-11-01 00:38:45 unit e11build finished
