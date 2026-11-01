@@ -146,3 +146,8 @@ E11 (2026-11-01): `examples/e11_k3.py` writes `runs/baselines/e11_k3.csv` (vgc_k
 judgements, against vgc@τ at the same τ and against the own vgc curve at vgc_k3's saving; Holm over the matched rows)
 and `runs/baselines/e11_k3_savings.csv` (each grid's savings and its number of distinct savings). The pool finished
 2026-11-01 (330/330 units).
+
+E22 (2026-11-01): `examples/e22_retrieval.py` writes `runs/baselines/e22_retrieval.csv` (MetaTool selection): per
+condition accuracy, schema tokens, saving against none, recall@k of the rebuilt retrieved set and accuracy on hit / missed
+tasks; each retriever with VGC against the retriever alone (paired diff on all and on hit tasks, McNemar, Holm, extra
+saving in tokens and %); each retriever against none.
