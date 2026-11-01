@@ -1,0 +1,5 @@
+=== 2026-10-31 19:53:16 unit e15b_qwen_vgc_text_j70b@0.95 on ccc0324, job 11947930 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 metatool/vgc_text_j70b@0.95: selection=0.594 errors=0 100s
+qwen2.5:7b-instruct-q8_0 bfcl/vgc_text_j70b@0.95: arguments=0.950 errors=0 129s
+qwen2.5:7b-instruct-q8_0 rotbench/vgc_text_j70b@0.95: cf=0.286 errors=0 84s
+=== 2026-10-31 19:58:32 unit e15b_qwen_vgc_text_j70b@0.95 finished
