@@ -1,0 +1,5 @@
+=== 2026-11-01 03:53:33 unit e11_llama_vgc_k3@0.8 on ccc0420, job 11951799 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 metatool/vgc_k3@0.8: selection=0.554 errors=0 224s
+llama3.1:8b-instruct-q8_0 bfcl/vgc_k3@0.8: arguments=0.865 errors=0 171s
+llama3.1:8b-instruct-q8_0 rotbench/vgc_k3@0.8: cf=0.200 errors=0 194s
+=== 2026-11-01 04:03:26 unit e11_llama_vgc_k3@0.8 finished
