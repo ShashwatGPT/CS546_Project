@@ -136,3 +136,8 @@ once its unit's files are tracked and clean.
 E16 (2026-10-30): `examples/e16_opaque.py` writes `runs/baselines/e16_opaque.csv` (Qwen 7B, Llama 8B; BFCL arguments,
 MetaTool selection): what opaque names cost uncompressed, and VGC's drop with opaque names against its drop with real
 names at each τ (difference of differences, sign-flip p, Holm over the 24 drop rows).
+
+E15b (2026-10-31): `examples/e15b_judge.py` writes `runs/baselines/e15b_judge.csv`: each <method>_j70b@τ (built on the
+Llama-3.3-70B judge's scores) against <method>@τ (the Qwen 4B judge's) at the same τ, and against the model's own
+<method> curve interpolated at the j70b arm's saving (matched; Holm over the matched rows). The judges' agreement on the
+atoms is in `runs/vgc/judge_agreement.json`.
