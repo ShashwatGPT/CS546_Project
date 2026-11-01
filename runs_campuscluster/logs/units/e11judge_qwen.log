@@ -1,0 +1,31 @@
+=== 2026-10-31 16:33:14 unit e11judge_qwen on ccc0421, job 11935471 (secondary), NVIDIA H100 80GB HBM3
+judge with qwen3.5:4b-nvfp4: 0 done, 1270 to go
+  50/1270 tools
+  100/1270 tools
+  150/1270 tools
+  200/1270 tools
+  250/1270 tools
+  300/1270 tools
+  350/1270 tools
+  400/1270 tools
+  450/1270 tools
+  500/1270 tools
+  550/1270 tools
+=== 2026-10-31 22:20:41 unit e11judge_qwen on ccc0423, job 11947571 (secondary), NVIDIA H100 80GB HBM3
+judge with qwen3.5:4b-nvfp4: 597 done, 673 to go
+  50/673 tools
+  100/673 tools
+  150/673 tools
+  200/673 tools
+  250/673 tools
+  300/673 tools
+  350/673 tools
+  400/673 tools
+  450/673 tools
+  500/673 tools
+  550/673 tools
+  600/673 tools
+  650/673 tools
+  673/673 tools
+judge done: 673 tools, 0 failed
+=== 2026-10-31 23:30:43 unit e11judge_qwen finished
