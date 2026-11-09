@@ -1,0 +1,5 @@
+=== 2026-11-09 14:41:29 unit x18_q32_random@0.95_s1 on ccc0333, job 12280517 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 metatool/random@0.95_s1: selection=0.683 errors=0 572s
+qwen2.5:32b-instruct-q8_0 bfcl/random@0.95_s1: arguments=0.907 errors=0 644s
+qwen2.5:32b-instruct-q8_0 rotbench/random@0.95_s1: cf=0.331 errors=0 527s
+=== 2026-11-09 15:10:33 unit x18_q32_random@0.95_s1 finished
