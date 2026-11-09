@@ -151,3 +151,8 @@ E22 (2026-11-01): `examples/e22_retrieval.py` writes `runs/baselines/e22_retriev
 condition accuracy, schema tokens, saving against none, recall@k of the rebuilt retrieved set and accuracy on hit / missed
 tasks; each retriever with VGC against the retriever alone (paired diff on all and on hit tasks, McNemar, Holm, extra
 saving in tokens and %); each retriever against none.
+
+E24 and E12 at matched savings (2026-11-09): `examples/e24_matched.py` writes `runs/baselines/e24_matched.csv`:
+easytool and selective_context@r (E24) and vgc_kind_a/b (E12) against the model's own vgc (and vgc_text) curve
+interpolated at the arm's saving; Holm within each family over the vgc rows. From 2026-11-09 results are pushed to
+the branch `shashwat_runs` (created from shashwat_baselines at 9fee7c7).
