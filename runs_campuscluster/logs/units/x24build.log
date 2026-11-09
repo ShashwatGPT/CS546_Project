@@ -1,0 +1,11 @@
+=== 2026-11-09 15:00:48 unit x24build on ccc0351, job 12280527 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:14b-instruct-q8_0 metatool: 32 conditions, largest saving gap 0.10 pp
+qwen2.5:14b-instruct-q8_0 bfcl: 25 conditions, largest saving gap 0.10 pp
+qwen2.5:14b-instruct-q8_0 rotbench: 21 conditions, largest saving gap 0.10 pp
+qwen2.5:32b-instruct-q8_0 metatool: 32 conditions, largest saving gap 0.10 pp
+qwen2.5:32b-instruct-q8_0 bfcl: 25 conditions, largest saving gap 0.10 pp
+qwen2.5:32b-instruct-q8_0 rotbench: 21 conditions, largest saving gap 0.10 pp
+llama3.3:70b-instruct-q4_K_M metatool: 32 conditions, largest saving gap 0.10 pp
+llama3.3:70b-instruct-q4_K_M bfcl: 25 conditions, largest saving gap 0.10 pp
+llama3.3:70b-instruct-q4_K_M rotbench: 21 conditions, largest saving gap 0.10 pp
+=== 2026-11-09 15:27:45 unit x24build finished
