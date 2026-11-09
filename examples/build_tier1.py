@@ -202,7 +202,9 @@ def main(argv=None):
             for tool in t.tools:
                 home.setdefault(ToolSchema(tool).fingerprint(), d)
     base_counts = json.loads((ROOT / "data/baselines/token_counts.json").read_text())
-    vgc = {m: json.loads((RUNS / "vgc" / slug(m) / "compressed_tools.json").read_text(encoding="utf-8")) for m in MODELS}
+    # the 7B/8B pair (E20 transfers between them) and any further model asked for (E21 models: E18 controls, E12, E24)
+    vgc = {m: json.loads((RUNS / "vgc" / slug(m) / "compressed_tools.json").read_text(encoding="utf-8"))
+           for m in dict.fromkeys(list(MODELS) + args.models)}
     with (RUNS / "vgc/.build_tier1.lock.tmp").open("a") as lock:  # one build at a time (several units may build)
         fcntl.flock(lock, fcntl.LOCK_EX)
         return build(args, atomizer, tools, tasks, home, base_counts, vgc)
@@ -266,11 +268,11 @@ def build(args, atomizer, tools, tasks, home, base_counts, vgc):
         for fp, texts in rewrites.items():
             table.setdefault("easytool", {})[fp] = map_descriptions(tools[fp][0], lambda t, m=texts: m.get(t, t))
 
-        # E20, the other model's VGC schemas
-        other = [m for m in MODELS if m != model][0]
-        for tau in TAUS:
+        # E20, the other model's VGC schemas (between the 7B/8B pair only)
+        others = [m for m in MODELS if m != model] if model in MODELS else []
+        for tau in TAUS if others else ():
             for method in ("vgc", "vgc_text"):
-                source = vgc[other][f"{method}@{tau:g}"]
+                source = vgc[others[0]][f"{method}@{tau:g}"]
                 table[f"xfer_{method}@{tau:g}"] = {fp: source[fp] for fp in scores if fp in source}
 
         # E18, random and inverse deletion at the saving of vgc@τ

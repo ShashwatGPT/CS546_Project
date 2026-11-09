@@ -49,6 +49,14 @@
 #   e21base_<m>_<cond> one of the 11 baselines; e21vgc_<m>_<cond> vgc@τ / vgc_text@τ (after e21score_<m>)
 #   e21peak_<m>        name peakedness of the clean tools
 #
+# Extensions at scale (2026-11-09; <m> = q14, q32, l70):
+#
+#   x10score_<m>       VGC scoring of the noisy RoTBench tools (as score_<m>; the clean outputs must not change)
+#   x10_<m>_<cond>     a baseline (any time) or vgc@τ / vgc_text@τ (after x10score_<m>) on rotbench_noisy
+#   x18_<m>_<cond>     E18 random@τ_s<k> / inverse@τ; x12_<m>_<cond> E12 vgc_kind_a/b (tables built by build_tier1)
+#   x24rewrite_<m>     EASYTOOL rewrites by the large model; x24build their tables; x24_<m>_<cond> easytool and
+#                      selective_context@r, all on the clean datasets
+#
 # Resumable: finished condition files, checkpointed rows (<cond>.rows.tmp), scored tools and measured tools are skipped.
 # <m> is `qwen` or `llama`.
 #
@@ -102,7 +110,7 @@ PYEOF
 echo "=== $(date '+%F %T') unit $unit on $(hostname -s), job ${SLURM_JOB_ID:-none} (${SLURM_JOB_PARTITION:-}), ${VGC_GPU:-}"
 case $kind in
   base|vgc) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
-  score)
+  score|x10score)
     smoke_test $m rotbench_noisy
     $PY examples/score_vgc.py --phase regenerate --model $m --datasets rotbench_noisy
     $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets rotbench_noisy
@@ -153,6 +161,10 @@ PYEOF
   e14) $PY examples/run_baselines.py --model $m --datasets rotbench --conditions $cond ;;
   e14n) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
   e21base|e21vgc) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;
+  x10) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
+  x18|x12|x24) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;
+  x24rewrite) $PY examples/rewrite_easytool.py --model $m ;;
+  x24build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench --models ${MODEL[q14]} ${MODEL[q32]} ${MODEL[l70]} ;;
   e21score)
     smoke_test $m bfcl
     $PY examples/score_vgc.py --phase regenerate --model $m --datasets $CLEAN

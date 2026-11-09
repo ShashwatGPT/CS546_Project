@@ -60,7 +60,11 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge")  # units that judge atoms: SCORING_GPU only
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score")  # units that judge atoms: SCORING_GPU only
+# Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
+E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
+E12 = ("vgc_kind_a", "vgc_kind_b")
+X_KINDS = ("x10score", "x10", "x18", "x12", "x24rewrite", "x24")  # keyed by a LARGE model: memory as E21
 HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
 
 
@@ -123,6 +127,15 @@ def units():
     out += [("t3bbuild", ())]
     out += [(f"e16_{m}_{c}", ("t3bbuild",)) for c in E16S for m in MODELS]
     out += [(f"e22_{m}_{c}", ("t3bbuild",)) for c in E22D for m in MODELS]
+    # Extensions at scale: scoring first (the longest chain), then the rewrites, then the conditions. The E18/E12 tables
+    # of the large models were built by examples/build_tier1.py --models before these units were added.
+    out += [(f"x10score_{key}", ()) for key in LARGE] + [(f"x24rewrite_{key}", ()) for key in LARGE]
+    out += [("x24build", tuple(f"x24rewrite_{key}" for key in LARGE))]
+    out += [(f"x18_{key}_{c}", ()) for c in E18 for key in LARGE]
+    out += [(f"x12_{key}_{c}", ()) for c in E12 for key in LARGE]
+    out += [(f"x24_{key}_{c}", ("x24build",) if c == "easytool" else ()) for c in E24 for key in LARGE]
+    out += [(f"x10_{key}_{c}", ()) for c in BASE for key in LARGE]
+    out += [(f"x10_{key}_{c}", (f"x10score_{key}",)) for c in VGC[:10] for key in LARGE]
     return out
 
 
@@ -133,8 +146,10 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build"):  # CPU only (tables and token counts)
         return True
+    if kind in X_KINDS:
+        return memory >= LARGE[rest.partition("_")[0]][1]
     if kind.startswith("e21"):
         key = rest.partition("_")[0]
         return key not in LARGE or memory >= LARGE[key][1]
@@ -214,6 +229,16 @@ def unit_paths(unit):
                 "runs/baselines/e21_matched.csv"]
     if kind in ("rerun", "t1rerun"):
         return ["runs/baselines"]
+    if kind == "x10score":
+        return [f"runs/vgc/{model}"]
+    if kind == "x10":
+        return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
+    if kind in ("x18", "x12", "x24"):
+        return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in CLEAN] + meta
+    if kind == "x24rewrite":
+        return [f"runs/vgc/{model}/easytool.jsonl"]
+    if kind == "x24build":
+        return [f for k in LARGE for f in extra_files(LARGE[k][0]) + [f"runs/vgc/{LARGE[k][0]}/tier1_matching.json"]]
     return []
 
 

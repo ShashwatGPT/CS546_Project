@@ -43,7 +43,14 @@ class PoolTest(unittest.TestCase):
         # E16: 8, E22: 8, after t3build
         # E16 scrubbed: 8, E22 dense: 10, after t3bbuild
         # E21K: build + 16; keepstruct for 7B/8B/70B: build + 6, and the 7B/8B table builds wait for its build
-        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9 + 17 + 19 + 1 + 16 + 1 + 6)
+        # Extensions at scale (3 large models): noisy scoring, 11 baselines and 10 VGC; 12 E18; 2 E12; E24 rewrites,
+        # their build and 4 conditions
+        self.assertEqual(len(units), 45 + 40 + 41 + 1 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9 + 17 + 19 + 1 + 16 + 1 + 6
+                         + 3 * (1 + 11 + 10 + 12 + 2 + 1 + 4) + 1)
+        self.assertEqual(units["x10_l70_vgc@0.8"], ("x10score_l70",))
+        self.assertEqual(units["x10_q14_none"], ())
+        self.assertEqual(units["x24_q32_easytool"], ("x24build",))
+        self.assertEqual(units["x24_q32_selective_context@0.5"], ())
         self.assertIn("e21ksbuild", units["e15bbuild"])
         self.assertIn("e21ksbuild", units["e11build"])
         self.assertEqual(units["e22_qwen_dense10_vgc@0.5"], ("t3bbuild",))
@@ -88,6 +95,11 @@ class PoolTest(unittest.TestCase):
         self.assertFalse(fits("e15bjudge_qwen", "NVIDIA H100 80GB HBM3", 46068))
         self.assertTrue(fits("e15bjudge_qwen", "NVIDIA H100 80GB HBM3", 81559))
         self.assertFalse(fits("e11judge_qwen", "NVIDIA A100-SXM4-80GB", 81920))
+        self.assertFalse(fits("x18_l70_inverse@0.5", "NVIDIA A40", 46068))
+        self.assertTrue(fits("x18_q14_inverse@0.5", "NVIDIA A40", 46068))
+        self.assertFalse(fits("x10score_q14", "NVIDIA A40", 46068))
+        self.assertTrue(fits("x10score_l70", "NVIDIA H100 80GB HBM3", 81559))
+        self.assertTrue(fits("x24build", "NVIDIA A40", 46068))
 
     def test_large_counts_units_an_a40_cannot_run(self):
         from examples.campuscluster_pool import fits, units
