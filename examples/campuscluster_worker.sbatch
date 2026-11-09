@@ -133,16 +133,16 @@ Claude-Session: https://claude.ai/code/session_019eRdBpe6yaZzioUX2R4Emf" -- "${p
     local big=$(oversize)
     if [ -n "$big" ]; then
       echo "PUSH REFUSED: tracked files over 95 MB: $big"  # committed locally; not pushed until fixed
-    elif ! timeout 120 git push -q origin shashwat_baselines; then
+    elif ! timeout 120 git push -q origin shashwat_runs; then
       # origin got commits (e.g. docs from the Mac): merge them, never rebase or force-push. A merge leaves alone the
       # files other workers are still writing (a rebase refuses a dirty tree, and --autostash would stash them
       # mid-write), and it stops on any conflict. A failed push never fails the unit: the next commit pushes it all,
       # and the bundle lets the Mac fetch it meanwhile.
-      { timeout 120 git fetch -q origin && git merge -q --no-edit origin/shashwat_baselines \
+      { timeout 120 git fetch -q origin && git merge -q --no-edit origin/shashwat_runs \
           && { big=$(oversize); [ -z "$big" ] || { echo "PUSH REFUSED: tracked files over 95 MB: $big"; false; }; } \
-          && timeout 120 git push -q origin shashwat_baselines; } || {
+          && timeout 120 git push -q origin shashwat_runs; } || {
         git merge --abort 2>/dev/null; echo "PUSH FAILED; retried after the next unit"
-        git bundle create -q /scratch/sg129/cs546_cc.bundle origin/shashwat_baselines..shashwat_baselines; }
+        git bundle create -q /scratch/sg129/cs546_cc.bundle origin/shashwat_runs..shashwat_runs; }
     fi
   ) 9> .git/campuscluster.lock
 }
