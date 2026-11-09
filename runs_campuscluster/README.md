@@ -156,3 +156,18 @@ E24 and E12 at matched savings (2026-11-09): `examples/e24_matched.py` writes `r
 easytool and selective_context@r (E24) and vgc_kind_a/b (E12) against the model's own vgc (and vgc_text) curve
 interpolated at the arm's saving; Holm within each family over the vgc rows. From 2026-11-09 results are pushed to
 the branch `shashwat_runs` (created from shashwat_baselines at 9fee7c7).
+
+## Status 2026-11-09 15:25 CST (scale extensions)
+
+338 / 454 pool units done: 8 of the 124 extension units, all committed by the workers and pushed to `shashwat_runs`.
+- Done: x24rewrite (EASYTOOL rewrites) for q14, q32 and l70; x18 random@0.95 for s0 and s1 on q14 and q32, and s0 on l70.
+- Running: x18_l70_random@0.95_s1, x18_q14_random@0.95_s2, x24build (the EASYTOOL tables for the large models). Their
+  partial files in the working tree are committed by the workers when each unit finishes.
+- Queue (secondary only): 3 workers running, 6 pending (including 2 H100).
+- Early fix: the 6 regular-GPU workers first failed their environment check because environment.lock.campuscluster.json
+  still expected the branch shashwat_baselines; fixed in eb305c4, no unit lost.
+- Worker commits for these units were titled "Noisy RoTBench (Campus Cluster): ..." whatever the unit; from now on
+  they read "Campus Cluster units: ...".
+- Preliminary (no paired tests yet; random@0.95 is matched to vgc@0.95's deletions) accuracy, vgc@0.95 vs random s0/s1:
+  q14 BFCL 0.890 vs 0.887/0.875; q32 BFCL 0.910 vs 0.917/0.907; l70 BFCL 0.913 vs 0.875 (s0 only). MetaTool and RoTBench
+  are within about 2 points everywhere. The full E18-at-scale analysis is run when all seeds and τ are in.

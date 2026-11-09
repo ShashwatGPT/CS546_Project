@@ -117,7 +117,7 @@ commit() {  # one job at a time commits the unit's own files, the summaries and 
     local summaries=(runs/baselines/summary.md runs/baselines/summary.csv runs/baselines/summary.json
                      runs/baselines/accuracy_vs_savings.png runs/vgc/summary.md runs/vgc/rq3_tools.csv
                      runs/vgc/rq3_savings_at_accuracy.csv)
-    git add -- "${paths[@]}" "${summaries[@]}" && git commit -q -m "Noisy RoTBench (Campus Cluster): ${units[*]}" \
+    git add -- "${paths[@]}" "${summaries[@]}" && git commit -q -m "Campus Cluster units: ${units[*]}" \
       -m "Unit $unit, job $SLURM_JOB_ID on $(hostname -s) ($SLURM_JOB_PARTITION, $VGC_GPU)." \
       -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_019eRdBpe6yaZzioUX2R4Emf" -- "${paths[@]}" "${summaries[@]}" \
