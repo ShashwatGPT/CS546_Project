@@ -66,7 +66,7 @@
     "BAAI/bge-small-en-v1.5": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
   },
   "git": {
-    "branch": "shashwat_baselines",
+    "branch": "shashwat_runs",
     "remote": "origin"
   },
   "e21": {
