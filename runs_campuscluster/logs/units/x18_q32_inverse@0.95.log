@@ -1,0 +1,5 @@
+=== 2026-11-09 17:23:15 unit x18_q32_inverse@0.95 on ccc0351, job 12280535 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:32b-instruct-q8_0 metatool/inverse@0.95: selection=0.684 errors=0 506s
+qwen2.5:32b-instruct-q8_0 bfcl/inverse@0.95: arguments=0.910 errors=0 465s
+qwen2.5:32b-instruct-q8_0 rotbench/inverse@0.95: cf=0.360 errors=0 379s
+=== 2026-11-09 17:45:46 unit x18_q32_inverse@0.95 finished
