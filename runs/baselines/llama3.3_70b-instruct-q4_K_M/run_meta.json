@@ -974,6 +974,51 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "random@0.95_s0",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 645.9,
+      "finished": "2026-11-09T20:55:55.649632+00:00",
+      "slurm": {
+        "job": "12280529",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "random@0.95_s0",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 832.9,
+      "finished": "2026-11-09T21:09:48.633807+00:00",
+      "slurm": {
+        "job": "12280529",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "random@0.95_s0",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 708.5,
+      "finished": "2026-11-09T21:21:37.206988+00:00",
+      "slurm": {
+        "job": "12280529",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
     }
   ],
   "server": {
@@ -991,11 +1036,11 @@
       "quantization_level": "Q4_K_M"
     },
     "machine": {
-      "platform": "Linux-5.14.0-687.58.1.el9_8.x86_64-x86_64-with-glibc2.34",
+      "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "decef8b2ed335b31eba2c94815f5db408c7778b3",
+    "git_commit": "7eb29a51eb75dda4263090eeb5e9a5ba44aa03f0",
     "git_dirty": false
   },
   "settings": {
@@ -1010,6 +1055,6 @@
     },
     "workers": 4,
     "tokenizer": "llama3.1",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA A100 80GB PCIe)"
   }
 }
