@@ -1,0 +1,5 @@
+=== 2026-11-09 17:09:52 unit x18_q14_random@0.5_s2 on ccc0351, job 12280527 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:14b-instruct-q8_0 metatool/random@0.5_s2: selection=0.576 errors=0 226s
+qwen2.5:14b-instruct-q8_0 bfcl/random@0.5_s2: arguments=0.818 errors=0 248s
+qwen2.5:14b-instruct-q8_0 rotbench/random@0.5_s2: cf=0.314 errors=0 190s
+=== 2026-11-09 17:20:56 unit x18_q14_random@0.5_s2 finished
