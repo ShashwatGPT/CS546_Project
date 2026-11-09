@@ -1,0 +1,5 @@
+=== 2026-11-09 16:51:47 unit x18_l70_random@0.5_s0 on ccc0351, job 12280535 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/random@0.5_s0: selection=0.558 errors=0 489s
+llama3.3:70b-instruct-q4_K_M bfcl/random@0.5_s0: arguments=0.828 errors=0 773s
+llama3.3:70b-instruct-q4_K_M rotbench/random@0.5_s0: cf=0.189 errors=0 623s
+=== 2026-11-09 17:23:13 unit x18_l70_random@0.5_s0 finished
