@@ -1,0 +1,17 @@
+=== 2026-11-09 12:45:17 unit x24rewrite_q14 on ccc0333, job 12280517 (secondary), NVIDIA A40
+easytool rewrites with qwen2.5:14b-instruct-q8_0: 0 done, 1270 to go
+  100/1270 tools, 0 kept their original text
+  200/1270 tools, 0 kept their original text
+  300/1270 tools, 0 kept their original text
+  400/1270 tools, 0 kept their original text
+  500/1270 tools, 0 kept their original text
+  600/1270 tools, 0 kept their original text
+  700/1270 tools, 0 kept their original text
+  800/1270 tools, 0 kept their original text
+  900/1270 tools, 0 kept their original text
+  1000/1270 tools, 0 kept their original text
+  1100/1270 tools, 0 kept their original text
+  1200/1270 tools, 0 kept their original text
+  1270/1270 tools, 0 kept their original text
+easytool done: 1270 tools, 0 failed (retried on the next run)
+=== 2026-11-09 12:55:42 unit x24rewrite_q14 finished
