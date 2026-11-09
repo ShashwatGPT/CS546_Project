@@ -1,0 +1,5 @@
+=== 2026-11-09 16:48:11 unit x18_q14_random@0.5_s0 on ccc0324, job 12280544 (secondary), NVIDIA RTX A6000
+qwen2.5:14b-instruct-q8_0 metatool/random@0.5_s0: selection=0.586 errors=0 176s
+qwen2.5:14b-instruct-q8_0 bfcl/random@0.5_s0: arguments=0.818 errors=0 243s
+qwen2.5:14b-instruct-q8_0 rotbench/random@0.5_s0: cf=0.337 errors=0 175s
+=== 2026-11-09 16:58:06 unit x18_q14_random@0.5_s0 finished
