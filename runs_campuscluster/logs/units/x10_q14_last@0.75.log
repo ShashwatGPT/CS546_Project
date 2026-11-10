@@ -1,0 +1,4 @@
+=== 2026-11-10 00:06:16 unit x10_q14_last@0.75 on ccc0324, job 12284734 (secondary), NVIDIA RTX A6000
+resume rotbench_noisy/last@0.75: 997 rows from last@0.75.rows.tmp
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/last@0.75: cf=0.238 errors=0 336s
+=== 2026-11-10 00:11:53 unit x10_q14_last@0.75 finished
