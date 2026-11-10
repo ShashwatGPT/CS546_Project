@@ -1,0 +1,5 @@
+=== 2026-11-09 18:05:16 unit x12_q32_vgc_kind_a on ccc0324, job 12280544 (secondary), NVIDIA RTX A6000
+qwen2.5:32b-instruct-q8_0 metatool/vgc_kind_a: selection=0.561 errors=0 310s
+qwen2.5:32b-instruct-q8_0 bfcl/vgc_kind_a: arguments=0.963 errors=0 512s
+qwen2.5:32b-instruct-q8_0 rotbench/vgc_kind_a: cf=0.354 errors=0 413s
+=== 2026-11-09 18:25:52 unit x12_q32_vgc_kind_a finished
