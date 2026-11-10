@@ -1,0 +1,3 @@
+=== 2026-11-10 14:14:00 unit x10_q14_llmlingua2@0.75 on ccc0333, job 12294770 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/llmlingua2@0.75: cf=0.242 errors=0 1904s
+=== 2026-11-10 14:45:45 unit x10_q14_llmlingua2@0.75 finished
