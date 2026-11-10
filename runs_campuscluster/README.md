@@ -171,3 +171,15 @@ the branch `shashwat_runs` (created from shashwat_baselines at 9fee7c7).
 - Preliminary (no paired tests yet; random@0.95 is matched to vgc@0.95's deletions) accuracy, vgc@0.95 vs random s0/s1:
   q14 BFCL 0.890 vs 0.887/0.875; q32 BFCL 0.910 vs 0.917/0.907; l70 BFCL 0.913 vs 0.875 (s0 only). MetaTool and RoTBench
   are within about 2 points everywhere. The full E18-at-scale analysis is run when all seeds and τ are in.
+
+## E18 at scale (2026-11-09, runs/baselines/e18_scale.csv, examples/e18_scale.py)
+
+All 36 x18 units are in. The E18 pairs on Qwen2.5-14B, Qwen2.5-32B and Llama-3.3-70B, clean datasets only (rotbench_noisy
+is skipped until its runs land; Holm's correction is then over 36 instead of 27 rows per family, so p_holm will change).
+Direct pairs at matched deletions, no saving_flag set, nothing interpolated.
+- BFCL arguments: VGC beats random and lowest-score-first on Llama-3.3-70B at every τ (vs random +3.3/+4.1/+4.8 pts at
+  τ 0.95/0.8/0.5, Holm 0.058/0.029/0.003; vs inverse +4.8/+6.2/+7.0, Holm 0.030/0.002/0.0003), and on Qwen2.5-14B at
+  low τ (vs random +2.6 at 0.8 and +3.9 at 0.5, Holm 0.86 and 0.07; vs inverse +6.2 at 0.5, Holm 0.005). Qwen2.5-32B:
+  no difference (all within 1.2 pts, Holm 1).
+- MetaTool selection and RoTBench cf: no Holm-significant row for any model; MetaTool diffs within 1.7 pts, RoTBench
+  within 4 pts with wide intervals.
