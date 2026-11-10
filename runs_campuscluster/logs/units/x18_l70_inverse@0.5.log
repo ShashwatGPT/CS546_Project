@@ -1,0 +1,9 @@
+=== 2026-11-09 18:11:06 unit x18_l70_inverse@0.5 on ccc0351, job 12280529 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/inverse@0.5: selection=0.540 errors=0 488s
+llama3.3:70b-instruct-q4_K_M bfcl/inverse@0.5: arguments=0.798 errors=0 774s
+=== 2026-11-09 18:52:32 unit x18_l70_inverse@0.5 on ccc0351, job 12280535 (secondary), NVIDIA A100 80GB PCIe
+skip metatool/inverse@0.5 (done)
+skip bfcl/inverse@0.5 (done)
+resume rotbench/inverse@0.5: 51 rows from inverse@0.5.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench/inverse@0.5: cf=0.200 errors=0 480s
+=== 2026-11-09 19:00:32 unit x18_l70_inverse@0.5 finished
