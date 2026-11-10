@@ -1,0 +1,3 @@
+=== 2026-11-10 13:18:14 unit x10_q32_last@0.25 on ccc0333, job 12294770 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/last@0.25: cf=0.254 errors=0 3341s
+=== 2026-11-10 14:13:56 unit x10_q32_last@0.25 finished
