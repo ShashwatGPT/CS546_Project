@@ -7,9 +7,9 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
 |---|---|---|---|---|---|---|---|---|---|---|
 | llama3.1_8b-instruct-q8_0 | 6988 | 58164 | 58164 | 40587 | 0.008 | 0.000 | 39396603 | 4226870 | 64618.600 | 78425.440 |
-| llama3.3_70b-instruct-q4_K_M | 1270 | 8597 | 8597 | 5976 | 0.001 | 0.000 | 4963111 | 529426 | 18203.610 | 8178.950 |
-| qwen2.5_14b-instruct-q8_0 | 1270 | 25773 | 25773 | 6047 | 0.002 | 0.000 | 14740412 | 977117 | 29803.480 | 8762.170 |
-| qwen2.5_32b-instruct-q8_0 | 1270 | 20616 | 20616 | 6015 | 0.000 | 0.000 | 11873082 | 826036 | 31912.330 | 8622.260 |
+| llama3.3_70b-instruct-q4_K_M | 1270 | 10476 | 10476 | 5976 | 0.001 | 0.000 | 5943372 | 562363 | 22832.140 | 8178.950 |
+| qwen2.5_14b-instruct-q8_0 | 1270 | 48678 | 48678 | 6047 | 0.002 | 0.000 | 27328359 | 1507955 | 56927.400 | 8762.170 |
+| qwen2.5_32b-instruct-q8_0 | 1270 | 36494 | 36494 | 6015 | 0.001 | 0.000 | 20495568 | 1179951 | 58997.590 | 8622.260 |
 | qwen2.5_7b-instruct-q8_0 | 6988 | 58164 | 58164 | 41416 | 0.008 | 0.000 | 39931695 | 4462810 | 53993.860 | 81458.790 |
 
 ## RQ1: redundancy by component (per-atom fidelity scores)

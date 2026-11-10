@@ -1,0 +1,9 @@
+=== 2026-11-09 19:00:35 unit x12_l70_vgc_kind_b on ccc0351, job 12280535 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/vgc_kind_b: selection=0.660 errors=0 589s
+llama3.3:70b-instruct-q4_K_M bfcl/vgc_kind_b: arguments=0.945 errors=0 809s
+=== 2026-11-09 23:04:00 unit x12_l70_vgc_kind_b on ccc0421, job 12286812 (secondary), NVIDIA H100 80GB HBM3
+skip metatool/vgc_kind_b (done)
+skip bfcl/vgc_kind_b (done)
+resume rotbench/vgc_kind_b: 129 rows from vgc_kind_b.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench/vgc_kind_b: cf=0.229 errors=0 208s
+=== 2026-11-09 23:07:28 unit x12_l70_vgc_kind_b finished
