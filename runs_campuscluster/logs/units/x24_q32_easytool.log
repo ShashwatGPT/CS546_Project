@@ -1,0 +1,5 @@
+=== 2026-11-09 18:38:46 unit x24_q32_easytool on ccc0324, job 12280544 (secondary), NVIDIA RTX A6000
+qwen2.5:32b-instruct-q8_0 metatool/easytool: selection=0.670 errors=0 348s
+qwen2.5:32b-instruct-q8_0 bfcl/easytool: arguments=0.968 errors=0 535s
+qwen2.5:32b-instruct-q8_0 rotbench/easytool: cf=0.366 errors=0 395s
+=== 2026-11-09 19:00:04 unit x24_q32_easytool finished
