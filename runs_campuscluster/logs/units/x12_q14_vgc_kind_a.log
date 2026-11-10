@@ -1,0 +1,5 @@
+=== 2026-11-09 18:05:14 unit x12_q14_vgc_kind_a on ccc0333, job 12280539 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 metatool/vgc_kind_a: selection=0.580 errors=0 254s
+qwen2.5:14b-instruct-q8_0 bfcl/vgc_kind_a: arguments=0.943 errors=0 322s
+qwen2.5:14b-instruct-q8_0 rotbench/vgc_kind_a: cf=0.320 errors=0 244s
+=== 2026-11-09 18:18:56 unit x12_q14_vgc_kind_a finished
