@@ -1,0 +1,5 @@
+=== 2026-11-09 18:28:51 unit x24_q14_easytool on ccc0333, job 12280539 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 metatool/easytool: selection=0.683 errors=0 308s
+qwen2.5:14b-instruct-q8_0 bfcl/easytool: arguments=0.957 errors=0 334s
+qwen2.5:14b-instruct-q8_0 rotbench/easytool: cf=0.371 errors=0 241s
+=== 2026-11-09 18:43:35 unit x24_q14_easytool finished
