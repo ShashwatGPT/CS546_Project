@@ -1,0 +1,5 @@
+=== 2026-11-09 18:20:26 unit x12_l70_vgc_kind_a on ccc0351, job 12280535 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/vgc_kind_a: selection=0.548 errors=0 491s
+llama3.3:70b-instruct-q4_K_M bfcl/vgc_kind_a: arguments=0.950 errors=0 796s
+llama3.3:70b-instruct-q4_K_M rotbench/vgc_kind_a: cf=0.246 errors=0 634s
+=== 2026-11-09 18:52:29 unit x12_l70_vgc_kind_a finished
