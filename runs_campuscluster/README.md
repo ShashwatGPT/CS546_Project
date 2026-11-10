@@ -183,3 +183,17 @@ Direct pairs at matched deletions, no saving_flag set, nothing interpolated.
   no difference (all within 1.2 pts, Holm 1).
 - MetaTool selection and RoTBench cf: no Holm-significant row for any model; MetaTool diffs within 1.7 pts, RoTBench
   within 4 pts with wide intervals.
+
+## E12 and E24 at scale (2026-11-10, runs/baselines/e24_matched.csv)
+
+All 22 x12/x24 units are in; e24_matched.csv now has 161 rows (65 for the 7B/8B, unchanged). Holm's correction is now
+within each family separately for the 7B/8B and the large models (5811800), so the 7B/8B p_holm are as before.
+Each arm against the model's own vgc curve at the arm's saving (interpolated; Holm over the large models' vgc rows):
+- E12, kind-aware VGC: beats plain VGC on BFCL for every large model (kind_a/kind_b: Qwen 14B +6.3/+6.1, Qwen 32B
+  +7.0/+6.5, Llama 70B +5.3/+3.7 pts; Holm 0.002 each). Against vgc_text the gain is 1-1.6 pts. MetaTool and RoTBench:
+  no difference.
+- E24, EASYTOOL rewrite: Llama 70B MetaTool +5.2 pts (Holm 0.003); Qwen 14B BFCL +2.8 (Holm 0.006), unlike the 7B/8B
+  where EASYTOOL lost on BFCL. Other cells not significant.
+- E24, Selective-Context: Llama 70B MetaTool +4.0 at r=0.75 and +5.3 at r=0.5 (Holm 0.003, 0.006); BFCL no difference
+  from vgc, but below vgc_text at r=0.5/0.25 (Qwen 14B -3.4/-5.4, Qwen 32B -2.9/-4.1 pts; unadjusted p <= 0.002).
+- Skipped (saving outside the own curve): selective_context@0.25 on RoTBench for all three, and on MetaTool for Llama 70B.
