@@ -9,7 +9,8 @@ where it was run, vgc_text.
 runs/baselines/e24_matched.csv, per model, dataset (main metric), arm and ref: the arm's saving and accuracy, the
 bracketing curve points, the interpolated reference accuracy, the paired diff (bootstrap interval; McNemar when the
 reference is a single run condition, else sign flips) and Holm's correction within each family (E24, E12) over the vgc
-rows. Rows with interpolated = 1 have an interpolated reference and should be quoted as such. Arms whose saving falls
+rows, separately for the 7B/8B models and the large ones (Qwen2.5-14B/32B, Llama-3.3-70B; as examples/e18_scale.py), so
+adding the large models leaves the 7B/8B p_holm unchanged. Rows with interpolated = 1 have an interpolated reference and should be quoted as such. Arms whose saving falls
 outside the curve are skipped and listed. Standard library only.
 
     python3 examples/e24_matched.py
@@ -23,7 +24,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from examples.e18_paired import MAIN, RUNS, holm, load_rows, matched, write
+from examples.e18_paired import E21_REFS, MAIN, RUNS, holm, load_rows, matched, write
 
 FAMILIES = {"E24": ("easytool", "selective_context@0.75", "selective_context@0.5", "selective_context@0.25"),
             "E12": ("vgc_kind_a", "vgc_kind_b")}
@@ -50,9 +51,11 @@ def e24(runs, missing):
                         if row:
                             out.append({"family": family, "arm": arm_name, **row, "p_holm": ""})
     for family in FAMILIES:
-        rows = [r for r in out if r["family"] == family and r["own_method"] == "vgc"]
-        for r, q in zip(rows, holm([r["p"] for r in rows])):
-            r["p_holm"] = q
+        for large in (False, True):
+            rows = [r for r in out if r["family"] == family and r["own_method"] == "vgc"
+                    and (r["model"] in E21_REFS) == large]
+            for r, q in zip(rows, holm([r["p"] for r in rows])):
+                r["p_holm"] = q
     return out
 
 
