@@ -1514,6 +1514,51 @@
         "partition": "secondary",
         "gpu": "NVIDIA A100 80GB PCIe"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "inverse@0.8",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 421.5,
+      "finished": "2026-11-09T23:48:37.525283+00:00",
+      "slurm": {
+        "job": "12280544",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "inverse@0.8",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 513.5,
+      "finished": "2026-11-09T23:57:11.056513+00:00",
+      "slurm": {
+        "job": "12280544",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "inverse@0.8",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 429.3,
+      "finished": "2026-11-10T00:04:20.385819+00:00",
+      "slurm": {
+        "job": "12280544",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
     }
   ],
   "server": {
@@ -1535,7 +1580,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "12a37668b51ecf1d9a4d841ee4e303d6d7e5f024",
+    "git_commit": "ee218fc509cfa2ca1079dfb8bcd9ee1510d48707",
     "git_dirty": false
   },
   "settings": {
@@ -1550,6 +1595,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA A100 80GB PCIe)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA RTX A6000)"
   }
 }

@@ -1,0 +1,5 @@
+=== 2026-11-09 17:44:04 unit x18_q14_inverse@0.5 on ccc0333, job 12280539 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 metatool/inverse@0.5: selection=0.583 errors=0 263s
+qwen2.5:14b-instruct-q8_0 bfcl/inverse@0.5: arguments=0.792 errors=0 327s
+qwen2.5:14b-instruct-q8_0 rotbench/inverse@0.5: cf=0.320 errors=0 243s
+=== 2026-11-09 17:57:57 unit x18_q14_inverse@0.5 finished
