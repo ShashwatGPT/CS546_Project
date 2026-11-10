@@ -1,0 +1,5 @@
+=== 2026-11-09 17:45:49 unit x18_l70_inverse@0.8 on ccc0351, job 12280535 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/inverse@0.8: selection=0.650 errors=0 600s
+llama3.3:70b-instruct-q4_K_M bfcl/inverse@0.8: arguments=0.833 errors=0 804s
+llama3.3:70b-instruct-q4_K_M rotbench/inverse@0.8: cf=0.240 errors=0 668s
+=== 2026-11-09 18:20:22 unit x18_l70_inverse@0.8 finished
