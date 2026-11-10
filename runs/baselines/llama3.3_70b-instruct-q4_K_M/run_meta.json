@@ -1649,6 +1649,66 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "selective_context@0.75",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 402.5,
+      "finished": "2026-11-10T05:47:13.842246+00:00",
+      "slurm": {
+        "job": "12286812",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "selective_context@0.75",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 489.3,
+      "finished": "2026-11-10T05:55:23.214466+00:00",
+      "slurm": {
+        "job": "12286812",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "selective_context@0.5",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 456.9,
+      "finished": "2026-11-10T05:55:53.859464+00:00",
+      "slurm": {
+        "job": "12289714",
+        "node": "ccc0420.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "selective_context@0.75",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 377.4,
+      "finished": "2026-11-10T06:01:40.683987+00:00",
+      "slurm": {
+        "job": "12286812",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
     }
   ],
   "server": {
@@ -1670,7 +1730,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "474b93fd924d90f780824ab5260829f6e6e89701",
+    "git_commit": "ab5405378cf8d5749b43edfea3f0c1da402d60a6",
     "git_dirty": false
   },
   "settings": {

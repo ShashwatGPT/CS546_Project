@@ -1,0 +1,5 @@
+=== 2026-11-09 23:40:30 unit x24_l70_selective_context@0.75 on ccc0421, job 12286812 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M metatool/selective_context@0.75: selection=0.678 errors=0 403s
+llama3.3:70b-instruct-q4_K_M bfcl/selective_context@0.75: arguments=0.935 errors=0 489s
+llama3.3:70b-instruct-q4_K_M rotbench/selective_context@0.75: cf=0.251 errors=0 377s
+=== 2026-11-10 00:01:40 unit x24_l70_selective_context@0.75 finished
