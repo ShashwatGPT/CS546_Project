@@ -125,9 +125,9 @@ def compare(a, b, binary):
     return sum(diffs) / len(diffs), lo, hi, test, p
 
 
-def e18(runs, missing):
+def e18(runs, missing, models=MODELS):
     out = []
-    for model in MODELS:
+    for model in models:
         for dataset, metric in MAIN.items():
             none = load_rows(runs, model, dataset, "none")
             for tau in TAUS:
