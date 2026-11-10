@@ -1,0 +1,5 @@
+=== 2026-11-09 19:45:35 unit x10_q32_none on ccc0324, job 12280544 (secondary), NVIDIA RTX A6000
+=== 2026-11-09 21:10:12 unit x10_q32_none on ccc0324, job 12284734 (secondary), NVIDIA RTX A6000
+resume rotbench_noisy/none: 1191 rows from none.rows.tmp
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/none: cf=0.258 errors=0 188s
+=== 2026-11-09 21:13:20 unit x10_q32_none finished
