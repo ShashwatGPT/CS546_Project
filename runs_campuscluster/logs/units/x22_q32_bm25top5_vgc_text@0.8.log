@@ -1,0 +1,3 @@
+=== 2026-11-11 00:52:48 unit x22_q32_bm25top5_vgc_text@0.8 on ccc0324, job 12297117 (secondary), NVIDIA RTX A6000
+qwen2.5:32b-instruct-q8_0 metatool/bm25top5_vgc_text@0.8: selection=0.488 errors=0 354s
+=== 2026-11-11 00:58:43 unit x22_q32_bm25top5_vgc_text@0.8 finished
