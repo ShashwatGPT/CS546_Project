@@ -103,7 +103,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.3_70b-instruct-q4_K_M | llmlingua2@0.75 | 0.675 (+0.000) | 18% | 0.957 (+0.005) | 7% | 0.246 (-0.023) | 12% | 0.159 (-0.002) | 11% |
 | llama3.3_70b-instruct-q4_K_M | llmlingua2@0.5 | 0.661 (-0.014) | 32% | 0.918 (-0.033) | 13% | 0.234 (-0.034) | 23% | 0.130 (-0.032) | 23% |
 | llama3.3_70b-instruct-q4_K_M | llmlingua2@0.25 | 0.614 (-0.061) | 45% | 0.848 (-0.103) | 19% | 0.189 (-0.080) | 35% | 0.110 (-0.051) | 34% |
-| llama3.3_70b-instruct-q4_K_M | no_desc | 0.478 (-0.197) | 74% | 0.852 (-0.100) | 38% | 0.194 (-0.074) | 57% |  |  |
+| llama3.3_70b-instruct-q4_K_M | no_desc | 0.478 (-0.197) | 74% | 0.852 (-0.100) | 38% | 0.194 (-0.074) | 57% | 0.112 (-0.050) | 57% |
 | llama3.3_70b-instruct-q4_K_M | vgc@0.95 | 0.672 (-0.003) | 3% | 0.913 (-0.038) | 17% | 0.217 (-0.051) | 8% |  |  |
 | llama3.3_70b-instruct-q4_K_M | vgc@0.9 | 0.674 (-0.001) | 3% | 0.913 (-0.038) | 17% | 0.211 (-0.057) | 8% |  |  |
 | llama3.3_70b-instruct-q4_K_M | vgc@0.8 | 0.659 (-0.016) | 8% | 0.895 (-0.057) | 22% | 0.200 (-0.069) | 11% |  |  |
@@ -145,7 +145,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_14b-instruct-q8_0 | llmlingua2@0.5 | 0.648 (-0.050) | 32% | 0.942 (-0.022) | 13% | 0.309 (-0.051) | 23% | 0.227 (-0.015) | 23% |
 | qwen2.5_14b-instruct-q8_0 | llmlingua2@0.25 | 0.611 (-0.087) | 45% | 0.843 (-0.120) | 19% | 0.320 (-0.040) | 35% | 0.206 (-0.036) | 34% |
 | qwen2.5_14b-instruct-q8_0 | no_desc | 0.503 (-0.195) | 74% | 0.852 (-0.112) | 38% | 0.354 (-0.006) | 58% | 0.187 (-0.055) | 57% |
-| qwen2.5_14b-instruct-q8_0 | vgc@0.95 | 0.676 (-0.022) | 2% | 0.890 (-0.073) | 17% | 0.354 (-0.006) | 6% |  |  |
+| qwen2.5_14b-instruct-q8_0 | vgc@0.95 | 0.676 (-0.022) | 2% | 0.890 (-0.073) | 17% | 0.354 (-0.006) | 6% | 0.233 (-0.009) | 6% |
 | qwen2.5_14b-instruct-q8_0 | vgc@0.9 | 0.680 (-0.018) | 2% | 0.890 (-0.073) | 18% | 0.360 (+0.000) | 6% |  |  |
 | qwen2.5_14b-instruct-q8_0 | vgc@0.8 | 0.675 (-0.023) | 11% | 0.877 (-0.087) | 25% | 0.314 (-0.046) | 11% |  |  |
 | qwen2.5_14b-instruct-q8_0 | vgc@0.7 | 0.680 (-0.018) | 11% | 0.878 (-0.085) | 25% | 0.326 (-0.034) | 11% |  |  |
@@ -207,7 +207,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_32b-instruct-q8_0 | llmlingua2@0.5 | 0.650 (-0.029) | 32% | 0.953 (-0.020) | 13% | 0.389 (+0.051) | 23% | 0.247 (-0.011) | 23% |
 | qwen2.5_32b-instruct-q8_0 | llmlingua2@0.25 | 0.627 (-0.052) | 45% | 0.887 (-0.087) | 19% | 0.366 (+0.029) | 35% | 0.217 (-0.041) | 34% |
 | qwen2.5_32b-instruct-q8_0 | no_desc | 0.495 (-0.184) | 74% | 0.877 (-0.097) | 38% | 0.394 (+0.057) | 58% | 0.201 (-0.057) | 57% |
-| qwen2.5_32b-instruct-q8_0 | vgc@0.95 | 0.679 (+0.000) | 2% | 0.910 (-0.063) | 18% | 0.343 (+0.006) | 6% |  |  |
+| qwen2.5_32b-instruct-q8_0 | vgc@0.95 | 0.679 (+0.000) | 2% | 0.910 (-0.063) | 18% | 0.343 (+0.006) | 6% | 0.247 (-0.011) | 5% |
 | qwen2.5_32b-instruct-q8_0 | vgc@0.9 | 0.678 (-0.001) | 2% | 0.907 (-0.067) | 18% | 0.349 (+0.011) | 6% |  |  |
 | qwen2.5_32b-instruct-q8_0 | vgc@0.8 | 0.662 (-0.017) | 14% | 0.888 (-0.085) | 25% | 0.366 (+0.029) | 10% |  |  |
 | qwen2.5_32b-instruct-q8_0 | vgc@0.7 | 0.664 (-0.015) | 14% | 0.890 (-0.083) | 25% | 0.360 (+0.023) | 10% |  |  |
@@ -409,6 +409,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | qwen2.5_14b-instruct-q8_0 | rotbench_noisy | first | none | none |
 | qwen2.5_14b-instruct-q8_0 | rotbench_noisy | last | 34% (last@0.25) | 11% (last@0.75) |
 | qwen2.5_14b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 23% (llmlingua2@0.5) | 11% (llmlingua2@0.75) |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | vgc | 6% (vgc@0.95) | 6% (vgc@0.95) |
 | qwen2.5_32b-instruct-q8_0 | bfcl | first | none | none |
 | qwen2.5_32b-instruct-q8_0 | bfcl | last | 7% (last@0.75) | 7% (last@0.75) |
 | qwen2.5_32b-instruct-q8_0 | bfcl | llmlingua2 | 7% (llmlingua2@0.75) | 7% (llmlingua2@0.75) |
@@ -427,6 +428,7 @@ Largest schema-token saving per method whose main metric is not significantly be
 | qwen2.5_32b-instruct-q8_0 | rotbench_noisy | first | none | none |
 | qwen2.5_32b-instruct-q8_0 | rotbench_noisy | last | 34% (last@0.25) | 34% (last@0.25) |
 | qwen2.5_32b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 23% (llmlingua2@0.5) | 11% (llmlingua2@0.75) |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | vgc | 5% (vgc@0.95) | none |
 | qwen2.5_7b-instruct-q8_0 | bfcl | first | none | none |
 | qwen2.5_7b-instruct-q8_0 | bfcl | last | 13% (last@0.5) | 7% (last@0.75) |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2 | 7% (llmlingua2@0.75) | 7% (llmlingua2@0.75) |
@@ -598,6 +600,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | qwen2.5_14b-instruct-q8_0 | rotbench | vgc_text@0.8 | 0.088 | 0.354 | 0.301 | 0.054 | 0.347 | 0.008 | 0.351 | 0.003 |
 | qwen2.5_14b-instruct-q8_0 | rotbench | vgc_text@0.7 | 0.088 | 0.354 | 0.301 | 0.054 | 0.347 | 0.008 | 0.351 | 0.003 |
 | qwen2.5_14b-instruct-q8_0 | rotbench | vgc_text@0.5 | 0.234 | 0.309 | 0.322 | -0.013 | 0.325 | -0.017 | 0.309 | -0.000 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | vgc@0.95 | 0.057 | 0.233 | 0.228 | 0.005 | 0.240 | -0.007 | 0.242 | -0.009 |
 | qwen2.5_32b-instruct-q8_0 | metatool | vgc@0.95 | 0.019 | 0.679 | 0.675 | 0.004 | 0.677 | 0.002 | 0.678 | 0.001 |
 | qwen2.5_32b-instruct-q8_0 | metatool | vgc@0.9 | 0.019 | 0.678 | 0.675 | 0.003 | 0.677 | 0.001 | 0.678 | 0.000 |
 | qwen2.5_32b-instruct-q8_0 | metatool | vgc@0.8 | 0.139 | 0.662 | 0.649 | 0.013 | 0.661 | 0.001 | 0.671 | -0.009 |
@@ -628,6 +631,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | qwen2.5_32b-instruct-q8_0 | rotbench | vgc_text@0.8 | 0.089 | 0.360 | 0.382 | -0.022 | 0.368 | -0.008 | 0.386 | -0.026 |
 | qwen2.5_32b-instruct-q8_0 | rotbench | vgc_text@0.7 | 0.090 | 0.354 | 0.382 | -0.028 | 0.369 | -0.014 | 0.386 | -0.032 |
 | qwen2.5_32b-instruct-q8_0 | rotbench | vgc_text@0.5 | 0.243 | 0.354 | 0.374 | -0.020 | 0.403 | -0.049 | 0.386 | -0.032 |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | vgc@0.95 | 0.055 | 0.247 | 0.241 | 0.005 | 0.256 | -0.009 | 0.256 | -0.009 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.95 | 0.012 | 0.581 | 0.587 | -0.006 | 0.586 | -0.005 | 0.587 | -0.006 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.9 | 0.012 | 0.581 | 0.587 | -0.006 | 0.586 | -0.005 | 0.587 | -0.006 |
 | qwen2.5_7b-instruct-q8_0 | metatool | vgc@0.8 | 0.081 | 0.554 | 0.589 | -0.035 | 0.582 | -0.028 | 0.587 | -0.033 |
@@ -675,7 +679,7 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 | llama3.3_70b-instruct-q4_K_M | bfcl | llmlingua2@0.75 (7%, 0.957), vgc_kind_a (22%, 0.950), vgc_text@0.5 (31%, 0.907), vgc_keepstruct@0.5 (31%, 0.900), vgc@0.5 (32%, 0.868), no_desc (38%, 0.852) |
 | llama3.3_70b-instruct-q4_K_M | metatool | selective_context@0.75 (14%, 0.678), llmlingua2@0.75 (18%, 0.675), easytool (21%, 0.662), llmlingua2@0.5 (32%, 0.661), llmlingua2@0.25 (45%, 0.614), no_desc (74%, 0.478) |
 | llama3.3_70b-instruct-q4_K_M | rotbench | none (0%, 0.269), last@0.5 (23%, 0.257), random@0.5_s1 (25%, 0.234), selective_context@0.25 (30%, 0.217), last@0.25 (34%, 0.206), no_desc (57%, 0.194) |
-| llama3.3_70b-instruct-q4_K_M | rotbench_noisy | none (0%, 0.162), last@0.75 (11%, 0.160), llmlingua2@0.75 (11%, 0.159), last@0.5 (22%, 0.155), last@0.25 (33%, 0.140), llmlingua2@0.25 (34%, 0.110) |
+| llama3.3_70b-instruct-q4_K_M | rotbench_noisy | none (0%, 0.162), last@0.75 (11%, 0.160), llmlingua2@0.75 (11%, 0.159), last@0.5 (22%, 0.155), last@0.25 (33%, 0.140), no_desc (57%, 0.112) |
 | qwen2.5_14b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.973), last@0.5 (13%, 0.960), vgc_kind_b (21%, 0.945), vgc_kind_a (23%, 0.943), vgc_text@0.8 (24%, 0.932), vgc_keepstruct@0.8 (24%, 0.930), vgc_keepstruct@0.5 (31%, 0.918), vgc@0.5 (32%, 0.853), no_desc (38%, 0.852) |
 | qwen2.5_14b-instruct-q8_0 | metatool | none (0%, 0.698), dense10 (95%, 0.696), dense10_vgc_text@0.8 (96%, 0.665), dense5 (98%, 0.657), dense5_vgc_text@0.8 (98%, 0.634) |
 | qwen2.5_14b-instruct-q8_0 | rotbench | random@0.95_s2 (6%, 0.377), easytool (18%, 0.371), no_desc (58%, 0.354) |
@@ -750,6 +754,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | qwen2.5_14b-instruct-q8_0 | rotbench_noisy | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_14b-instruct-q8_0 | rotbench_noisy | last | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_14b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 4 | -0.949 | 0 | 0.000 | no | yes |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | vgc | 2 |  | 0 | 0.000 | no | yes |
 | qwen2.5_32b-instruct-q8_0 | bfcl | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_32b-instruct-q8_0 | bfcl | last | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_32b-instruct-q8_0 | bfcl | llmlingua2 | 4 | -0.800 | 1 | 0.003 | no | no |
@@ -768,6 +773,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | qwen2.5_32b-instruct-q8_0 | rotbench_noisy | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_32b-instruct-q8_0 | rotbench_noisy | last | 4 | -0.400 | 1 | 0.007 | no | no |
 | qwen2.5_32b-instruct-q8_0 | rotbench_noisy | llmlingua2 | 4 | -1.000 | 0 | 0.000 | no | yes |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | vgc | 2 |  | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | first | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | last | 4 | -1.000 | 0 | 0.000 | no | yes |
 | qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2 | 4 | -0.800 | 1 | 0.003 | no | no |
@@ -1210,6 +1216,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | llmlingua2@0.75 | 0.406 [0.376, 0.433] | 0.235 [0.211, 0.259] | 0.159 [0.138, 0.180] | 1225 | 1005.254 | 0.114 | 0.732 | 0.011 | 0.006 | 0 | 14.777 | 37.972 | 6.115 | -0.002 | -0.016 | 0.011 | 30 | 33 | 0.801 |
 | llmlingua2@0.5 | 0.361 [0.332, 0.387] | 0.208 [0.184, 0.232] | 0.130 [0.111, 0.149] | 1225 | 877.211 | 0.227 | 0.718 | 0.009 | 0.000 | 0 | 13.976 | 31.952 | 6.344 | -0.032 | -0.048 | -0.016 | 35 | 74 | 0.000 |
 | llmlingua2@0.25 | 0.320 [0.293, 0.346] | 0.186 [0.164, 0.209] | 0.110 [0.092, 0.128] | 1225 | 747.092 | 0.342 | 0.700 | 0.018 | 0.002 | 0 | 12.780 | 30.936 | 6.779 | -0.051 | -0.069 | -0.033 | 32 | 95 | 0.000 |
+| no_desc | 0.267 [0.242, 0.292] | 0.170 [0.149, 0.193] | 0.112 [0.095, 0.130] | 1225 | 490.273 | 0.568 | 0.733 | 0.024 | 0.002 | 0 | 7.437 | 18.866 | 10.834 | -0.050 | -0.069 | -0.031 | 40 | 101 | 0.000 |
 
 ## qwen2.5_14b-instruct-q8_0 · metatool
 
@@ -1389,6 +1396,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | llmlingua2@0.5 | 0.582 [0.554, 0.610] | 0.333 [0.307, 0.361] | 0.227 [0.203, 0.251] | 1225 | 884.043 | 0.227 | 0.977 | 0.011 | 0.018 | 0 | 4.764 | 16.045 | 15.528 | -0.015 | -0.035 | 0.004 | 65 | 83 | 0.162 |
 | llmlingua2@0.25 | 0.544 [0.517, 0.571] | 0.327 [0.300, 0.354] | 0.206 [0.184, 0.229] | 1225 | 750.487 | 0.344 | 0.977 | 0.011 | 0.014 | 0 | 4.788 | 16.089 | 15.624 | -0.036 | -0.057 | -0.015 | 68 | 112 | 0.001 |
 | no_desc | 0.468 [0.438, 0.496] | 0.301 [0.274, 0.328] | 0.187 [0.165, 0.209] | 1225 | 490.534 | 0.571 | 0.986 | 0.018 | 0.005 | 1 | 2.867 | 9.826 | 24.154 | -0.055 | -0.078 | -0.032 | 69 | 136 | 0.000 |
+| vgc@0.95 | 0.589 [0.560, 0.617] | 0.350 [0.323, 0.378] | 0.233 [0.208, 0.256] | 1225 | 1078.800 | 0.057 | 0.985 | 0.017 | 0.011 | 1 | 2.834 | 9.278 | 26.952 | -0.009 | -0.024 | 0.006 | 36 | 47 | 0.272 |
 
 ## qwen2.5_32b-instruct-q8_0 · metatool
 
@@ -1568,6 +1576,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | llmlingua2@0.5 | 0.635 [0.607, 0.662] | 0.383 [0.355, 0.411] | 0.247 [0.223, 0.272] | 1225 | 884.043 | 0.227 | 0.984 | 0.010 | 0.004 | 0 | 9.340 | 31.373 | 8.303 | -0.011 | -0.030 | 0.010 | 71 | 84 | 0.335 |
 | llmlingua2@0.25 | 0.610 [0.582, 0.637] | 0.380 [0.352, 0.407] | 0.217 [0.193, 0.241] | 1225 | 750.487 | 0.344 | 0.995 | 0.007 | 0.002 | 0 | 8.937 | 27.285 | 8.433 | -0.041 | -0.062 | -0.020 | 63 | 113 | 0.000 |
 | no_desc | 0.531 [0.500, 0.558] | 0.347 [0.319, 0.372] | 0.201 [0.179, 0.224] | 1225 | 490.534 | 0.571 | 0.992 | 0.018 | 0.003 | 0 | 6.201 | 20.657 | 11.673 | -0.057 | -0.080 | -0.035 | 65 | 135 | 0.000 |
+| vgc@0.95 | 0.659 [0.631, 0.683] | 0.362 [0.335, 0.389] | 0.247 [0.222, 0.271] | 1225 | 1080.811 | 0.055 | 0.985 | 0.013 | 0.007 | 0 | 4.581 | 15.889 | 17.694 | -0.011 | -0.026 | 0.002 | 32 | 46 | 0.141 |
 
 ## qwen2.5_7b-instruct-q8_0 · metatool
 
