@@ -7,7 +7,7 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
 |---|---|---|---|---|---|---|---|---|---|---|
 | llama3.1_8b-instruct-q8_0 | 6988 | 58164 | 58164 | 40587 | 0.008 | 0.000 | 39396603 | 4226870 | 64618.600 | 78425.440 |
-| llama3.3_70b-instruct-q4_K_M | 1270 | 51584 | 51584 | 5976 | 0.000 | 0.000 | 28708898 | 1301699 | 128717.130 | 8178.950 |
+| llama3.3_70b-instruct-q4_K_M | 1270 | 56197 | 56197 | 5976 | 0.000 | 0.000 | 31371797 | 1384986 | 140472.190 | 8178.950 |
 | qwen2.5_14b-instruct-q8_0 | 6988 | 58164 | 58164 | 41003 | 0.003 | 0.000 | 39767849 | 4232711 | 68189.660 | 61911.110 |
 | qwen2.5_32b-instruct-q8_0 | 6988 | 58164 | 58164 | 40444 | 0.001 | 0.000 | 39596152 | 4122475 | 97954.990 | 59459.040 |
 | qwen2.5_7b-instruct-q8_0 | 6988 | 58164 | 58164 | 41416 | 0.008 | 0.000 | 39931695 | 4462810 | 53993.860 | 81458.790 |
@@ -147,8 +147,8 @@ savings@A: per tool, the largest share of its schema characters deleted by any `
 | qwen2.5_14b-instruct-q8_0 | metatool | 0.900 | 166 | 27 | 926 | 0.306 | 0.109 | [-0.05, +0.26] | 0.065 | [-0.09, +0.22] |
 | qwen2.5_14b-instruct-q8_0 | rotbench | 1.000 | 40 | 52 | 136 | 0.249 | 0.269 | [-0.00, +0.52] | 0.040 | [-0.27, +0.30] |
 | qwen2.5_14b-instruct-q8_0 | rotbench | 0.900 | 40 | 52 | 136 | 0.249 | 0.269 | [-0.00, +0.52] | 0.040 | [-0.27, +0.30] |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | 1.000 | 21 | 20 | 231 | 0.138 | 0.189 | [-0.26, +0.61] | 0.086 | [-0.34, +0.47] |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | 0.900 | 21 | 20 | 231 | 0.138 | 0.189 | [-0.26, +0.61] | 0.086 | [-0.34, +0.47] |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | 1.000 | 21 | 20 | 231 | 0.268 | -0.049 | [-0.50, +0.39] | 0.125 | [-0.26, +0.48] |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | 0.900 | 21 | 20 | 231 | 0.268 | -0.049 | [-0.50, +0.39] | 0.125 | [-0.26, +0.48] |
 | qwen2.5_32b-instruct-q8_0 | bfcl | 1.000 | 520 | 13 | 585 | 0.448 | 0.092 | [+0.00, +0.18] | 0.025 | [-0.06, +0.11] |
 | qwen2.5_32b-instruct-q8_0 | bfcl | 0.900 | 520 | 13 | 585 | 0.448 | 0.092 | [+0.00, +0.18] | 0.025 | [-0.06, +0.11] |
 | qwen2.5_32b-instruct-q8_0 | metatool | 1.000 | 165 | 28 | 912 | 0.280 | 0.068 | [-0.08, +0.21] | -0.042 | [-0.14, +0.11] |
