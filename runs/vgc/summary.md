@@ -7,9 +7,9 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | model | tools | atoms | regeneration_requests | judge_requests | regeneration_failure_rate | judge_failure_rate | prompt_tokens | completion_tokens | tool_seconds_regenerate | tool_seconds_judge |
 |---|---|---|---|---|---|---|---|---|---|---|
 | llama3.1_8b-instruct-q8_0 | 6988 | 58164 | 58164 | 40587 | 0.008 | 0.000 | 39396603 | 4226870 | 64618.600 | 78425.440 |
-| llama3.3_70b-instruct-q4_K_M | 1270 | 31893 | 31893 | 5976 | 0.000 | 0.000 | 18039735 | 948048 | 79289.370 | 8178.950 |
-| qwen2.5_14b-instruct-q8_0 | 6675 | 58164 | 58164 | 38909 | 0.003 | 0.000 | 39336998 | 4083489 | 68189.660 | 58690.870 |
-| qwen2.5_32b-instruct-q8_0 | 3685 | 58164 | 58164 | 20398 | 0.001 | 0.000 | 35440718 | 2689249 | 97954.990 | 30778.100 |
+| llama3.3_70b-instruct-q4_K_M | 1270 | 43077 | 43077 | 5976 | 0.000 | 0.000 | 23868300 | 1148771 | 106884.870 | 8178.950 |
+| qwen2.5_14b-instruct-q8_0 | 6988 | 58164 | 58164 | 41003 | 0.003 | 0.000 | 39767849 | 4232711 | 68189.660 | 61911.110 |
+| qwen2.5_32b-instruct-q8_0 | 6988 | 58164 | 58164 | 40444 | 0.001 | 0.000 | 39596152 | 4122475 | 97954.990 | 59459.040 |
 | qwen2.5_7b-instruct-q8_0 | 6988 | 58164 | 58164 | 41416 | 0.008 | 0.000 | 39931695 | 4462810 | 53993.860 | 81458.790 |
 
 ## RQ1: redundancy by component (per-atom fidelity scores)
@@ -73,11 +73,11 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | qwen2.5_14b-instruct-q8_0 | rotbench | optional_property | 868 | 0.096 | 0.000 | 0.000 | 1.000 | 0.093 | 0.093 | 0.093 | 0.098 | 87.583 |
 | qwen2.5_14b-instruct-q8_0 | rotbench | param_description | 1187 | 0.603 | 0.500 | 0.000 | 1.000 | 0.271 | 0.277 | 0.379 | 0.831 | 86.966 |
 | qwen2.5_14b-instruct-q8_0 | rotbench | param_description_sentence | 576 | 0.512 | 0.500 | 0.000 | 1.000 | 0.137 | 0.137 | 0.233 | 0.781 | 63.778 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | description | 5298 | 0.511 | 0.500 | 0.000 | 1.000 | 0.077 | 0.077 | 0.225 | 0.766 | 90.837 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | description_sentence | 2020 | 0.411 | 0.500 | 0.000 | 1.000 | 0.056 | 0.056 | 0.105 | 0.684 | 57.515 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | optional_property | 13388 | 0.084 | 0.000 | 0.000 | 1.000 | 0.083 | 0.083 | 0.083 | 0.084 | 85.330 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | param_description | 19728 | 0.510 | 0.500 | 0.000 | 1.000 | 0.215 | 0.218 | 0.302 | 0.719 | 84.670 |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 8922 | 0.530 | 0.500 | 0.000 | 1.000 | 0.158 | 0.158 | 0.267 | 0.786 | 62.046 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | description | 5601 | 0.508 | 0.500 | 0.000 | 1.000 | 0.076 | 0.076 | 0.222 | 0.762 | 90.650 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | description_sentence | 2174 | 0.411 | 0.500 | 0.000 | 1.000 | 0.057 | 0.057 | 0.105 | 0.684 | 56.972 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | optional_property | 14229 | 0.085 | 0.000 | 0.000 | 1.000 | 0.084 | 0.084 | 0.084 | 0.086 | 85.092 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | param_description | 20919 | 0.508 | 0.500 | 0.000 | 1.000 | 0.214 | 0.217 | 0.300 | 0.717 | 84.309 |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 9439 | 0.530 | 0.500 | 0.000 | 1.000 | 0.159 | 0.159 | 0.267 | 0.787 | 61.686 |
 | qwen2.5_32b-instruct-q8_0 | metatool | description | 199 | 0.480 | 0.500 | 0.000 | 1.000 | 0.040 | 0.040 | 0.206 | 0.628 | 110.221 |
 | qwen2.5_32b-instruct-q8_0 | metatool | description_sentence | 92 | 0.326 | 0.300 | 0.000 | 1.000 | 0.022 | 0.022 | 0.109 | 0.435 | 55.413 |
 | qwen2.5_32b-instruct-q8_0 | bfcl | default | 107 | 0.551 | 1.000 | 0.000 | 1.000 | 0.551 | 0.551 | 0.551 | 0.551 | 18.206 |
@@ -93,11 +93,11 @@ Downstream accuracy for `vgc@τ` is in `runs/baselines/summary.md`, beside the b
 | qwen2.5_32b-instruct-q8_0 | rotbench | optional_property | 868 | 0.061 | 0.000 | 0.000 | 1.000 | 0.047 | 0.047 | 0.047 | 0.073 | 87.583 |
 | qwen2.5_32b-instruct-q8_0 | rotbench | param_description | 1187 | 0.622 | 0.500 | 0.000 | 1.000 | 0.273 | 0.275 | 0.383 | 0.860 | 86.966 |
 | qwen2.5_32b-instruct-q8_0 | rotbench | param_description_sentence | 576 | 0.473 | 0.500 | 0.000 | 1.000 | 0.135 | 0.137 | 0.194 | 0.726 | 63.778 |
-| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | description | 2519 | 0.585 | 0.500 | 0.000 | 1.000 | 0.118 | 0.118 | 0.313 | 0.847 | 90.365 |
-| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | description_sentence | 888 | 0.330 | 0.500 | 0.000 | 1.000 | 0.030 | 0.030 | 0.072 | 0.542 | 59.512 |
-| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | optional_property | 6661 | 0.052 | 0.000 | 0.000 | 1.000 | 0.039 | 0.039 | 0.039 | 0.064 | 85.345 |
-| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | param_description | 9501 | 0.572 | 0.500 | 0.000 | 1.000 | 0.244 | 0.245 | 0.343 | 0.801 | 85.075 |
-| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 4289 | 0.479 | 0.500 | 0.000 | 1.000 | 0.145 | 0.145 | 0.213 | 0.728 | 62.599 |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | description | 5601 | 0.527 | 0.500 | 0.000 | 1.000 | 0.091 | 0.091 | 0.251 | 0.774 | 90.650 |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | description_sentence | 2174 | 0.308 | 0.315 | 0.000 | 1.000 | 0.035 | 0.035 | 0.072 | 0.497 | 56.972 |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | optional_property | 14229 | 0.049 | 0.000 | 0.000 | 1.000 | 0.036 | 0.036 | 0.036 | 0.061 | 85.092 |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | param_description | 20919 | 0.531 | 0.500 | 0.000 | 1.000 | 0.224 | 0.225 | 0.316 | 0.746 | 84.309 |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | param_description_sentence | 9439 | 0.470 | 0.500 | 0.000 | 1.000 | 0.145 | 0.146 | 0.208 | 0.713 | 61.686 |
 | qwen2.5_7b-instruct-q8_0 | metatool | description | 199 | 0.428 | 0.500 | 0.000 | 1.000 | 0.025 | 0.025 | 0.126 | 0.573 | 110.221 |
 | qwen2.5_7b-instruct-q8_0 | metatool | description_sentence | 92 | 0.420 | 0.500 | 0.000 | 1.000 | 0.011 | 0.011 | 0.109 | 0.630 | 55.413 |
 | qwen2.5_7b-instruct-q8_0 | bfcl | default | 107 | 0.505 | 1.000 | 0.000 | 1.000 | 0.505 | 0.505 | 0.505 | 0.505 | 18.206 |

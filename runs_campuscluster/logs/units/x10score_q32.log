@@ -1,0 +1,310 @@
+=== 2026-11-09 19:55:33 unit x10score_q32 on ccc0421, job 12277830 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:32b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  0.85 description: 'This tool allows users to translate text into different languages using the Baid' -- Candidate preserves core functionality (translation via Baidu API) but adds specific input requirements (text, target language code, auth de
+  0.50 parameters/properties/text/description: 'The text that needs to be translated. It should be a string and can include lett' -- Candidate correctly identifies the input as 'text' but incorrectly restricts it to only 'letters, numbers, and common punctuation,' omitting
+  0.50 parameters/properties/tgt_lang/description: 'The target language you want to translate the text into.' -- Candidate correctly identifies the purpose (translation target) but fails to preserve specific constraints found in the reference: it omits 
+  0.00 parameters/properties/tgt_lang/description/0: 'target language you want to translate the text into.' -- The candidate completely fails to describe a tool's capabilities or functionality. It merely restates the user's intent ('translate the text
+  0.85 parameters/properties/tgt_lang/description/1: "a two-letter code representing the target language, such as 'en' for English or " -- Candidate captures the core format (two-letter code) and primary examples ('en', 'zh') well. However, it omits the explicit mention of 'lang
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.65 description: 'This tool allows users to translate text from one language to another using spec' -- Candidate preserves core translation capability but adds unverified features (max length limit, access token) not present in reference and o
+  0.50 parameters/properties/input_text/description: 'The text to be translated from the source language to the target language.' -- Candidate correctly identifies the primary purpose (translation) but omits the reference's specific detail regarding 'a list of texts' and f
+  1.00 parameters/properties/tgt_lang/description: 'The target language. It should be a string representing the language code, such ' -- Exact text match.
+  0.80 parameters/properties/tgt_lang/description/0: "target language. It should be a string representing the language code, such as '" -- Candidate preserves the core definition (string representing language code) and provides valid examples ('eng_Latn', etc.). However, it omit
+  1.00 parameters/properties/tgt_lang/description/1: "a string representing the language code, such as 'eng_Latn', 'zho_Hans', 'jpn_Jp" -- The candidate preserves all claims from the reference, including the data type (string), the specific examples provided ('eng_Latn', 'zho_Ha
+  1.00 parameters/properties/src_lang/description: 'The source language. It should be a string representing the language code, such ' -- Exact text match.
+judge smoke test passed
+regenerate with qwen2.5:32b-instruct-q8_0: 1270 done, 5718 to go
+  50/5718 tools
+  100/5718 tools
+  150/5718 tools
+  200/5718 tools
+  250/5718 tools
+  300/5718 tools
+  350/5718 tools
+  400/5718 tools
+  450/5718 tools
+  500/5718 tools
+  550/5718 tools
+  600/5718 tools
+  650/5718 tools
+  700/5718 tools
+  750/5718 tools
+  800/5718 tools
+  850/5718 tools
+  900/5718 tools
+  950/5718 tools
+  1000/5718 tools
+  1050/5718 tools
+  1100/5718 tools
+  1150/5718 tools
+  1200/5718 tools
+  1250/5718 tools
+  1300/5718 tools
+  1350/5718 tools
+  1400/5718 tools
+  1450/5718 tools
+  1500/5718 tools
+  1550/5718 tools
+  1600/5718 tools
+  1650/5718 tools
+  1700/5718 tools
+  1750/5718 tools
+  1800/5718 tools
+  1850/5718 tools
+  1900/5718 tools
+  1950/5718 tools
+  2000/5718 tools
+  2050/5718 tools
+  2100/5718 tools
+  2150/5718 tools
+  2200/5718 tools
+  2250/5718 tools
+  2300/5718 tools
+  2350/5718 tools
+  2400/5718 tools
+  2450/5718 tools
+  2500/5718 tools
+  2550/5718 tools
+  2600/5718 tools
+  2650/5718 tools
+  2700/5718 tools
+  2750/5718 tools
+  2800/5718 tools
+  2850/5718 tools
+  2900/5718 tools
+  2950/5718 tools
+  3000/5718 tools
+  3050/5718 tools
+  3100/5718 tools
+  3150/5718 tools
+  3200/5718 tools
+  3250/5718 tools
+  3300/5718 tools
+  3350/5718 tools
+  3400/5718 tools
+  3450/5718 tools
+  3500/5718 tools
+  3550/5718 tools
+  3600/5718 tools
+  3650/5718 tools
+=== 2026-11-09 23:46:16 unit x10score_q32 on ccc0421, job 12289196 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:32b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  0.85 description: 'This tool allows users to translate text into different languages using the Baid' -- Candidate preserves core functionality (translation via Baidu API) but adds specific input requirements (text, target language code, auth de
+  0.50 parameters/properties/text/description: 'The text that needs to be translated. It should be a string and can include lett' -- The candidate correctly identifies the input as 'text' but incorrectly restricts it to only 'letters, numbers, and common punctuation,' omit
+  0.50 parameters/properties/tgt_lang/description: 'The target language you want to translate the text into.' -- Candidate correctly identifies the purpose (translation target) but fails to preserve critical constraints: it omits the requirement for a s
+  0.00 parameters/properties/tgt_lang/description/0: 'target language you want to translate the text into.' -- The candidate completely fails to describe a tool's capabilities or functionality. It merely restates the user's intent ('translate the text
+  0.85 parameters/properties/tgt_lang/description/1: "a two-letter code representing the target language, such as 'en' for English or " -- Candidate captures the core format (two-letter code) and primary examples ('en', 'zh') well. However, it omits the explicit mention of 'lang
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.65 description: 'This tool allows users to translate text from one language to another using spec' -- Candidate preserves core translation capability but adds unverified features (max length limit, access token) not present in reference and o
+  0.50 parameters/properties/input_text/description: 'The text to be translated from the source language to the target language.' -- Candidate captures the core purpose (translation) but omits specific details present in the reference: 'list of texts' and 'source language'
+  1.00 parameters/properties/tgt_lang/description: 'The target language. It should be a string representing the language code, such ' -- Exact text match.
+  0.80 parameters/properties/tgt_lang/description/0: "target language. It should be a string representing the language code, such as '" -- Candidate preserves the core definition (string representing language code) and provides valid examples ('eng_Latn', etc.). However, it omit
+  1.00 parameters/properties/tgt_lang/description/1: "a string representing the language code, such as 'eng_Latn', 'zho_Hans', 'jpn_Jp" -- The candidate preserves all claims from the reference, including the data type (string), the specific examples provided ('eng_Latn', 'zho_Ha
+  1.00 parameters/properties/src_lang/description: 'The source language. It should be a string representing the language code, such ' -- Exact text match.
+judge smoke test passed
+regenerate with qwen2.5:32b-instruct-q8_0: 4963 done, 2025 to go
+  50/2025 tools
+  100/2025 tools
+  150/2025 tools
+  200/2025 tools
+  250/2025 tools
+  300/2025 tools
+  350/2025 tools
+  400/2025 tools
+  450/2025 tools
+  500/2025 tools
+  550/2025 tools
+  600/2025 tools
+  650/2025 tools
+  700/2025 tools
+  750/2025 tools
+  800/2025 tools
+  850/2025 tools
+  900/2025 tools
+  950/2025 tools
+  1000/2025 tools
+  1050/2025 tools
+  1100/2025 tools
+  1150/2025 tools
+  1200/2025 tools
+  1250/2025 tools
+  1300/2025 tools
+  1350/2025 tools
+  1400/2025 tools
+  1450/2025 tools
+  1500/2025 tools
+  1550/2025 tools
+  1600/2025 tools
+  1650/2025 tools
+  1700/2025 tools
+  1750/2025 tools
+  1800/2025 tools
+  1850/2025 tools
+  1900/2025 tools
+  1950/2025 tools
+  2000/2025 tools
+  2025/2025 tools
+regenerate done: 2025 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 1270 done, 5718 to go
+  50/5718 tools
+  100/5718 tools
+  150/5718 tools
+  200/5718 tools
+  250/5718 tools
+  300/5718 tools
+  350/5718 tools
+  400/5718 tools
+  450/5718 tools
+  500/5718 tools
+  550/5718 tools
+  600/5718 tools
+  650/5718 tools
+  700/5718 tools
+  750/5718 tools
+  800/5718 tools
+  850/5718 tools
+  900/5718 tools
+  950/5718 tools
+  1000/5718 tools
+  1050/5718 tools
+  1100/5718 tools
+  1150/5718 tools
+  1200/5718 tools
+  1250/5718 tools
+  1300/5718 tools
+  1350/5718 tools
+  1400/5718 tools
+  1450/5718 tools
+  1500/5718 tools
+  1550/5718 tools
+  1600/5718 tools
+  1650/5718 tools
+  1700/5718 tools
+  1750/5718 tools
+  1800/5718 tools
+  1850/5718 tools
+  1900/5718 tools
+  1950/5718 tools
+  2000/5718 tools
+  2050/5718 tools
+  2100/5718 tools
+  2150/5718 tools
+  2200/5718 tools
+  2250/5718 tools
+  2300/5718 tools
+  2350/5718 tools
+  2400/5718 tools
+=== 2026-11-11 04:31:58 unit x10score_q32 on ccc0420, job 12293169 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:32b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  0.85 description: 'This tool allows users to translate text into different languages using the Baid' -- Candidate preserves core functionality (translation via Baidu API) but adds specific input requirements (text, target language code, auth de
+  0.50 parameters/properties/text/description: 'The text that needs to be translated. It should be a string and can include lett' -- The candidate correctly identifies the input as 'text' but incorrectly restricts it to only 'letters, numbers, and common punctuation,' omit
+  0.50 parameters/properties/tgt_lang/description: 'The target language you want to translate the text into.' -- Candidate correctly identifies the purpose (translation target) but fails to preserve critical constraints: it omits the requirement for a s
+  0.00 parameters/properties/tgt_lang/description/0: 'target language you want to translate the text into.' -- The candidate completely fails to describe a tool's capabilities or functionality. It merely restates the user's intent ('translate the text
+  0.85 parameters/properties/tgt_lang/description/1: "a two-letter code representing the target language, such as 'en' for English or " -- Candidate captures the core format (two-letter code) and primary examples ('en', 'zh') well. However, it omits the explicit mention of 'lang
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.65 description: 'This tool allows users to translate text from one language to another using spec' -- Candidate preserves core translation capability but adds unverified features (max length limit, access token) not present in reference and o
+  0.50 parameters/properties/input_text/description: 'The text to be translated from the source language to the target language.' -- Candidate captures the core purpose (translation) but omits specific details present in the reference: 'list of texts' and 'source language'
+  1.00 parameters/properties/tgt_lang/description: 'The target language. It should be a string representing the language code, such ' -- Exact text match.
+  0.80 parameters/properties/tgt_lang/description/0: "target language. It should be a string representing the language code, such as '" -- Candidate preserves the core definition (string representing language code) and provides valid examples ('eng_Latn', etc.). However, it omit
+  1.00 parameters/properties/tgt_lang/description/1: "a string representing the language code, such as 'eng_Latn', 'zho_Hans', 'jpn_Jp" -- The candidate preserves all claims from the reference, including the data type (string), the specific examples provided ('eng_Latn', 'zho_Ha
+  1.00 parameters/properties/src_lang/description: 'The source language. It should be a string representing the language code, such ' -- Exact text match.
+judge smoke test passed
+regenerate with qwen2.5:32b-instruct-q8_0: 6988 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 3685 done, 3303 to go
+  50/3303 tools
+  100/3303 tools
+  150/3303 tools
+  200/3303 tools
+  250/3303 tools
+  300/3303 tools
+  350/3303 tools
+  400/3303 tools
+  450/3303 tools
+  500/3303 tools
+  550/3303 tools
+  600/3303 tools
+  650/3303 tools
+  700/3303 tools
+  750/3303 tools
+  800/3303 tools
+  850/3303 tools
+  900/3303 tools
+  950/3303 tools
+  1000/3303 tools
+  1050/3303 tools
+  1100/3303 tools
+  1150/3303 tools
+  1200/3303 tools
+  1250/3303 tools
+  1300/3303 tools
+  1350/3303 tools
+  1400/3303 tools
+  1450/3303 tools
+  1500/3303 tools
+  1550/3303 tools
+  1600/3303 tools
+  1650/3303 tools
+  1700/3303 tools
+  1750/3303 tools
+  1800/3303 tools
+  1850/3303 tools
+  1900/3303 tools
+  1950/3303 tools
+  2000/3303 tools
+  2050/3303 tools
+  2100/3303 tools
+  2150/3303 tools
+  2200/3303 tools
+  2250/3303 tools
+  2300/3303 tools
+  2350/3303 tools
+  2400/3303 tools
+  2450/3303 tools
+  2500/3303 tools
+  2550/3303 tools
+  2600/3303 tools
+  2650/3303 tools
+  2700/3303 tools
+  2750/3303 tools
+  2800/3303 tools
+  2850/3303 tools
+  2900/3303 tools
+  2950/3303 tools
+  3000/3303 tools
+  3050/3303 tools
+  3100/3303 tools
+  3150/3303 tools
+  3200/3303 tools
+  3250/3303 tools
+  3300/3303 tools
+  3303/3303 tools
+judge done: 3303 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/compressed_tools.json and atom reports for 6988 tools
+Wrote /scratch/sg129/CS546_Project/runs/vgc/qwen2.5_32b-instruct-q8_0/token_counts.json
+clean VGC outputs unchanged
+=== 2026-11-11 06:39:56 unit x10score_q32 finished
