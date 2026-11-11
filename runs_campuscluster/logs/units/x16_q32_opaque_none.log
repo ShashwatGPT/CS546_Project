@@ -1,0 +1,4 @@
+=== 2026-11-10 22:28:03 unit x16_q32_opaque_none on ccc0333, job 12297118 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 bfcl/opaque_none: arguments=0.977 errors=0 712s
+qwen2.5:32b-instruct-q8_0 metatool/opaque_none: selection=0.546 errors=0 642s
+=== 2026-11-10 22:50:39 unit x16_q32_opaque_none finished
