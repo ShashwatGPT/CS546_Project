@@ -70,9 +70,9 @@
 cd "$(dirname "$0")/.."
 unit=$1
 LOCK=environment.lock.campuscluster.json
-export VGC_OLLAMA_SETTINGS="ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, ${VGC_GPU:-unknown GPU})"
+export VGC_OLLAMA_SETTINGS="ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (${VGC_SITE:-Campus Cluster}, ${VGC_GPU:-unknown GPU})"
 export HF_HUB_OFFLINE=1
-PY=/usr/bin/python3; VENV=.venv-baselines/bin/python
+PY=${VGC_PY:-/usr/bin/python3}; VENV=${VGC_VENV:-.venv-baselines/bin/python}  # overridable off the cluster (offload_worker.sh)
 JUDGE=$($PY -c "import json; print(json.load(open('$LOCK'))['ollama']['judge'])")
 typeset -A MODEL; MODEL=(qwen qwen2.5:7b-instruct-q8_0 llama llama3.1:8b-instruct-q8_0
                          q14 qwen2.5:14b-instruct-q8_0 q32 qwen2.5:32b-instruct-q8_0 l70 llama3.3:70b-instruct-q4_K_M)

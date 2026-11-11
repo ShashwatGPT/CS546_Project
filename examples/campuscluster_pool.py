@@ -302,6 +302,8 @@ def main(argv) -> int:
             for unit, deps in units():
                 if unit in done or failures.get(unit, 0) >= MAX_FAILURES or not all(d in done for d in deps):
                     continue
+                if (pool / "offloaded" / unit).exists():  # run elsewhere (examples/offload_worker.sh), marked done here
+                    continue
                 if not fits(unit, gpu, memory):
                     continue
                 claim = pool / "claims" / unit
