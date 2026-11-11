@@ -145,10 +145,12 @@ def units():
     out += [(f"x14_{key}_{c}", vanilla) for c in HIST for key in LARGE]
     # E24 on rotbench_noisy for every model: EASYTOOL rewrites of the noisy tools, Selective-Context rebuilt with
     # rotbench_noisy (committed entries must be kept); the large models' easytool table comes with x18nbuild
-    out += [(f"x24nrewrite_{key}", vanilla) for key in SLUGS] + [("x24nsc", vanilla)]
+    # The 7B/8B part runs on ICRN (2026-11-11: its 16 GiB GPU slice fits only those models), so it is not held back by
+    # the large models' plain runs; x24nsc and x24nbuild (small, any GPU / CPU) stay here and feed it
+    out += [(f"x24nrewrite_{key}", () if key in MODELS else vanilla) for key in SLUGS] + [("x24nsc", ())]
     out += [("x18nbuild", tuple(f"x10score_{key}" for key in LARGE) + tuple(f"x24nrewrite_{key}" for key in LARGE)
              + vanilla)]
-    out += [("x24nbuild", tuple(f"x24nrewrite_{key}" for key in MODELS) + vanilla)]
+    out += [("x24nbuild", tuple(f"x24nrewrite_{key}" for key in MODELS))]
     out += [(f"x18n_{key}_{c}", ("x18nbuild",)) for c in E18 + E12 for key in LARGE]
     out += [(f"x14n_{key}_{c}", ("x18nbuild",)) for c in HIST for key in LARGE]
     out += [(f"x24n_{key}_{c}", ("x24nsc",) if c != "easytool" else ("x18nbuild",) if key in LARGE else ("x24nbuild",))
