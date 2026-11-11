@@ -64,7 +64,7 @@ SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score")  # un
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
 E12 = ("vgc_kind_a", "vgc_kind_b")
-X_KINDS = ("x10score", "x10", "x18", "x12", "x24rewrite", "x24")  # keyed by a LARGE model: memory as E21
+X_KINDS = ("x10score", "x10", "x18", "x12", "x24rewrite", "x24", "x16", "x22", "x14", "x18n", "x14n")  # keyed by a LARGE model: memory as E21
 HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
 
 
@@ -136,6 +136,14 @@ def units():
     out += [(f"x24_{key}_{c}", ("x24build",) if c == "easytool" else ()) for c in E24 for key in LARGE]
     out += [(f"x10_{key}_{c}", ()) for c in BASE for key in LARGE]
     out += [(f"x10_{key}_{c}", (f"x10score_{key}",)) for c in VGC[:10] for key in LARGE]
+    # More at scale (2026-11-10): E16 opaque names, E22 retrieval and E14 on clean RoTBench (their tables were built by
+    # x24build), then E18/E12 and E14 on rotbench_noisy once x18nbuild has the large models' noisy tables
+    out += [(f"x16_{key}_{c}", ()) for c in E16 + E16S for key in LARGE]
+    out += [(f"x22_{key}_{c}", ()) for c in E22 + E22D for key in LARGE]
+    out += [(f"x14_{key}_{c}", ()) for c in HIST for key in LARGE]
+    out += [("x18nbuild", tuple(f"x10score_{key}" for key in LARGE))]
+    out += [(f"x18n_{key}_{c}", ("x18nbuild",)) for c in E18 + E12 for key in LARGE]
+    out += [(f"x14n_{key}_{c}", ("x18nbuild",)) for c in HIST for key in LARGE]
     return out
 
 
@@ -146,7 +154,7 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild", "x24build"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild"):  # CPU only (tables and token counts)
         return True
     if kind in X_KINDS:
         return memory >= LARGE[rest.partition("_")[0]][1]
@@ -235,6 +243,16 @@ def unit_paths(unit):
         return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
     if kind in ("x18", "x12", "x24"):
         return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in CLEAN] + meta
+    if kind == "x16":
+        return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in ("bfcl", "metatool")] + meta
+    if kind == "x22":
+        return [f"runs/baselines/{model}/metatool/{condition}.jsonl"] + meta
+    if kind == "x14":
+        return [f"runs/baselines/{model}/rotbench/{condition}.jsonl"] + meta
+    if kind in ("x18n", "x14n"):
+        return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
+    if kind == "x18nbuild":
+        return [f for k in LARGE for f in extra_files(LARGE[k][0]) + [f"runs/vgc/{LARGE[k][0]}/tier1_matching.json"]]
     if kind == "x24rewrite":
         return [f"runs/vgc/{model}/easytool.jsonl"]
     if kind == "x24build":

@@ -46,7 +46,13 @@ class PoolTest(unittest.TestCase):
         # Extensions at scale (3 large models): noisy scoring, 11 baselines and 10 VGC; 12 E18; 2 E12; E24 rewrites,
         # their build and 4 conditions
         self.assertEqual(len(units), 45 + 40 + 41 + 1 + 1 + 3 * 23 + 24 + 15 + 13 + 12 + 9 + 17 + 19 + 1 + 16 + 1 + 6
-                         + 3 * (1 + 11 + 10 + 12 + 2 + 1 + 4) + 1)
+                         + 3 * (1 + 11 + 10 + 12 + 2 + 1 + 4) + 1
+                         # E16, E22 and E14 at scale; the noisy tables, then E18/E12 and E14 on rotbench_noisy
+                         + 3 * (8 + 9 + 6) + 1 + 3 * (14 + 6))
+        self.assertEqual(units["x16_q32_opaque_vgc@0.8"], ())
+        self.assertEqual(units["x18nbuild"], ("x10score_q14", "x10score_q32", "x10score_l70"))
+        self.assertEqual(units["x18n_l70_random@0.5_s2"], ("x18nbuild",))
+        self.assertEqual(units["x14n_q14_hist_vgc_text@0.8"], ("x18nbuild",))
         self.assertEqual(units["x10_l70_vgc@0.8"], ("x10score_l70",))
         self.assertEqual(units["x10_q14_none"], ())
         self.assertEqual(units["x24_q32_easytool"], ("x24build",))
@@ -89,6 +95,9 @@ class PoolTest(unittest.TestCase):
         self.assertFalse(fits("e21score_q14", "NVIDIA A100-SXM4-80GB", 81920))
         self.assertTrue(fits("e21score_q14", "NVIDIA H100 80GB HBM3", 81559))
         self.assertTrue(fits("base_llama_none", "NVIDIA A40", 46068))
+        self.assertFalse(fits("x16_l70_opaque_none", "NVIDIA A40", 46068))
+        self.assertTrue(fits("x22_q14_dense5", "NVIDIA A40", 46068))
+        self.assertTrue(fits("x18nbuild", "NVIDIA A40", 46068))
         self.assertTrue(fits("e21ks_qwen_vgc_keepstruct@0.8", "NVIDIA A40", 46068))
         self.assertFalse(fits("e21ks_l70_vgc_keepstruct@0.8", "NVIDIA A40", 46068))
         self.assertTrue(fits("e21ksbuild", "NVIDIA A40", 46068))

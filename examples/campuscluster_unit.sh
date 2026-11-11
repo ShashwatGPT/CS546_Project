@@ -56,6 +56,10 @@
 #   x18_<m>_<cond>     E18 random@τ_s<k> / inverse@τ; x12_<m>_<cond> E12 vgc_kind_a/b (tables built by build_tier1)
 #   x24rewrite_<m>     EASYTOOL rewrites by the large model; x24build their tables; x24_<m>_<cond> easytool and
 #                      selective_context@r, all on the clean datasets
+#   x16_<m>_<cond>     E16 opaque names (BFCL, MetaTool); x22_<m>_<cond> E22 retrieval (MetaTool); x14_<m>_<cond>
+#                      E14 hist_* on clean RoTBench (tables from x24build)
+#   x18nbuild          the large models' rotbench_noisy tables (after x10score_*; committed entries must be kept)
+#   x18n_<m>_<cond>    E18/E12 conditions on rotbench_noisy; x14n_<m>_<cond> E14 on rotbench_noisy (after x18nbuild)
 #
 # Resumable: finished condition files, checkpointed rows (<cond>.rows.tmp), scored tools and measured tools are skipped.
 # <m> is `qwen` or `llama`.
@@ -165,6 +169,14 @@ PYEOF
   x18|x12|x24) $PY examples/run_baselines.py --model $m --datasets $CLEAN --conditions $cond ;;
   x24rewrite) $PY examples/rewrite_easytool.py --model $m ;;
   x24build) $VENV examples/build_tier1.py --datasets metatool bfcl rotbench --models ${MODEL[q14]} ${MODEL[q32]} ${MODEL[l70]} ;;
+  x16) $PY examples/run_baselines.py --model $m --datasets bfcl metatool --conditions $cond ;;
+  x22) $PY examples/run_baselines.py --model $m --datasets metatool --conditions $cond ;;
+  x14) $PY examples/run_baselines.py --model $m --datasets rotbench --conditions $cond ;;
+  x18n|x14n) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
+  x18nbuild)  # the large models' rotbench_noisy tables; every entry already committed (clean tables) must be kept
+    $VENV examples/build_tier1.py --datasets metatool bfcl rotbench rotbench_noisy \
+      --models ${MODEL[q14]} ${MODEL[q32]} ${MODEL[l70]}
+    $PY examples/check_tables_kept.py runs/vgc/${MODEL[q14]//:/_} runs/vgc/${MODEL[q32]//:/_} runs/vgc/${MODEL[l70]//:/_} ;;
   e21score)
     smoke_test $m bfcl
     $PY examples/score_vgc.py --phase regenerate --model $m --datasets $CLEAN
