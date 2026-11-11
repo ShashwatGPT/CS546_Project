@@ -54,9 +54,11 @@ class PoolTest(unittest.TestCase):
         self.assertEqual(units["x24n_qwen_easytool"], ("x24nbuild",))
         self.assertEqual(units["x24n_l70_easytool"], ("x18nbuild",))
         self.assertEqual(units["x24n_q32_selective_context@0.5"], ("x24nsc",))
-        self.assertEqual(units["x16_q32_opaque_vgc@0.8"], ())
-        self.assertEqual(units["x18nbuild"], ("x10score_q14", "x10score_q32", "x10score_l70", "x24nrewrite_q14",
-                                              "x24nrewrite_q32", "x24nrewrite_l70"))
+        self.assertIn("x10_l70_vgc_text@0.5", units["x16_q32_opaque_vgc@0.8"])
+        self.assertIn("x10_q14_none", units["x24nrewrite_qwen"])
+        self.assertEqual(units["x18nbuild"][:6], ("x10score_q14", "x10score_q32", "x10score_l70", "x24nrewrite_q14",
+                                                  "x24nrewrite_q32", "x24nrewrite_l70"))
+        self.assertEqual(len(units["x18nbuild"]), 6 + 63)
         self.assertEqual(units["x18n_l70_random@0.5_s2"], ("x18nbuild",))
         self.assertEqual(units["x14n_q14_hist_vgc_text@0.8"], ("x18nbuild",))
         self.assertEqual(units["x10_l70_vgc@0.8"], ("x10score_l70",))

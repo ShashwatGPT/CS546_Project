@@ -138,14 +138,17 @@ def units():
     out += [(f"x10_{key}_{c}", (f"x10score_{key}",)) for c in VGC[:10] for key in LARGE]
     # More at scale (2026-11-10): E16 opaque names, E22 retrieval and E14 on clean RoTBench (their tables were built by
     # x24build), then E18/E12 and E14 on rotbench_noisy once x18nbuild has the large models' noisy tables
-    out += [(f"x16_{key}_{c}", ()) for c in E16 + E16S for key in LARGE]
-    out += [(f"x22_{key}_{c}", ()) for c in E22 + E22D for key in LARGE]
-    out += [(f"x14_{key}_{c}", ()) for c in HIST for key in LARGE]
+    # 2026-11-11 (Shashwat): the plain baselines and plain VGC (x10, every large model) finish before anything below
+    vanilla = tuple(u for u, _ in out if u.startswith("x10_"))
+    out += [(f"x16_{key}_{c}", vanilla) for c in E16 + E16S for key in LARGE]
+    out += [(f"x22_{key}_{c}", vanilla) for c in E22 + E22D for key in LARGE]
+    out += [(f"x14_{key}_{c}", vanilla) for c in HIST for key in LARGE]
     # E24 on rotbench_noisy for every model: EASYTOOL rewrites of the noisy tools, Selective-Context rebuilt with
     # rotbench_noisy (committed entries must be kept); the large models' easytool table comes with x18nbuild
-    out += [(f"x24nrewrite_{key}", ()) for key in SLUGS] + [("x24nsc", ())]
-    out += [("x18nbuild", tuple(f"x10score_{key}" for key in LARGE) + tuple(f"x24nrewrite_{key}" for key in LARGE))]
-    out += [("x24nbuild", tuple(f"x24nrewrite_{key}" for key in MODELS))]
+    out += [(f"x24nrewrite_{key}", vanilla) for key in SLUGS] + [("x24nsc", vanilla)]
+    out += [("x18nbuild", tuple(f"x10score_{key}" for key in LARGE) + tuple(f"x24nrewrite_{key}" for key in LARGE)
+             + vanilla)]
+    out += [("x24nbuild", tuple(f"x24nrewrite_{key}" for key in MODELS) + vanilla)]
     out += [(f"x18n_{key}_{c}", ("x18nbuild",)) for c in E18 + E12 for key in LARGE]
     out += [(f"x14n_{key}_{c}", ("x18nbuild",)) for c in HIST for key in LARGE]
     out += [(f"x24n_{key}_{c}", ("x24nsc",) if c != "easytool" else ("x18nbuild",) if key in LARGE else ("x24nbuild",))
