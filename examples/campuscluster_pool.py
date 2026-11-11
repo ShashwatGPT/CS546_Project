@@ -141,9 +141,15 @@ def units():
     out += [(f"x16_{key}_{c}", ()) for c in E16 + E16S for key in LARGE]
     out += [(f"x22_{key}_{c}", ()) for c in E22 + E22D for key in LARGE]
     out += [(f"x14_{key}_{c}", ()) for c in HIST for key in LARGE]
-    out += [("x18nbuild", tuple(f"x10score_{key}" for key in LARGE))]
+    # E24 on rotbench_noisy for every model: EASYTOOL rewrites of the noisy tools, Selective-Context rebuilt with
+    # rotbench_noisy (committed entries must be kept); the large models' easytool table comes with x18nbuild
+    out += [(f"x24nrewrite_{key}", ()) for key in SLUGS] + [("x24nsc", ())]
+    out += [("x18nbuild", tuple(f"x10score_{key}" for key in LARGE) + tuple(f"x24nrewrite_{key}" for key in LARGE))]
+    out += [("x24nbuild", tuple(f"x24nrewrite_{key}" for key in MODELS))]
     out += [(f"x18n_{key}_{c}", ("x18nbuild",)) for c in E18 + E12 for key in LARGE]
     out += [(f"x14n_{key}_{c}", ("x18nbuild",)) for c in HIST for key in LARGE]
+    out += [(f"x24n_{key}_{c}", ("x24nsc",) if c != "easytool" else ("x18nbuild",) if key in LARGE else ("x24nbuild",))
+            for c in E24 for key in SLUGS]
     return out
 
 
@@ -154,8 +160,11 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc"):  # CPU only (tables and token counts)
         return True
+    if kind in ("x24nrewrite", "x24n"):  # every model; the large ones by size
+        key = rest.partition("_")[0]
+        return key not in LARGE or memory >= LARGE[key][1]
     if kind in X_KINDS:
         return memory >= LARGE[rest.partition("_")[0]][1]
     if kind.startswith("e21"):
@@ -249,7 +258,13 @@ def unit_paths(unit):
         return [f"runs/baselines/{model}/metatool/{condition}.jsonl"] + meta
     if kind == "x14":
         return [f"runs/baselines/{model}/rotbench/{condition}.jsonl"] + meta
-    if kind in ("x18n", "x14n"):
+    if kind == "x24nrewrite":
+        return [f"runs/vgc/{model}/easytool.jsonl"]
+    if kind == "x24nsc":
+        return ["runs/text_baselines"]
+    if kind == "x24nbuild":
+        return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/tier1_matching.json"]]
+    if kind in ("x18n", "x14n", "x24n"):
         return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
     if kind == "x18nbuild":
         return [f for k in LARGE for f in extra_files(LARGE[k][0]) + [f"runs/vgc/{LARGE[k][0]}/tier1_matching.json"]]

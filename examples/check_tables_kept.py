@@ -1,7 +1,8 @@
 """Check that rebuilding a model's tables kept every entry already committed (examples/build_tier1.py --models).
 
-For each folder (runs/vgc/<model>) and table (compressed_tools_extra: condition -> tool; token_counts_extra: dataset ->
-condition; tier1_matching: dataset -> entry), every key two levels down in HEAD must have the same value in the
+For each folder (runs/vgc/<model>, or runs/text_baselines) and table (compressed_tools_extra: condition -> tool;
+token_counts_extra: dataset -> condition, or tokenizer -> dataset; tier1_matching: dataset -> entry;
+compressed_text_extra: condition -> text), every key two levels down in HEAD must have the same value in the
 working tree; new keys (e.g. rotbench_noisy's) may be added. Shards are merged as vgc/shards.py does. Exits 1 on any
 change and prints it. Standard library only.
 
@@ -20,7 +21,7 @@ if __package__ in (None, ""):
 
 from vgc import shards
 
-TABLES = (("compressed_tools_extra", 1), ("token_counts_extra", 2))
+TABLES = (("compressed_tools_extra", 1), ("token_counts_extra", 2), ("compressed_text_extra", 1))  # last: text_baselines
 
 
 def head_copy(folder, out):
