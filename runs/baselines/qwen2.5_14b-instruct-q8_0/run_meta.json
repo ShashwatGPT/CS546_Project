@@ -2204,6 +2204,36 @@
         "partition": "secondary",
         "gpu": "NVIDIA A40"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "opaque_scrub_vgc@0.8",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 327.3,
+      "finished": "2026-11-11T06:14:14.161550+00:00",
+      "slurm": {
+        "job": "12297118",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "opaque_scrub_vgc@0.8",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 408.4,
+      "finished": "2026-11-11T06:21:02.595857+00:00",
+      "slurm": {
+        "job": "12297118",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
     }
   ],
   "server": {
@@ -2225,7 +2255,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "93838c325fde396a1b3cc54d93e7a7c11db87cbd",
+    "git_commit": "55dd5e7a1f89446f6263c0f85da0d78c27726485",
     "git_dirty": false
   },
   "settings": {
