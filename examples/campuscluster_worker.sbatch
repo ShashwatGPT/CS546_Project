@@ -17,7 +17,7 @@
 #   mkdir -p /scratch/sg129/vgc-pool/slurm && bash examples/campuscluster_worker.sbatch --top-up
 set -u
 POOL=/scratch/sg129/vgc-pool
-MIXED=6; SCORERS=2
+MIXED=10; SCORERS=3  # 2026-11-10: was 6 + 2; three scoring units run in parallel, secondary is congested
 IC_HOURS_CAP=0  # secondary only (2026-11-09: the scale extensions run on the free partition; was 350 IC GPU-hours)
 # Not AE7763_100g_512G_A100: on those HGX nodes (ccc0388, ccc0390) the NVSwitch fabric manager had failed and cuInit
 # found no device (2026-10-28), so Ollama ran on the CPU.
