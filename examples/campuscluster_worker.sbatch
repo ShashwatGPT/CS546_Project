@@ -19,9 +19,10 @@ set -u
 POOL=/scratch/sg129/vgc-pool
 MIXED=10; SCORERS=3  # 2026-11-10: was 6 + 2; three scoring units run in parallel, secondary is congested
 IC_HOURS_CAP=100  # 2026-11-11 (Shashwat): IllinoisComputes-GPU too, up to 100 GPU-hours; was 0 (secondary only) from 2026-11-09
-# Not AE7763_100g_512G_A100: on those HGX nodes (ccc0388, ccc0390) the NVSwitch fabric manager had failed and cuInit
-# found no device (2026-10-28), so Ollama ran on the CPU.
-GPUS="H100|h100|h200|A100|A40|RTXA6000"
+# AE7763_100g_512G_A100 (IllinoisComputes A100 nodes): on ccc0388 and ccc0390 the NVSwitch fabric manager had failed
+# and cuInit found no device (2026-10-28), so Ollama ran on the CPU; those two are in $POOL/bad_nodes (excluded), and a
+# worker that finds no CUDA GPU claims nothing. Added back 2026-11-11 for ccc0387 and ccc0389.
+GPUS="H100|h100|h200|A100|A40|RTXA6000|AE7763_100g_512G_A100"
 ic_hours() {  # GPU-hours this user's pool workers have used on IllinoisComputes-GPU
   sacct -n -X -P -u $USER --name=vgc-pool -r IllinoisComputes-GPU -S 2026-10-28 -o ElapsedRaw,AllocTRES 2>/dev/null \
     | awk -F'|' '{n = 1; if (match($2, /gres\/gpu=[0-9]+/)) n = substr($2, RSTART + 9, RLENGTH - 9); s += $1 * n}
