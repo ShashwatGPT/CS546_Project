@@ -197,3 +197,17 @@ Each arm against the model's own vgc curve at the arm's saving (interpolated; Ho
 - E24, Selective-Context: Llama 70B MetaTool +4.0 at r=0.75 and +5.3 at r=0.5 (Holm 0.003, 0.006); BFCL no difference
   from vgc, but below vgc_text at r=0.5/0.25 (Qwen 14B -3.4/-5.4, Qwen 32B -2.9/-4.1 pts; unadjusted p <= 0.002).
 - Skipped (saving outside the own curve): selective_context@0.25 on RoTBench for all three, and on MetaTool for Llama 70B.
+
+## More at scale, and E24 on noisy RoTBench (2026-11-10; 48bff57, bae7873)
+
+157 more pool units (611 in all), secondary only:
+- x16 (E16 opaque names, BFCL + MetaTool), x22 (E22 BM25/dense retrieval, MetaTool), x14 (E14 hist_*, RoTBench) for Qwen
+  14B/32B and Llama 70B: 69 units, tables from x24build, no dependencies.
+- x18nbuild (the large models' rotbench_noisy tables, after x10score_* and their noisy EASYTOOL rewrites), then x18n
+  (E18 + E12 on rotbench_noisy, 42) and x14n (E14 on rotbench_noisy, 18).
+- E24 on rotbench_noisy for all five models (prior methods were never run there): x24nrewrite_<m> (EASYTOOL rewrites of
+  the 6,016 noisy tools), x24nsc (Selective-Context rebuilt with rotbench_noisy), x24nbuild (the 7B/8B tables), x24n (20).
+- Every rebuild runs examples/check_tables_kept.py: an entry already committed that changes fails the unit.
+Completeness check (2026-11-10): base, prior and VGC conditions are complete on the clean datasets for all five models
+(MetaTool vgc_text only for the large models, by design); every file has every task; the 30 failed rows are all "token
+repeat limit reached".
