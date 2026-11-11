@@ -18,7 +18,7 @@
 set -u
 POOL=/scratch/sg129/vgc-pool
 MIXED=10; SCORERS=3  # 2026-11-10: was 6 + 2; three scoring units run in parallel, secondary is congested
-IC_HOURS_CAP=0  # secondary only (2026-11-09: the scale extensions run on the free partition; was 350 IC GPU-hours)
+IC_HOURS_CAP=100  # 2026-11-11 (Shashwat): IllinoisComputes-GPU too, up to 100 GPU-hours; was 0 (secondary only) from 2026-11-09
 # Not AE7763_100g_512G_A100: on those HGX nodes (ccc0388, ccc0390) the NVSwitch fabric manager had failed and cuInit
 # found no device (2026-10-28), so Ollama ran on the CPU.
 GPUS="H100|h100|h200|A100|A40|RTXA6000"
