@@ -1,0 +1,4 @@
+=== 2026-11-10 23:04:19 unit x16_q14_opaque_vgc@0.8 on ccc0333, job 12297118 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 bfcl/opaque_vgc@0.8: arguments=0.837 errors=0 355s
+qwen2.5:14b-instruct-q8_0 metatool/opaque_vgc@0.8: selection=0.445 errors=0 407s
+=== 2026-11-10 23:17:02 unit x16_q14_opaque_vgc@0.8 finished
