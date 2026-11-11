@@ -1,0 +1,3 @@
+=== 2026-11-11 01:07:26 unit x22_q14_dense5 on ccc0324, job 12297117 (secondary), NVIDIA RTX A6000
+qwen2.5:14b-instruct-q8_0 metatool/dense5: selection=0.657 errors=0 191s
+=== 2026-11-11 01:10:37 unit x22_q14_dense5 finished
