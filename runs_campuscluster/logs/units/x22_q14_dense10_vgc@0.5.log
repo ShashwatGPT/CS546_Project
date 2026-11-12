@@ -1,0 +1,3 @@
+=== 2026-11-12 15:58:52 unit x22_q14_dense10_vgc@0.5 on ccc0420, job 12354847 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:14b-instruct-q8_0 metatool/dense10_vgc@0.5: selection=0.598 errors=0 145s
+=== 2026-11-12 16:01:20 unit x22_q14_dense10_vgc@0.5 finished
