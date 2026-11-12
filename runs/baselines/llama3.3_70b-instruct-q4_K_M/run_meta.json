@@ -2279,6 +2279,36 @@
         "partition": "secondary",
         "gpu": "NVIDIA A100 80GB PCIe"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "opaque_scrub_vgc@0.8",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 762.5,
+      "finished": "2026-11-12T21:10:05.958025+00:00",
+      "slurm": {
+        "job": "12364970",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "bm25top5",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 650.7,
+      "finished": "2026-11-12T21:13:21.601676+00:00",
+      "slurm": {
+        "job": "12364982",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
     }
   ],
   "server": {
@@ -2300,7 +2330,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "ca487926ceaad6adc39d4e12418f71986d10af84",
+    "git_commit": "23c92ff7d0e32c9039d8b2c0dec12c0aef517125",
     "git_dirty": false
   },
   "settings": {
