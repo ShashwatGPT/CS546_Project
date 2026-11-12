@@ -1,0 +1,3 @@
+=== 2026-11-11 21:59:12 unit x10_q14_vgc_text@0.7 on ccc0389, job 12335645 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/vgc_text@0.7: cf=0.233 errors=1 1752s
+=== 2026-11-11 22:28:27 unit x10_q14_vgc_text@0.7 finished
