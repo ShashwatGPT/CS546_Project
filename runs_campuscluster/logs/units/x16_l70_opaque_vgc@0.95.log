@@ -1,0 +1,4 @@
+=== 2026-11-12 14:07:06 unit x16_l70_opaque_vgc@0.95 on ccc0351, job 12364982 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M bfcl/opaque_vgc@0.95: arguments=0.878 errors=0 846s
+llama3.3:70b-instruct-q4_K_M metatool/opaque_vgc@0.95: selection=0.597 errors=0 648s
+=== 2026-11-12 14:32:02 unit x16_l70_opaque_vgc@0.95 finished
