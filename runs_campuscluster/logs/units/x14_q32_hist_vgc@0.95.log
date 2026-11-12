@@ -1,0 +1,3 @@
+=== 2026-11-12 16:01:26 unit x14_q32_hist_vgc@0.95 on ccc0420, job 12354847 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:32b-instruct-q8_0 rotbench/hist_vgc@0.95: cf=0.337 errors=0 278s
+=== 2026-11-12 16:06:06 unit x14_q32_hist_vgc@0.95 finished
