@@ -1,0 +1,3 @@
+=== 2026-11-12 15:20:13 unit x22_l70_bm25top10 on ccc0351, job 12364970 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/bm25top10: selection=0.549 errors=0 958s
+=== 2026-11-12 15:36:14 unit x22_l70_bm25top10 finished
