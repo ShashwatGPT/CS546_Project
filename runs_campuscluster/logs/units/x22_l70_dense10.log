@@ -1,0 +1,3 @@
+=== 2026-11-12 15:36:15 unit x22_l70_dense10 on ccc0351, job 12364989 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/dense10: selection=0.693 errors=0 935s
+=== 2026-11-12 15:51:52 unit x22_l70_dense10 finished
