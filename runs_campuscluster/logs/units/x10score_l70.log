@@ -1,0 +1,382 @@
+=== 2026-11-09 22:55:25 unit x10score_l70 on ccc0420, job 12286649 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.3:70b-instruct-q4_K_M: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  1.00 description: 'This tool allows you to translate given text from one language to another using ' -- The candidate preserves all functional claims (translation capability, source/target languages) and implementation details (Baidu API) found
+  0.50 parameters/properties/text/description: 'The text to be translated from the source language to the target language.' -- Candidate correctly identifies the core purpose (translation) but fails to preserve specific functional details present in the reference: th
+  0.50 parameters/properties/tgt_lang/description: "The target language you want to translate the text into, for example 'en' for En" -- Candidate captures the core intent (specifying a target language code) but fails to preserve specific constraints and examples found in the 
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  0.85 parameters/properties/tgt_lang/description/1: 'It should be a language code, such as "zh" for Chinese or "en" for English.' -- The candidate correctly identifies the data type (string) and provides accurate examples ('zh', 'en'). However, it omits the explicit requir
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.50 description: 'This tool allows users to translate input text from a specified source language ' -- The candidate preserves the core functionality (translating text between languages) but fails to preserve specific implementation details fo
+  1.00 parameters/properties/input_text/description: 'The text to be translated.' -- Candidate accurately captures the core intent and primary function of the reference (specifying input for translation) without adding unsupp
+  1.00 parameters/properties/tgt_lang/description: 'The target language you want to translate the input text into, it should be a st' -- The candidate preserves all claims from the reference regarding the data type (string), purpose (target language for translation), and examp
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  1.00 parameters/properties/tgt_lang/description/1: "It should be a string representing the language code, such as 'eng_Latn', 'zho_H" -- Exact text match.
+  1.00 parameters/properties/src_lang/description: 'The source language. It should be a string representing the language code, such ' -- Exact text match.
+judge smoke test passed
+regenerate with llama3.3:70b-instruct-q4_K_M: 1270 done, 5718 to go
+  50/5718 tools
+  100/5718 tools
+  150/5718 tools
+  200/5718 tools
+  250/5718 tools
+  300/5718 tools
+  350/5718 tools
+  400/5718 tools
+  450/5718 tools
+  500/5718 tools
+  550/5718 tools
+  600/5718 tools
+  650/5718 tools
+  700/5718 tools
+  750/5718 tools
+  800/5718 tools
+  850/5718 tools
+  900/5718 tools
+  950/5718 tools
+  1000/5718 tools
+  1050/5718 tools
+  1100/5718 tools
+  1150/5718 tools
+  1200/5718 tools
+  1250/5718 tools
+  1300/5718 tools
+  1350/5718 tools
+  1400/5718 tools
+  1450/5718 tools
+  1500/5718 tools
+  1550/5718 tools
+  1600/5718 tools
+  1650/5718 tools
+  1700/5718 tools
+  1750/5718 tools
+  1800/5718 tools
+  1850/5718 tools
+  1900/5718 tools
+  1950/5718 tools
+  2000/5718 tools
+  2050/5718 tools
+  2100/5718 tools
+  2150/5718 tools
+  2200/5718 tools
+  2250/5718 tools
+  2300/5718 tools
+  2350/5718 tools
+=== 2026-11-10 03:06:10 unit x10score_l70 on ccc0420, job 12289714 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.3:70b-instruct-q4_K_M: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  1.00 description: 'This tool allows you to translate given text from one language to another using ' -- The candidate preserves all functional claims (translation capability, source/target languages) and implementation details (Baidu API) found
+  0.50 parameters/properties/text/description: 'The text to be translated from the source language to the target language.' -- Candidate correctly identifies the core purpose (translation) but fails to preserve specific functional details present in the reference: th
+  0.50 parameters/properties/tgt_lang/description: "The target language you want to translate the text into, for example 'en' for En" -- Candidate captures the core intent (specifying a target language code) but fails to preserve specific constraints and examples found in the 
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  0.85 parameters/properties/tgt_lang/description/1: 'It should be a language code, such as "zh" for Chinese or "en" for English.' -- The candidate correctly identifies the data type (string) and provides accurate examples ('zh', 'en'). However, it omits the explicit requir
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.50 description: 'This tool allows users to translate input text from a specified source language ' -- The candidate preserves the core functionality (translating text between languages) but fails to preserve specific implementation details fo
+  1.00 parameters/properties/input_text/description: 'The text to be translated.' -- Candidate accurately captures the core intent and primary function of the reference (specifying input for translation) without adding unsupp
+  1.00 parameters/properties/tgt_lang/description: 'The target language you want to translate the input text into, it should be a st' -- The candidate preserves all claims from the reference regarding the data type (string), purpose (target language for translation), and examp
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  1.00 parameters/properties/tgt_lang/description/1: "It should be a string representing the language code, such as 'eng_Latn', 'zho_H" -- Exact text match.
+  1.00 parameters/properties/src_lang/description: 'The source language It should be a string representing the language code, such a' -- The candidate preserves all claims from the reference regarding the data type (string), format (language code examples), and formatting styl
+judge smoke test passed
+regenerate with llama3.3:70b-instruct-q4_K_M: 3668 done, 3320 to go
+  50/3320 tools
+  100/3320 tools
+  150/3320 tools
+  200/3320 tools
+  250/3320 tools
+=== 2026-11-11 04:53:36 unit x10score_l70 on ccc0420, job 12293168 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.3:70b-instruct-q4_K_M: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  1.00 description: 'This tool allows you to translate given text from one language to another using ' -- The candidate preserves all functional claims (translation capability, source/target languages) and implementation details (Baidu API) found
+  0.50 parameters/properties/text/description: 'The text to be translated from the source language to the target language.' -- Candidate correctly identifies the core purpose (translation) but fails to preserve specific functional details present in the reference: th
+  0.50 parameters/properties/tgt_lang/description: "The target language you want to translate the text into, for example 'zh' for Ch" -- Candidate correctly identifies the parameter's purpose (target language) and provides valid examples ('zh', 'en'). However, it omits the cri
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  0.85 parameters/properties/tgt_lang/description/1: 'It should be a language code, such as "zh" for Chinese or "en" for English.' -- Candidate correctly identifies the data type (string) and provides valid examples ('zh', 'en'). However, it omits the explicit requirement t
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.50 description: 'This tool allows users to translate input text from a specified source language ' -- The candidate preserves the core functionality (translation) and user interaction model (input/output). However, it changes the underlying i
+  1.00 parameters/properties/input_text/description: 'The text to be translated.' -- Candidate accurately captures the core intent and primary function of the reference (specifying input for translation) without adding unsupp
+  1.00 parameters/properties/tgt_lang/description: 'The target language you want to translate the input text into, it should be a st' -- The candidate preserves all claims from the reference regarding the data type (string), purpose (target language for translation), and examp
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  1.00 parameters/properties/tgt_lang/description/1: "It should be a string representing the language code, such as 'eng_Latn', 'zho_H" -- Exact text match.
+  1.00 parameters/properties/src_lang/description: 'The source language. It should be a string representing the language code, such ' -- Exact text match.
+judge smoke test passed
+regenerate with llama3.3:70b-instruct-q4_K_M: 3941 done, 3047 to go
+  50/3047 tools
+  100/3047 tools
+  150/3047 tools
+  200/3047 tools
+  250/3047 tools
+  300/3047 tools
+  350/3047 tools
+  400/3047 tools
+  450/3047 tools
+  500/3047 tools
+  550/3047 tools
+  600/3047 tools
+  650/3047 tools
+  700/3047 tools
+  750/3047 tools
+  800/3047 tools
+  850/3047 tools
+  900/3047 tools
+  950/3047 tools
+  1000/3047 tools
+  1050/3047 tools
+  1100/3047 tools
+  1150/3047 tools
+  1200/3047 tools
+  1250/3047 tools
+  1300/3047 tools
+  1350/3047 tools
+  1400/3047 tools
+  1450/3047 tools
+  1500/3047 tools
+  1550/3047 tools
+  1600/3047 tools
+  1650/3047 tools
+  1700/3047 tools
+  1750/3047 tools
+  1800/3047 tools
+  1850/3047 tools
+  1900/3047 tools
+  1950/3047 tools
+  2000/3047 tools
+  2050/3047 tools
+  2100/3047 tools
+  2150/3047 tools
+  2200/3047 tools
+  2250/3047 tools
+  2300/3047 tools
+=== 2026-11-11 16:17:30 unit x10score_l70 on ccc0420, job 12336816 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.3:70b-instruct-q4_K_M: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  1.00 description: 'This tool allows you to translate given text from one language to another using ' -- The candidate preserves all functional claims (translation capability, source/target languages) and implementation details (Baidu API) found
+  0.50 parameters/properties/text/description: 'The text to be translated from the source language to the target language.' -- Candidate correctly identifies the core purpose (translation) but fails to preserve specific functional details present in the reference: th
+  0.50 parameters/properties/tgt_lang/description: "The target language you want to translate the text into, for example 'en' for En" -- Candidate captures the core intent (specifying a target language code) but fails to preserve specific constraints and examples found in the 
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  0.85 parameters/properties/tgt_lang/description/1: 'It should be a language code, such as "zh" for Chinese or "en" for English.' -- The candidate correctly identifies the data type (string) and provides accurate examples ('zh', 'en'). However, it omits the explicit requir
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.50 description: 'This tool allows users to translate input text from a specified source language ' -- The candidate preserves the core functionality (translating text between languages) but fails to preserve specific implementation details fo
+  1.00 parameters/properties/input_text/description: 'The text to be translated.' -- Candidate accurately captures the core intent and primary function of the reference (specifying input for translation) without adding unsupp
+  1.00 parameters/properties/tgt_lang/description: 'The target language you want to translate the input text into, it should be a st' -- The candidate preserves all claims from the reference regarding the data type (string), purpose (target language for translation), and examp
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  1.00 parameters/properties/tgt_lang/description/1: "It should be a string representing the language code, such as 'eng_Latn', 'zho_H" -- Exact text match.
+  1.00 parameters/properties/src_lang/description: 'The source language It should be a string representing the language code, such a' -- The candidate preserves all claims from the reference regarding the data type (string), format (language code examples), and formatting styl
+judge smoke test passed
+regenerate with llama3.3:70b-instruct-q4_K_M: 6275 done, 713 to go
+  50/713 tools
+  100/713 tools
+  150/713 tools
+  200/713 tools
+  250/713 tools
+  300/713 tools
+  350/713 tools
+  400/713 tools
+  450/713 tools
+  500/713 tools
+  550/713 tools
+  600/713 tools
+  650/713 tools
+  700/713 tools
+  713/713 tools
+regenerate done: 713 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 1270 done, 5718 to go
+  50/5718 tools
+  100/5718 tools
+  150/5718 tools
+  200/5718 tools
+  250/5718 tools
+  300/5718 tools
+=== 2026-11-11 17:39:36 unit x10score_l70 on ccc0419, job 12336820 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.3:70b-instruct-q4_K_M: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  1.00 description: 'This tool allows you to translate given text from one language to another using ' -- The candidate preserves all functional claims (translation capability, source/target languages) and implementation details (Baidu API) found
+  0.50 parameters/properties/text/description: 'The text to be translated from the source language to the target language.' -- Candidate correctly identifies the core purpose (translation) but fails to preserve specific functional details present in the reference: th
+  0.50 parameters/properties/tgt_lang/description: "The target language you want to translate the text into, for example 'en' for En" -- Candidate captures the core intent (specifying a target language code) but fails to preserve specific constraints and examples found in the 
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  0.85 parameters/properties/tgt_lang/description/1: 'It should be a language code, such as "zh" for Chinese or "en" for English.' -- The candidate correctly identifies the data type (string) and provides accurate examples ('zh', 'en'). However, it omits the explicit requir
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.50 description: 'This tool allows users to translate input text from a specified source language ' -- The candidate preserves the core functionality (translating text between languages) but fails to preserve specific implementation details fo
+  1.00 parameters/properties/input_text/description: 'The text to be translated.' -- Candidate accurately captures the core intent and primary function of the reference (specifying input for translation) without adding unsupp
+  1.00 parameters/properties/tgt_lang/description: 'The target language you want to translate the input text into, it should be a st' -- The candidate preserves all claims from the reference regarding the data type (string), purpose (target language for translation), and examp
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  1.00 parameters/properties/tgt_lang/description/1: "It should be a string representing the language code, such as 'eng_Latn', 'zho_H" -- Exact text match.
+  1.00 parameters/properties/src_lang/description: 'The source language It should be a string representing the language code, such a' -- The candidate preserves all claims from the reference regarding the data type (string), format (language code examples), and formatting styl
+judge smoke test passed
+regenerate with llama3.3:70b-instruct-q4_K_M: 6988 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 1612 done, 5376 to go
+  50/5376 tools
+  100/5376 tools
+  150/5376 tools
+  200/5376 tools
+  250/5376 tools
+  300/5376 tools
+  350/5376 tools
+  400/5376 tools
+  450/5376 tools
+=== 2026-11-12 01:47:47 unit x10score_l70 on ccc0420, job 12317389 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.3:70b-instruct-q4_K_M: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_translation_baidu: 9 atoms, judge failures 0
+  1.00 description: 'This tool allows you to translate given text from one language to another using ' -- The candidate preserves all functional claims (translation capability, source/target languages) and implementation details (Baidu API) found
+  0.50 parameters/properties/text/description: 'The text to be translated from the source language to the target language.' -- Candidate correctly identifies the core purpose (translation) but fails to preserve specific functional details present in the reference: th
+  0.50 parameters/properties/tgt_lang/description: "The target language you want to translate the text into, for example 'en' for En" -- Candidate captures the core intent (specifying a target language code) but fails to preserve specific constraints and examples found in the 
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  0.85 parameters/properties/tgt_lang/description/1: 'It should be a language code, such as "zh" for Chinese or "en" for English.' -- The candidate correctly identifies the data type (string) and provides accurate examples ('zh', 'en'). However, it omits the explicit requir
+  1.00 parameters/properties/appid/description: 'The appid for using BAIDU translate api.' -- Exact text match.
+get_tranlationnllb: 11 atoms, judge failures 0
+  0.50 description: 'This tool allows users to translate input text from a specified source language ' -- The candidate preserves the core functionality (translating text between languages) but fails to preserve specific implementation details fo
+  1.00 parameters/properties/input_text/description: 'The text to be translated.' -- Candidate accurately captures the core intent and primary function of the reference (specifying input for translation) without adding unsupp
+  1.00 parameters/properties/tgt_lang/description: 'The target language you want to translate the input text into, it should be a st' -- The candidate preserves all claims from the reference regarding the data type (string), purpose (target language for translation), and examp
+  1.00 parameters/properties/tgt_lang/description/0: 'target language' -- Candidate 'target language' is a valid paraphrase of reference 'The target language.' All semantic meaning is preserved without missing clai
+  1.00 parameters/properties/tgt_lang/description/1: "It should be a string representing the language code, such as 'eng_Latn', 'zho_H" -- Exact text match.
+  1.00 parameters/properties/src_lang/description: 'The source language It should be a string representing the language code, such a' -- The candidate preserves all claims from the reference regarding the data type (string), format (language code examples), and formatting styl
+judge smoke test passed
+regenerate with llama3.3:70b-instruct-q4_K_M: 6988 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 2073 done, 4915 to go
+  50/4915 tools
+  100/4915 tools
+  150/4915 tools
+  200/4915 tools
+  250/4915 tools
+  300/4915 tools
+  350/4915 tools
+  400/4915 tools
+  450/4915 tools
+  500/4915 tools
+  550/4915 tools
+  600/4915 tools
+  650/4915 tools
+  700/4915 tools
+  750/4915 tools
+  800/4915 tools
+  850/4915 tools
+  900/4915 tools
+  950/4915 tools
+  1000/4915 tools
+  1050/4915 tools
+  1100/4915 tools
+  1150/4915 tools
+  1200/4915 tools
+  1250/4915 tools
+  1300/4915 tools
+  1350/4915 tools
+  1400/4915 tools
+  1450/4915 tools
+  1500/4915 tools
+  1550/4915 tools
+  1600/4915 tools
+  1650/4915 tools
+  1700/4915 tools
+  1750/4915 tools
+  1800/4915 tools
+  1850/4915 tools
+  1900/4915 tools
+  1950/4915 tools
+  2000/4915 tools
+  2050/4915 tools
+  2100/4915 tools
+  2150/4915 tools
+  2200/4915 tools
+  2250/4915 tools
+  2300/4915 tools
+  2350/4915 tools
+  2400/4915 tools
+  2450/4915 tools
+  2500/4915 tools
+  2550/4915 tools
+  2600/4915 tools
+  2650/4915 tools
+  2700/4915 tools
+  2750/4915 tools
+  2800/4915 tools
+  2850/4915 tools
+  2900/4915 tools
+  2950/4915 tools
+  3000/4915 tools
+  3050/4915 tools
+  3100/4915 tools
+  3150/4915 tools
+  3200/4915 tools
+  3250/4915 tools
+  3300/4915 tools
+  3350/4915 tools
+  3400/4915 tools
+  3450/4915 tools
+  3500/4915 tools
+  3550/4915 tools
+  3600/4915 tools
+  3650/4915 tools
+  3700/4915 tools
+  3750/4915 tools
+  3800/4915 tools
+  3850/4915 tools
+  3900/4915 tools
+  3950/4915 tools
+  4000/4915 tools
+  4050/4915 tools
+  4100/4915 tools
+  4150/4915 tools
+  4200/4915 tools
+  4250/4915 tools
+  4300/4915 tools
+  4350/4915 tools
+  4400/4915 tools
+  4450/4915 tools
+  4500/4915 tools
+  4550/4915 tools
+  4600/4915 tools
+  4650/4915 tools
+  4700/4915 tools
+  4750/4915 tools
+  4800/4915 tools
+  4850/4915 tools
+  4900/4915 tools
+  4915/4915 tools
+judge done: 4915 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/compressed_tools.json and atom reports for 6988 tools
+Wrote /scratch/sg129/CS546_Project/runs/vgc/llama3.3_70b-instruct-q4_K_M/token_counts.json
+clean VGC outputs unchanged
+=== 2026-11-12 05:19:51 unit x10score_l70 finished
