@@ -1964,6 +1964,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA A100 80GB PCIe"
       }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgc@0.9",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 5658.8,
+      "finished": "2026-11-12T13:34:51.375609+00:00",
+      "slurm": {
+        "job": "12350133",
+        "node": "ccc0389.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA A100-SXM4-80GB"
+      }
     }
   ],
   "server": {
@@ -2000,6 +2015,6 @@
     },
     "workers": 4,
     "tokenizer": "llama3.1",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA A100 80GB PCIe)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA A100-SXM4-80GB)"
   }
 }
