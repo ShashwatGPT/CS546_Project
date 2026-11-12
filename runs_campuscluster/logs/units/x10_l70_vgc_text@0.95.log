@@ -1,0 +1,5 @@
+=== 2026-11-12 09:15:58 unit x10_l70_vgc_text@0.95 on ccc0351, job 12348671 (secondary), NVIDIA A100 80GB PCIe
+=== 2026-11-12 09:50:26 unit x10_l70_vgc_text@0.95 on ccc0423, job 12323347 (secondary), NVIDIA H100 80GB HBM3
+resume rotbench_noisy/vgc_text@0.95: 269 rows from vgc_text@0.95.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/vgc_text@0.95: cf=0.170 errors=0 2245s
+=== 2026-11-12 10:27:54 unit x10_l70_vgc_text@0.95 finished
