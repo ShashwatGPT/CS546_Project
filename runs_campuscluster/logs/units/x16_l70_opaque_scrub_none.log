@@ -1,0 +1,4 @@
+=== 2026-11-12 14:38:05 unit x16_l70_opaque_scrub_none on ccc0351, job 12364982 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M bfcl/opaque_scrub_none: arguments=0.938 errors=0 831s
+llama3.3:70b-instruct-q4_K_M metatool/opaque_scrub_none: selection=0.608 errors=0 628s
+=== 2026-11-12 15:02:26 unit x16_l70_opaque_scrub_none finished
