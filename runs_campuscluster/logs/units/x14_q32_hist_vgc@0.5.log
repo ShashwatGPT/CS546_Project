@@ -1,0 +1,3 @@
+=== 2026-11-12 16:13:21 unit x14_q32_hist_vgc@0.5 on ccc0351, job 12364970 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:32b-instruct-q8_0 rotbench/hist_vgc@0.5: cf=0.371 errors=0 388s
+=== 2026-11-12 16:19:51 unit x14_q32_hist_vgc@0.5 finished
