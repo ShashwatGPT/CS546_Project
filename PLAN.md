@@ -132,11 +132,14 @@ greedy answer; name agreement is the share within 0.2 of the real name. Output: 
   paired 95% bootstrap interval (10,000 resamples) and an exact McNemar p-value, schema and prompt tokens saved,
   latency and throughput, parse and hallucination rates, RQ1 ablations, RQ2 matched-savings comparisons, Pareto
   frontier and monotonicity, RoTBench by turn, BFCL failure kinds.
+- `examples/rotbench_noise.py` → `runs/baselines/rotbench_noisy_by_level.csv` (noisy RoTBench per level × turn against
+  `none`, Holm per model, level and turn) and `rotbench_noise_robustness.csv` (noisy minus clean change against
+  `none`, per clean task, sign-flip p, Holm per model and turn; `noise_cost` rows for `none`).
 - `examples/plot_baselines.py` → `runs/baselines/accuracy_vs_savings.png`.
 - `examples/summarize_vgc.py` → `runs/vgc/summary.md`, `rq3_tools.csv`, `rq3_savings_at_accuracy.csv`: scoring cost,
   RQ1 fidelity per kind, RQ3 savings@A (the largest saving at which a tool's tasks keep A × their accuracy under
   `none`, A ∈ {1.0, 0.9}) against peakedness, Spearman ρ with bootstrap intervals.
-- Statistics live in `vgc/stats.py`; 157 offline tests in `tests/` (no server or model download needed).
+- Statistics live in `vgc/stats.py`; 193 offline tests in `tests/` (no server or model download needed).
 
 ### 4.6 Orchestration and reproducibility
 
@@ -163,26 +166,27 @@ greedy answer; name agreement is the share within 0.2 of the real name. Output: 
 | 7 | MetaTool grown from 300 to 1,000 queries | 32 files, 1,000 rows each | done (Oct 25) |
 | 8 | BFCL grown from 300 to all 600 items, 262 new schemas scored | 52 files, 600 rows each | done (Oct 25) |
 | 9 | RoTBench grown from 105 to 175 tasks (third turn) | 48 files, 175 rows each | done (Oct 26, 02:33) |
-| 10 | RoTBench noisy levels: 24 conditions × 2 models, 5,718 new schemas to score | 48 files, 1,225 rows each | 9 of 48 files on the Mac (stopped Oct 26); the other 39 running on Campus Cluster since Oct 28 |
+| 10 | RoTBench noisy levels: 24 conditions × 2 models, 5,718 new schemas scored | 48 files, 1,225 rows each | done (9 files on the Mac, Oct 26; the other 39 on Campus Cluster, final check Oct 29, 10:37) |
 
-**Totals.**
+**Totals (experiments 1–10).**
 
-| | Done | When experiment 10 finishes |
-|---|---|---|
-| Downstream result files | 132 clean + 9 noisy = 141 | 180 |
-| Evaluated model requests (one per task and condition) | 71,600 clean + 11,025 noisy = 82,625 | 130,400 |
-| VGC atom regenerations (per model) | 8,597 over 1,270 schemas | plus about 49,600 over 5,718 noisy schemas |
-| VGC judge calls (per model) | 5,886 (Qwen), 6,131 (Llama) | more for the noisy schemas |
-| Peakedness | 1,270 tools × 2 models | 6,988 tools × 2 models |
+| | Done |
+|---|---|
+| Downstream result files | 132 clean + 48 noisy = 180 |
+| Evaluated model requests (one per task and condition) | 71,600 clean + 58,800 noisy = 130,400 |
+| VGC atom regenerations (per model) | 58,164 over 6,988 schemas (8,597 clean + 49,567 noisy) |
+| VGC judge calls (per model) | 5,886 (Qwen), 6,131 (Llama) for the clean schemas, more for the noisy ones (`runs_campuscluster/`) |
+| Peakedness | 6,988 tools × 2 models |
 
-Every clean result file is complete (every task present, no request errors). Within experiment 10, one request failed
-with an Ollama HTTP 500 (Qwen, `last@0.5`, task `rotbench_heavy_57`); it is rerun when the experiment is finished
-(TODOs.md, stage 5).
+Every result file is complete (every task present). Nine replies in experiment 10 (2 Qwen, 7 Llama), and some clean
+ones, fail on every rerun because the model repeats itself until Ollama aborts. They are kept and scored wrong
+(`runs_campuscluster/README.md`). Later experiments on Campus Cluster (TODOs.md, 3b: E11–E24 and the larger models)
+are not counted here; see `runs_campuscluster/README.md`.
 
-## 6. Experiment 10: stopped on the Mac, finishing on Campus Cluster
+## 6. Experiment 10: stopped on the Mac, finished on Campus Cluster
 
-Since 2026-10-28, Campus Cluster runs only the missing work (39 files, scoring and peakedness) into the same `runs/`
-folder, on mixed GPUs, by the user's decision. See [TODOs.md](TODOs.md), section 1, and `runs_campuscluster/README.md`.
+From 2026-10-28, Campus Cluster ran only the missing work (39 files, scoring and peakedness) into the same `runs/`
+folder, on mixed GPUs, by the user's decision. It finished on 2026-10-29 (final check 10:37). See [TODOs.md](TODOs.md), section 1, and `runs_campuscluster/README.md`.
 The Mac's history follows.
 
 
@@ -209,11 +213,16 @@ r = 0.5 0.170–0.189; r = 0.25 0.162–0.167.
   loss up to 23% saved, but on third-turn tasks almost every compressed condition is 3–10 points lower, whatever the
   saving (a lead to investigate, p 0.035–0.07).
 - **RQ3.** Name peakedness predicts savings only weakly on MetaTool (ρ ≈ 0.15–0.18) and not on BFCL (ρ ≈ 0.0–0.08).
+- **Robustness (noisy RoTBench, experiment 10).** The noise alone costs 13–21 points on third-turn tasks for every
+  model. Light VGC (τ ≥ 0.8, 5–9% saved) stays within noise on noisy schemas. Compression does not cost significantly
+  more on noisy schemas than on clean ones: 1 of 316 paired rows is significant after Holm, and that one comes from a
+  gain on clean tasks. The third-turn weakness reappears on noisy tasks, but smaller: 38 of 46 conditions are below no
+  compression, with a median of −2.9 points.
 
 ## 8. Next
 
 Toward ACL: the experiment plan (what runs, what does not, and why) is [TODOs.md](TODOs.md), section 3b. The must-have
 experiments come first: E18 random control, E20 cross-model transfer, E12 kind-aware VGC, E15 and E15b judge validation.
 
-See [TODOs.md](TODOs.md): finish experiment 10, rerun failed requests, report the noisy results by level and turn,
-compare compression on noisy and clean schemas, update the write-up, and investigate the third-turn effect.
+See [TODOs.md](TODOs.md): decide how RQ3 treats the noisy tools, and investigate the third-turn effect. Experiment 10,
+its by-level report and the comparison with clean schemas are done (section 4.5).

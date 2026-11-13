@@ -102,7 +102,7 @@ git credential store, never in a file in the repo; `.gitignore` excludes `.env*`
 
 ```sh
 zsh examples/start_ollama.sh                   # if the server is not running yet
-python3 -m unittest discover -s tests -t .     # 157 tests, offline
+python3 -m unittest discover -s tests -t .     # 193 tests, offline
 python3 examples/check_environment.py          # must end with "Environment matches environment.lock.json."
 ```
 
@@ -160,21 +160,21 @@ Status when stopped (18:12, Oct 26): Qwen has 9 of its 11 baseline conditions, c
 `llmlingua2@0.25` was in progress and is lost (a condition file is written only when it finishes), so a resume starts
 with Qwen's `llmlingua2@0.25` and `no_desc`. Nothing else has run.
 
-- [ ] **Stage 1: baselines.** `none`, first-k, last-k and LLMLingua-2 at r = 0.75, 0.5, 0.25, and `no_desc`; 11
+- [x] **Stage 1: baselines.** `none`, first-k, last-k and LLMLingua-2 at r = 0.75, 0.5, 0.25, and `no_desc`; 11
       conditions per model, about 9–10 h per model. Pushed as "Noisy RoTBench (1,225 tasks): baselines for <model>".
-- [ ] **Stage 2: VGC scoring of the 5,718 new tool schemas** (about 49,600 atoms; about 16 h per model, the longest
+- [x] **Stage 2: VGC scoring of the 5,718 new tool schemas** (about 49,600 atoms; about 16 h per model, the longest
       stage): regenerate, judge, compress, then token counts. Pushed as "Score VGC atoms for the noisy RoTBench tools
       (<model>)". Regenerations and judge scores are appended one tool per line and resumed per tool, but are only
       pushed when a model's scoring finishes; work after the last push is redone if the run moves.
-- [ ] **Stage 3: VGC conditions.** `vgc@τ` and `vgc_text@τ` for τ ∈ {0.95, 0.9, 0.8, 0.7, 0.5}, and
+- [x] **Stage 3: VGC conditions.** `vgc@τ` and `vgc_text@τ` for τ ∈ {0.95, 0.9, 0.8, 0.7, 0.5}, and
       `drop_description`, `drop_param_description`, `drop_optional_property`; 13 per model, about 11–13 h per model.
       Pushed as "Noisy RoTBench (1,225 tasks): VGC conditions for <model>".
-- [ ] **Stage 4: name peakedness of the noisy tools** (about 4–5 h per model; only used for RQ3). Pushed as "Add name
+- [x] **Stage 4: name peakedness of the noisy tools** (about 4–5 h per model; only used for RQ3). Pushed as "Add name
       peakedness for the noisy RoTBench tools".
-- [ ] **Stage 5: rerun failed requests.** A request that failed (an Ollama HTTP 500, for example) is stored with an
+- [x] **Stage 5: rerun failed requests.** A request that failed (an Ollama HTTP 500, for example) is stored with an
       `error`, scores 0, and its file counts as finished. `examples/drop_failed_rows.py` removes such rows, and the
       tasks are run again, up to three times. Known so far: Qwen, `last@0.5`, task `rotbench_heavy_57`.
-- [ ] **Stage 6: check.** Tests pass; 48 result files with 1,225 rows each and no failed rows
+- [x] **Stage 6: check.** Tests pass; 48 result files with 1,225 rows each and no failed rows
       (`python3 examples/drop_failed_rows.py --check runs/baselines/*/rotbench_noisy/*.jsonl`); the environment still
       matches the lock file. The log then ends with `=== <time> done`.
 
@@ -183,16 +183,20 @@ minutes).
 
 ## 2. Analysis and write-up (after section 1)
 
-- [ ] **Report noisy RoTBench by noise level and by turn.** `summarize_baselines.py` has `by_turn` for clean RoTBench
+Done 2026-11-12 (branch `noisy-by-level`) except RQ3: `examples/rotbench_noise.py` writes
+`runs/baselines/rotbench_noisy_by_level.csv` and `rotbench_noise_robustness.csv`; the findings are in README.md under
+"Robustness: noisy RoTBench". Experiment 10 itself finished on Campus Cluster on 2026-10-29 (stages 1–6 below).
+
+- [x] **Report noisy RoTBench by noise level and by turn.** `summarize_baselines.py` has `by_turn` for clean RoTBench
       only. Add the same table for `rotbench_noisy`, split by level (the category starts with the level, e.g.
       `heavy/TG`, `heavy/turn3/TG`) and by turn, each against `none` on the same subset, with paired bootstrap CIs and
       McNemar p-values.
-- [ ] **Answer the robustness question:** does compression cost more on noisy schemas than on clean ones? Compare each
+- [x] **Answer the robustness question:** does compression cost more on noisy schemas than on clean ones? Compare each
       condition's Δ on `rotbench_noisy` with its Δ on `rotbench` (same turn), per model. Slight, medium and heavy hold
       two noisy copies of each clean item and union one, so noisy and clean tasks are related.
 - [ ] **RQ3 with the noisy tools:** say whether they are pooled with the clean tools or reported separately. Their
       names are deliberately perturbed, so peakedness is expected to fall.
-- [ ] **Update README.md, METRICS.md, runs/README.md** (add family 10, noisy RoTBench, with its dates; remove "noisy
+- [x] **Update README.md, METRICS.md, runs/README.md** (add family 10, noisy RoTBench, with its dates; remove "noisy
       levels" from the future-work list), CODE_OVERVIEW.md (`rotbench_noisy`, `examples/extend_rotbench_noisy.py`,
       `examples/run_rotbench_noisy.sh`, `examples/check_environment.py`) and PLAN.md. Check every number against the
       tables, then commit and push.

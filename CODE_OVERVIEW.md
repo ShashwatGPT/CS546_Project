@@ -38,6 +38,7 @@ examples/
   build_baselines.py     precompute baseline-compressed descriptions and token counts (needs transformers, llmlingua)
   run_baselines.py       evaluate the baselines with an Ollama model; resumable
   summarize_baselines.py accuracy, compression, cost; RQ1 ablations, RQ2 matched savings, Pareto, monotonicity; RoTBench by turn
+  rotbench_noise.py      noisy RoTBench by level and turn, and its change against clean RoTBench per clean task
   plot_baselines.py      accuracy against schema tokens saved (needs matplotlib)
   score_vgc.py           VGC on every benchmark schema: regenerate, judge, compress (two phases, resumable)
   build_vgc.py           token counts for VGC's compressed schemas (needs transformers)
@@ -204,5 +205,5 @@ runs at about half the speed. Numbers from quantized models should be labelled a
 - GPT-4.1-mini runs (waiting for the go-ahead and an API key)
 - Judge calibration against human labels (Appendix C.4)
 - Joint (beam) compression downstream; only the independent rule is evaluated
-- RoTBench noisy levels: implemented (`rotbench_noisy`), run stopped part-way; see TODOs.md
+- (RoTBench noisy levels are done: dataset `rotbench_noisy`, experiment 10, analysed by `examples/rotbench_noise.py`)
 - The open issues listed in the README (joint guarantees, coarse optional-property atoms, rule-based sentence splitter)
