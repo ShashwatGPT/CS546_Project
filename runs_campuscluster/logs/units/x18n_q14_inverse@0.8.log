@@ -1,0 +1,3 @@
+=== 2026-11-13 08:56:30 unit x18n_q14_inverse@0.8 on ccc0333, job 12389590 (secondary), NVIDIA A40
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/inverse@0.8: cf=0.238 errors=1 1779s
+=== 2026-11-13 09:26:13 unit x18n_q14_inverse@0.8 finished
