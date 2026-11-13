@@ -1,0 +1,5 @@
+=== 2026-11-13 08:02:54 unit x18n_l70_random@0.5_s1 on ccc0420, job 12375833 (secondary), NVIDIA H100 80GB HBM3
+=== 2026-11-13 08:30:51 unit x18n_l70_random@0.5_s1 on ccc0420, job 12379449 (secondary), NVIDIA H100 80GB HBM3
+resume rotbench_noisy/random@0.5_s1: 744 rows from random@0.5_s1.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/random@0.5_s1: cf=0.141 errors=0 1131s
+=== 2026-11-13 08:49:46 unit x18n_l70_random@0.5_s1 finished
