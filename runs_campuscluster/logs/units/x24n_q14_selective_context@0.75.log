@@ -1,0 +1,3 @@
+=== 2026-11-13 12:46:12 unit x24n_q14_selective_context@0.75 on ccc0351, job 12400151 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/selective_context@0.75: cf=0.233 errors=0 1538s
+=== 2026-11-13 13:11:50 unit x24n_q14_selective_context@0.75 finished
