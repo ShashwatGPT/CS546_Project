@@ -9,10 +9,11 @@
     0.5,
     0.25
   ],
-  "texts": 3423,
+  "texts": 3832,
   "datasets": [
     "metatool",
     "bfcl",
-    "rotbench"
+    "rotbench",
+    "rotbench_noisy"
   ]
 }

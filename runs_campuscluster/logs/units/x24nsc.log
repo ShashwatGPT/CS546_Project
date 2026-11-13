@@ -1,0 +1,13 @@
+=== 2026-11-13 08:14:15 unit x24nsc on ccc0333, job 12389604 (secondary), NVIDIA A40
+3832 distinct descriptions; GPT-2 on cuda
+compressed in 30s
+qwen2.5 metatool selective_context@0.75=0.137 selective_context@0.5=0.281 selective_context@0.25=0.417
+qwen2.5 bfcl selective_context@0.75=0.065 selective_context@0.5=0.124 selective_context@0.25=0.182
+qwen2.5 rotbench selective_context@0.75=0.109 selective_context@0.5=0.210 selective_context@0.25=0.302
+qwen2.5 rotbench_noisy selective_context@0.75=0.108 selective_context@0.5=0.208 selective_context@0.25=0.299
+llama3.1 metatool selective_context@0.75=0.137 selective_context@0.5=0.281 selective_context@0.25=0.417
+llama3.1 bfcl selective_context@0.75=0.065 selective_context@0.5=0.124 selective_context@0.25=0.182
+llama3.1 rotbench selective_context@0.75=0.110 selective_context@0.5=0.211 selective_context@0.25=0.301
+llama3.1 rotbench_noisy selective_context@0.75=0.109 selective_context@0.5=0.209 selective_context@0.25=0.298
+committed table entries kept
+=== 2026-11-13 08:17:31 unit x24nsc finished
