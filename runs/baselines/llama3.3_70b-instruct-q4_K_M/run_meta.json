@@ -2759,6 +2759,36 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "hist_vgc@0.8",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2831.8,
+      "finished": "2026-11-13T17:53:21.486807+00:00",
+      "slurm": {
+        "job": "12379449",
+        "node": "ccc0420.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "hist_vgc@0.95",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 3427.4,
+      "finished": "2026-11-13T17:57:26.252767+00:00",
+      "slurm": {
+        "job": "12389640",
+        "node": "ccc0457.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
     }
   ],
   "server": {
@@ -2780,7 +2810,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "ff972546ea854dd4b752657ff3dcbf5e05673512",
+    "git_commit": "d7d895537fc807779ab9a83d915e78709696adda",
     "git_dirty": false
   },
   "settings": {
@@ -2795,6 +2825,6 @@
     },
     "workers": 4,
     "tokenizer": "llama3.1",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 NVL)"
   }
 }
