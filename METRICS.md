@@ -93,6 +93,13 @@ not counted as independent. It has a paired bootstrap interval over clean tasks 
 sign-flip permutation p (10,000 flips), with Holm's correction per model and turn over the conditions at level `all`.
 `noise_cost` rows give `mean noisy cf(none) − clean cf(none)` per clean task: what the noise costs without compression.
 
+**Third-turn rates** (`examples/third_turn_failures.py`, `third_turn_rates.csv`): over the 23 main compressed
+conditions, P(lost | right under `none`) is the share of (task, condition) pairs that flip from right to wrong among
+the tasks right under `none`. P(gained | wrong) is the reverse. Both are given per turn, with the third-turn minus
+first-turn difference and a 95% bootstrap interval that resamples tasks within each turn (2,000 draws).
+`predicted_t3_delta` = −P(lost)₁ · acc₃ + P(gained)₁ · (1 − acc₃): the third-turn change expected from the first-turn
+rates and the third turn's accuracy under `none`.
+
 **Monotonicity** (`monotonicity`, RQ2's predicted decline): per method, from `none` in order of saving, Spearman ρ
 between saving and accuracy, the number of steps where accuracy rose, the largest rise, and whether any condition is
 significantly above `none` (its Δ interval excludes 0). A rise smaller than the Δ interval is noise.

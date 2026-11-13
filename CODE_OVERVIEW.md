@@ -39,6 +39,7 @@ examples/
   run_baselines.py       evaluate the baselines with an Ollama model; resumable
   summarize_baselines.py accuracy, compression, cost; RQ1 ablations, RQ2 matched savings, Pareto, monotonicity; RoTBench by turn
   rotbench_noise.py      noisy RoTBench by level and turn, and its change against clean RoTBench per clean task
+  third_turn_failures.py RoTBench third turn: loss/gain rates per turn, and each reply's failure class
   plot_baselines.py      accuracy against schema tokens saved (needs matplotlib)
   score_vgc.py           VGC on every benchmark schema: regenerate, judge, compress (two phases, resumable)
   build_vgc.py           token counts for VGC's compressed schemas (needs transformers)

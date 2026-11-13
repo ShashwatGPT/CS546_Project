@@ -135,11 +135,15 @@ greedy answer; name agreement is the share within 0.2 of the real name. Output: 
 - `examples/rotbench_noise.py` → `runs/baselines/rotbench_noisy_by_level.csv` (noisy RoTBench per level × turn against
   `none`, Holm per model, level and turn) and `rotbench_noise_robustness.csv` (noisy minus clean change against
   `none`, per clean task, sign-flip p, Holm per model and turn; `noise_cost` rows for `none`).
+- `examples/third_turn_failures.py` → `runs/baselines/third_turn_rates.csv` (P(lost | right under `none`) and
+  P(gained | wrong) per turn, with a task-bootstrap interval for the turn difference) and `third_turn_failures.csv`
+  (each third-turn reply classified: repeat_call, stops_early, keeps_going, repeat_tool, wrong_tool, wrong_args, unparsed).
+- `examples/summarize_vgc.py`: rotbench_noisy tools are reported separately from the clean tools in RQ3 (never pooled).
 - `examples/plot_baselines.py` → `runs/baselines/accuracy_vs_savings.png`.
 - `examples/summarize_vgc.py` → `runs/vgc/summary.md`, `rq3_tools.csv`, `rq3_savings_at_accuracy.csv`: scoring cost,
   RQ1 fidelity per kind, RQ3 savings@A (the largest saving at which a tool's tasks keep A × their accuracy under
   `none`, A ∈ {1.0, 0.9}) against peakedness, Spearman ρ with bootstrap intervals.
-- Statistics live in `vgc/stats.py`; 193 offline tests in `tests/` (no server or model download needed).
+- Statistics live in `vgc/stats.py`; 199 offline tests in `tests/` (no server or model download needed).
 
 ### 4.6 Orchestration and reproducibility
 
@@ -218,11 +222,15 @@ r = 0.5 0.170–0.189; r = 0.25 0.162–0.167.
   more on noisy schemas than on clean ones: 1 of 316 paired rows is significant after Holm, and that one comes from a
   gain on clean tasks. The third-turn weakness reappears on noisy tasks, but smaller: 38 of 46 conditions are below no
   compression, with a median of −2.9 points.
+- **Third-turn effect, explained.** Compression is no more likely to break a correct third-turn task than a correct
+  first-turn one. Third-turn tasks lose more because more of them start out right (`third_turn_rates.csv`).
+- **RQ3, noisy tools (reported separately).** Peakedness is unchanged by the noise, but name agreement halves
+  (0.08 vs 0.17–0.19). The link to savings is as weak as on clean tools (ρ ≈ 0.07–0.13).
 
 ## 8. Next
 
 Toward ACL: the experiment plan (what runs, what does not, and why) is [TODOs.md](TODOs.md), section 3b. The must-have
 experiments come first: E18 random control, E20 cross-model transfer, E12 kind-aware VGC, E15 and E15b judge validation.
 
-See [TODOs.md](TODOs.md): decide how RQ3 treats the noisy tools, and investigate the third-turn effect. Experiment 10,
-its by-level report and the comparison with clean schemas are done (section 4.5).
+See [TODOs.md](TODOs.md), section 3b: the remaining cluster units, and E15 (human labels for the judge). Experiment 10,
+its analysis, RQ3 with the noisy tools and the third-turn question are done (section 4.5).

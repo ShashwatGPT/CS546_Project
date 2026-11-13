@@ -178,6 +178,10 @@ How it was analysed: `examples/rotbench_noise.py` writes two files.
 
 The script reads every model and condition present, so it also covers the larger models and the later control conditions. The README gives the findings.
 
+Also from 2026-11-12:
+- `examples/third_turn_failures.py` writes `baselines/third_turn_rates.csv` and `baselines/third_turn_failures.csv` (the third-turn question, clean and noisy).
+- `examples/summarize_vgc.py` reports the noisy tools apart from the clean ones in `vgc/summary.md` (RQ3): `all` is the clean tools only, and the terciles carry a `tool_set` column.
+
 Setting: mixed, by the user's decision. The 7B/8B clean rows and 9 of Qwen's noisy files ran on the Mac; the rest of family 10 ran on several cluster GPU types (`run_meta.json`, `slurm`). The noisy atoms were judged by `qwen3.5:4b-nvfp4` on CUDA and the clean atoms by `qwen3.5:4b` on the Mac. VGC-family comparisons between clean and noisy therefore mix two builds of the judge.
 
 ### Scope decisions and their consequences

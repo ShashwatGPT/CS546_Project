@@ -183,7 +183,7 @@ minutes).
 
 ## 2. Analysis and write-up (after section 1)
 
-Done 2026-11-12 (branch `noisy-by-level`) except RQ3: `examples/rotbench_noise.py` writes
+Done 2026-11-12 (branch `noisy-by-level`), RQ3 included: `examples/rotbench_noise.py` writes
 `runs/baselines/rotbench_noisy_by_level.csv` and `rotbench_noise_robustness.csv`; the findings are in README.md under
 "Robustness: noisy RoTBench". Experiment 10 itself finished on Campus Cluster on 2026-10-29 (stages 1–6 below).
 
@@ -194,7 +194,7 @@ Done 2026-11-12 (branch `noisy-by-level`) except RQ3: `examples/rotbench_noise.p
 - [x] **Answer the robustness question:** does compression cost more on noisy schemas than on clean ones? Compare each
       condition's Δ on `rotbench_noisy` with its Δ on `rotbench` (same turn), per model. Slight, medium and heavy hold
       two noisy copies of each clean item and union one, so noisy and clean tasks are related.
-- [ ] **RQ3 with the noisy tools:** say whether they are pooled with the clean tools or reported separately. Their
+- [x] **RQ3 with the noisy tools:** (done 2026-11-12: reported separately, never pooled; README RQ3) say whether they are pooled with the clean tools or reported separately. Their
       names are deliberately perturbed, so peakedness is expected to fall.
 - [x] **Update README.md, METRICS.md, runs/README.md** (add family 10, noisy RoTBench, with its dates; remove "noisy
       levels" from the future-work list), CODE_OVERVIEW.md (`rotbench_noisy`, `examples/extend_rotbench_noisy.py`,
@@ -203,7 +203,9 @@ Done 2026-11-12 (branch `noisy-by-level`) except RQ3: `examples/rotbench_noise.p
 
 ## 3. Open questions (not started)
 
-- [ ] **Why does compression hurt on third-turn tasks whatever it removes?** On clean third-turn tasks 44 of 46
+- [x] **Why does compression hurt on third-turn tasks whatever it removes?** (answered 2026-11-12: the higher
+      accuracy under `none` on the third turn, not extra fragility; P(lost | right) is not higher on the third turn in
+      any model or dataset. `examples/third_turn_failures.py`, `runs/baselines/third_turn_rates.csv`, README RQ2.) On clean third-turn tasks 44 of 46
       compressed conditions are below `none`, by about the same amount for light compression and for no descriptions
       (McNemar p 0.035–0.07). Look at the replies: does any change to the schema make the model repeat or abandon the
       earlier calls in the history? The noisy third-turn results (490 tasks) will give more data.
