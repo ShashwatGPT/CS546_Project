@@ -1,0 +1,3 @@
+=== 2026-11-13 12:31:33 unit x24n_q14_easytool on ccc0389, job 12396220 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/easytool: cf=0.238 errors=0 2028s
+=== 2026-11-13 13:05:25 unit x24n_q14_easytool finished
