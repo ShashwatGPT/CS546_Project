@@ -1,0 +1,15 @@
+=== 2026-11-12 23:52:58 unit x18nbuild on ccc0351, job 12379427 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:14b-instruct-q8_0 metatool: 32 conditions, largest saving gap 0.10 pp
+qwen2.5:14b-instruct-q8_0 bfcl: 25 conditions, largest saving gap 0.10 pp
+qwen2.5:14b-instruct-q8_0 rotbench: 21 conditions, largest saving gap 0.10 pp
+qwen2.5:14b-instruct-q8_0 rotbench_noisy: 21 conditions, largest saving gap 0.10 pp
+qwen2.5:32b-instruct-q8_0 metatool: 32 conditions, largest saving gap 0.10 pp
+qwen2.5:32b-instruct-q8_0 bfcl: 25 conditions, largest saving gap 0.10 pp
+qwen2.5:32b-instruct-q8_0 rotbench: 21 conditions, largest saving gap 0.10 pp
+qwen2.5:32b-instruct-q8_0 rotbench_noisy: 21 conditions, largest saving gap 0.10 pp
+llama3.3:70b-instruct-q4_K_M metatool: 32 conditions, largest saving gap 0.10 pp
+llama3.3:70b-instruct-q4_K_M bfcl: 25 conditions, largest saving gap 0.10 pp
+llama3.3:70b-instruct-q4_K_M rotbench: 21 conditions, largest saving gap 0.10 pp
+llama3.3:70b-instruct-q4_K_M rotbench_noisy: 21 conditions, largest saving gap 0.10 pp
+committed table entries kept
+=== 2026-11-13 00:39:55 unit x18nbuild finished
