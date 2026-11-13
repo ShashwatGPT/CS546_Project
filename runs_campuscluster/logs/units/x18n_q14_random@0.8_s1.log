@@ -1,0 +1,5 @@
+=== 2026-11-13 06:39:36 unit x18n_q14_random@0.8_s1 on ccc0333, job 12389350 (secondary), NVIDIA A40
+=== 2026-11-13 07:02:04 unit x18n_q14_random@0.8_s1 on ccc0333, job 12389590 (secondary), NVIDIA A40
+resume rotbench_noisy/random@0.8_s1: 869 rows from random@0.8_s1.rows.tmp
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/random@0.8_s1: cf=0.243 errors=1 585s
+=== 2026-11-13 07:11:52 unit x18n_q14_random@0.8_s1 finished
