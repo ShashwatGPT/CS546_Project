@@ -2609,6 +2609,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "random@0.95_s2",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 5970.9,
+      "finished": "2026-11-13T13:31:30.191319+00:00",
+      "slurm": {
+        "job": "12389578",
+        "node": "ccc0389.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA A100-SXM4-80GB"
+      }
     }
   ],
   "server": {
@@ -2630,7 +2645,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "215a0efd087ad47a1ae79101c0859e7bd1464b52",
+    "git_commit": "ae1d06bd3987513cbd4525c82a9bfc27ceac5929",
     "git_dirty": false
   },
   "settings": {
@@ -2645,6 +2660,6 @@
     },
     "workers": 4,
     "tokenizer": "llama3.1",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA A100-SXM4-80GB)"
   }
 }
