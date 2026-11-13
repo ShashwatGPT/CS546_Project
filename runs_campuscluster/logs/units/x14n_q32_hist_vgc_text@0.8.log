@@ -1,0 +1,3 @@
+=== 2026-11-13 12:07:48 unit x14n_q32_hist_vgc_text@0.8 on ccc0333, job 12389660 (secondary), NVIDIA A40
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/hist_vgc_text@0.8: cf=0.244 errors=0 3793s
+=== 2026-11-13 13:11:03 unit x14n_q32_hist_vgc_text@0.8 finished

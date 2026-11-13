@@ -2909,6 +2909,36 @@
         "partition": "IllinoisComputes-GPU",
         "gpu": "NVIDIA A100-SXM4-80GB"
       }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "hist_vgc_text@0.8",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 3792.9,
+      "finished": "2026-11-13T19:11:03.686423+00:00",
+      "slurm": {
+        "job": "12389660",
+        "node": "ccc0333.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A40"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "hist_vgc_text@0.5",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 3326.2,
+      "finished": "2026-11-13T19:16:26.735359+00:00",
+      "slurm": {
+        "job": "12389616",
+        "node": "ccc0387.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA A100-SXM4-80GB"
+      }
     }
   ],
   "server": {
@@ -2930,7 +2960,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "527d03b3b9a5fdc05fe794b2ba59aecc73795ba1",
+    "git_commit": "dd25cfe776f7f88646821fee9cf87881bc30a8d0",
     "git_dirty": false
   },
   "settings": {
