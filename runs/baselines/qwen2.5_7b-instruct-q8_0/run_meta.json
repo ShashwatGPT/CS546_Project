@@ -3941,6 +3941,15 @@
       "errors": 0,
       "seconds": 2384.2,
       "finished": "2026-11-14T22:01:55.726480+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "selective_context@0.5",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2273.5,
+      "finished": "2026-11-14T22:39:55.126413+00:00"
     }
   ],
   "server": {
@@ -3962,7 +3971,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "67774ed2bbd7affb124d05c912450d4618f38cfc",
+    "git_commit": "c0e1907b72bc369308cd2fcba599e4b51d683835",
     "git_dirty": false
   },
   "settings": {
