@@ -3932,6 +3932,15 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "selective_context@0.75",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2384.2,
+      "finished": "2026-11-14T22:01:55.726480+00:00"
     }
   ],
   "server": {
@@ -3949,11 +3958,11 @@
       "quantization_level": "Q8_0"
     },
     "machine": {
-      "platform": "Linux-5.14.0-687.58.1.el9_8.x86_64-x86_64-with-glibc2.34",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.43",
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "0b48739bd938b4bdefb83074b513a40a97c9b65c",
+    "git_commit": "67774ed2bbd7affb124d05c912450d4618f38cfc",
     "git_dirty": false
   },
   "settings": {
@@ -3968,6 +3977,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (ICRN, NVIDIA H200 NVL MIG 1g.18gb)"
   }
 }
