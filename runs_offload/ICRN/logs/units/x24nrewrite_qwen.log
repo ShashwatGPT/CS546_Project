@@ -1,0 +1,13 @@
+=== 2026-11-14 21:09:11 unit x24nrewrite_qwen on jupyter-sg129, job none (), NVIDIA H200 NVL MIG 1g.18gb
+easytool rewrites with qwen2.5:7b-instruct-q8_0: 6114 done, 874 to go
+  100/874 tools, 1 kept their original text
+  200/874 tools, 3 kept their original text
+  300/874 tools, 4 kept their original text
+  400/874 tools, 5 kept their original text
+  500/874 tools, 6 kept their original text
+  600/874 tools, 8 kept their original text
+  700/874 tools, 10 kept their original text
+  800/874 tools, 16 kept their original text
+  874/874 tools, 17 kept their original text
+easytool done: 874 tools, 0 failed (retried on the next run)
+=== 2026-11-14 21:22:04 unit x24nrewrite_qwen finished
