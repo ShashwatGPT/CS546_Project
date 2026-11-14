@@ -1,0 +1,3 @@
+=== 2026-11-14 16:54:26 unit x24n_llama_easytool on ccc0333, job 12442185 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 rotbench_noisy/easytool: cf=0.131 errors=1 2209s
+=== 2026-11-14 17:31:20 unit x24n_llama_easytool finished
