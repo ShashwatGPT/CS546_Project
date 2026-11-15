@@ -1,0 +1,4 @@
+=== 2026-11-15 17:11:13 unit nr_qwen_vgc_kind_b_dropopt on ccc0324, job 12453784 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 rotbench/vgc_kind_b_dropopt: cf=0.263 errors=0 161s
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/vgc_kind_b_dropopt: cf=0.210 errors=0 1320s
+=== 2026-11-15 17:36:00 unit nr_qwen_vgc_kind_b_dropopt finished
