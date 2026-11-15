@@ -18,7 +18,7 @@
 set -u
 POOL=/scratch/sg129/vgc-pool
 MIXED=10; SCORERS=3  # 2026-11-10: was 6 + 2; three scoring units run in parallel, secondary is congested
-IC_HOURS_CAP=0  # 2026-11-15 (coordinator): secondary only for the next round, IllinoisComputes at 32.3 h. Was 100: 2026-11-11 (Shashwat): IllinoisComputes-GPU too, up to 100 GPU-hours; was 0 (secondary only) from 2026-11-09
+IC_HOURS_CAP=98  # 2026-11-15 (Shashwat, via cs546p_macpro): IllinoisComputes freely up to the 100 h cap, new submissions stop at 98 h. Before: 0 (secondary only), with IllinoisComputes at 32.3 h. Was 100: 2026-11-11 (Shashwat): IllinoisComputes-GPU too, up to 100 GPU-hours; was 0 (secondary only) from 2026-11-09
 # AE7763_100g_512G_A100 (IllinoisComputes A100 nodes): on ccc0388 and ccc0390 the NVSwitch fabric manager had failed
 # and cuInit found no device (2026-10-28), so Ollama ran on the CPU; those two are in $POOL/bad_nodes (excluded), and a
 # worker that finds no CUDA GPU claims nothing. Added back 2026-11-11 for ccc0387 and ccc0389.

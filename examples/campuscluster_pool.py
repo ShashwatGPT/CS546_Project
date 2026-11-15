@@ -201,7 +201,8 @@ def units():
             for c in E24 for key in SLUGS]
     # Next round (2026-11-15): every condition for every model, where nr_datasets runs it (tables already committed)
     light = (Path(__file__).resolve().parent.parent / "runs/text_baselines/light_baselines.json").exists()
-    for c in NR6 + NR7 + (NR8 if light else ()) + NR9 + NR10 + NR11 + NR13 + NR14:  # NR8 once its tables exist
+    # 2026-11-15 (Shashwat): what unblocks stage 2 first (Exp 6, then 7, 13, 14), then the rest
+    for c in NR6 + NR7 + NR13 + NR14 + (NR8 if light else ()) + NR9 + NR10 + NR11:  # NR8 once its tables exist
         out += [(f"nr_{key}_{c}", ()) for key in SLUGS if nr_datasets(key, c)]
     # Exp 15: the clean-name rebuild and judging (H100, like the other scoring), then vgc_cn@τ
     out += [(f"nr15score_{key}", ()) for key in SLUGS]
