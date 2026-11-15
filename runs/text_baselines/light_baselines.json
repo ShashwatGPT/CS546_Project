@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    "last@0.9",
+    "llmlingua2@0.9",
+    "selective_context@0.9"
+  ],
+  "texts": 3832,
+  "device": "cuda",
+  "seconds": {
+    "last@0.9": 0.34118542599026114,
+    "llmlingua2@0.9": 196.93379512696993,
+    "selective_context@0.9": 27.978445401997305
+  },
+  "llmlingua2_model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+  "selective_context_scorer": "openai-community/gpt2",
+  "truncation_tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+  "llmlingua2_fallbacks": []
+}
