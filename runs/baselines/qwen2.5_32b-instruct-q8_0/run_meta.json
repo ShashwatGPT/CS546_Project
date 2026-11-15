@@ -3194,6 +3194,36 @@
         "partition": "secondary",
         "gpu": "NVIDIA A100 80GB PCIe"
       }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgcs_kind_b@0.22",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 470.2,
+      "finished": "2026-11-15T19:58:14.735022+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgcs_kind_b@0.29",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 424.9,
+      "finished": "2026-11-15T20:21:53.531092+00:00",
+      "slurm": {
+        "job": "12453241",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
     }
   ],
   "server": {
@@ -3215,7 +3245,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "0bc491efcc02fd3174f9ef392d1f3b52da227dff",
+    "git_commit": "c60459e6ba7fa000eb2cd8916dd17f6a14994b23",
     "git_dirty": false
   },
   "settings": {
