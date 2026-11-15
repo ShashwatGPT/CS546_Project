@@ -18,7 +18,8 @@ runs/baselines/e22_retrieval.csv, per model:
 These are direct pairs at each arm's own saving (nothing interpolated). Standard library only (BM25 from
 examples/score_contrast.py).
 
-    python3 examples/e22_retrieval.py
+    python3 examples/e22_retrieval.py            # Qwen2.5-7B, Llama-3.1-8B
+    python3 examples/e22_retrieval.py --scale    # Qwen2.5-14B, Qwen2.5-32B, Llama-3.3-70B: runs/baselines/e22_scale.csv
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from examples.e18_paired import MODELS, RUNS, SAMPLES, SEED, compare, holm, load_rows, outcome, write
+from examples.e18_paired import E21_REFS, MODELS, RUNS, SAMPLES, SEED, compare, holm, load_rows, outcome, write
 from examples.run_baselines import task_view
 from vgc import stats
 from vgc.baselines import parse_condition
@@ -59,11 +60,11 @@ def hits(tasks, retriever):
     return {i: t.gold in {tool["name"] for tool in task_view(t, retriever, {})[0].tools} for i, t in tasks.items()}
 
 
-def e22(runs, missing):
+def e22(runs, missing, models=MODELS):
     tasks = {t.id: t for t in load_tasks("metatool", ROOT / "data")}
     hit = {r: hits(tasks, r) for r in RETRIEVERS}
     out = []
-    for model in MODELS:
+    for model in models:
         folder = runs / "baselines" / model / "metatool"
         none = load_rows(runs, model, "metatool", "none")
         conditions = sorted(p.stem for p in folder.glob("*.jsonl") if retriever_of(p.stem))
@@ -119,11 +120,14 @@ def e22(runs, missing):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs", type=Path, default=RUNS)
+    parser.add_argument("--scale", action="store_true",
+                        help="Qwen2.5-14B, Qwen2.5-32B and Llama-3.3-70B instead, to runs/baselines/e22_scale.csv, with "
+                             "Holm over these models only so the 7B/8B rows are unchanged")
     args = parser.parse_args(argv)
     missing = []
-    rows = e22(args.runs, missing)
-    write(rows, FIELDS, args.runs / "baselines/e22_retrieval.csv")
-    print(f"E22: {len(rows)} rows")
+    rows = e22(args.runs, missing, models=tuple(E21_REFS) if args.scale else MODELS)
+    write(rows, FIELDS, args.runs / ("baselines/e22_scale.csv" if args.scale else "baselines/e22_retrieval.csv"))
+    print(f"E22{' at scale' if args.scale else ''}: {len(rows)} rows")
     for r in rows:
         head = f"  {r['model'][:5]} {r['kind']:9} {r['condition']:24}"
         if r["kind"] == "condition":
