@@ -3044,6 +3044,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA RTX A6000"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgcs_text@0.13",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 588.2,
+      "finished": "2026-11-15T15:49:46.120902+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
     }
   ],
   "server": {
@@ -3065,7 +3080,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "5d631ad567cb71ae436744b5c22c14a0c9d4581a",
+    "git_commit": "e7e74a4348eaf3a99edeccdfe6afb7c17f43a562",
     "git_dirty": false
   },
   "settings": {

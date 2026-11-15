@@ -1,0 +1,3 @@
+=== 2026-11-15 09:39:53 unit nr_q32_vgcs_text@0.13 on ccc0324, job 12453229 (secondary), NVIDIA RTX A6000
+qwen2.5:32b-instruct-q8_0 bfcl/vgcs_text@0.13: arguments=0.965 errors=0 588s
+=== 2026-11-15 09:49:46 unit nr_q32_vgcs_text@0.13 finished
