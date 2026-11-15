@@ -1,0 +1,6 @@
+=== 2026-11-15 16:00:22 unit nr_llama_vgc_kind_d06 on ccc0351, job 12453251 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 metatool/vgc_kind_d06: selection=0.505 errors=0 198s
+llama3.1:8b-instruct-q8_0 bfcl/vgc_kind_d06: arguments=0.880 errors=0 182s
+llama3.1:8b-instruct-q8_0 rotbench/vgc_kind_d06: cf=0.206 errors=0 199s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc_kind_d06: cf=0.144 errors=1 1413s
+=== 2026-11-15 16:33:40 unit nr_llama_vgc_kind_d06 finished
