@@ -3965,6 +3965,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA RTX A6000"
       }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "selective_context@0.25",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 670.8,
+      "finished": "2026-11-15T12:24:20.123850+00:00",
+      "slurm": {
+        "job": "12453220",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
     }
   ],
   "server": {
@@ -3986,7 +4001,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "b2749b2dc6d41597c21997a3225030ff61d25660",
+    "git_commit": "e8f3b94fcd098c4caff19ea97069d901bc638913",
     "git_dirty": false
   },
   "settings": {
