@@ -1,0 +1,3 @@
+=== 2026-11-15 14:12:50 unit nr_q14_vgcs_kind_b@0.29 on ccc0351, job 12453251 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:14b-instruct-q8_0 metatool/vgcs_kind_b@0.29: selection=0.621 errors=0 281s
+=== 2026-11-15 14:17:35 unit nr_q14_vgcs_kind_b@0.29 finished
