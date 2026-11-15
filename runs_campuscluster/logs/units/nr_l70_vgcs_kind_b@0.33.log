@@ -1,0 +1,7 @@
+=== 2026-11-15 14:36:11 unit nr_l70_vgcs_kind_b@0.33 on ccc0351, job 12453241 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M rotbench/vgcs_kind_b@0.33: cf=0.274 errors=0 670s
+=== 2026-11-15 15:42:57 unit nr_l70_vgcs_kind_b@0.33 on ccc0351, job 12453244 (secondary), NVIDIA A100 80GB PCIe
+skip rotbench/vgcs_kind_b@0.33 (done)
+resume rotbench_noisy/vgcs_kind_b@0.33: 878 rows from vgcs_kind_b@0.33.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/vgcs_kind_b@0.33: cf=0.144 errors=0 1469s
+=== 2026-11-15 16:07:31 unit nr_l70_vgcs_kind_b@0.33 finished
