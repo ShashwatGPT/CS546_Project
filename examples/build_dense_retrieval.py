@@ -7,6 +7,7 @@ examples/run_baselines.py reads (the runs themselves need no torch). Recall@k of
 the dense retriever and for BM25 (examples/score_contrast.py). Needs torch and transformers (.venv-baselines).
 
     .venv-baselines/bin/python examples/build_dense_retrieval.py
+    .venv-baselines/bin/python examples/build_dense_retrieval.py --depth 40 --out runs/text_baselines/dense_retrieval_40.json
 """
 from __future__ import annotations
 
@@ -44,6 +45,8 @@ def embed(texts, tokenizer, model, device, batch=64):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=RUNS / "text_baselines/dense_retrieval.json")
+    parser.add_argument("--depth", type=int, default=DEPTH,
+                        help="tools kept per task; Exp 10 (2026-11-15) writes 40 to dense_retrieval_40.json")
     args = parser.parse_args(argv)
     import torch
     from transformers import AutoModel, AutoTokenizer
@@ -56,11 +59,11 @@ def main(argv=None):
     docs = embed([f"{t['name']}: {t.get('description', '')}" for t in tools], tokenizer, model, device)
     queries = embed([INSTRUCTION + task.query for task in tasks], tokenizer, model, device)
     similarity = queries @ docs.T
-    ranking = {task.id: [tools[j]["name"] for j in similarity[i].argsort(descending=True)[:DEPTH].tolist()]
+    ranking = {task.id: [tools[j]["name"] for j in similarity[i].argsort(descending=True)[:args.depth].tolist()]
                for i, task in enumerate(tasks)}
     bm25 = BM25(tools)
     recall = {}
-    for k in (5, 10):
+    for k in [k for k in (3, 5, 10, 20, 40) if k <= args.depth]:
         recall[f"dense@{k}"] = sum(task.gold in ranking[task.id][:k] for task in tasks) / len(tasks)
         recall[f"bm25@{k}"] = sum(task.gold in bm25.rank(query_words(task.query))[:k] for task in tasks) / len(tasks)
     args.out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,110 @@
+{
+  "metatool": {
+    "vgcs_text@0.14": {
+      "target": 0.14,
+      "achieved": 0.14079,
+      "gap_pp": 0.079
+    },
+    "vgcs_text@0.29": {
+      "target": 0.29,
+      "achieved": 0.28988,
+      "gap_pp": -0.012
+    },
+    "vgcs_kind_b@0.14": {
+      "target": 0.14,
+      "achieved": 0.13981,
+      "gap_pp": -0.019
+    },
+    "vgcs_kind_b@0.29": {
+      "target": 0.29,
+      "achieved": 0.28988,
+      "gap_pp": -0.012
+    }
+  },
+  "bfcl": {
+    "vgcs_text@0.07": {
+      "target": 0.07,
+      "achieved": 0.07111,
+      "gap_pp": 0.111
+    },
+    "vgcs_text@0.13": {
+      "target": 0.13,
+      "achieved": 0.12961,
+      "gap_pp": -0.039
+    },
+    "vgcs_kind_b@0.07": {
+      "target": 0.07,
+      "achieved": 0.07124,
+      "gap_pp": 0.124
+    },
+    "vgcs_kind_b@0.13": {
+      "target": 0.13,
+      "achieved": 0.12958,
+      "gap_pp": -0.042
+    }
+  },
+  "rotbench": {
+    "vgcs_text@0.11": {
+      "target": 0.11,
+      "achieved": 0.11217,
+      "gap_pp": 0.217
+    },
+    "vgcs_text@0.22": {
+      "target": 0.22,
+      "achieved": 0.22322,
+      "gap_pp": 0.322
+    },
+    "vgcs_text@0.33": {
+      "target": 0.33,
+      "achieved": 0.33369,
+      "gap_pp": 0.369
+    },
+    "vgcs_kind_b@0.11": {
+      "target": 0.11,
+      "achieved": 0.11239,
+      "gap_pp": 0.239
+    },
+    "vgcs_kind_b@0.22": {
+      "target": 0.22,
+      "achieved": 0.22244,
+      "gap_pp": 0.244
+    },
+    "vgcs_kind_b@0.33": {
+      "target": 0.33,
+      "achieved": 0.33352,
+      "gap_pp": 0.352
+    }
+  },
+  "rotbench_noisy": {
+    "vgcs_text@0.11": {
+      "target": 0.11,
+      "achieved": 0.11245,
+      "gap_pp": 0.245
+    },
+    "vgcs_text@0.22": {
+      "target": 0.22,
+      "achieved": 0.22189,
+      "gap_pp": 0.189
+    },
+    "vgcs_text@0.33": {
+      "target": 0.33,
+      "achieved": 0.33344,
+      "gap_pp": 0.344
+    },
+    "vgcs_kind_b@0.11": {
+      "target": 0.11,
+      "achieved": 0.11245,
+      "gap_pp": 0.245
+    },
+    "vgcs_kind_b@0.22": {
+      "target": 0.22,
+      "achieved": 0.22189,
+      "gap_pp": 0.189
+    },
+    "vgcs_kind_b@0.33": {
+      "target": 0.33,
+      "achieved": 0.33338,
+      "gap_pp": 0.338
+    }
+  }
+}
