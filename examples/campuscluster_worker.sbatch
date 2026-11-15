@@ -18,7 +18,7 @@
 set -u
 POOL=/scratch/sg129/vgc-pool
 MIXED=10; SCORERS=3  # 2026-11-10: was 6 + 2; three scoring units run in parallel, secondary is congested
-IC_HOURS_CAP=100  # 2026-11-11 (Shashwat): IllinoisComputes-GPU too, up to 100 GPU-hours; was 0 (secondary only) from 2026-11-09
+IC_HOURS_CAP=0  # 2026-11-15 (coordinator): secondary only for the next round, IllinoisComputes at 32.3 h. Was 100: 2026-11-11 (Shashwat): IllinoisComputes-GPU too, up to 100 GPU-hours; was 0 (secondary only) from 2026-11-09
 # AE7763_100g_512G_A100 (IllinoisComputes A100 nodes): on ccc0388 and ccc0390 the NVSwitch fabric manager had failed
 # and cuInit found no device (2026-10-28), so Ollama ran on the CPU; those two are in $POOL/bad_nodes (excluded), and a
 # worker that finds no CUDA GPU claims nothing. Added back 2026-11-11 for ccc0387 and ccc0389.
@@ -45,9 +45,12 @@ top_up() {  # keep MIXED + SCORERS workers pending while units remain (H100 ones
   pool status > /dev/null || { flock -u 8; return 0; }
   local mixed=$(squeue -h -u $USER -n vgc-pool -t PENDING -o "%b" | grep -vc "H100" || true)
   local scorers=$(squeue -h -u $USER -n vgc-pool -t PENDING -o "%b" | grep -c "H100" || true)
-  for i in $(seq $((MIXED - mixed))); do sbatch --parsable "${ANY_GPU[@]}" examples/campuscluster_worker.sbatch; done
+  local pack=$(cat $POOL/pack 2>/dev/null || echo 0)  # 1 once packing is rolled out (2026-11-15)
+  for i in $(seq $((MIXED - mixed))); do
+    sbatch --parsable --export=ALL,PACK=$pack "${ANY_GPU[@]}" examples/campuscluster_worker.sbatch; done
   if [ "$(pool large)" -gt 0 ]; then  # scoring, and E21/E15b/E11 with the 70B model (was: scoring units only)
-    for i in $(seq $((SCORERS - scorers))); do sbatch --parsable "${H100[@]}" examples/campuscluster_worker.sbatch; done
+    for i in $(seq $((SCORERS - scorers))); do
+      sbatch --parsable --export=ALL,PACK=$pack "${H100[@]}" examples/campuscluster_worker.sbatch; done
   fi
   flock -u 8
 }
@@ -148,23 +151,54 @@ Claude-Session: https://claude.ai/code/session_019eRdBpe6yaZzioUX2R4Emf" -- "${p
   ) 9> .git/campuscluster.lock
 }
 
-while :; do
-  left=$(( end - $(date +%s) ))
-  [ $left -lt 1500 ] && { log "less than 25 min left; no new unit"; break; }
-  unit=$(pool claim $SLURM_JOB_ID $restarts "$VGC_GPU" "$VGC_GPU_MEM")
-  [ -n "$unit" ] || { log "no claimable unit"; break; }
-  log "claimed $unit"
-  timeout $(( left - 600 )) zsh examples/campuscluster_unit.sh $unit >> $L/units/$unit.log 2>&1
-  status=$?
-  if [ $status -eq 0 ]; then
-    pool done $unit; log "done $unit: $(grep -E 'rotbench_noisy/|clean VGC|tools' $L/units/$unit.log | tail -1)"
-    commit $unit
-  elif [ $status -eq 124 ]; then
-    pool release $unit; log "released $unit (time limit); a later worker resumes it"
-  else
-    pool fail $unit $SLURM_JOB_ID "status $status"; log "FAILED $unit (status $status), see $L/units/$unit.log"
-  fi
-done
+# PACK=1 (2026-11-15, Shashwat): a second lane runs a 7B/8B next-round unit next to lane A's unit, against the same
+# server (the lock's OLLAMA_MAX_LOADED_MODELS=2 and OLLAMA_NUM_PARALLEL=4 unchanged). Lane B waits while lane A holds
+# a model that leaves no room: Qwen 32B or Llama 70B on a GPU under 60 GB.
+mkdir -p $POOL/lanes
+lane() {  # lane NAME [small]
+  local name=$1 only=${2:-} unit status held
+  while :; do
+    left=$(( end - $(date +%s) ))
+    [ $left -lt 1500 ] && { log "lane $name: less than 25 min left; no new unit"; break; }
+    if [ "$name" = B ]; then
+      held=$(cat $POOL/lanes/$SLURM_JOB_ID.A 2>/dev/null)
+      [ "$held" = stop ] && break
+      if [ "$VGC_GPU_MEM" -lt 60000 ] && [[ "$held" == *_q32_* || "$held" == *_l70_* ]]; then sleep 60; continue; fi
+    fi
+    local mem=$VGC_GPU_MEM  # lane A next to a busy lane B on a 48 GB GPU: up to Qwen 14B
+    if [ "$name" = A ] && [ "${PACK:-0}" = 1 ] && [ "$VGC_GPU_MEM" -lt 60000 ] && [ -s $POOL/lanes/$SLURM_JOB_ID.B ]; then
+      mem=40000; fi
+    unit=$(pool claim $SLURM_JOB_ID $restarts "$VGC_GPU" "$mem" $name $only)
+    if [ -z "$unit" ]; then
+      [ "$name" = B ] && [ -n "$(cat $POOL/lanes/$SLURM_JOB_ID.A 2>/dev/null)" ] && { sleep 60; continue; }
+      log "lane $name: no claimable unit"; break
+    fi
+    echo $unit > $POOL/lanes/$SLURM_JOB_ID.$name
+    log "lane $name: claimed $unit"
+    timeout $(( left - 600 )) zsh examples/campuscluster_unit.sh $unit >> $L/units/$unit.log 2>&1
+    status=$?
+    : > $POOL/lanes/$SLURM_JOB_ID.$name
+    if [ $status -eq 0 ]; then
+      pool done $unit; log "done $unit: $(grep -E 'rotbench_noisy/|clean VGC|tools|: [a-z]+=' $L/units/$unit.log | tail -1)"
+      commit $unit
+    elif [ $status -eq 124 ]; then
+      pool release $unit; log "released $unit (time limit); a later worker resumes it"
+    else
+      pool fail $unit $SLURM_JOB_ID "status $status"; log "FAILED $unit (status $status), see $L/units/$unit.log"
+    fi
+  done
+  [ "$name" = A ] && echo stop > $POOL/lanes/$SLURM_JOB_ID.A
+}
+if [ "${PACK:-0}" = 1 ]; then
+  log "packed: lanes A and B"
+  lane B small &
+  lane_b=$!
+  lane A
+  wait $lane_b
+else
+  lane A
+fi
+rm -f $POOL/lanes/$SLURM_JOB_ID.*
 if pool status > /dev/null; then top_up; else
   log "all units finished: $(pool status)"; scancel -u $USER -n vgc-pool -t PENDING
 fi

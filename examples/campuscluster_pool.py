@@ -60,12 +60,56 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score")  # units that judge atoms: SCORING_GPU only
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score")  # units that judge atoms: SCORING_GPU only
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
 E12 = ("vgc_kind_a", "vgc_kind_b")
 X_KINDS = ("x10score", "x10", "x18", "x12", "x24rewrite", "x24", "x16", "x22", "x14", "x18n", "x14n")  # keyed by a LARGE model: memory as E21
 HIST = tuple(f"hist_{m}@{t:g}" for m in ("vgc", "vgc_text") for t in (0.95, 0.8, 0.5))  # E14, RoTBench only
+# Next round (AnalysisVGC 10.3, 2026-11-15), tables from examples/build_next_round.py and build_light_baselines.py:
+# nr_<m>_<cond> runs <cond> on nr_datasets(<m>, <cond>); Exp 12 (keepstruct on RoTBench) is not run: RoTBench has no
+# enum, enum value or default atoms, so vgc_keepstruct@τ is vgc@τ there. drop_enum / drop_default are likewise `none`
+# on RoTBench, so Exp 11 runs them on BFCL (Llama 70B) only.
+NR_SAVINGS = {"rotbench": (0.11, 0.22, 0.33), "rotbench_noisy": (0.11, 0.22, 0.33), "metatool": (0.14, 0.29),
+              "bfcl": (0.07, 0.13)}
+NR6 = tuple(f"vgcs_{m}@{v:g}" for m in ("text", "kind_b") for v in sorted({v for vs in NR_SAVINGS.values() for v in vs}))
+NR7 = ("vgc_kind_d03", "vgc_kind_d06", "vgc_kind_d07")
+NR8 = ("last@0.9", "llmlingua2@0.9", "selective_context@0.9")
+NR9 = ("easytool_last@0.75", "easytool_last@0.5")
+NR10 = tuple(f"{r}{k}" for r in ("bm25top", "dense") for k in (3, 20, 40))
+NR11 = ("drop_description", "drop_param_description", "drop_optional_property", "drop_enum", "drop_default")
+NR13 = ("vgc_kind_b_dropopt",)
+NR14 = tuple(f"random_ns@{t:g}_s{s}" for t in (0.8, 0.5) for s in (0, 1, 2))
+NR15 = ("vgc_cn@0.8", "vgc_cn@0.5")  # after nr15score_<m> (examples/score_clean_names.py)
+ALL4 = ("metatool", "bfcl", "rotbench", "rotbench_noisy")
+
+
+def nr_datasets(key, condition):
+    """Datasets a next-round condition runs on for model `key` (empty: not run). Budget-matched conditions whose
+    target the builder could not reach on a dataset (runs/vgc/<model>/next_round_matching.json) are left out there."""
+    if condition.startswith(("vgcs_", "random_ns")):
+        if condition.startswith("vgcs_"):
+            target = float(condition.partition("@")[2])
+            datasets = tuple(d for d in ALL4 if target in NR_SAVINGS[d])
+        else:
+            datasets = ("bfcl",) if key in LARGE else ()
+        path = Path(__file__).resolve().parent.parent / "runs/vgc" / SLUGS[key] / "next_round_matching.json"
+        import json
+        matching = json.loads(path.read_text()) if path.exists() else {}
+        return tuple(d for d in datasets if d in matching and condition in matching[d]
+                     and not matching[d][condition].get("skipped"))
+    if condition in NR10:
+        return ("metatool",)
+    if condition in NR11:
+        if key not in LARGE:
+            return ()
+        rot = ("rotbench", "rotbench_noisy") if condition in NR11[:3] else ()
+        return rot + (("bfcl",) if key == "l70" else ())
+    if condition in NR13:
+        return ("rotbench", "rotbench_noisy")
+    if condition in NR15:
+        return ("rotbench_noisy",)
+    return ALL4
 
 
 def tier1_datasets(condition, noisy=False):
@@ -155,6 +199,13 @@ def units():
     out += [(f"x14n_{key}_{c}", ("x18nbuild",)) for c in HIST for key in LARGE]
     out += [(f"x24n_{key}_{c}", ("x24nsc",) if c != "easytool" else ("x18nbuild",) if key in LARGE else ("x24nbuild",))
             for c in E24 for key in SLUGS]
+    # Next round (2026-11-15): every condition for every model, where nr_datasets runs it (tables already committed)
+    light = (Path(__file__).resolve().parent.parent / "runs/text_baselines/light_baselines.json").exists()
+    for c in NR6 + NR7 + (NR8 if light else ()) + NR9 + NR10 + NR11 + NR13 + NR14:  # NR8 once its tables exist
+        out += [(f"nr_{key}_{c}", ()) for key in SLUGS if nr_datasets(key, c)]
+    # Exp 15: the clean-name rebuild and judging (H100, like the other scoring), then vgc_cn@τ
+    out += [(f"nr15score_{key}", ()) for key in SLUGS]
+    out += [(f"nr_{key}_{c}", (f"nr15score_{key}",)) for c in NR15 for key in SLUGS]
     return out
 
 
@@ -168,6 +219,9 @@ def fits(unit, gpu, memory):
     if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc"):  # CPU only (tables and token counts)
         return True
     if kind in ("x24nrewrite", "x24n"):  # every model; the large ones by size
+        key = rest.partition("_")[0]
+        return key not in LARGE or memory >= LARGE[key][1]
+    if kind in ("nr", "nr15score"):  # by model size, as E21
         key = rest.partition("_")[0]
         return key not in LARGE or memory >= LARGE[key][1]
     if kind in X_KINDS:
@@ -271,6 +325,10 @@ def unit_paths(unit):
         return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/tier1_matching.json"]]
     if kind in ("x18n", "x14n", "x24n"):
         return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
+    if kind == "nr":
+        return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in nr_datasets(key, condition)] + meta
+    if kind == "nr15score":
+        return [f"runs/vgc/{model}/regenerations_cn.jsonl", f"runs/vgc/{model}/scores_cn.jsonl"] + extra_files(model)
     if kind == "x18nbuild":
         return [f for k in LARGE for f in extra_files(LARGE[k][0]) + [f"runs/vgc/{LARGE[k][0]}/tier1_matching.json"]]
     if kind == "x24rewrite":
@@ -301,7 +359,11 @@ def main(argv) -> int:
         if command == "claim":
             job, restarts, gpu = args[:3]
             memory = int(float(args[3])) if len(args) > 3 else 0
+            lane = args[4] if len(args) > 4 else "A"  # packed workers (PACK=1) run lanes A and B in one job
+            small = len(args) > 5 and args[5] == "small"  # lane B: next-round units of the 7B/8B models only
             for unit, deps in units():
+                if small and not (unit.startswith("nr_") and unit.split("_")[1] in MODELS):
+                    continue
                 if unit in done or failures.get(unit, 0) >= MAX_FAILURES or not all(d in done for d in deps):
                     continue
                 if (pool / "offloaded" / unit).exists():  # run elsewhere (examples/offload_worker.sh), marked done here
@@ -310,11 +372,12 @@ def main(argv) -> int:
                     continue
                 claim = pool / "claims" / unit
                 if claim.exists():
-                    holder, held_restarts = (claim.read_text().split() + ["", ""])[:2]
+                    holder, held_restarts, held_lane = (claim.read_text().split() + ["", "", "A"])[:3]
                     state, now_restarts = job_state(holder)
-                    if state == "RUNNING" and now_restarts == held_restarts and (holder, held_restarts) != (job, restarts):
-                        continue  # held by a live worker
-                claim.write_text(f"{job} {restarts}\n")
+                    if state == "RUNNING" and now_restarts == held_restarts \
+                            and (holder, held_restarts, held_lane) != (job, restarts, lane):
+                        continue  # held by a live worker, or by this job's other lane
+                claim.write_text(f"{job} {restarts}\n" if lane == "A" else f"{job} {restarts} {lane}\n")
                 print(unit)
                 return 0
             return 0
@@ -339,7 +402,11 @@ def main(argv) -> int:
                       and not fits(u, "NVIDIA A40", 46068)))
         elif command == "datasets":  # the datasets a tier-1 unit runs on
             kind, _, rest = unit.partition("_")
-            print(" ".join(tier1_datasets(rest.partition("_")[2], kind == "t1n")))
+            if kind == "nr":
+                key, _, condition = rest.partition("_")
+                print(" ".join(nr_datasets(key, condition)))
+            else:
+                print(" ".join(tier1_datasets(rest.partition("_")[2], kind == "t1n")))
         elif command == "status":
             names = [u for u, _ in units()]
             stuck = [u for u in names if u not in done and failures.get(u, 0) >= MAX_FAILURES]
