@@ -3950,6 +3950,21 @@
       "errors": 0,
       "seconds": 2273.5,
       "finished": "2026-11-14T22:39:55.126413+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "easytool",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 1,
+      "seconds": 698.6,
+      "finished": "2026-11-15T11:55:12.072097+00:00",
+      "slurm": {
+        "job": "12453220",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
     }
   ],
   "server": {
@@ -3967,11 +3982,11 @@
       "quantization_level": "Q8_0"
     },
     "machine": {
-      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.43",
+      "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "c0e1907b72bc369308cd2fcba599e4b51d683835",
+    "git_commit": "b2749b2dc6d41597c21997a3225030ff61d25660",
     "git_dirty": false
   },
   "settings": {
@@ -3986,6 +4001,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (ICRN, NVIDIA H200 NVL MIG 1g.18gb)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA RTX A6000)"
   }
 }
