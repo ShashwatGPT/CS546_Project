@@ -1,0 +1,6 @@
+=== 2026-11-15 15:06:52 unit nr_qwen_vgc_kind_d03 on ccc0324, job 12453243 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 metatool/vgc_kind_d03: selection=0.474 errors=0 88s
+qwen2.5:7b-instruct-q8_0 bfcl/vgc_kind_d03: arguments=0.945 errors=0 125s
+qwen2.5:7b-instruct-q8_0 rotbench/vgc_kind_d03: cf=0.280 errors=0 82s
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/vgc_kind_d03: cf=0.196 errors=0 692s
+=== 2026-11-15 15:23:26 unit nr_qwen_vgc_kind_d03 finished
