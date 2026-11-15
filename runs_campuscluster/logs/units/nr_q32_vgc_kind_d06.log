@@ -1,0 +1,6 @@
+=== 2026-11-15 16:33:45 unit nr_q32_vgc_kind_d06 on ccc0351, job 12453251 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:32b-instruct-q8_0 metatool/vgc_kind_d06: selection=0.591 errors=0 409s
+qwen2.5:32b-instruct-q8_0 bfcl/vgc_kind_d06: arguments=0.963 errors=0 452s
+qwen2.5:32b-instruct-q8_0 rotbench/vgc_kind_d06: cf=0.366 errors=0 376s
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/vgc_kind_d06: cf=0.260 errors=0 2851s
+=== 2026-11-15 17:41:57 unit nr_q32_vgc_kind_d06 finished
