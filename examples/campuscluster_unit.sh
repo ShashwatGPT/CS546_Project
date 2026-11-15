@@ -179,6 +179,11 @@ PYEOF
   x14) $PY examples/run_baselines.py --model $m --datasets rotbench --conditions $cond ;;
   x18n|x14n|x24n) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
   x24nrewrite) $PY examples/rewrite_easytool.py --model $m --datasets rotbench_noisy ;;
+  ceescore)  # Exp 16 (stage 2): VGC-CEE behavioural harm for one model and dataset (noisy RoTBench in 6 shards)
+    if [[ $cond == *_s<-> ]]; then $PY examples/score_cee.py --model $m --datasets ${cond%_s*} --shard ${cond##*_s}/6
+    else $PY examples/score_cee.py --model $m --datasets $cond; fi ;;
+  ceebuild) $VENV examples/build_cee.py --models ${MODEL[qwen]} ${MODEL[llama]} ;;
+  exp16gate) $PY examples/exp16_gate.py ;;
   nr15score)  # Exp 15: rebuild with the clean names put back, judge, then the vgc_cn@τ tables
     $PY examples/score_clean_names.py --phase regenerate --model $m
     $PY examples/score_clean_names.py --phase judge --model $m --judge-model $JUDGE

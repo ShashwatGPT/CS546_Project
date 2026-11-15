@@ -81,6 +81,11 @@ NR11 = ("drop_description", "drop_param_description", "drop_optional_property", 
 NR13 = ("vgc_kind_b_dropopt",)
 NR14 = tuple(f"random_ns@{t:g}_s{s}" for t in (0.8, 0.5) for s in (0, 1, 2))
 NR15 = ("vgc_cn@0.8", "vgc_cn@0.5")  # after nr15score_<m> (examples/score_clean_names.py)
+# Exp 16 (stage 2): VGC-CEE on Qwen 7B and Llama 8B at Exp 6's budgets; scoring by examples/score_cee.py, noisy RoTBench
+# in 6 shards; ceebuild makes the vgccee@s tables (cee_matching.json); exp16gate applies the pre-stated gate
+CEE = tuple(f"vgccee@{v:g}" for v in sorted({v for vs in NR_SAVINGS.values() for v in vs}))
+CEE_SCORE = tuple(f"ceescore_{k}_{d}" for k in MODELS for d in ("metatool", "bfcl", "rotbench")) + tuple(
+    f"ceescore_{k}_rotbench_noisy_s{i}" for k in MODELS for i in range(6))
 ALL4 = ("metatool", "bfcl", "rotbench", "rotbench_noisy")
 
 
@@ -109,6 +114,15 @@ def nr_datasets(key, condition):
         return ("rotbench", "rotbench_noisy")
     if condition in NR15:
         return ("rotbench_noisy",)
+    if condition.startswith("vgccee@"):
+        if key not in MODELS:
+            return ()
+        target = float(condition.partition("@")[2])
+        path = Path(__file__).resolve().parent.parent / "runs/vgc" / SLUGS[key] / "cee_matching.json"
+        import json
+        matching = json.loads(path.read_text()) if path.exists() else {}
+        return tuple(d for d in ALL4 if target in NR_SAVINGS[d] and d in matching and condition in matching[d]
+                     and not matching[d][condition].get("skipped"))
     return ALL4
 
 
@@ -207,6 +221,13 @@ def units():
     # Exp 15: the clean-name rebuild and judging (H100, like the other scoring), then vgc_cn@τ
     out += [(f"nr15score_{key}", ()) for key in SLUGS]
     out += [(f"nr_{key}_{c}", (f"nr15score_{key}",)) for c in NR15 for key in SLUGS]
+    # Stage 2 (2026-11-15, Shashwat): VGC-CEE scoring has no dependencies; its evaluation waits for ceebuild, and the
+    # gate for the evaluations and Exp 6's 7B/8B budget-matched VGC
+    out += [(u, ()) for u in CEE_SCORE] + [("ceebuild", CEE_SCORE)]
+    cee = [f"nr_{key}_{c}" for c in CEE for key in MODELS]
+    out += [(u, ("ceebuild",)) for u in cee]
+    exp6 = tuple(f"nr_{key}_{c}" for c in NR6 for key in MODELS if nr_datasets(key, c))
+    out += [("exp16gate", tuple(cee) + exp6)]
     return out
 
 
@@ -217,7 +238,7 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "exp16gate"):  # CPU only (tables and token counts)
         return True
     if kind in ("x24nrewrite", "x24n"):  # every model; the large ones by size
         key = rest.partition("_")[0]
@@ -328,6 +349,13 @@ def unit_paths(unit):
         return [f"runs/baselines/{model}/rotbench_noisy/{condition}.jsonl"] + meta
     if kind == "nr":
         return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in nr_datasets(key, condition)] + meta
+    if kind == "ceescore":
+        d, _, shard = rest.partition("_")[2].rpartition("_s") if "_s" in rest.partition("_")[2] else (rest.partition("_")[2], "", "")
+        return [f"runs/vgc/{model}/cee_harm_{d}" + (f".s{shard}of6" if shard else "") + ".jsonl"]
+    if kind == "ceebuild":
+        return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/cee_matching.json"]]
+    if kind == "exp16gate":
+        return ["runs/analysis/exp16_gate.csv", "runs/analysis/exp16_gate.txt"]
     if kind == "nr15score":
         return [f"runs/vgc/{model}/regenerations_cn.jsonl", f"runs/vgc/{model}/scores_cn.jsonl"] + extra_files(model)
     if kind == "x18nbuild":
