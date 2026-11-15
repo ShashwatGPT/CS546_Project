@@ -1,0 +1,7 @@
+=== 2026-11-15 13:44:17 unit nr_q14_vgcs_kind_b@0.22 on ccc0351, job 12453238 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:14b-instruct-q8_0 rotbench/vgcs_kind_b@0.22: cf=0.349 errors=0 196s
+=== 2026-11-15 14:01:06 unit nr_q14_vgcs_kind_b@0.22 on ccc0351, job 12453251 (secondary), NVIDIA A100 80GB PCIe
+skip rotbench/vgcs_kind_b@0.22 (done)
+resume rotbench_noisy/vgcs_kind_b@0.22: 664 rows from vgcs_kind_b@0.22.rows.tmp
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/vgcs_kind_b@0.22: cf=0.244 errors=0 697s
+=== 2026-11-15 14:12:47 unit nr_q14_vgcs_kind_b@0.22 finished
