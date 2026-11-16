@@ -1,0 +1,11 @@
+=== 2026-11-16 07:32:13 unit nr_l70_selective_context@0.9 on ccc0421, job 12472887 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M metatool/selective_context@0.9: selection=0.683 errors=0 471s
+llama3.3:70b-instruct-q4_K_M bfcl/selective_context@0.9: arguments=0.950 errors=0 514s
+llama3.3:70b-instruct-q4_K_M rotbench/selective_context@0.9: cf=0.246 errors=0 388s
+=== 2026-11-16 08:35:21 unit nr_l70_selective_context@0.9 on ccc0351, job 12479874 (secondary), NVIDIA A100 80GB PCIe
+skip metatool/selective_context@0.9 (done)
+skip bfcl/selective_context@0.9 (done)
+skip rotbench/selective_context@0.9 (done)
+resume rotbench_noisy/selective_context@0.9: 257 rows from selective_context@0.9.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/selective_context@0.9: cf=0.157 errors=0 4458s
+=== 2026-11-16 09:49:39 unit nr_l70_selective_context@0.9 finished

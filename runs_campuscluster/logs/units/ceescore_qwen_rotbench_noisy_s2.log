@@ -1,0 +1,25 @@
+=== 2026-11-15 23:38:00 unit ceescore_qwen_rotbench_noisy_s2 on ccc0457, job 12468461 (secondary), NVIDIA H100 NVL
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: 42 done, 953 to go
+  50/953 tools
+  100/953 tools
+  150/953 tools
+  200/953 tools
+  250/953 tools
+  300/953 tools
+  350/953 tools
+  400/953 tools
+  450/953 tools
+  500/953 tools
+  550/953 tools
+  600/953 tools
+  650/953 tools
+  700/953 tools
+  750/953 tools
+=== 2026-11-16 05:36:26 unit ceescore_qwen_rotbench_noisy_s2 on ccc0351, job 12475028 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: 4232 done, 197 to go
+  50/197 tools
+  100/197 tools
+  150/197 tools
+  197/197 tools
+rotbench_noisy done: 197 tools, 0 failed
+=== 2026-11-16 07:15:55 unit ceescore_qwen_rotbench_noisy_s2 finished

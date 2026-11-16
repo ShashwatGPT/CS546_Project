@@ -1,0 +1,6 @@
+=== 2026-11-16 09:05:10 unit nr_l70_easytool_last@0.5 on ccc0420, job 12480951 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M metatool/easytool_last@0.5: selection=0.604 errors=0 387s
+llama3.3:70b-instruct-q4_K_M bfcl/easytool_last@0.5: arguments=0.912 errors=0 476s
+llama3.3:70b-instruct-q4_K_M rotbench/easytool_last@0.5: cf=0.206 errors=0 335s
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/easytool_last@0.5: cf=0.132 errors=0 2531s
+=== 2026-11-16 10:07:24 unit nr_l70_easytool_last@0.5 finished

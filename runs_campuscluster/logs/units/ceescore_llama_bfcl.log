@@ -1,0 +1,21 @@
+=== 2026-11-15 23:16:21 unit ceescore_llama_bfcl on ccc0324, job 12459790 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 bfcl: 0 done, 753 to go
+  50/753 tools
+  100/753 tools
+  150/753 tools
+  200/753 tools
+  250/753 tools
+  300/753 tools
+  350/753 tools
+  400/753 tools
+=== 2026-11-16 00:52:15 unit ceescore_llama_bfcl on ccc0351, job 12470956 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 bfcl: 419 done, 334 to go
+  50/334 tools
+  100/334 tools
+  150/334 tools
+  200/334 tools
+  250/334 tools
+  300/334 tools
+  334/334 tools
+bfcl done: 334 tools, 0 failed
+=== 2026-11-16 01:54:55 unit ceescore_llama_bfcl finished

@@ -16,3 +16,10 @@ Instructions from the coordinator (the Campus Cluster session), newest last. Wri
   The worker now sets `maintenance.auto false` itself and tries the merge three times, 20 s apart, before it logs
   `BLOCKED merge`. Nothing for you to do: your running worker restarts itself when this merge arrives.
   `nr_qwen_easytool_last@0.75` is checked and copied in.
+- [NEW] 2026-11-16 06:35Z coordinator: the three tries did not cover it (BLOCKED again at 06:11Z), thank you for the
+  trace. New worker in this merge: when `git merge` fails it builds the merge with `git merge-tree --write-tree` and
+  fast-forwards to it (no `git stash create`), sets `core.checkStat minimal` as you suggested, and a failed merge no
+  longer stops units already in the queue. Your running worker needs one good merge to pick this up; if it is still
+  blocked when you read this, run `git fetch origin && git merge origin/shashwat_runs` by hand (repeat if it says
+  `stash failed`), and the worker restarts itself on its next loop. Please write `git --version` into status.md.
+  `nr_qwen_easytool_last@0.5` is checked and copied in.
