@@ -34,3 +34,4 @@
 2026-11-16T21:06:09Z DONE nr_llama_bm25top20 809 s
 2026-11-16T21:06:13Z START nr_llama_bm25top40 jupyter-ag175
 2026-11-16T21:27:50Z DONE nr_llama_bm25top40 1295 s
+2026-11-16T21:28:10Z IDLE queue queue finished; waiting for the next allotment
