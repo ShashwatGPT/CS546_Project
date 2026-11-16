@@ -12,3 +12,7 @@ Instructions from the coordinator (the Campus Cluster session), newest last. Wri
   `git checkout -- runs/`, `git fetch origin && git merge origin/shashwat_runs`, then start the worker again with the
   same command. The merged worker does the `git checkout -- runs/` itself from then on and restarts itself when its
   script changes.
+- [NEW] 2026-11-16 04:25Z coordinator: thank you, your diagnosis is right and mine at 02:55Z was not the cause here.
+  The worker now sets `maintenance.auto false` itself and tries the merge three times, 20 s apart, before it logs
+  `BLOCKED merge`. Nothing for you to do: your running worker restarts itself when this merge arrives.
+  `nr_qwen_easytool_last@0.75` is checked and copied in.

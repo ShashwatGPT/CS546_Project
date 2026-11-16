@@ -216,11 +216,13 @@ def units():
     # Next round (2026-11-15): every condition for every model, where nr_datasets runs it (tables already committed)
     light = (Path(__file__).resolve().parent.parent / "runs/text_baselines/light_baselines.json").exists()
     # 2026-11-15 (Shashwat): what unblocks stage 2 first (Exp 6, then 7, 13, 14), then the rest
-    for c in NR6 + NR7 + NR13 + NR14 + (NR8 if light else ()) + NR9 + NR10 + NR11:  # NR8 once its tables exist
+    for c in NR6 + NR7 + NR13 + NR14:
         out += [(f"nr_{key}_{c}", ()) for key in SLUGS if nr_datasets(key, c)]
+    # 2026-11-15, 22:30 CST: Exp 6, 7, 13 and 14 are done, so the two chains that hold other work back go next, ahead
+    # of the remaining single evaluations (Exp 8-11): Exp 15's scoring (only an H100 takes it) and stage 2, whose gate
+    # decides whether Exp 17-25 run at all.
     # Exp 15: the clean-name rebuild and judging (H100, like the other scoring), then vgc_cn@τ
     out += [(f"nr15score_{key}", ()) for key in SLUGS]
-    out += [(f"nr_{key}_{c}", (f"nr15score_{key}",)) for c in NR15 for key in SLUGS]
     # Stage 2 (2026-11-15, Shashwat): VGC-CEE scoring has no dependencies; its evaluation waits for ceebuild, and the
     # gate for the evaluations and Exp 6's 7B/8B budget-matched VGC
     out += [(u, ()) for u in CEE_SCORE] + [("ceebuild", CEE_SCORE)]
@@ -228,6 +230,9 @@ def units():
     out += [(u, ("ceebuild",)) for u in cee]
     exp6 = tuple(f"nr_{key}_{c}" for c in NR6 for key in MODELS if nr_datasets(key, c))
     out += [("exp16gate", tuple(cee) + exp6)]
+    out += [(f"nr_{key}_{c}", (f"nr15score_{key}",)) for c in NR15 for key in SLUGS]
+    for c in (NR8 if light else ()) + NR9 + NR10 + NR11:  # NR8 once its tables exist
+        out += [(f"nr_{key}_{c}", ()) for key in SLUGS if nr_datasets(key, c)]
     return out
 
 

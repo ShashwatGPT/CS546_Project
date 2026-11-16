@@ -1,0 +1,29 @@
+model,dataset,metric,comparison,baseline,n,saving_arm,saving_baseline,acc_arm,acc_baseline,diff,ci_lo,ci_hi,test,p,p_holm
+llama3.1_8b-instruct-q8_0,rotbench,cf,vs_none,none,175,0.365532,0,0.2,0.222857,-0.0228571,-0.0685714,0.0228571,mcnemar,0.454498,
+llama3.1_8b-instruct-q8_0,rotbench,cf,vs_part,vgc_kind_b,175,0.365532,0.0894338,0.2,0.222857,-0.0228571,-0.0571429,0.0114286,mcnemar,0.34375,1
+llama3.1_8b-instruct-q8_0,rotbench,cf,vs_part,drop_optional_property,175,0.365532,0.280598,0.2,0.205714,-0.00571429,-0.0342857,0.0228571,mcnemar,1,1
+llama3.1_8b-instruct-q8_0,rotbench,cf,interaction,sum of the parts' changes,175,0.365532,,-0.0228571,-0.0171429,-0.00571429,-0.0514286,0.04,sign_flip,1,
+llama3.1_8b-instruct-q8_0,rotbench_noisy,cf,vs_none,none,1225,0.341042,0,0.143673,0.140408,0.00326531,-0.0114286,0.0179592,mcnemar,0.740653,
+llama3.1_8b-instruct-q8_0,rotbench_noisy,cf,vs_part,vgc_kind_b,1225,0.341042,0.071566,0.143673,0.14449,-0.000816327,-0.0106122,0.00979592,mcnemar,1,1
+llama3.1_8b-instruct-q8_0,rotbench_noisy,cf,vs_part,drop_optional_property,1225,0.341042,0.274302,0.143673,0.134694,0.00897959,-0.00408163,0.0220408,mcnemar,0.214539,1
+llama3.1_8b-instruct-q8_0,rotbench_noisy,cf,interaction,sum of the parts' changes,1225,0.341042,,0.00326531,-0.00163265,0.00489796,-0.00734694,0.0171429,sign_flip,0.523848,
+llama3.3_70b-instruct-q4_K_M,rotbench,cf,vs_none,none,175,0.34616,0,0.268571,0.268571,0,-0.0514286,0.0514286,mcnemar,1,
+llama3.3_70b-instruct-q4_K_M,rotbench,cf,vs_part,vgc_kind_b,175,0.34616,0.0724891,0.268571,0.228571,0.04,0.00571429,0.08,mcnemar,0.0654297,0.785156
+llama3.3_70b-instruct-q4_K_M,rotbench_noisy,cf,vs_none,none,1225,0.331332,0,0.167347,0.161633,0.00571429,-0.00816327,0.0204082,mcnemar,0.505236,
+llama3.3_70b-instruct-q4_K_M,rotbench_noisy,cf,vs_part,vgc_kind_b,1225,0.331332,0.0634889,0.167347,0.164898,0.00244898,-0.00979592,0.0146939,mcnemar,0.791366,1
+qwen2.5_14b-instruct-q8_0,rotbench,cf,vs_none,none,175,0.338334,0,0.342857,0.36,-0.0171429,-0.08,0.0457143,mcnemar,0.7201,
+qwen2.5_14b-instruct-q8_0,rotbench,cf,vs_part,vgc_kind_b,175,0.338334,0.060941,0.342857,0.32,0.0228571,-0.0228571,0.0742857,mcnemar,0.503445,1
+qwen2.5_14b-instruct-q8_0,rotbench_noisy,cf,vs_none,none,1225,0.323212,0,0.265306,0.241633,0.0236735,0.00408163,0.0432653,mcnemar,0.0232801,
+qwen2.5_14b-instruct-q8_0,rotbench_noisy,cf,vs_part,vgc_kind_b,1225,0.323212,0.0524789,0.265306,0.236735,0.0285714,0.0106122,0.0465306,mcnemar,0.00222649,0.0289443
+qwen2.5_32b-instruct-q8_0,rotbench,cf,vs_none,none,175,0.349346,0,0.44,0.337143,0.102857,0.0457143,0.165714,mcnemar,0.00143091,
+qwen2.5_32b-instruct-q8_0,rotbench,cf,vs_part,vgc_kind_b,175,0.349346,0.070802,0.44,0.337143,0.102857,0.0457143,0.16,mcnemar,0.000912234,0.0127713
+qwen2.5_32b-instruct-q8_0,rotbench_noisy,cf,vs_none,none,1225,0.332873,0,0.279184,0.257959,0.0212245,0,0.042449,mcnemar,0.0563037,
+qwen2.5_32b-instruct-q8_0,rotbench_noisy,cf,vs_part,vgc_kind_b,1225,0.332873,0.0609201,0.279184,0.262857,0.0163265,-0.000816327,0.0342857,mcnemar,0.0824075,0.906482
+qwen2.5_7b-instruct-q8_0,rotbench,cf,vs_none,none,175,0.350604,0,0.262857,0.297143,-0.0342857,-0.08,0.0114286,mcnemar,0.210114,
+qwen2.5_7b-instruct-q8_0,rotbench,cf,vs_part,vgc_kind_b,175,0.350604,0.0715692,0.262857,0.285714,-0.0228571,-0.0571429,0.0114286,mcnemar,0.34375,1
+qwen2.5_7b-instruct-q8_0,rotbench,cf,vs_part,drop_optional_property,175,0.350604,0.282809,0.262857,0.268571,-0.00571429,-0.0342857,0.0228571,mcnemar,1,1
+qwen2.5_7b-instruct-q8_0,rotbench,cf,interaction,sum of the parts' changes,175,0.350604,,-0.0342857,-0.04,0.00571429,-0.0285714,0.0457143,sign_flip,1,
+qwen2.5_7b-instruct-q8_0,rotbench_noisy,cf,vs_none,none,1225,0.33314,0,0.209796,0.213061,-0.00326531,-0.0195918,0.0130612,mcnemar,0.768792,
+qwen2.5_7b-instruct-q8_0,rotbench_noisy,cf,vs_part,vgc_kind_b,1225,0.33314,0.0598086,0.209796,0.207347,0.00244898,-0.0130612,0.0171429,mcnemar,0.834081,1
+qwen2.5_7b-instruct-q8_0,rotbench_noisy,cf,vs_part,drop_optional_property,1225,0.33314,0.276492,0.209796,0.220408,-0.0106122,-0.0236735,0.00244898,mcnemar,0.148032,1
+qwen2.5_7b-instruct-q8_0,rotbench_noisy,cf,interaction,sum of the parts' changes,1225,0.33314,,-0.00326531,0.00163265,-0.00489796,-0.0212245,0.0114286,sign_flip,0.624238,
