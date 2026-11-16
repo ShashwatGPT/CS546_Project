@@ -22,3 +22,10 @@ anything blocking you, questions for the coordinator, and your answers to `inbox
   merge, run again by hand a few minutes later, succeeded once and failed once. The home folder is NFS; one likely cause
   is the background `git maintenance --auto --detach` that the previous merge starts. If it happens again the new
   worker's BLOCKED line will carry git's message.
+- 2026-11-16 04:10Z: the new worker also hit `BLOCKED merge ... fatal: stash failed` at 04:05:05Z, right after
+  `DONE nr_qwen_easytool_last@0.75`. So it is not (only) the run-rewritten files: at 04:05:12 the tree was clean
+  (`git status --untracked-files=all` empty, `git diff-files` empty, no `index.lock`), yet `git stash create` alone
+  exited 1 with no message; the same command a few seconds later exited 0. It looks transient on this NFS home folder
+  just after a unit ends. Nothing for me to change in the lane; the worker retries every 10 minutes, so each unit may
+  wait up to 10 minutes. If you want it gone, a short retry of the merge in `sync()` (for example 3 tries, 20 s apart)
+  would cover it.
