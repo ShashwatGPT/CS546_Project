@@ -66,6 +66,9 @@
 # Resumable: finished condition files, checkpointed rows (<cond>.rows.tmp), scored tools and measured tools are skipped.
 # <m> is `qwen` or `llama`.
 #
+#   nr_<m>_<cond>      next round (2026-11-15): Exp 6-14 conditions, tables from build_next_round.py and
+#                      build_light_baselines.py, on the datasets campuscluster_pool.py nr_datasets gives
+#
 #   zsh examples/campuscluster_unit.sh base_llama_first@0.5
 cd "$(dirname "$0")/.."
 unit=$1
@@ -176,6 +179,18 @@ PYEOF
   x14) $PY examples/run_baselines.py --model $m --datasets rotbench --conditions $cond ;;
   x18n|x14n|x24n) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
   x24nrewrite) $PY examples/rewrite_easytool.py --model $m --datasets rotbench_noisy ;;
+  ceescore)  # Exp 16 (stage 2): VGC-CEE behavioural harm for one model and dataset (noisy RoTBench in 6 shards)
+    if [[ $cond == *_s<-> ]]; then $PY examples/score_cee.py --model $m --datasets ${cond%_s*} --shard ${cond##*_s}/6
+    else $PY examples/score_cee.py --model $m --datasets $cond; fi ;;
+  ceebuild) $VENV examples/build_cee.py --models ${MODEL[qwen]} ${MODEL[llama]} ;;
+  exp16gate) $PY examples/exp16_gate.py ;;
+  nr15score)  # Exp 15: rebuild with the clean names put back, judge, then the vgc_cn@τ tables
+    $PY examples/score_clean_names.py --phase regenerate --model $m
+    $PY examples/score_clean_names.py --phase judge --model $m --judge-model $JUDGE
+    $VENV examples/score_clean_names.py --phase build --model $m ;;
+  nr)  # next round (AnalysisVGC 10.3, 2026-11-15): the datasets examples/campuscluster_pool.py nr_datasets gives
+    $PY examples/run_baselines.py --model $m --conditions $cond \
+      --datasets $($PY examples/campuscluster_pool.py /scratch/sg129/vgc-pool datasets $unit) ;;
   x24nsc)  # rebuilt with rotbench_noisy; every committed entry (the clean datasets') must be kept
     $VENV examples/build_selective_context.py --datasets metatool bfcl rotbench rotbench_noisy
     $PY examples/check_tables_kept.py runs/text_baselines ;;

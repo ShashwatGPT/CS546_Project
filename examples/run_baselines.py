@@ -129,9 +129,11 @@ def task_view(task, condition: str, table):
                 _BM25[key] = BM25(task.tools)
             keep = _BM25[key].rank(query_words(task.query))[:int(k)]
         else:
-            if not _DENSE:
-                _DENSE.update(json.loads((RUNS / "text_baselines/dense_retrieval.json").read_text())["ranking"])
-            keep = _DENSE[task.id][:int(k)]
+            # top 10 from dense_retrieval.json; deeper k (Exp 10, 2026-11-15) from dense_retrieval_40.json
+            name = "dense_retrieval.json" if int(k) <= 10 else "dense_retrieval_40.json"
+            if name not in _DENSE:
+                _DENSE[name] = json.loads((RUNS / "text_baselines" / name).read_text())["ranking"]
+            keep = _DENSE[name][task.id][:int(k)]
         subset = [t for name in keep for t in task.tools if t["name"] == name]
         view = dataclasses.replace(task, tools=tuple(subset))
         return view, task_tools(view, inner or "none", table)
@@ -200,7 +202,9 @@ def main(argv=None):
     table = json.loads((baselines / "compressed_text.json").read_text(encoding="utf-8"))
     counts = json.loads((baselines / "token_counts.json").read_text())[tokenizer_label(args.model)]
     extra = RUNS / "text_baselines"  # E24 selective_context@r (examples/build_selective_context.py)
-    if any(parse_condition(c)[0] == "selective_context" for c in args.conditions):
+    # E24 selective_context@r, and the Exp 8 r = 0.9 baselines (examples/build_light_baselines.py)
+    if any(parse_condition(c)[0] == "selective_context" or c not in table for c in args.conditions
+           if parse_condition(c)[0] in ("first", "last", "llmlingua2", "selective_context")):
         table.update(json.loads((extra / "compressed_text_extra.json").read_text(encoding="utf-8")))
         for dataset, by_condition in json.loads((extra / "token_counts_extra.json").read_text())[
                 tokenizer_label(args.model)].items():

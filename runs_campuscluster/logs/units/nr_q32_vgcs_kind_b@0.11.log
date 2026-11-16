@@ -1,0 +1,7 @@
+=== 2026-11-15 12:35:16 unit nr_q32_vgcs_kind_b@0.11 on ccc0324, job 12453229 (secondary), NVIDIA RTX A6000
+qwen2.5:32b-instruct-q8_0 rotbench/vgcs_kind_b@0.11: cf=0.331 errors=0 484s
+=== 2026-11-15 13:20:32 unit nr_q32_vgcs_kind_b@0.11 on ccc0324, job 12453243 (secondary), NVIDIA RTX A6000
+skip rotbench/vgcs_kind_b@0.11 (done)
+resume rotbench_noisy/vgcs_kind_b@0.11: 906 rows from vgcs_kind_b@0.11.rows.tmp
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/vgcs_kind_b@0.11: cf=0.256 errors=1 994s
+=== 2026-11-15 13:37:10 unit nr_q32_vgcs_kind_b@0.11 finished

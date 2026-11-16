@@ -3932,6 +3932,564 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "selective_context@0.75",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2384.2,
+      "finished": "2026-11-14T22:01:55.726480+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "selective_context@0.5",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2273.5,
+      "finished": "2026-11-14T22:39:55.126413+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "easytool",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 1,
+      "seconds": 698.6,
+      "finished": "2026-11-15T11:55:12.072097+00:00",
+      "slurm": {
+        "job": "12453220",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "selective_context@0.25",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 670.8,
+      "finished": "2026-11-15T12:24:20.123850+00:00",
+      "slurm": {
+        "job": "12453220",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgcs_text@0.07",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 128.6,
+      "finished": "2026-11-15T12:26:37.660100+00:00",
+      "slurm": {
+        "job": "12453220",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgcs_text@0.11",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 96.1,
+      "finished": "2026-11-15T12:46:05.660076+00:00",
+      "slurm": {
+        "job": "12453220",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgcs_text@0.11",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 721.5,
+      "finished": "2026-11-15T12:58:07.263799+00:00",
+      "slurm": {
+        "job": "12453220",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgcs_text@0.13",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 133.1,
+      "finished": "2026-11-15T15:32:25.737937+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgcs_text@0.14",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 109.8,
+      "finished": "2026-11-15T15:51:45.328632+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgcs_text@0.22",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 95.4,
+      "finished": "2026-11-15T16:06:35.355193+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgcs_text@0.22",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 705.2,
+      "finished": "2026-11-15T16:18:20.656984+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgcs_text@0.29",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 138.2,
+      "finished": "2026-11-15T17:37:14.595520+00:00",
+      "slurm": {
+        "job": "12453240",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgcs_text@0.33",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 99.4,
+      "finished": "2026-11-15T17:52:20.408887+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgcs_text@0.33",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 1,
+      "seconds": 670.3,
+      "finished": "2026-11-15T18:03:30.816163+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgcs_kind_b@0.07",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 130.0,
+      "finished": "2026-11-15T18:16:51.993955+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgcs_kind_b@0.11",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 85.1,
+      "finished": "2026-11-15T18:22:56.308928+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgcs_kind_b@0.11",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 736.0,
+      "finished": "2026-11-15T18:35:12.501227+00:00",
+      "slurm": {
+        "job": "12453229",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgcs_kind_b@0.13",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 143.7,
+      "finished": "2026-11-15T18:57:16.159605+00:00",
+      "slurm": {
+        "job": "12453238",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgcs_kind_b@0.14",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 157.0,
+      "finished": "2026-11-15T19:13:25.042706+00:00",
+      "slurm": {
+        "job": "12453241",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgcs_kind_b@0.22",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 94.1,
+      "finished": "2026-11-15T19:38:54.961765+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgcs_kind_b@0.22",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 680.7,
+      "finished": "2026-11-15T19:50:15.787498+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgcs_kind_b@0.29",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 148.5,
+      "finished": "2026-11-15T20:11:44.744338+00:00",
+      "slurm": {
+        "job": "12453241",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgcs_kind_b@0.33",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 88.3,
+      "finished": "2026-11-15T20:23:29.513224+00:00",
+      "slurm": {
+        "job": "12453241",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgcs_kind_b@0.33",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 755.9,
+      "finished": "2026-11-15T20:36:05.679267+00:00",
+      "slurm": {
+        "job": "12453241",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc_kind_d03",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 88.2,
+      "finished": "2026-11-15T21:08:26.224007+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_kind_d03",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 124.9,
+      "finished": "2026-11-15T21:10:31.143050+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_kind_d03",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 82.0,
+      "finished": "2026-11-15T21:11:53.187568+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgc_kind_d03",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 692.5,
+      "finished": "2026-11-15T21:23:25.824393+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc_kind_d06",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 147.8,
+      "finished": "2026-11-15T21:42:21.420368+00:00",
+      "slurm": {
+        "job": "12453251",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_kind_d06",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 137.8,
+      "finished": "2026-11-15T21:44:39.399385+00:00",
+      "slurm": {
+        "job": "12453251",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_kind_d06",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 100.5,
+      "finished": "2026-11-15T21:46:20.171975+00:00",
+      "slurm": {
+        "job": "12453251",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgc_kind_d06",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 834.3,
+      "finished": "2026-11-15T22:00:14.651129+00:00",
+      "slurm": {
+        "job": "12453251",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgc_kind_d07",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 111.8,
+      "finished": "2026-11-15T22:36:55.499984+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_kind_d07",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 126.4,
+      "finished": "2026-11-15T22:39:01.972567+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_kind_d07",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 85.4,
+      "finished": "2026-11-15T22:40:27.426465+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgc_kind_d07",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 735.5,
+      "finished": "2026-11-15T22:52:43.016559+00:00",
+      "slurm": {
+        "job": "12453243",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_kind_b_dropopt",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 161.0,
+      "finished": "2026-11-15T23:14:00.164628+00:00",
+      "slurm": {
+        "job": "12453784",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgc_kind_b_dropopt",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 1320.1,
+      "finished": "2026-11-15T23:36:00.346763+00:00",
+      "slurm": {
+        "job": "12453784",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
     }
   ],
   "server": {
@@ -3949,11 +4507,11 @@
       "quantization_level": "Q8_0"
     },
     "machine": {
-      "platform": "Linux-5.14.0-687.58.1.el9_8.x86_64-x86_64-with-glibc2.34",
+      "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "0b48739bd938b4bdefb83074b513a40a97c9b65c",
+    "git_commit": "f7ff8e300f14df31db84b2a10adfaa2d595ce3e0",
     "git_dirty": false
   },
   "settings": {
@@ -3968,6 +4526,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA RTX A6000)"
   }
 }

@@ -1,0 +1,5 @@
+=== 2026-11-13 09:20:31 unit x18n_q32_inverse@0.8 on ccc0389, job 12389578 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+=== 2026-11-13 09:42:23 unit x18n_q32_inverse@0.8 on ccc0389, job 12389627 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+resume rotbench_noisy/inverse@0.8: 411 rows from inverse@0.8.rows.tmp
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/inverse@0.8: cf=0.250 errors=0 2434s
+=== 2026-11-13 10:23:01 unit x18n_q32_inverse@0.8 finished

@@ -34,6 +34,14 @@ ALT_SCORE_METHODS = ("vgc_j70b", "vgc_text_j70b", "vgc_k3", "vgc_contrast")  # E
 # E21 (examples/build_e21_kinds.py): `vgc_keepstruct@τ`, VGC that never deletes the structural atoms (STRUCT_KINDS; the
 # atomizer has no type atoms, so types are never deleted anyway).
 E21_METHODS = ("vgc_keepstruct",)
+# Next round (2026-11-15, examples/build_next_round.py): Exp 6 budget-matched VGC `vgcs_text@s` / `vgcs_kind_b@s` (atoms
+# deleted in score order, or in order of score minus the kind's vgc_kind_b threshold, until the dataset's schema saving
+# is s); Exp 7 `vgc_kind_d03/_d06/_d07` (vgc_kind with tool descriptions at τ 0.3/0.6/0.7, parameter descriptions 0.9);
+# Exp 9 `easytool_last@r` (the EASYTOOL rewrite, then last-k); Exp 13 `vgc_kind_b_dropopt` (vgc_kind_b plus every
+# optional property); Exp 14 `random_ns@τ_s<k>` (random deletion of non-structural atoms at vgc_keepstruct@τ's saving).
+NEXT_METHODS = ("vgcs_text", "vgcs_kind_b", "easytool_last", "random_ns", "vgc_cn",  # vgc_cn@τ: Exp 15, clean-name rebuild
+                "vgccee")  # vgccee@s: VGC-CEE (rule-only behavioural verifier, examples/build_cee.py), Exp 16
+NEXT_KINDS = ("vgc_kind_d03", "vgc_kind_d06", "vgc_kind_d07", "vgc_kind_b_dropopt")
 STRUCT_KINDS = frozenset({"enum", "enum_value", "default"})
 # E24: `easytool`, descriptions rewritten by the target model (a fingerprint table, examples/build_tier1.py), and
 # `selective_context@r`, a text table like the other baselines (examples/build_selective_context.py).
@@ -43,7 +51,7 @@ STRUCT_KINDS = frozenset({"enum", "enum_value", "default"})
 # retrieves with BAAI/bge-small-en-v1.5 (examples/build_dense_retrieval.py) instead of BM25.
 VIEW_METHODS = ("opaque", "opaque_scrub", "bm25top", "dense")
 TABLE_METHODS = (VGC_METHODS + ("drop",) + TIER1_METHODS + HIST_METHODS + ALT_SCORE_METHODS + ("easytool",)
-                 + VIEW_METHODS + E21_METHODS)  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
+                 + VIEW_METHODS + E21_METHODS + NEXT_METHODS)  # conditions whose schemas come from a {condition: {fingerprint: schema}} table
 
 
 class Tokenizer(Protocol):
@@ -78,7 +86,7 @@ def parse_condition(name: str):
         if name[len("drop_"):] not in DROP_KINDS:
             raise ValueError(f"Unknown ablation: {name!r}")
         return "drop", 0.0
-    if name in ("vgc_kind_a", "vgc_kind_b"):
+    if name in ("vgc_kind_a", "vgc_kind_b") + NEXT_KINDS:
         return "vgc_kind", 0.0
     if name == "easytool":
         return "easytool", 1.0
@@ -95,12 +103,12 @@ def parse_condition(name: str):
             parse_condition(inner)
         return method, float(k)
     method, _, ratio = name.partition("@")
-    if method == "random" and "_s" in ratio:  # random@0.8_s1: matched to vgc@0.8's saving, seed 1
+    if method in ("random", "random_ns") and "_s" in ratio:  # random@0.8_s1: matched to vgc@0.8's saving, seed 1
         ratio, _, seed = ratio.partition("_s")
         if not seed.isdigit():
             raise ValueError(f"Unknown baseline condition: {name!r}")
     if method in VGC_METHODS + ("random", "inverse", "xfer_vgc", "xfer_vgc_text") + HIST_METHODS + ALT_SCORE_METHODS \
-            + E21_METHODS and ratio:
+            + E21_METHODS + NEXT_METHODS and ratio:
         tau = float(ratio)
         if not 0 <= tau <= 1:
             raise ValueError("a VGC threshold must be in [0, 1]")

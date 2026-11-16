@@ -1,0 +1,3 @@
+=== 2026-11-15 11:34:51 unit nr_qwen_vgcs_text@0.29 on ccc0351, job 12453240 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 metatool/vgcs_text@0.29: selection=0.499 errors=0 138s
+=== 2026-11-15 11:37:15 unit nr_qwen_vgcs_text@0.29 finished

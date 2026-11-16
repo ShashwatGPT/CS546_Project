@@ -1,0 +1,3 @@
+=== 2026-11-14 19:13:17 unit x24n_llama_selective_context@0.25 on ccc0333, job 12442197 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 rotbench_noisy/selective_context@0.25: cf=0.118 errors=0 1865s
+=== 2026-11-14 19:44:23 unit x24n_llama_selective_context@0.25 finished

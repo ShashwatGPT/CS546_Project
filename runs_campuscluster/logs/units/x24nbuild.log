@@ -1,0 +1,13 @@
+=== 2026-11-14 16:11:37 unit x24nbuild on ccc0333, job 12442185 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0: judge agreement {'atoms': 8597, 'tools': 1270, 'spearman': 0.8641, 'kappa@0.8': 0.5864, 'pass@0.8': {'judge_4b': 0.3343, 'judge_70b': 0.5169}}
+qwen2.5:7b-instruct-q8_0 metatool: 49 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 bfcl: 42 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 rotbench: 38 conditions, largest saving gap 0.10 pp
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: 27 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0: judge agreement {'atoms': 8597, 'tools': 1270, 'spearman': 0.8818, 'kappa@0.8': 0.6662, 'pass@0.8': {'judge_4b': 0.3253, 'judge_70b': 0.4623}}
+llama3.1:8b-instruct-q8_0 metatool: 49 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 bfcl: 42 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 rotbench: 38 conditions, largest saving gap 0.10 pp
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 27 conditions, largest saving gap 0.10 pp
+committed table entries kept
+=== 2026-11-14 16:54:00 unit x24nbuild finished

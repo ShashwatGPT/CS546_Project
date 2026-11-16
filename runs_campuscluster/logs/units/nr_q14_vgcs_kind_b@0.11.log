@@ -1,0 +1,4 @@
+=== 2026-11-15 12:32:55 unit nr_q14_vgcs_kind_b@0.11 on ccc0351, job 12453241 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:14b-instruct-q8_0 rotbench/vgcs_kind_b@0.11: cf=0.360 errors=0 206s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/vgcs_kind_b@0.11: cf=0.256 errors=0 1526s
+=== 2026-11-15 13:01:53 unit nr_q14_vgcs_kind_b@0.11 finished

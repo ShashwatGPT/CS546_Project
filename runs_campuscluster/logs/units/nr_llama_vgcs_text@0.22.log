@@ -1,0 +1,4 @@
+=== 2026-11-15 10:18:24 unit nr_llama_vgcs_text@0.22 on ccc0324, job 12453229 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 rotbench/vgcs_text@0.22: cf=0.194 errors=0 181s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgcs_text@0.22: cf=0.132 errors=0 1238s
+=== 2026-11-15 10:42:09 unit nr_llama_vgcs_text@0.22 finished

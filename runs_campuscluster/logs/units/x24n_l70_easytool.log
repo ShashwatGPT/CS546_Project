@@ -1,0 +1,5 @@
+=== 2026-11-13 12:40:27 unit x24n_l70_easytool on ccc0389, job 12389627 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+=== 2026-11-13 13:38:51 unit x24n_l70_easytool on ccc0389, job 12396220 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+resume rotbench_noisy/easytool: 650 rows from easytool.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/easytool: cf=0.150 errors=0 2802s
+=== 2026-11-13 14:25:38 unit x24n_l70_easytool finished

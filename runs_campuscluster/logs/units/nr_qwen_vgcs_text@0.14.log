@@ -1,0 +1,3 @@
+=== 2026-11-15 09:49:50 unit nr_qwen_vgcs_text@0.14 on ccc0324, job 12453229 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 metatool/vgcs_text@0.14: selection=0.559 errors=0 110s
+=== 2026-11-15 09:51:45 unit nr_qwen_vgcs_text@0.14 finished

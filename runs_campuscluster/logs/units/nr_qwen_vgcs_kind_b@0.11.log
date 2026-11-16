@@ -1,0 +1,4 @@
+=== 2026-11-15 12:21:26 unit nr_qwen_vgcs_kind_b@0.11 on ccc0324, job 12453229 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 rotbench/vgcs_kind_b@0.11: cf=0.274 errors=0 85s
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/vgcs_kind_b@0.11: cf=0.191 errors=0 736s
+=== 2026-11-15 12:35:12 unit nr_qwen_vgcs_kind_b@0.11 finished

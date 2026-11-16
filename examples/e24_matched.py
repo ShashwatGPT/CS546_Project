@@ -51,11 +51,17 @@ def e24(runs, missing):
                         if row:
                             out.append({"family": family, "arm": arm_name, **row, "p_holm": ""})
     for family in FAMILIES:
+        # Separate families for the 7B/8B and large models, and for the large models' clean datasets and
+        # rotbench_noisy (whose runs landed later, 2026-11-13), so committed rows keep their p_holm. The 7B/8B E12
+        # family has always included its rotbench_noisy rows; the 7B/8B E24 rotbench_noisy runs landed 2026-11-15 and
+        # get their own family too.
         for large in (False, True):
-            rows = [r for r in out if r["family"] == family and r["own_method"] == "vgc"
-                    and (r["model"] in E21_REFS) == large]
-            for r, q in zip(rows, holm([r["p"] for r in rows])):
-                r["p_holm"] = q
+            for noisy in ((False, True) if large or family == "E24" else (None,)):
+                rows = [r for r in out if r["family"] == family and r["own_method"] == "vgc"
+                        and (r["model"] in E21_REFS) == large
+                        and (noisy is None or (r["dataset"] == "rotbench_noisy") == noisy)]
+                for r, q in zip(rows, holm([r["p"] for r in rows])):
+                    r["p_holm"] = q
     return out
 
 

@@ -1,0 +1,11 @@
+=== 2026-11-15 16:52:48 unit nr_llama_vgc_kind_d07 on ccc0324, job 12453243 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 metatool/vgc_kind_d07: selection=0.565 errors=0 141s
+llama3.1:8b-instruct-q8_0 bfcl/vgc_kind_d07: arguments=0.877 errors=0 163s
+llama3.1:8b-instruct-q8_0 rotbench/vgc_kind_d07: cf=0.206 errors=0 185s
+=== 2026-11-15 17:11:11 unit nr_llama_vgc_kind_d07 on ccc0324, job 12453784 (secondary), NVIDIA RTX A6000
+skip metatool/vgc_kind_d07 (done)
+skip bfcl/vgc_kind_d07 (done)
+skip rotbench/vgc_kind_d07 (done)
+resume rotbench_noisy/vgc_kind_d07: 449 rows from vgc_kind_d07.rows.tmp
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc_kind_d07: cf=0.149 errors=0 1603s
+=== 2026-11-15 17:38:02 unit nr_llama_vgc_kind_d07 finished

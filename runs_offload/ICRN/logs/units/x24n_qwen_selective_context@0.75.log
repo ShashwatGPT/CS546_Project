@@ -1,0 +1,3 @@
+=== 2026-11-14 21:22:10 unit x24n_qwen_selective_context@0.75 on jupyter-sg129, job none (), NVIDIA H200 NVL MIG 1g.18gb
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/selective_context@0.75: cf=0.203 errors=0 2384s
+=== 2026-11-14 22:01:55 unit x24n_qwen_selective_context@0.75 finished
