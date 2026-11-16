@@ -1,10 +1,10 @@
 # Open tasks
 
-As of 15 Nov 2026, 19:00 CST (latest `shashwat_runs` commit checked: 18:53, `5de1080`). Unit counts in section 2 are
+As of 15 Nov 2026, 20:15 CST (latest `shashwat_runs` commit checked: 18:53, `5de1080`; `Anushka_ICRN` checked in at 20:08 CST). Unit counts in section 2 are
 from `lanes/ALLOTMENT.md` (16 Nov 00:40Z, i.e. 15 Nov 18:40 CST); Campus Cluster keeps finishing units after that.
 
-The most urgent task is the `Anushka_ICRN` lane: 10 units are queued for it, and they go back to Campus Cluster if the
-lane has not checked in by **16 Nov 2026, 18:00 UTC (12:00 CST)**. About 140 units of the AnalysisVGC 10.3 round
+The `Anushka_ICRN` lane checked in on 16 Nov, 02:08 UTC, well before its 18:00 UTC deadline, and is running its 10
+units. About 140 units of the AnalysisVGC 10.3 round
 (Exp 7–16) remain overall, split between Campus Cluster and three ICRN lanes ([lanes/ALLOTMENT.md](lanes/ALLOTMENT.md)).
 This file lists everything left; [TODOs.md](TODOs.md) keeps the run instructions and the experiment rules, and
 [lanes/README.md](lanes/README.md) the lane procedure.
@@ -13,12 +13,12 @@ This file lists everything left; [TODOs.md](TODOs.md) keeps the run instructions
 
 | Item | State |
 |---|---|
-| `Anushka_ICRN` lane | 10 units queued; not checked in; deadline 16 Nov, 18:00 UTC |
+| `Anushka_ICRN` lane | Checked in 16 Nov 02:08Z; Qwen calibration 50/50; `nr_qwen_dense3` done 02:13Z (264 s); running `nr_qwen_dense20` (unit 2 of 10); inbox entry of 00:40Z answered |
 | Cluster pool | 687 of 832 units committed; about 140 left (Exp 7–16), 22 of them allotted to the three lanes |
 | PR #3 (`noisy-by-level` into `shashwat_runs`) | Open, review requested from Shashwat, merges cleanly; merge only when the pool is idle |
 | E15 human labels | Annotator 1: 75 / 200; annotator 2: not started |
 
-## 0. Anushka_ICRN lane (deadline 16 Nov, 18:00 UTC)
+## 0. Anushka_ICRN lane (checked in 16 Nov, 02:08 UTC; running)
 
 Assigned by the coordinator (Shashwat's Campus Cluster session) in `lanes/Anushka_ICRN/inbox.md`. It needs an ICRN
 machine with a free GPU of about 16 GiB (an H200 MIG `1g.18gb` slice is enough) and about 17 GB of disk for the two
@@ -26,30 +26,35 @@ models. The full procedure is [lanes/README.md](lanes/README.md).
 
 Setup (once):
 
-- [ ] **Store a GitHub login on the ICRN machine** (for example `gh auth login`, then `gh auth setup-git`). The
+- [x] **Store a GitHub login on the ICRN machine** (for example `gh auth login`, then `gh auth setup-git`). The
       worker pushes with it. Never put a token in a file, commit, command line or log. If a push is refused for lack
       of access, stop and tell Shashwat.
-- [ ] **Clone to a disk that survives a container restart** (your home folder):
+- [x] **Clone to a disk that survives a container restart** (your home folder):
       `git clone https://github.com/ShashwatGPT/CS546_Project.git ~/cs546/CS546_Project`, then
       `cd ~/cs546/CS546_Project && git checkout Anushka_ICRN`.
-- [ ] **Install Ollama 0.40.8 exactly,** in user space: the Linux amd64 release archive of v0.40.8, unpacked under
+- [x] **Install Ollama 0.40.8 exactly,** in user space: the Linux amd64 release archive of v0.40.8, unpacked under
       `~/cs546/ollama`.
-- [ ] **Start the server in tmux with the pinned settings,** and `OLLAMA_KV_CACHE_TYPE` unset:
+- [x] **Start the server in tmux with the pinned settings,** and `OLLAMA_KV_CACHE_TYPE` unset:
       `env OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2 OLLAMA_KEEP_ALIVE=30m ~/cs546/ollama/bin/ollama serve`.
-- [ ] **Pull `qwen2.5:7b-instruct-q8_0` and `llama3.1:8b-instruct-q8_0`** (about 17 GB) and check their digests
+- [x] **Pull `qwen2.5:7b-instruct-q8_0` and `llama3.1:8b-instruct-q8_0`** (about 17 GB) and check their digests
       against `lanes/README.md`. Models kept in `/tmp` (`OLLAMA_MODELS=/tmp/cs546-ollama-models`) are wiped by a
       container restart and must be pulled again.
-- [ ] **Check `python3 --version` is 3.9 or newer and `zsh` exists** (conda-forge has one). No venv or Hugging Face
+- [x] **Check `python3 --version` is 3.9 or newer and `zsh` exists** (conda-forge has one). No venv or Hugging Face
       downloads are needed.
-- [ ] **Check the GPU is free:** `nvidia-smi` must show no other process (a CS498 run, a notebook). About 16 GiB is
+- [x] **Check the GPU is free:** `nvidia-smi` must show no other process (a CS498 run, a notebook). About 16 GiB is
       enough; never run CS546 next to another job, and one model at a time.
+
+Done on 16 Nov (`jupyter-ag175`, H200 MIG `1g.18gb`): models in `~/cs546/ollama/models` (home, so they survive a restart),
+tmux and zsh from conda-forge in `~/cs546/env`, digests checked, Qwen calibration 50/50. `nvidia-smi` cannot list GPU
+processes in this container ("Insufficient Permissions"); that is noted in `status.md`. Llama is calibrated when the queue
+reaches it.
 
 Run:
 
-- [ ] **Start the worker in tmux:** `VGC_LANE=Anushka_ICRN bash examples/lane_worker.sh 2>&1 | tee -a ~/cs546/lane_worker.out`.
+- [x] **Start the worker in tmux:** `VGC_LANE=Anushka_ICRN bash examples/lane_worker.sh 2>&1 | tee -a ~/cs546/lane_worker.out`.
       It checks in, calibrates each model (47 of 50 verdicts must match, or it stops with `BLOCKED`), then runs the
       queue and pushes each finished unit to `Anushka_ICRN`.
-- [ ] **Answer the inbox entry in `lanes/Anushka_ICRN/status.md`:** the `nvidia-smi` GPU line and the disk free for
+- [x] **Answer the inbox entry in `lanes/Anushka_ICRN/status.md`:** the `nvidia-smi` GPU line and the disk free for
       models, then `DONE 2026-11-16 00:40Z`. Commit and push it to your branch only:
       `git add lanes/Anushka_ICRN/status.md && git commit -m "Anushka_ICRN: status" -- lanes/Anushka_ICRN/status.md && git push origin HEAD:Anushka_ICRN`.
 
@@ -68,7 +73,7 @@ While it runs:
       expected after Exp 15 scoring and the VGC-CEE build are pushed: the 7B/8B `vgc_cn` units (Exp 15) and the 14
       `vgccee@s` evaluations (Exp 16).
 
-The queue, in order (about 4–5 h on an ICRN slice):
+The queue, in order (about 4–5 h on an ICRN slice; started 16 Nov 02:09Z):
 
 | Units | Exp | Model |
 |---|---|---|
@@ -171,6 +176,7 @@ CC is Campus Cluster (the coordinator's pool). Exp 16 decides whether VGC-CEE go
 
 | Date | What | Where |
 |---|---|---|
+| 2026-11-16 | `Anushka_ICRN` set up and checked in; Qwen calibration 50/50; queue started; inbox entry answered | `ff15410` (`Anushka_ICRN`) |
 | 2026-11-15 | ICRN lanes set up; allotment 1 (22 units) to Atharva, Ishwar and Anushka | `7678593` (`shashwat_runs`) |
 | 2026-11-15 | Exp 6: budget-matched VGC vs baselines, direct paired tests | `0603638` (`shashwat_runs`) |
 | 2026-11-15 | Exp 1–5 and 28 analysis tables | `runs/analysis/` (`shashwat_runs`) |
