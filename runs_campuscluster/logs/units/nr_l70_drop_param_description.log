@@ -1,0 +1,5 @@
+=== 2026-11-16 10:48:04 unit nr_l70_drop_param_description on ccc0421, job 12480271 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M rotbench/drop_param_description: cf=0.234 errors=0 416s
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/drop_param_description: cf=0.130 errors=0 2523s
+llama3.3:70b-instruct-q4_K_M bfcl/drop_param_description: arguments=0.850 errors=0 474s
+=== 2026-11-16 11:45:02 unit nr_l70_drop_param_description finished
