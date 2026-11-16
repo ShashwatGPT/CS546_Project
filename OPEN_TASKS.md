@@ -1,6 +1,7 @@
 # Open tasks
 
-As of 15 Nov 2026, 18:40 CST (latest `shashwat_runs` commit checked: 18:26, `7678593`, ICRN lanes).
+As of 15 Nov 2026, 19:00 CST (latest `shashwat_runs` commit checked: 18:53, `5de1080`). Unit counts in section 2 are
+from `lanes/ALLOTMENT.md` (16 Nov 00:40Z, i.e. 15 Nov 18:40 CST); Campus Cluster keeps finishing units after that.
 
 The most urgent task is the `Anushka_ICRN` lane: 10 units are queued for it, and they go back to Campus Cluster if the
 lane has not checked in by **16 Nov 2026, 18:00 UTC (12:00 CST)**. About 140 units of the AnalysisVGC 10.3 round
@@ -23,15 +24,49 @@ Assigned by the coordinator (Shashwat's Campus Cluster session) in `lanes/Anushk
 machine with a free GPU of about 16 GiB (an H200 MIG `1g.18gb` slice is enough) and about 17 GB of disk for the two
 models. The full procedure is [lanes/README.md](lanes/README.md).
 
-- [ ] **Set up the ICRN machine** (README "Setup"): clone the repo, `git checkout Anushka_ICRN`, Ollama 0.40.8 in
-      user space, the server with the pinned settings, and pull `qwen2.5:7b-instruct-q8_0` and
-      `llama3.1:8b-instruct-q8_0` (the digests must match the README).
+Setup (once):
+
+- [ ] **Store a GitHub login on the ICRN machine** (for example `gh auth login`, then `gh auth setup-git`). The
+      worker pushes with it. Never put a token in a file, commit, command line or log. If a push is refused for lack
+      of access, stop and tell Shashwat.
+- [ ] **Clone to a disk that survives a container restart** (your home folder):
+      `git clone https://github.com/ShashwatGPT/CS546_Project.git ~/cs546/CS546_Project`, then
+      `cd ~/cs546/CS546_Project && git checkout Anushka_ICRN`.
+- [ ] **Install Ollama 0.40.8 exactly,** in user space: the Linux amd64 release archive of v0.40.8, unpacked under
+      `~/cs546/ollama`.
+- [ ] **Start the server in tmux with the pinned settings,** and `OLLAMA_KV_CACHE_TYPE` unset:
+      `env OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2 OLLAMA_KEEP_ALIVE=30m ~/cs546/ollama/bin/ollama serve`.
+- [ ] **Pull `qwen2.5:7b-instruct-q8_0` and `llama3.1:8b-instruct-q8_0`** (about 17 GB) and check their digests
+      against `lanes/README.md`. Models kept in `/tmp` (`OLLAMA_MODELS=/tmp/cs546-ollama-models`) are wiped by a
+      container restart and must be pulled again.
+- [ ] **Check `python3 --version` is 3.9 or newer and `zsh` exists** (conda-forge has one). No venv or Hugging Face
+      downloads are needed.
+- [ ] **Check the GPU is free:** `nvidia-smi` must show no other process (a CS498 run, a notebook). About 16 GiB is
+      enough; never run CS546 next to another job, and one model at a time.
+
+Run:
+
 - [ ] **Start the worker in tmux:** `VGC_LANE=Anushka_ICRN bash examples/lane_worker.sh 2>&1 | tee -a ~/cs546/lane_worker.out`.
-      It checks in, calibrates each model (47 of 50 verdicts must match), then runs the queue and pushes to `Anushka_ICRN`.
+      It checks in, calibrates each model (47 of 50 verdicts must match, or it stops with `BLOCKED`), then runs the
+      queue and pushes each finished unit to `Anushka_ICRN`.
 - [ ] **Answer the inbox entry in `lanes/Anushka_ICRN/status.md`:** the `nvidia-smi` GPU line and the disk free for
-      models, then `DONE 2026-11-16 00:40Z`. Push it to `Anushka_ICRN` only.
-- [ ] **Keep it alive.** Roughly every 30 minutes check tmux, the last line of `progress.txt`, Ollama and
-      `nvidia-smi`. After each merge, read `inbox.md` for `[NEW]` entries. If you must stop, say so in `status.md`.
+      models, then `DONE 2026-11-16 00:40Z`. Commit and push it to your branch only:
+      `git add lanes/Anushka_ICRN/status.md && git commit -m "Anushka_ICRN: status" -- lanes/Anushka_ICRN/status.md && git push origin HEAD:Anushka_ICRN`.
+
+While it runs:
+
+- [ ] **Check roughly every 30 minutes:** tmux alive, the last line of `lanes/Anushka_ICRN/progress.txt` recent,
+      Ollama up, the GPU visible in `nvidia-smi`. If the worker died, or after a crash or container restart, rerun the
+      same command: units resume and finished tasks are kept.
+- [ ] **After each merge, read `lanes/Anushka_ICRN/inbox.md`.** Do each `[NEW]` entry and answer it in `status.md`
+      (`DONE <entry time>` or `BLOCKED <entry time>: why`).
+- [ ] **Keep `status.md` true:** the GPU, and anything that will stop you (the container going away, the GPU needed
+      elsewhere, a day offline). If you must stop, say so there, so the units go back to Campus Cluster at once.
+- [ ] **Don't go silent.** After check-in, a lane silent for 6 hours with units waiting loses the units it has not
+      started. A unit already started stays yours.
+- [ ] **When the queue is empty** the worker writes `IDLE` and waits; that line asks for more work. Allotment 2 is
+      expected after Exp 15 scoring and the VGC-CEE build are pushed: the 7B/8B `vgc_cn` units (Exp 15) and the 14
+      `vgccee@s` evaluations (Exp 16).
 
 The queue, in order (about 4–5 h on an ICRN slice):
 
@@ -42,8 +77,17 @@ The queue, in order (about 4–5 h on an ICRN slice):
 | `nr_llama_dense3`, `nr_llama_dense20`, `nr_llama_dense40` | 10 | Llama 8B |
 | `nr_llama_easytool_last@0.75`, `nr_llama_easytool_last@0.5` | 9 | Llama 8B |
 
-Lane rules that matter most: push only to `Anushka_ICRN`; never force-push or rebase; commit only the units' files;
-never change the Ollama version, models or server settings; never share the GPU with another job.
+Lane rules (from `lanes/README.md`):
+
+- Push only to `Anushka_ICRN`; never to `shashwat_runs`, `main` or another lane's branch.
+- Never force-push, rebase or amend a pushed commit; a rejected push is fixed with `git fetch` and a plain `git merge`
+  (the script does this).
+- Commit only the units' own files; never edit code, `data/`, `PLAN.md`, `TODOs.md` or another lane's folder, and never
+  commit `runs/baselines/<model>/run_meta.json`.
+- Never change the Ollama version, models, quantization, context length or parallelism; if something does not fit,
+  write `BLOCKED` in `status.md`.
+- Run only what is in the queue; if a unit looks wrong or missing, say so in `status.md`.
+- A unit that fails twice is skipped and logged `FAILED`; don't edit its recipe, the coordinator fixes it or takes it back.
 
 ## 1. Needs people
 
@@ -102,10 +146,24 @@ CC is Campus Cluster (the coordinator's pool). Exp 16 decides whether VGC-CEE go
       of what it shows.
 - [ ] **Write the cluster experiments into README.md and PLAN.md:** E11–E24, the 14B, 32B and 70B models, and the
       AnalysisVGC round. They are documented only in `runs_campuscluster/README.md` today.
-- [ ] **Bring TODOs.md up to date** with the AnalysisVGC round, VGC-CEE and the ICRN lane, or point it to this file.
+- [ ] **Bring TODOs.md up to date** with the AnalysisVGC round, VGC-CEE and the ICRN lanes, or point it to this file.
+      Its experiment-10 stages and section 2 are ticked in PR #3; the section 3b lines for Tier 1, Tier 2 and Tier 3
+      (E11–E24) are done but still unticked, and E15 stays open until the labels are in.
 - [ ] **Add the E15 results** (agreement table and what it means for the judge) once the labels are in.
 
-## 5. Housekeeping
+## 5. Method and engineering (README "To do"; not scheduled)
+
+- [ ] Make the semantic judge stricter on enum values and enumerations, once E15 shows where it is too lenient.
+- [ ] A `Compressor` and `SchemaCache` for production use.
+- [ ] Atomize `examples` and constraints such as `maxLength` and `minimum` for schemas that have them.
+- [ ] Support MCP and Anthropic schema keys (`inputSchema`, `input_schema`).
+- [ ] Coarse-to-fine scoring to cut model calls.
+- [ ] Compare marker styles (`[MASK:kind]`, `[MASK]`, `___`, `<missing>`) on regeneration fidelity.
+- [ ] Compare the sentence splitter with pySBD.
+- [ ] Read the peakedness, model and dataset entries from the config.
+- [ ] For the joint beam: a relaxed joint threshold or group-wise handling of dependent atoms.
+
+## 6. Housekeeping
 
 - [ ] Commit the E15 labelling page's source with the agreement script, so the annotation setup is reproducible.
 
