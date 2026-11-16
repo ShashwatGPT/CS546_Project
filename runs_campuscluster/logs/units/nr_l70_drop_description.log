@@ -1,0 +1,5 @@
+=== 2026-11-16 10:23:16 unit nr_l70_drop_description on ccc0456, job 12481728 (secondary), NVIDIA H100 NVL
+llama3.3:70b-instruct-q4_K_M rotbench/drop_description: cf=0.211 errors=0 400s
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/drop_description: cf=0.136 errors=0 3165s
+llama3.3:70b-instruct-q4_K_M bfcl/drop_description: arguments=0.953 errors=0 540s
+=== 2026-11-16 11:31:44 unit nr_l70_drop_description finished

@@ -3929,6 +3929,51 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "drop_param_description",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 416.2,
+      "finished": "2026-11-16T16:55:04.587692+00:00",
+      "slurm": {
+        "job": "12480271",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "drop_description",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 3165.1,
+      "finished": "2026-11-16T17:22:44.326435+00:00",
+      "slurm": {
+        "job": "12481728",
+        "node": "ccc0456.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "drop_description",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 540.1,
+      "finished": "2026-11-16T17:31:44.512958+00:00",
+      "slurm": {
+        "job": "12481728",
+        "node": "ccc0456.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
     }
   ],
   "server": {
@@ -3950,7 +3995,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "338b8f4ca41df369aacf531785acafddc21ac917",
+    "git_commit": "98123eb967b9d01e1831fd71ae687834ad318161",
     "git_dirty": false
   },
   "settings": {
@@ -3965,6 +4010,6 @@
     },
     "workers": 4,
     "tokenizer": "llama3.1",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 NVL)"
   }
 }
