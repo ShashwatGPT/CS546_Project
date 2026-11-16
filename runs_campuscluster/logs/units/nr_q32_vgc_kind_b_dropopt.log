@@ -1,0 +1,7 @@
+=== 2026-11-15 20:29:43 unit nr_q32_vgc_kind_b_dropopt on ccc0324, job 12453784 (secondary), NVIDIA RTX A6000
+qwen2.5:32b-instruct-q8_0 rotbench/vgc_kind_b_dropopt: cf=0.440 errors=0 360s
+=== 2026-11-15 21:01:43 unit nr_q32_vgc_kind_b_dropopt on ccc0324, job 12459790 (secondary), NVIDIA RTX A6000
+skip rotbench/vgc_kind_b_dropopt (done)
+resume rotbench_noisy/vgc_kind_b_dropopt: 680 rows from vgc_kind_b_dropopt.rows.tmp
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/vgc_kind_b_dropopt: cf=0.279 errors=0 1360s
+=== 2026-11-15 21:24:28 unit nr_q32_vgc_kind_b_dropopt finished
