@@ -1,0 +1,3 @@
+=== 2026-11-16 02:09:34 unit nr_qwen_dense3 on jupyter-ag175, job none (), NVIDIA H200 NVL
+qwen2.5:7b-instruct-q8_0 metatool/dense3: selection=0.599 errors=0 259s
+=== 2026-11-16 02:13:57 unit nr_qwen_dense3 finished
