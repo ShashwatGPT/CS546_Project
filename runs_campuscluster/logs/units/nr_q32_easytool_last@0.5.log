@@ -1,0 +1,6 @@
+=== 2026-11-16 08:51:13 unit nr_q32_easytool_last@0.5 on ccc0421, job 12480386 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:32b-instruct-q8_0 metatool/easytool_last@0.5: selection=0.611 errors=0 380s
+qwen2.5:32b-instruct-q8_0 bfcl/easytool_last@0.5: arguments=0.955 errors=0 489s
+qwen2.5:32b-instruct-q8_0 rotbench/easytool_last@0.5: cf=0.371 errors=0 342s
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/easytool_last@0.5: cf=0.256 errors=0 2539s
+=== 2026-11-16 09:53:48 unit nr_q32_easytool_last@0.5 finished
