@@ -45,3 +45,13 @@ anything blocking you, questions for the coordinator, and your answers to `inbox
   no message; an immediate repeat passes. That fits NFS reporting different stat data (owner shows as `nobody` here)
   once its attribute cache expires. So the new three-tries-20-s retry should cover it: the second try is the "warm"
   one. If it still blocks, `git config core.checkStat minimal` in the clone is the next thing I would try.
+- 2026-11-16 06:15Z: actual cause of `fatal: stash failed` found, with data. The three-tries retry failed too at
+  06:11Z. While it was failing, `git diff-files` listed 3 files as modified (the unit's `easytool_last@0.5.jsonl`,
+  `run_meta.json`, `runs_campuscluster/.gitignore`) whose content was unchanged. For each, the index had recorded
+  `uid 65534 gid 65534` (nobody) and one inode number; the disk then reported `uid 1334930 gid 51000` and a different
+  inode. On this NFS home the owner flips between `nobody` and the real id (idmapping), git's default stat check
+  compares uid/gid/inode, so files look modified, and `git stash create` (inside `git merge`) exits 1 when it then finds
+  no content change. Fix applied in this clone: `git config core.checkStat minimal` (git then checks only mtime and
+  size; local setting, no code, data or Ollama change). After it, `git diff-files` is empty and `git stash create`
+  passes. I merged by hand at 06:13Z to unblock. The other ICRN lanes likely need `core.checkStat minimal` too;
+  `maintenance.auto false` was not the cause.
