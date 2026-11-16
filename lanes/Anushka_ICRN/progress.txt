@@ -27,3 +27,4 @@
 2026-11-16T18:53:19Z START nr_llama_easytool_last@0.5 jupyter-ag175
 2026-11-16T20:23:03Z DONE nr_llama_easytool_last@0.5 5382 s
 2026-11-16T20:23:14Z START nr_qwen_bm25top20 jupyter-ag175
+2026-11-16T20:34:03Z DONE nr_qwen_bm25top20 647 s
