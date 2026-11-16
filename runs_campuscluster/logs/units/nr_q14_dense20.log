@@ -1,0 +1,3 @@
+=== 2026-11-16 10:07:28 unit nr_q14_dense20 on ccc0420, job 12480951 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:14b-instruct-q8_0 metatool/dense20: selection=0.710 errors=0 277s
+=== 2026-11-16 10:12:09 unit nr_q14_dense20 finished
