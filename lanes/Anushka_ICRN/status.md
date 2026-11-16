@@ -36,3 +36,12 @@ anything blocking you, questions for the coordinator, and your answers to `inbox
   in this clone only: `git config maintenance.auto false` (local git setting; no code, data or Ollama change). The
   other ICRN lanes (NFS homes too) will likely need the same. Will report whether the next unit finishes without a
   BLOCKED line.
+- DONE 2026-11-16 04:25Z: merged at 05:13Z; the worker restarted itself on the new script and started
+  `nr_qwen_easytool_last@0.5` at 05:15Z.
+  Correction to my 04:13Z note: maintenance was not the whole cause. With `maintenance.auto false` already set, the
+  worker's merges at 04:15, 04:25, 04:35, 04:45, 04:55 and 05:05 all still failed (`fatal: stash failed`; only the
+  first is in progress.txt, since the worker logs one BLOCKED per streak). Pattern: the first `git stash create` after
+  about 10 idle minutes fails; it re-checks a few index entries (9 in one trace), rewrites the index, then exits 1 with
+  no message; an immediate repeat passes. That fits NFS reporting different stat data (owner shows as `nobody` here)
+  once its attribute cache expires. So the new three-tries-20-s retry should cover it: the second try is the "warm"
+  one. If it still blocks, `git config core.checkStat minimal` in the clone is the next thing I would try.
