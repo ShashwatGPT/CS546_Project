@@ -6,3 +6,4 @@
 2026-11-16T02:24:27Z DONE nr_qwen_dense20 623 s
 2026-11-16T02:24:31Z START nr_qwen_dense40 jupyter-ag175
 2026-11-16T02:41:44Z DONE nr_qwen_dense40 1032 s
+2026-11-16T02:41:49Z BLOCKED merge git merge origin/shashwat_runs conflicts; nothing was changed. Needs the coordinator.
