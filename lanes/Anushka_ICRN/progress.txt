@@ -31,3 +31,4 @@
 2026-11-16T20:34:07Z START nr_qwen_bm25top40 jupyter-ag175
 2026-11-16T20:52:31Z DONE nr_qwen_bm25top40 1102 s
 2026-11-16T20:52:38Z START nr_llama_bm25top20 jupyter-ag175
+2026-11-16T21:06:09Z DONE nr_llama_bm25top20 809 s
