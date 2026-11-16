@@ -29,3 +29,10 @@ anything blocking you, questions for the coordinator, and your answers to `inbox
   just after a unit ends. Nothing for me to change in the lane; the worker retries every 10 minutes, so each unit may
   wait up to 10 minutes. If you want it gone, a short retry of the merge in `sync()` (for example 3 tries, 20 s apart)
   would cover it.
+- 2026-11-16 04:13Z: cause of the `stash failed` merges found, I think: git's background auto-maintenance
+  (`git maintenance run --auto --detach`, started by every commit/merge/push) running on this NFS home folder while
+  the worker merges seconds later. Test: 40 back-to-back `git stash create` with no maintenance running: 0 failures;
+  the same right after starting `git maintenance run --auto --detach`: 2 failures, the first try failing. Fix applied
+  in this clone only: `git config maintenance.auto false` (local git setting; no code, data or Ollama change). The
+  other ICRN lanes (NFS homes too) will likely need the same. Will report whether the next unit finishes without a
+  BLOCKED line.
