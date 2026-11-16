@@ -160,13 +160,22 @@ def build(args):
         raise SystemExit(f"{args.model}: {len(missing)} clean-named tools are not scored")
     atomizer = ToolSchemaAtomizer()
     table = {}
+    fallback = []
     for fp, (noisy, _, _) in aligned.items():
         scores = clean_named.get(fp, stored[fp])
         if fp in clean_named and set(clean_named[fp]) != set(stored[fp]):
-            raise SystemExit(f"{noisy['name']}: the clean-named atoms differ from the noisy schema's")
+            # A Clean parameter name put back onto one noisy parameter can equal another noisy parameter's name; the
+            # clean-named view then lost that property, so its atoms are not the noisy schema's (10 of 5,314 tools,
+            # 2026-11-16). Such a tool keeps its stored noisy-name scores, i.e. it is as in vgc@τ.
+            fallback.append(noisy["name"])
+            scores = stored[fp]
         for tau in TAUS:
             table.setdefault(f"vgc_cn@{tau:g}", {})[fp] = atomizer.delete(ToolSchema(noisy),
                                                                           deletions_at(scores, tau)).to_dict()
+    print(f"build: {len(clean_named) - len(fallback)} tools use clean-name scores; {len(fallback)} keep their noisy-name "
+          f"scores because the name put back collides with another parameter: {', '.join(sorted(set(fallback)))}", flush=True)
+    if len(fallback) > 0.01 * len(clean_named):
+        raise SystemExit(f"{args.model}: {len(fallback)} of {len(clean_named)} tools fell back; expected under 1%")
     tokenizer = HFTokenizer(dict(HYPERPARAMETERS.count_tokenizers)[tokenizer_label(args.model)])
     counts = {"rotbench_noisy": {}}
     for condition in table:

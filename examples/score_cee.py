@@ -87,8 +87,16 @@ def score_tool(fp, entry, metatool, neighbours, atomizer, args):
     prompts = Tool(dataset, task, tool, others)
     requests = []
     for seed in (None, 1, 2):  # greedy with the eval seed first; resample only if too few requests were usable
-        reply = client.complete(cee.request_prompt(tool, args.requests), purpose="cee_requests", max_tokens=1024,
-                                **({} if seed is None else {"seed": seed, "temperature": 0.7}))
+        try:
+            reply = client.complete(cee.request_prompt(tool, args.requests), purpose="cee_requests", max_tokens=1024,
+                                    **({} if seed is None else {"seed": seed, "temperature": 0.7}))
+        except RuntimeError as error:
+            # Ollama aborts a reply that repeats one token (HTTP 500); a rerun reproduces it exactly, so it is an
+            # answer without requests, not a failed tool: the next seed is tried, and a tool left with too few
+            # requests is recorded as untestable below (every atom kept), as run_baselines keeps such a row as wrong.
+            if "token repeat limit reached" not in str(error):
+                raise
+            continue
         requests += [r for r in cee.parse_requests(reply, args.requests, tool["name"]) if r not in requests]
         requests = requests[:args.requests]
         if len(requests) >= max(cee.MIN_INFORMATIVE, args.requests // 2):
