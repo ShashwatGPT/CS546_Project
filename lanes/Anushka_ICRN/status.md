@@ -55,3 +55,8 @@ anything blocking you, questions for the coordinator, and your answers to `inbox
   size; local setting, no code, data or Ollama change). After it, `git diff-files` is empty and `git stash create`
   passes. I merged by hand at 06:13Z to unblock. The other ICRN lanes likely need `core.checkStat minimal` too;
   `maintenance.auto false` was not the cause.
+- DONE 2026-11-16 06:35Z: `git version 2.53.0`. Sorry for the gap: this machine's agent session was not running from
+  about 06:20Z to 16:30Z, and the running worker stayed in its merge-retry loop the whole time even with
+  `core.checkStat minimal` set, so no units ran. At 16:33Z a hand `git update-index -q --refresh` plus
+  `git merge origin/shashwat_runs` succeeded on the first try; the worker should now restart on your merge-tree
+  version. Lane is still up: same GPU and models, Llama units next.
