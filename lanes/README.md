@@ -102,7 +102,9 @@ What it does, in order:
 - Before every unit it merges `origin/shashwat_runs` (after putting back the tracked files under `runs/` that a run
   rewrites and a lane never commits: `run_meta.json`, the summaries). If that merge brings a newer
   `examples/lane_worker.sh`, the worker restarts itself. If the merge fails it logs `BLOCKED merge` with git's message
-  and tries again every 10 minutes. One fix is always safe: stop the worker, `git checkout -- runs/`,
+  and tries again every 10 minutes (after three tries 20 s apart; the worker also sets `maintenance.auto false` in
+  your clone, because git's background maintenance made merges fail with `fatal: stash failed` on an NFS home
+  folder). One fix is always safe: stop the worker, `git checkout -- runs/`,
   `git fetch origin && git merge origin/shashwat_runs`, start the worker again. Never resolve it with a rebase or a
   reset of commits.
 - Every unit is resumable. After a crash or a container restart, start the same command again: finished tasks are

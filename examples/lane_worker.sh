@@ -12,6 +12,9 @@ LANE=${VGC_LANE:?set VGC_LANE to your branch: Atharva_ICRN, Ishwar_ICRN or Anush
 case $LANE in Atharva_ICRN|Ishwar_ICRN|Anushka_ICRN) ;; *) echo "unknown lane $LANE"; exit 1 ;; esac
 [ "$(git rev-parse --abbrev-ref HEAD)" = "$LANE" ] || { echo "check out branch $LANE first"; exit 1; }
 exec 8> .git/lane_worker.lock; flock -n 8 || { echo "a lane worker is already running in this clone"; exit 1; }
+# Git's background maintenance, started by every commit, merge and push, makes the next merge fail now and then on an
+# NFS home folder ("fatal: stash failed"; found on Anushka_ICRN, 2026-11-16). Off in this clone only.
+git config maintenance.auto false
 export VGC_SITE=$LANE
 smi() { nvidia-smi -L > /dev/null 2>&1 && nvidia-smi "$@" 2>/dev/null; }
 export VGC_GPU=${VGC_GPU:-$(smi --query-gpu=name --format=csv,noheader | head -1)}
@@ -36,9 +39,11 @@ sync() {  # the coordinator's allotments, instructions and code arrive by mergin
   # first: left modified, they stop the merge as soon as shashwat_runs changes them.
   git checkout -q -- runs/ 2>/dev/null
   git fetch -q origin || { echo "fetch failed"; return 1; }
-  local out
-  out=$(git merge -q --no-edit origin/shashwat_runs 2>&1) && return 0
-  git merge --abort 2>/dev/null
+  local out try
+  for try in 1 2 3; do  # a merge can fail for a moment on an NFS home ("fatal: stash failed"); try again before reporting
+    out=$(git merge -q --no-edit origin/shashwat_runs 2>&1) && return 0
+    git merge --abort 2>/dev/null; sleep 20
+  done
   tail -1 $D/progress.txt | grep -q " BLOCKED merge " \
     || note BLOCKED merge "git merge origin/shashwat_runs failed; nothing was changed: $(echo "$out" | head -c 300 | tr '\n' ' ')"
   return 1
