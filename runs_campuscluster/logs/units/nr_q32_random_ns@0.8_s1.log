@@ -1,0 +1,3 @@
+=== 2026-11-15 20:53:32 unit nr_q32_random_ns@0.8_s1 on ccc0351, job 12459557 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:32b-instruct-q8_0 bfcl/random_ns@0.8_s1: arguments=0.932 errors=0 493s
+=== 2026-11-15 21:01:50 unit nr_q32_random_ns@0.8_s1 finished
