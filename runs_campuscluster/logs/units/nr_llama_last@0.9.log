@@ -1,0 +1,11 @@
+=== 2026-11-16 12:01:52 unit nr_llama_last@0.9 on ccc0420, job 12479243 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 metatool/last@0.9: selection=0.557 errors=0 726s
+llama3.1:8b-instruct-q8_0 bfcl/last@0.9: arguments=0.887 errors=0 620s
+llama3.1:8b-instruct-q8_0 rotbench/last@0.9: cf=0.166 errors=1 410s
+=== 2026-11-16 12:58:13 unit nr_llama_last@0.9 on ccc0421, job 12483237 (secondary), NVIDIA H100 80GB HBM3
+skip metatool/last@0.9 (done)
+skip bfcl/last@0.9 (done)
+skip rotbench/last@0.9 (done)
+resume rotbench_noisy/last@0.9: 18 rows from last@0.9.rows.tmp
+llama3.1:8b-instruct-q8_0 rotbench_noisy/last@0.9: cf=0.127 errors=3 2407s
+=== 2026-11-16 13:38:22 unit nr_llama_last@0.9 finished
