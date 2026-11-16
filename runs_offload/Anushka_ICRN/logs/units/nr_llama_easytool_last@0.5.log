@@ -1,0 +1,7 @@
+=== 2026-11-16 18:53:21 unit nr_llama_easytool_last@0.5 on jupyter-ag175, job none (), NVIDIA H200 NVL
+llama3.1:8b-instruct-q8_0 metatool/easytool_last@0.5: selection=0.492 errors=0 363s
+llama3.1:8b-instruct-q8_0 bfcl/easytool_last@0.5: arguments=0.835 errors=0 554s
+llama3.1:8b-instruct-q8_0 rotbench/easytool_last@0.5: cf=0.171 errors=1 538s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/easytool_last@0.5: cf=0.114 errors=0 3922s
+=== 2026-11-16 20:23:02 unit nr_llama_easytool_last@0.5 finished
+runs/baselines/llama3.1_8b-instruct-q8_0/rotbench/easytool_last@0.5.jsonl: 1 failed row(s) kept (--keep)
