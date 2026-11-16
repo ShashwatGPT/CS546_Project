@@ -1,0 +1,4 @@
+=== 2026-11-15 17:56:05 unit nr_llama_vgc_kind_b_dropopt on ccc0324, job 12453784 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 rotbench/vgc_kind_b_dropopt: cf=0.200 errors=0 383s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc_kind_b_dropopt: cf=0.144 errors=0 2875s
+=== 2026-11-15 18:50:29 unit nr_llama_vgc_kind_b_dropopt finished
