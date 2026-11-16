@@ -1,0 +1,6 @@
+=== 2026-11-15 21:52:09 unit nr_q14_llmlingua2@0.9 on ccc0420, job 12453785 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:14b-instruct-q8_0 metatool/llmlingua2@0.9: selection=0.695 errors=0 291s
+qwen2.5:14b-instruct-q8_0 bfcl/llmlingua2@0.9: arguments=0.967 errors=0 193s
+qwen2.5:14b-instruct-q8_0 rotbench/llmlingua2@0.9: cf=0.326 errors=0 137s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/llmlingua2@0.9: cf=0.251 errors=1 1129s
+=== 2026-11-15 22:21:20 unit nr_q14_llmlingua2@0.9 finished
