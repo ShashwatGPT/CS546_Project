@@ -1,0 +1,6 @@
+=== 2026-11-15 21:52:26 unit nr_q32_llmlingua2@0.9 on ccc0324, job 12459790 (secondary), NVIDIA RTX A6000
+qwen2.5:32b-instruct-q8_0 metatool/llmlingua2@0.9: selection=0.677 errors=0 355s
+qwen2.5:32b-instruct-q8_0 bfcl/llmlingua2@0.9: arguments=0.975 errors=0 536s
+qwen2.5:32b-instruct-q8_0 rotbench/llmlingua2@0.9: cf=0.389 errors=0 423s
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/llmlingua2@0.9: cf=0.264 errors=0 3202s
+=== 2026-11-15 23:07:42 unit nr_q32_llmlingua2@0.9 finished

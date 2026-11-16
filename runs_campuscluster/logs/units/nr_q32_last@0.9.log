@@ -1,0 +1,6 @@
+=== 2026-11-15 21:51:46 unit nr_q32_last@0.9 on ccc0351, job 12459307 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:32b-instruct-q8_0 metatool/last@0.9: selection=0.674 errors=0 455s
+qwen2.5:32b-instruct-q8_0 bfcl/last@0.9: arguments=0.972 errors=0 481s
+qwen2.5:32b-instruct-q8_0 rotbench/last@0.9: cf=0.389 errors=0 373s
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/last@0.9: cf=0.264 errors=0 2926s
+=== 2026-11-15 23:02:22 unit nr_q32_last@0.9 finished
