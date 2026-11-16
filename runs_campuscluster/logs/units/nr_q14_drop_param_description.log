@@ -1,0 +1,4 @@
+=== 2026-11-16 10:28:44 unit nr_q14_drop_param_description on ccc0421, job 12480271 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:14b-instruct-q8_0 rotbench/drop_param_description: cf=0.343 errors=0 146s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/drop_param_description: cf=0.233 errors=0 1004s
+=== 2026-11-16 10:48:00 unit nr_q14_drop_param_description finished
