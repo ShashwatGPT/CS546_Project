@@ -21,3 +21,4 @@
 2026-11-16T16:47:49Z START nr_llama_dense20 jupyter-ag175
 2026-11-16T16:59:52Z DONE nr_llama_dense20 721 s
 2026-11-16T16:59:57Z START nr_llama_dense40 jupyter-ag175
+2026-11-16T17:20:30Z DONE nr_llama_dense40 1231 s
