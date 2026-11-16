@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "dataset": "metatool",
+      "condition": "none",
+      "tasks": 25,
+      "new_tasks": 25,
+      "errors": 0,
+      "seconds": 53.1,
+      "finished": "2026-11-16T02:09:11.518939+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "none",
+      "tasks": 25,
+      "new_tasks": 25,
+      "errors": 0,
+      "seconds": 16.0,
+      "finished": "2026-11-16T02:09:27.736412+00:00"
+    }
+  ],
+  "server": {
+    "ollama_version": "0.40.8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "digest": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q8_0"
+    },
+    "machine": {
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.43",
+      "cpu": null,
+      "memory_bytes": null
+    },
+    "git_commit": "0fe51fc6eaaeff5e2e8f7449d7c942271d87fd05",
+    "git_dirty": false
+  },
+  "settings": {
+    "temperature": 0.0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "max_tokens": {
+      "metatool": 64,
+      "bfcl": 512,
+      "rotbench": 512,
+      "rotbench_noisy": 512
+    },
+    "workers": 4,
+    "tokenizer": "qwen2.5",
+    "server_settings": null
+  }
+}

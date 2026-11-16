@@ -1,0 +1,2 @@
+qwen2.5:7b-instruct-q8_0 metatool/none: selection=0.400 errors=0 53s
+qwen2.5:7b-instruct-q8_0 bfcl/none: arguments=1.000 errors=0 16s
