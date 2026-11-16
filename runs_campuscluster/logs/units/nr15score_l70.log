@@ -1,0 +1,121 @@
+=== 2026-11-15 23:30:21 unit nr15score_l70 on ccc0421, job 12463807 (secondary), NVIDIA H100 80GB HBM3
+regenerate: 6016 noisy tools, 5314 with names to put back, 0 done, 5314 to go
+  100/5314 tools
+  200/5314 tools
+  300/5314 tools
+  400/5314 tools
+  500/5314 tools
+  600/5314 tools
+  700/5314 tools
+  800/5314 tools
+  900/5314 tools
+  1000/5314 tools
+  1100/5314 tools
+  1200/5314 tools
+  1300/5314 tools
+  1400/5314 tools
+  1500/5314 tools
+  1600/5314 tools
+  1700/5314 tools
+  1800/5314 tools
+  1900/5314 tools
+  2000/5314 tools
+  2100/5314 tools
+  2200/5314 tools
+  2300/5314 tools
+  2400/5314 tools
+=== 2026-11-16 05:30:46 unit nr15score_l70 on ccc0457, job 12474861 (secondary), NVIDIA H100 NVL
+regenerate: 6016 noisy tools, 5314 with names to put back, 2452 done, 2862 to go
+  100/2862 tools
+  200/2862 tools
+  300/2862 tools
+  400/2862 tools
+  500/2862 tools
+  600/2862 tools
+  700/2862 tools
+  800/2862 tools
+  900/2862 tools
+  1000/2862 tools
+  1100/2862 tools
+  1200/2862 tools
+  1300/2862 tools
+  1400/2862 tools
+  1500/2862 tools
+  1600/2862 tools
+  1700/2862 tools
+  1800/2862 tools
+  1900/2862 tools
+  2000/2862 tools
+  2100/2862 tools
+  2200/2862 tools
+  2300/2862 tools
+=== 2026-11-16 09:21:21 unit nr15score_l70 on ccc0457, job 12481627 (secondary), NVIDIA H100 NVL
+regenerate: 6016 noisy tools, 5314 with names to put back, 4840 done, 474 to go
+  100/474 tools
+  200/474 tools
+  300/474 tools
+  400/474 tools
+  474/474 tools
+regenerate done: 474 tools, 0 failed
+judge: 6016 noisy tools, 5314 with names to put back, 0 done, 5314 to go
+  100/5314 tools
+  200/5314 tools
+  300/5314 tools
+  400/5314 tools
+  500/5314 tools
+  600/5314 tools
+  700/5314 tools
+  800/5314 tools
+  900/5314 tools
+  1000/5314 tools
+  1100/5314 tools
+  1200/5314 tools
+  1300/5314 tools
+  1400/5314 tools
+  1500/5314 tools
+  1600/5314 tools
+  1700/5314 tools
+  1800/5314 tools
+  1900/5314 tools
+  2000/5314 tools
+  2100/5314 tools
+  2200/5314 tools
+  2300/5314 tools
+  2400/5314 tools
+  2500/5314 tools
+  2600/5314 tools
+  2700/5314 tools
+  2800/5314 tools
+  2900/5314 tools
+  3000/5314 tools
+  3100/5314 tools
+  3200/5314 tools
+  3300/5314 tools
+  3400/5314 tools
+  3500/5314 tools
+=== 2026-11-16 13:57:44 unit nr15score_l70 on ccc0421, job 12483860 (secondary), NVIDIA H100 80GB HBM3
+regenerate: 6016 noisy tools, 5314 with names to put back, 5314 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge: 6016 noisy tools, 5314 with names to put back, 3584 done, 1730 to go
+  100/1730 tools
+  200/1730 tools
+  300/1730 tools
+  400/1730 tools
+  500/1730 tools
+  600/1730 tools
+  700/1730 tools
+  800/1730 tools
+  900/1730 tools
+  1000/1730 tools
+  1100/1730 tools
+  1200/1730 tools
+  1300/1730 tools
+  1400/1730 tools
+  1500/1730 tools
+  1600/1730 tools
+  1700/1730 tools
+  1730/1730 tools
+judge done: 1730 tools, 0 failed
+build: 5304 tools use clean-name scores; 10 keep their noisy-name scores because the name put back collides with another parameter: finish, get_coinmarketmap_id_map_exchange, get_coinmarketmap_id_map_fiat, get_cryptocurrency_category, get_cryptocurrency_listing_latest, get_cryptocurrency_quotes_latest_v2
+llama3.3:70b-instruct-q4_K_M: vgc_cn@τ for 6016 noisy tools (5314 with clean-name scores)
+=== 2026-11-16 15:25:50 unit nr15score_l70 finished
