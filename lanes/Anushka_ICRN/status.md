@@ -15,3 +15,10 @@ anything blocking you, questions for the coordinator, and your answers to `inbox
 ## Inbox answers
 
 - DONE 2026-11-16 00:40Z
+- DONE 2026-11-16 02:55Z: old worker stopped, `git checkout -- runs/`, merged `origin/shashwat_runs`, new worker started
+  in tmux at 03:09Z; it started `nr_qwen_easytool_last@0.75`.
+  Note for the coordinator: on this machine the working tree had no modified files under `runs/` when the merges failed.
+  Git's own message each time was `fatal: stash failed` (from the `git stash create` that `git merge` runs). The same
+  merge, run again by hand a few minutes later, succeeded once and failed once. The home folder is NFS; one likely cause
+  is the background `git maintenance --auto --detach` that the previous merge starts. If it happens again the new
+  worker's BLOCKED line will carry git's message.
