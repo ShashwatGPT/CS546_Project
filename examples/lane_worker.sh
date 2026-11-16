@@ -15,6 +15,8 @@ exec 8> .git/lane_worker.lock; flock -n 8 || { echo "a lane worker is already ru
 # Git's background maintenance, started by every commit, merge and push, makes the next merge fail now and then on an
 # NFS home folder ("fatal: stash failed"; found on Anushka_ICRN, 2026-11-16). Off in this clone only.
 git config maintenance.auto false
+git config core.checkStat minimal  # NFS can report other owner or inode data for an unchanged file; compare time and size only
+git config core.trustctime false
 export VGC_SITE=$LANE
 smi() { nvidia-smi -L > /dev/null 2>&1 && nvidia-smi "$@" 2>/dev/null; }
 export VGC_GPU=${VGC_GPU:-$(smi --query-gpu=name --format=csv,noheader | head -1)}
@@ -34,15 +36,26 @@ note() {  # <EVENT> <unit or key> [detail]: one line in progress.txt, committed 
   git add -- $D/progress.txt $D/status.md && git commit -q -m "$LANE: $1 ${2:-}" -- $D/progress.txt $D/status.md
   push || echo "push failed (committed locally; the next push carries it)"
 }
+merge_once() {  # prints git's message when it fails
+  git merge -q --no-edit origin/shashwat_runs 2>&1 && return 0
+  git merge --abort 2>/dev/null
+  # `git merge` first runs `git stash create`, which fails now and then on an NFS home folder ("fatal: stash failed",
+  # Anushka_ICRN, 2026-11-16) although nothing is modified. So: work the merge out without the working tree (stops
+  # here on a real conflict), then fast-forward to it, which needs no stash.
+  local tree commit
+  tree=$(git merge-tree --write-tree HEAD origin/shashwat_runs 2>/dev/null) || { echo "real conflict, or git older than 2.38"; return 1; }
+  commit=$(git commit-tree "$tree" -p HEAD -p origin/shashwat_runs -m "Merge remote-tracking branch 'origin/shashwat_runs' into $LANE") || return 1
+  git merge -q --ff-only "$commit" 2>&1
+}
 sync() {  # the coordinator's allotments, instructions and code arrive by merging shashwat_runs
   # Tracked files under runs/ that a run rewrites but a lane never commits (run_meta.json, the summaries) are put back
   # first: left modified, they stop the merge as soon as shashwat_runs changes them.
   git checkout -q -- runs/ 2>/dev/null
   git fetch -q origin || { echo "fetch failed"; return 1; }
   local out try
-  for try in 1 2 3; do  # a merge can fail for a moment on an NFS home ("fatal: stash failed"); try again before reporting
-    out=$(git merge -q --no-edit origin/shashwat_runs 2>&1) && return 0
-    git merge --abort 2>/dev/null; sleep 20
+  for try in 1 2 3; do
+    out=$(merge_once) && return 0
+    sleep 20
   done
   tail -1 $D/progress.txt | grep -q " BLOCKED merge " \
     || note BLOCKED merge "git merge origin/shashwat_runs failed; nothing was changed: $(echo "$out" | head -c 300 | tr '\n' ' ')"
@@ -70,7 +83,8 @@ grep -q " CHECKIN " $D/progress.txt 2>/dev/null || note CHECKIN "$(hostname -s)"
   "gpu=[$(smi --query-gpu=name,memory.total,memory.used --format=csv,noheader | tr '\n' ';')] python=$($PY -V 2>&1 | cut -d' ' -f2) zsh=$(command -v zsh >/dev/null && echo yes || echo NO)"
 idle=0
 while :; do
-  sync || { sleep $WAIT; continue; }
+  # A failed merge only means the queue and code are as of the last good merge: units already in the queue still run.
+  sync || [ -n "$($PY examples/lane_tools.py next $LANE)" ] || { sleep $WAIT; continue; }
   [ "$(md5sum examples/lane_worker.sh | cut -d" " -f1)" = "$SELF" ] || { echo "the worker script changed; restarting it"; exec bash examples/lane_worker.sh; }
   unit=$($PY examples/lane_tools.py next $LANE)
   if [ -z "$unit" ]; then
