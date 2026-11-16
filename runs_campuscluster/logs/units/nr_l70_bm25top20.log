@@ -1,0 +1,3 @@
+=== 2026-11-16 09:53:32 unit nr_l70_bm25top20 on ccc0420, job 12477622 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M metatool/bm25top20: selection=0.580 errors=0 920s
+=== 2026-11-16 10:08:57 unit nr_l70_bm25top20 finished
