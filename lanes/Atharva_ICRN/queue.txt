@@ -1,0 +1,9 @@
+# Atharva_ICRN queue: units to run, in this order. Written only by the coordinator (on shashwat_runs); you get changes
+# by merging origin/shashwat_runs, which examples/lane_worker.sh does before every unit. See lanes/README.md.
+# Allotment 1 (2026-11-16 00:40Z): Qwen 7B. Exp 10 BM25 retrieval, k = 3 / 20 / 40 (MetaTool), then Exp 8, r = 0.9 baselines.
+nr_qwen_bm25top3
+nr_qwen_bm25top20
+nr_qwen_bm25top40
+nr_qwen_last@0.9
+nr_qwen_llmlingua2@0.9
+nr_qwen_selective_context@0.9

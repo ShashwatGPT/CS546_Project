@@ -1,0 +1,9 @@
+# Ishwar_ICRN queue: units to run, in this order. Written only by the coordinator (on shashwat_runs); you get changes
+# by merging origin/shashwat_runs, which examples/lane_worker.sh does before every unit. See lanes/README.md.
+# Allotment 1 (2026-11-16 00:40Z): Llama 8B. Exp 10 BM25 retrieval, k = 3 / 20 / 40 (MetaTool), then Exp 8, r = 0.9 baselines.
+nr_llama_bm25top3
+nr_llama_bm25top20
+nr_llama_bm25top40
+nr_llama_last@0.9
+nr_llama_llmlingua2@0.9
+nr_llama_selective_context@0.9

@@ -1,0 +1,14 @@
+# Anushka_ICRN queue: units to run, in this order. Written only by the coordinator (on shashwat_runs); you get changes
+# by merging origin/shashwat_runs, which examples/lane_worker.sh does before every unit. See lanes/README.md.
+# Allotment 1 (2026-11-16 00:40Z): Exp 10 dense retrieval, k = 3 / 20 / 40 (MetaTool), then Exp 9, EASYTOOL + last-k.
+# Qwen 7B first, then Llama 8B, so the model is swapped once.
+nr_qwen_dense3
+nr_qwen_dense20
+nr_qwen_dense40
+nr_qwen_easytool_last@0.75
+nr_qwen_easytool_last@0.5
+nr_llama_dense3
+nr_llama_dense20
+nr_llama_dense40
+nr_llama_easytool_last@0.75
+nr_llama_easytool_last@0.5

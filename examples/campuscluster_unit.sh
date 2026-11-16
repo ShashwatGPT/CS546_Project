@@ -149,7 +149,7 @@ PYEOF
   peak) $PY examples/run_peakedness.py --model $m ;;
   t1|t1n)
     $PY examples/run_baselines.py --model $m --conditions $cond \
-      --datasets $($PY examples/campuscluster_pool.py /scratch/sg129/vgc-pool datasets $unit) ;;
+      --datasets $($PY examples/campuscluster_pool.py ${VGC_POOL:-/scratch/sg129/vgc-pool} datasets $unit) ;;
   e15bjudge)  # the 70B judge on the stored regenerations; enum/default atoms stay exact-match
     $PY examples/score_vgc.py --phase judge --model $m --judge-model llama3.3:70b-instruct-q4_K_M --datasets $CLEAN \
       --scores-file scores_j70b.jsonl ;;
@@ -190,7 +190,7 @@ PYEOF
     $VENV examples/score_clean_names.py --phase build --model $m ;;
   nr)  # next round (AnalysisVGC 10.3, 2026-11-15): the datasets examples/campuscluster_pool.py nr_datasets gives
     $PY examples/run_baselines.py --model $m --conditions $cond \
-      --datasets $($PY examples/campuscluster_pool.py /scratch/sg129/vgc-pool datasets $unit) ;;
+      --datasets $($PY examples/campuscluster_pool.py ${VGC_POOL:-/scratch/sg129/vgc-pool} datasets $unit) ;;
   x24nsc)  # rebuilt with rotbench_noisy; every committed entry (the clean datasets') must be kept
     $VENV examples/build_selective_context.py --datasets metatool bfcl rotbench rotbench_noisy
     $PY examples/check_tables_kept.py runs/text_baselines ;;
