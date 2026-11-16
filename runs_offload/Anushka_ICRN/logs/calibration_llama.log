@@ -1,0 +1,2 @@
+llama3.1:8b-instruct-q8_0 metatool/none: selection=0.600 errors=0 67s
+llama3.1:8b-instruct-q8_0 bfcl/none: arguments=0.960 errors=0 30s
