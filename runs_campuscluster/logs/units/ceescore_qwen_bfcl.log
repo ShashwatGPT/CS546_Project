@@ -1,0 +1,37 @@
+=== 2026-11-15 23:06:35 unit ceescore_qwen_bfcl on ccc0351, job 12462204 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 bfcl: 0 done, 753 to go
+  failed currency_conversion.convert: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+  50/753 tools
+  100/753 tools
+  150/753 tools
+  200/753 tools
+  250/753 tools
+  failed currency_exchange.convert: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+  failed currency_conversion: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+  300/753 tools
+  350/753 tools
+  400/753 tools
+  450/753 tools
+  500/753 tools
+  failed currency_conversion.get_rate: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+  550/753 tools
+  600/753 tools
+  650/753 tools
+  700/753 tools
+bfcl done: 749 tools, 4 failed
+=== 2026-11-16 00:46:08 unit ceescore_qwen_bfcl on ccc0351, job 12462204 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 bfcl: 749 done, 4 to go
+  failed currency_conversion.convert: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+  failed currency_exchange.convert: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+  failed currency_conversion: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+bfcl done: 1 tools, 3 failed
+=== 2026-11-16 00:46:36 unit ceescore_qwen_bfcl on ccc0351, job 12462204 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 bfcl: 750 done, 3 to go
+  failed currency_conversion.convert: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+  failed currency_exchange.convert: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+bfcl done: 1 tools, 2 failed
+=== 2026-11-16 13:17:17 unit ceescore_qwen_bfcl on ccc0351, job 12483846 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 bfcl: 751 done, 2 to go
+  2/2 tools
+bfcl done: 2 tools, 0 failed
+=== 2026-11-16 13:18:07 unit ceescore_qwen_bfcl finished

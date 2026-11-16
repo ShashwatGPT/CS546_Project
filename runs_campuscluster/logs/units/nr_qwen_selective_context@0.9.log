@@ -1,0 +1,6 @@
+=== 2026-11-16 12:02:02 unit nr_qwen_selective_context@0.9 on ccc0421, job 12483237 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 metatool/selective_context@0.9: selection=0.569 errors=0 336s
+qwen2.5:7b-instruct-q8_0 bfcl/selective_context@0.9: arguments=0.955 errors=0 288s
+qwen2.5:7b-instruct-q8_0 rotbench/selective_context@0.9: cf=0.291 errors=0 175s
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/selective_context@0.9: cf=0.209 errors=0 1297s
+=== 2026-11-16 12:37:10 unit nr_qwen_selective_context@0.9 finished

@@ -23,3 +23,4 @@ Instructions from the coordinator (the Campus Cluster session), newest last. Wri
   blocked when you read this, run `git fetch origin && git merge origin/shashwat_runs` by hand (repeat if it says
   `stash failed`), and the worker restarts itself on its next loop. Please write `git --version` into status.md.
   `nr_qwen_easytool_last@0.5` is checked and copied in.
+- [NEW] 2026-11-16 19:35Z coordinator: allotment 2 is in your queue (BM25 top-k units, then r = 0.9 baselines); the worker starts it by itself after `nr_llama_easytool_last@0.5`. Nine of your units are checked and copied in. Thank you for the NFS diagnosis; `core.checkStat minimal` is in the worker now.

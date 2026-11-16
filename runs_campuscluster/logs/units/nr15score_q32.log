@@ -1,0 +1,138 @@
+=== 2026-11-15 23:30:21 unit nr15score_q32 on ccc0421, job 12463476 (secondary), NVIDIA H100 80GB HBM3
+regenerate: 6016 noisy tools, 5314 with names to put back, 0 done, 5314 to go
+  100/5314 tools
+  200/5314 tools
+  300/5314 tools
+  400/5314 tools
+  500/5314 tools
+  600/5314 tools
+  700/5314 tools
+  800/5314 tools
+  900/5314 tools
+  1000/5314 tools
+  1100/5314 tools
+  1200/5314 tools
+  1300/5314 tools
+  1400/5314 tools
+  1500/5314 tools
+  1600/5314 tools
+  1700/5314 tools
+  1800/5314 tools
+  1900/5314 tools
+  2000/5314 tools
+  2100/5314 tools
+  2200/5314 tools
+  2300/5314 tools
+  2400/5314 tools
+=== 2026-11-16 05:14:09 unit nr15score_q32 on ccc0420, job 12474842 (secondary), NVIDIA H100 80GB HBM3
+regenerate: 6016 noisy tools, 5314 with names to put back, 2431 done, 2883 to go
+  100/2883 tools
+  200/2883 tools
+  300/2883 tools
+  400/2883 tools
+  500/2883 tools
+  600/2883 tools
+  700/2883 tools
+  800/2883 tools
+  900/2883 tools
+  1000/2883 tools
+  1100/2883 tools
+  1200/2883 tools
+  1300/2883 tools
+  1400/2883 tools
+  1500/2883 tools
+  1600/2883 tools
+  1700/2883 tools
+  1800/2883 tools
+  1900/2883 tools
+  2000/2883 tools
+  2100/2883 tools
+  2200/2883 tools
+  2300/2883 tools
+  2400/2883 tools
+  2500/2883 tools
+  2600/2883 tools
+  2700/2883 tools
+  2800/2883 tools
+  2883/2883 tools
+regenerate done: 2883 tools, 0 failed
+judge: 6016 noisy tools, 5314 with names to put back, 0 done, 5314 to go
+  100/5314 tools
+  200/5314 tools
+  300/5314 tools
+  400/5314 tools
+  500/5314 tools
+  600/5314 tools
+  700/5314 tools
+  800/5314 tools
+  900/5314 tools
+  1000/5314 tools
+  1100/5314 tools
+  1200/5314 tools
+  1300/5314 tools
+=== 2026-11-16 09:05:08 unit nr15score_q32 on ccc0420, job 12481513 (secondary), NVIDIA H100 80GB HBM3
+regenerate: 6016 noisy tools, 5314 with names to put back, 5314 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge: 6016 noisy tools, 5314 with names to put back, 1339 done, 3975 to go
+  100/3975 tools
+  200/3975 tools
+  300/3975 tools
+  400/3975 tools
+  500/3975 tools
+  600/3975 tools
+  700/3975 tools
+  800/3975 tools
+  900/3975 tools
+  1000/3975 tools
+  1100/3975 tools
+  1200/3975 tools
+  1300/3975 tools
+  1400/3975 tools
+  1500/3975 tools
+  1600/3975 tools
+  1700/3975 tools
+  1800/3975 tools
+  1900/3975 tools
+  2000/3975 tools
+  2100/3975 tools
+  2200/3975 tools
+  2300/3975 tools
+  2400/3975 tools
+  2500/3975 tools
+  2600/3975 tools
+  2700/3975 tools
+  2800/3975 tools
+  2900/3975 tools
+  3000/3975 tools
+  3100/3975 tools
+  3200/3975 tools
+  3300/3975 tools
+  3400/3975 tools
+  3500/3975 tools
+  3600/3975 tools
+  3700/3975 tools
+  3800/3975 tools
+  3900/3975 tools
+  3975/3975 tools
+judge done: 3975 tools, 0 failed
+get_cryptocurrency_quotes_latest_v2: the clean-named atoms differ from the noisy schema's
+=== 2026-11-16 11:45:40 unit nr15score_q32 on ccc0420, job 12481513 (secondary), NVIDIA H100 80GB HBM3
+regenerate: 6016 noisy tools, 5314 with names to put back, 5314 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge: 6016 noisy tools, 5314 with names to put back, 5314 done, 0 to go
+judge done: 0 tools, 0 failed
+get_cryptocurrency_quotes_latest_v2: the clean-named atoms differ from the noisy schema's
+=== 2026-11-16 11:45:44 unit nr15score_q32 on ccc0420, job 12481513 (secondary), NVIDIA H100 80GB HBM3
+regenerate: 6016 noisy tools, 5314 with names to put back, 5314 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge: 6016 noisy tools, 5314 with names to put back, 5314 done, 0 to go
+judge done: 0 tools, 0 failed
+get_cryptocurrency_quotes_latest_v2: the clean-named atoms differ from the noisy schema's
+=== 2026-11-16 13:57:11 unit nr15score_q32 on ccc0421, job 12483860 (secondary), NVIDIA H100 80GB HBM3
+regenerate: 6016 noisy tools, 5314 with names to put back, 5314 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge: 6016 noisy tools, 5314 with names to put back, 5314 done, 0 to go
+judge done: 0 tools, 0 failed
+build: 5304 tools use clean-name scores; 10 keep their noisy-name scores because the name put back collides with another parameter: finish, get_coinmarketmap_id_map_exchange, get_coinmarketmap_id_map_fiat, get_cryptocurrency_category, get_cryptocurrency_listing_latest, get_cryptocurrency_quotes_latest_v2
+qwen2.5:32b-instruct-q8_0: vgc_cn@τ for 6016 noisy tools (5314 with clean-name scores)
+=== 2026-11-16 13:57:33 unit nr15score_q32 finished

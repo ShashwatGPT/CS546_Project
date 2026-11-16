@@ -1,0 +1,11 @@
+=== 2026-11-16 12:01:56 unit nr_qwen_llmlingua2@0.9 on ccc0351, job 12479918 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 metatool/llmlingua2@0.9: selection=0.573 errors=0 306s
+qwen2.5:7b-instruct-q8_0 bfcl/llmlingua2@0.9: arguments=0.958 errors=0 301s
+qwen2.5:7b-instruct-q8_0 rotbench/llmlingua2@0.9: cf=0.280 errors=0 204s
+=== 2026-11-16 13:17:17 unit nr_qwen_llmlingua2@0.9 on ccc0351, job 12483846 (secondary), NVIDIA A100 80GB PCIe
+skip metatool/llmlingua2@0.9 (done)
+skip bfcl/llmlingua2@0.9 (done)
+skip rotbench/llmlingua2@0.9 (done)
+resume rotbench_noisy/llmlingua2@0.9: 940 rows from llmlingua2@0.9.rows.tmp
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/llmlingua2@0.9: cf=0.204 errors=0 373s
+=== 2026-11-16 13:23:31 unit nr_qwen_llmlingua2@0.9 finished

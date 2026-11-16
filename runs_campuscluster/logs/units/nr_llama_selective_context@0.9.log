@@ -1,0 +1,6 @@
+=== 2026-11-16 12:02:10 unit nr_llama_selective_context@0.9 on ccc0351, job 12482668 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 metatool/selective_context@0.9: selection=0.564 errors=0 586s
+llama3.1:8b-instruct-q8_0 bfcl/selective_context@0.9: arguments=0.893 errors=0 503s
+llama3.1:8b-instruct-q8_0 rotbench/selective_context@0.9: cf=0.200 errors=0 334s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/selective_context@0.9: cf=0.135 errors=1 2581s
+=== 2026-11-16 13:08:56 unit nr_llama_selective_context@0.9 finished
