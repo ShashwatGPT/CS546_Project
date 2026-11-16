@@ -1,0 +1,29 @@
+=== 2026-11-16 00:54:45 unit ceescore_qwen_rotbench_noisy_s4 on ccc0324, job 12471050 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: 841 done, 953 to go
+  50/953 tools
+  100/953 tools
+  150/953 tools
+  200/953 tools
+  250/953 tools
+  300/953 tools
+  350/953 tools
+  400/953 tools
+  450/953 tools
+  500/953 tools
+  550/953 tools
+=== 2026-11-16 05:40:40 unit ceescore_qwen_rotbench_noisy_s4 on ccc0456, job 12474989 (secondary), NVIDIA H100 NVL
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: 4271 done, 383 to go
+  50/383 tools
+  100/383 tools
+  failed get_exchange_rate: RuntimeError('Ollama returned HTTP 500; check the server and model name (prediction aborted, token repeat limit reached)')
+  150/383 tools
+  200/383 tools
+  250/383 tools
+  300/383 tools
+  350/383 tools
+rotbench_noisy done: 382 tools, 1 failed
+=== 2026-11-16 07:32:09 unit ceescore_qwen_rotbench_noisy_s4 on ccc0456, job 12474989 (secondary), NVIDIA H100 NVL
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: 5640 done, 1 to go
+  1/1 tools
+rotbench_noisy done: 1 tools, 0 failed
+=== 2026-11-16 07:32:45 unit ceescore_qwen_rotbench_noisy_s4 finished
