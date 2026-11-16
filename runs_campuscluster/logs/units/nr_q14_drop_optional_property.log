@@ -1,0 +1,4 @@
+=== 2026-11-16 10:52:39 unit nr_q14_drop_optional_property on ccc0420, job 12480951 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:14b-instruct-q8_0 rotbench/drop_optional_property: cf=0.354 errors=0 130s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/drop_optional_property: cf=0.264 errors=0 999s
+=== 2026-11-16 11:11:32 unit nr_q14_drop_optional_property finished

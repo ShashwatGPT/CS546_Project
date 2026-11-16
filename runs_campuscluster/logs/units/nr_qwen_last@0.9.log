@@ -1,0 +1,6 @@
+=== 2026-11-16 12:01:48 unit nr_qwen_last@0.9 on ccc0457, job 12481627 (secondary), NVIDIA H100 NVL
+qwen2.5:7b-instruct-q8_0 metatool/last@0.9: selection=0.586 errors=0 174s
+qwen2.5:7b-instruct-q8_0 bfcl/last@0.9: arguments=0.958 errors=0 179s
+qwen2.5:7b-instruct-q8_0 rotbench/last@0.9: cf=0.274 errors=0 130s
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/last@0.9: cf=0.196 errors=0 969s
+=== 2026-11-16 12:26:01 unit nr_qwen_last@0.9 finished

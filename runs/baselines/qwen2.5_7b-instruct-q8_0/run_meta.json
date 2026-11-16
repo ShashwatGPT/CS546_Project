@@ -4490,6 +4490,156 @@
         "partition": "secondary",
         "gpu": "NVIDIA RTX A6000"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "last@0.9",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 174.4,
+      "finished": "2026-11-16T18:04:43.132805+00:00",
+      "slurm": {
+        "job": "12481627",
+        "node": "ccc0457.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "llmlingua2@0.9",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 306.0,
+      "finished": "2026-11-16T18:07:04.014842+00:00",
+      "slurm": {
+        "job": "12479918",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "last@0.9",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 179.3,
+      "finished": "2026-11-16T18:07:42.626851+00:00",
+      "slurm": {
+        "job": "12481627",
+        "node": "ccc0457.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "selective_context@0.9",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 336.4,
+      "finished": "2026-11-16T18:07:47.866091+00:00",
+      "slurm": {
+        "job": "12483237",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "last@0.9",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 129.9,
+      "finished": "2026-11-16T18:09:52.601183+00:00",
+      "slurm": {
+        "job": "12481627",
+        "node": "ccc0457.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "llmlingua2@0.9",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 301.0,
+      "finished": "2026-11-16T18:12:05.160557+00:00",
+      "slurm": {
+        "job": "12479918",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "selective_context@0.9",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 288.0,
+      "finished": "2026-11-16T18:12:36.120954+00:00",
+      "slurm": {
+        "job": "12483237",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "llmlingua2@0.9",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 203.8,
+      "finished": "2026-11-16T18:15:29.160242+00:00",
+      "slurm": {
+        "job": "12479918",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "selective_context@0.9",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 175.2,
+      "finished": "2026-11-16T18:15:31.517545+00:00",
+      "slurm": {
+        "job": "12483237",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "last@0.9",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 968.6,
+      "finished": "2026-11-16T18:26:01.598799+00:00",
+      "slurm": {
+        "job": "12481627",
+        "node": "ccc0457.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
     }
   ],
   "server": {
@@ -4511,7 +4661,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "f7ff8e300f14df31db84b2a10adfaa2d595ce3e0",
+    "git_commit": "69441e4ffd2efe1154932a29164e402c49333004",
     "git_dirty": false
   },
   "settings": {
@@ -4526,6 +4676,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA RTX A6000)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 NVL)"
   }
 }

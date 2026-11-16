@@ -1,0 +1,3 @@
+=== 2026-11-16 11:31:32 unit nr_l70_drop_enum on ccc0420, job 12480951 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M bfcl/drop_enum: arguments=0.922 errors=0 639s
+=== 2026-11-16 11:42:15 unit nr_l70_drop_enum finished
