@@ -19,6 +19,7 @@ export VGC_PY=${VGC_PY:-$(command -v python3)}
 export VGC_POOL=$(mktemp -d)  # campuscluster_pool.py wants a pool folder; off the cluster it is only a scratch folder
 PY=$VGC_PY; D=lanes/$LANE; O=runs_offload/$LANE; mkdir -p $O/logs/units $O/meta
 WAIT=${LANE_WAIT:-600}
+SELF=$(md5sum examples/lane_worker.sh | cut -d" " -f1)  # a merge can bring a newer worker; the loop then restarts itself
 
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 push() {  # only this lane writes its branch, so this is a fast-forward; the fallback is fetch + merge, never a force
@@ -31,11 +32,15 @@ note() {  # <EVENT> <unit or key> [detail]: one line in progress.txt, committed 
   push || echo "push failed (committed locally; the next push carries it)"
 }
 sync() {  # the coordinator's allotments, instructions and code arrive by merging shashwat_runs
-  git checkout -q -- 'runs/baselines/*/run_meta.json' 2>/dev/null  # never committed by a lane (lane_tools.py meta)
+  # Tracked files under runs/ that a run rewrites but a lane never commits (run_meta.json, the summaries) are put back
+  # first: left modified, they stop the merge as soon as shashwat_runs changes them.
+  git checkout -q -- runs/ 2>/dev/null
   git fetch -q origin || { echo "fetch failed"; return 1; }
-  git merge -q --no-edit origin/shashwat_runs && return 0
+  local out
+  out=$(git merge -q --no-edit origin/shashwat_runs 2>&1) && return 0
   git merge --abort 2>/dev/null
-  note BLOCKED merge "git merge origin/shashwat_runs conflicts; nothing was changed. Needs the coordinator."
+  tail -1 $D/progress.txt | grep -q " BLOCKED merge " \
+    || note BLOCKED merge "git merge origin/shashwat_runs failed; nothing was changed: $(echo "$out" | head -c 300 | tr '\n' ' ')"
   return 1
 }
 
@@ -61,6 +66,7 @@ grep -q " CHECKIN " $D/progress.txt 2>/dev/null || note CHECKIN "$(hostname -s)"
 idle=0
 while :; do
   sync || { sleep $WAIT; continue; }
+  [ "$(md5sum examples/lane_worker.sh | cut -d" " -f1)" = "$SELF" ] || { echo "the worker script changed; restarting it"; exec bash examples/lane_worker.sh; }
   unit=$($PY examples/lane_tools.py next $LANE)
   if [ -z "$unit" ]; then
     [ $idle = 0 ] && note IDLE queue "queue finished; waiting for the next allotment"

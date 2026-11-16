@@ -99,6 +99,12 @@ What it does, in order:
   differs and the lane stops with `BLOCKED`. About two minutes.
 - For each unit: `START`, the recipe (`examples/campuscluster_unit.sh <unit>`, log in
   `runs_offload/<Lane>/logs/units/<unit>.log`), a commit of the result files, `DONE`, a push.
+- Before every unit it merges `origin/shashwat_runs` (after putting back the tracked files under `runs/` that a run
+  rewrites and a lane never commits: `run_meta.json`, the summaries). If that merge brings a newer
+  `examples/lane_worker.sh`, the worker restarts itself. If the merge fails it logs `BLOCKED merge` with git's message
+  and tries again every 10 minutes. One fix is always safe: stop the worker, `git checkout -- runs/`,
+  `git fetch origin && git merge origin/shashwat_runs`, start the worker again. Never resolve it with a rebase or a
+  reset of commits.
 - Every unit is resumable. After a crash or a container restart, start the same command again: finished tasks are
   kept (`<condition>.rows.tmp` next to the result file) and only the rest run.
 
