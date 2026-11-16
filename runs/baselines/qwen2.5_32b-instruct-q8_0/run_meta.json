@@ -3479,6 +3479,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA A100 80GB PCIe"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "random_ns@0.5_s0",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 439.0,
+      "finished": "2026-11-16T03:23:14.917402+00:00",
+      "slurm": {
+        "job": "12462005",
+        "node": "ccc0351.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA A100 80GB PCIe"
+      }
     }
   ],
   "server": {
@@ -3500,7 +3515,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "27d4139390b187522bae7e8a7b1d300c27192b48",
+    "git_commit": "d4c2472ba95b60ffc33d7fcfaf6ed524edeff5a0",
     "git_dirty": false
   },
   "settings": {
