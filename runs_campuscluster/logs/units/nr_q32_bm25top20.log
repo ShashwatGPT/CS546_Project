@@ -1,0 +1,3 @@
+=== 2026-11-16 09:53:28 unit nr_q32_bm25top20 on ccc0421, job 12480271 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:32b-instruct-q8_0 metatool/bm25top20: selection=0.575 errors=0 580s
+=== 2026-11-16 10:03:12 unit nr_q32_bm25top20 finished
