@@ -1,0 +1,52 @@
+{
+  "unit": "nr_qwen_bm25top20",
+  "lane": "Anushka_ICRN",
+  "gpu": "NVIDIA H200 NVL",
+  "runs": [
+    {
+      "dataset": "metatool",
+      "condition": "bm25top20",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 642.4,
+      "finished": "2026-11-16T20:34:01.915096+00:00"
+    }
+  ],
+  "server": {
+    "ollama_version": "0.40.8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "digest": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q8_0"
+    },
+    "machine": {
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.43",
+      "cpu": null,
+      "memory_bytes": null
+    },
+    "git_commit": "9df3e15bdebf468507a63b33200fb7ce1e19147d",
+    "git_dirty": false
+  },
+  "settings": {
+    "temperature": 0.0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "max_tokens": {
+      "metatool": 64,
+      "bfcl": 512,
+      "rotbench": 512,
+      "rotbench_noisy": 512
+    },
+    "workers": 4,
+    "tokenizer": "qwen2.5",
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Anushka_ICRN, NVIDIA H200 NVL)"
+  }
+}
