@@ -1,0 +1,12 @@
+=== 2026-11-15 23:16:12 unit ceescore_qwen_rotbench on ccc0351, job 12462005 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 rotbench: 0 done, 318 to go
+  50/318 tools
+  100/318 tools
+  150/318 tools
+  200/318 tools
+  250/318 tools
+=== 2026-11-16 00:53:12 unit ceescore_qwen_rotbench on ccc0351, job 12471037 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 rotbench: 279 done, 39 to go
+  39/39 tools
+rotbench done: 39 tools, 0 failed
+=== 2026-11-16 01:10:29 unit ceescore_qwen_rotbench finished
