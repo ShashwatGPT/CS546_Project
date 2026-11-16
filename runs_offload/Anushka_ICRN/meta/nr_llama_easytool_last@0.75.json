@@ -1,0 +1,79 @@
+{
+  "unit": "nr_llama_easytool_last@0.75",
+  "lane": "Anushka_ICRN",
+  "gpu": "NVIDIA H200 NVL",
+  "runs": [
+    {
+      "dataset": "metatool",
+      "condition": "easytool_last@0.75",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 394.4,
+      "finished": "2026-11-16T17:27:12.902588+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "easytool_last@0.75",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 554.1,
+      "finished": "2026-11-16T17:36:27.321215+00:00"
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "easytool_last@0.75",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 553.5,
+      "finished": "2026-11-16T17:45:40.916416+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "easytool_last@0.75",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 2,
+      "seconds": 4049.4,
+      "finished": "2026-11-16T18:53:10.603163+00:00"
+    }
+  ],
+  "server": {
+    "ollama_version": "0.40.8",
+    "model": "llama3.1:8b-instruct-q8_0",
+    "digest": "b158ded76fa05be6bce8a682099ce5df8c5571340a04cf63a2923464679db576",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "8.0B",
+      "quantization_level": "Q8_0"
+    },
+    "machine": {
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.43",
+      "cpu": null,
+      "memory_bytes": null
+    },
+    "git_commit": "09f767aae2b2fb8cebc9b720a5dce59f6d9eec19",
+    "git_dirty": false
+  },
+  "settings": {
+    "temperature": 0.0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "max_tokens": {
+      "metatool": 64,
+      "bfcl": 512,
+      "rotbench": 512,
+      "rotbench_noisy": 512
+    },
+    "workers": 4,
+    "tokenizer": "llama3.1",
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Anushka_ICRN, NVIDIA H200 NVL)"
+  }
+}
