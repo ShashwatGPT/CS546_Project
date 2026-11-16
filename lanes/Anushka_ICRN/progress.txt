@@ -1,1 +1,2 @@
 2026-11-16T02:08:11Z CHECKIN jupyter-ag175 gpu=[NVIDIA H200 NVL, [Insufficient Permissions], [Insufficient Permissions];] python=3.13.16 zsh=yes
+2026-11-16T02:09:30Z CALIB qwen agree=50/50 ok
