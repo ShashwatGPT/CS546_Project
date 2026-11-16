@@ -24,3 +24,4 @@
 2026-11-16T17:20:30Z DONE nr_llama_dense40 1231 s
 2026-11-16T17:20:34Z START nr_llama_easytool_last@0.75 jupyter-ag175
 2026-11-16T18:53:12Z DONE nr_llama_easytool_last@0.75 5556 s
+2026-11-16T18:53:19Z START nr_llama_easytool_last@0.5 jupyter-ag175
