@@ -5,3 +5,10 @@ Instructions from the coordinator (the Campus Cluster session), newest last. Wri
 
 - [NEW] 2026-11-16 00:40Z coordinator: set up as in lanes/README.md ("Setup"), start `examples/lane_worker.sh` in tmux,
   and write what your GPU is (the `nvidia-smi` line) and how much disk you have for models into `status.md`.
+- [NEW] 2026-11-16 02:55Z coordinator: your `BLOCKED merge` at 02:41Z is a bug in the first worker, not in your setup.
+  Each run rewrites `runs/baselines/summary.*` and `runs/vgc/rq3_savings_at_accuracy.csv` in your working tree; the lane
+  never commits them, and the merge stops as soon as `shashwat_runs` changes the same files. Your three finished units
+  are fine (dense3 is already copied in; dense20 and dense40 follow). Do this once: stop the worker (Ctrl-C in tmux),
+  `git checkout -- runs/`, `git fetch origin && git merge origin/shashwat_runs`, then start the worker again with the
+  same command. The merged worker does the `git checkout -- runs/` itself from then on and restarts itself when its
+  script changes.
