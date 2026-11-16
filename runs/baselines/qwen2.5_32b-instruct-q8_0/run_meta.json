@@ -3719,6 +3719,66 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "easytool_last@0.75",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 319.1,
+      "finished": "2026-11-16T14:04:20.701985+00:00",
+      "slurm": {
+        "job": "12474989",
+        "node": "ccc0456.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "easytool_last@0.75",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 308.4,
+      "finished": "2026-11-16T14:09:29.174055+00:00",
+      "slurm": {
+        "job": "12474989",
+        "node": "ccc0456.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "easytool_last@0.75",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 225.4,
+      "finished": "2026-11-16T14:13:14.649901+00:00",
+      "slurm": {
+        "job": "12474989",
+        "node": "ccc0456.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "easytool_last@0.75",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 1,
+      "seconds": 1653.0,
+      "finished": "2026-11-16T14:40:47.891381+00:00",
+      "slurm": {
+        "job": "12474989",
+        "node": "ccc0456.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 NVL"
+      }
     }
   ],
   "server": {
@@ -3740,8 +3800,8 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "48bdd1a57b0aa3cadd1bd68bf0758b8907286a51",
-    "git_dirty": true
+    "git_commit": "7be7d1958d18f9639b3b0a833f12e986ec75e4b4",
+    "git_dirty": false
   },
   "settings": {
     "temperature": 0.0,
@@ -3755,6 +3815,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 NVL)"
   }
 }
