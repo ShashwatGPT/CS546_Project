@@ -1,0 +1,6 @@
+=== 2026-11-16 05:15:27 unit nr_qwen_easytool_last@0.5 on jupyter-ag175, job none (), NVIDIA H200 NVL
+qwen2.5:7b-instruct-q8_0 metatool/easytool_last@0.5: selection=0.535 errors=0 353s
+qwen2.5:7b-instruct-q8_0 bfcl/easytool_last@0.5: arguments=0.893 errors=0 437s
+qwen2.5:7b-instruct-q8_0 rotbench/easytool_last@0.5: cf=0.240 errors=0 279s
+qwen2.5:7b-instruct-q8_0 rotbench_noisy/easytool_last@0.5: cf=0.178 errors=0 2228s
+=== 2026-11-16 06:10:28 unit nr_qwen_easytool_last@0.5 finished
