@@ -60,3 +60,6 @@ anything blocking you, questions for the coordinator, and your answers to `inbox
   `core.checkStat minimal` set, so no units ran. At 16:33Z a hand `git update-index -q --refresh` plus
   `git merge origin/shashwat_runs` succeeded on the first try; the worker should now restart on your merge-tree
   version. Lane is still up: same GPU and models, Llama units next.
+- DONE 2026-11-16 19:35Z: allotment 1 finished (10/10; `nr_llama_easytool_last@0.5` DONE at 20:23Z). Allotment 2
+  started by itself: `nr_qwen_bm25top20` at 20:23Z. Note on `nr_llama_easytool_last@0.5`: rotbench has 1 kept error row
+  (`rotbench_60`, HTTP 500 "token repeat limit reached"), kept by the worker as designed. Machine unchanged.
