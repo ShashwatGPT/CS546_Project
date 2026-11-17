@@ -1,0 +1,38 @@
+=== 2026-11-16 06:14:33 unit ceescore_llama_rotbench_noisy_s1 on ccc0421, job 12475046 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 106 done, 953 to go
+  50/953 tools
+  100/953 tools
+=== 2026-11-16 10:05:08 unit ceescore_llama_rotbench_noisy_s1 on ccc0421, job 12483237 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 749 done, 835 to go
+  50/835 tools
+=== 2026-11-16 13:57:55 unit ceescore_llama_rotbench_noisy_s1 on ccc0421, job 12483858 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 1270 done, 740 to go
+  50/740 tools
+  100/740 tools
+=== 2026-11-16 19:13:40 unit ceescore_llama_rotbench_noisy_s1 on ccc0351, job 12484169 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 1979 done, 604 to go
+=== 2026-11-16 21:06:51 unit ceescore_llama_rotbench_noisy_s1 on ccc0351, job 12484335 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 2055 done, 566 to go
+  50/566 tools
+  100/566 tools
+=== 2026-11-17 01:01:04 unit ceescore_llama_rotbench_noisy_s1 on ccc0351, job 12488355 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 2629 done, 421 to go
+  50/421 tools
+  100/421 tools
+  150/421 tools
+=== 2026-11-17 04:51:12 unit ceescore_llama_rotbench_noisy_s1 on ccc0420, job 12488379 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 3205 done, 268 to go
+=== 2026-11-17 06:30:37 unit ceescore_llama_rotbench_noisy_s1 on ccc0457, job 12490983 (secondary), NVIDIA H100 NVL
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 3382 done, 229 to go
+  50/229 tools
+=== 2026-11-17 10:12:30 unit ceescore_llama_rotbench_noisy_s1 on ccc0351, job 12497396 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 3886 done, 158 to go
+  50/158 tools
+=== 2026-11-17 12:23:21 unit ceescore_llama_rotbench_noisy_s1 on ccc0351, job 12501433 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 4071 done, 74 to go
+  50/74 tools
+=== 2026-11-17 16:13:55 unit ceescore_llama_rotbench_noisy_s1 on ccc0351, job 12501586 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 4190 done, 10 to go
+  10/10 tools
+rotbench_noisy done: 10 tools, 0 failed
+=== 2026-11-17 17:13:20 unit ceescore_llama_rotbench_noisy_s1 finished
