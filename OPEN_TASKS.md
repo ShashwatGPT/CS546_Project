@@ -16,7 +16,7 @@ This file lists everything left. [TODOs.md](TODOs.md) keeps the run instructions
 | Experiments complete | Exp 1–6, 8, 9, 10 and 28 (Exp 10 since 16 Nov: all 30 retrieval units) |
 | Experiments in progress | Exp 7, 11 (two Llama 70B `drop_optional_property` cells missing), 13, 14, 15, 16, 32 |
 | PR #3 (`noisy-by-level` into `shashwat_runs`) | Open, review requested from Shashwat, merges cleanly; merge only when the pool is idle |
-| E15 human labels | Annotator 1: 200 / 200 (done 16 Nov 02:12Z; committed as `a2097de` on `Anushka_ICRN`, not yet in `shashwat_runs`); annotator 2: not started |
+| E15 human labels | Annotator 1: 200 / 200 (done 16 Nov 02:12Z; in PR #5, not yet in `shashwat_runs`); annotator 2: not started |
 
 ## 0. ICRN lanes
 
@@ -55,9 +55,9 @@ what is in the queue.
 
 - [x] **E15: finish annotator 1's labels.** 200 / 200 on the E15 labelling page (last saved 16 Nov 02:12Z):
       114 Faithful (2), 48 Partial (1), 38 Unfaithful (0), no notes.
-- [ ] **E15: get annotator 1's labels into `shashwat_runs`.** They are in `runs/labels/e15_sheet.csv` in commit
-      `a2097de`, which is only on the `Anushka_ICRN` lane branch; the coordinator copies only unit files from lane
-      branches, so the sheet in `shashwat_runs` is still empty.
+- [ ] **E15: merge PR #5** (annotator 1's labels into `shashwat_runs`). It changes only `label_annotator_1` in
+      `runs/labels/e15_sheet.csv`. The same labels are in `a2097de` on the `Anushka_ICRN` lane branch, committed there
+      by mistake; the coordinator copies only unit files from lane branches, so they need the PR.
 - [ ] **E15: give annotator 2 access to the page as Contributor.** Not Editor: Editors can read everyone's labels.
       Viewers can't save. Ask the page owner for the link.
 - [ ] **E15: when both are at 200, compute agreement.** Add `examples/e15_agreement.py`, which reads both label sets
