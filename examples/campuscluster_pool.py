@@ -404,9 +404,9 @@ def main(argv) -> int:
             job, restarts, gpu = args[:3]
             memory = int(float(args[3])) if len(args) > 3 else 0
             lane = args[4] if len(args) > 4 else "A"  # packed workers (PACK=1) run lanes A and B in one job
-            small = len(args) > 5 and args[5] == "small"  # lane B: next-round units of the 7B/8B models only
+            small = len(args) > 5 and args[5] == "small"  # lane B: next-round and VGC-CEE scoring units of the 7B/8B models only
             for unit, deps in units():
-                if small and not (unit.startswith("nr_") and unit.split("_")[1] in MODELS):
+                if small and not (unit.startswith(("nr_", "ceescore_")) and unit.split("_")[1] in MODELS):
                     continue
                 if unit in done or failures.get(unit, 0) >= MAX_FAILURES or not all(d in done for d in deps):
                     continue
