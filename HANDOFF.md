@@ -1,6 +1,6 @@
 # HANDOFF: the single source of information for CS546 VGC
 
-**As of 17 Nov 2026, 09:45 CST (15:45 UTC).** Latest `shashwat_runs` commit checked: `4d577f5` (`exp32fam_qwen`).
+**As of 17 Nov 2026, 10:15 CST (16:15 UTC).** Latest `shashwat_runs` commit checked: `8220959` (`exp32fam_q14`).
 Last updated by: Anushka's Claude Code session on ICRN.
 
 This file is the one place a person or an AI agent reads first to pick up this project: what it is, where everything
@@ -196,7 +196,7 @@ scripts are `examples/exp*.py`, outputs `runs/analysis/exp*.{csv,md}`.
 | 28 | Bandit replay | done | `exp28_bandit_replay` |
 | 30 | What VGC deletes by kind, 4 datasets × 5 models × 5 τ (no model calls) | done | `exp30_kind_by_tau` |
 | 31 | Tokens per prompt and per tool, tools that grow (no model calls) | done | `exp31_sizes` |
-| 32 | Familiarity: `exp32fam_<model>` units, then `exp32stats` | running on CC: `exp32fam_qwen` done 17 Nov (`4d577f5`) | `exp32_familiarity.py` (not run) |
+| 32 | Familiarity: `exp32fam_<model>` units, then `exp32stats` | running on CC: `exp32fam_qwen`, `exp32fam_llama`, `exp32fam_q14` done 17 Nov (`4d577f5`, `02abb0b`, `8220959`) | `exp32_familiarity.py` (not run) |
 
 Exp 12 and 29 don't appear in the repo; ask the coordinator if they exist. Paper-plan experiments still referenced:
 E18 random control, E20 cross-model transfer, E12 kind-aware VGC, E15/E15b judge validation, E21 larger models, E24
@@ -299,7 +299,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 | Date (UTC) | What | Where |
 |---|---|---|
-| 2026-11-17 | Exp 32 started on Campus Cluster: `exp32fam_qwen` done | `4d577f5` |
+| 2026-11-17 | Exp 32 on Campus Cluster: `exp32fam_qwen`, `exp32fam_llama`, `exp32fam_q14` done | `4d577f5`, `02abb0b`, `8220959` |
 | 2026-11-17 | Exp 15 analysis script (clean-name vs noisy-name VGC scores); Exp 11 complete; Exp 13 with Llama 70B | `a4bc03f` |
 | 2026-11-17 | Exp 15 complete: all 10 `vgc_cn@0.8/0.5` units (7B/8B and 14B/32B/70B, on CC); Llama 70B `drop_optional_property` (Exp 11) | `b8c8ae4` … `5f30dd2`, `88c766e` |
 | 2026-11-17 | `OPEN_TASKS.md` became this `HANDOFF.md`; added `CLAUDE.md` and `AGENTS.md` pointing every agent here | PR #4 |
