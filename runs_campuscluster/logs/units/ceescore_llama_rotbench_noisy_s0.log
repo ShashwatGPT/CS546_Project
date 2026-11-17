@@ -1,0 +1,37 @@
+=== 2026-11-16 01:55:06 unit ceescore_llama_rotbench_noisy_s0 on ccc0351, job 12470956 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 0 done, 953 to go
+  50/953 tools
+  100/953 tools
+=== 2026-11-16 06:12:30 unit ceescore_llama_rotbench_noisy_s0 on ccc0420, job 12472970 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 106 done, 847 to go
+  50/847 tools
+=== 2026-11-16 08:42:31 unit ceescore_llama_rotbench_noisy_s0 on ccc0420, job 12479243 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 487 done, 779 to go
+  50/779 tools
+  100/779 tools
+=== 2026-11-16 13:18:13 unit ceescore_llama_rotbench_noisy_s0 on ccc0351, job 12483846 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 1236 done, 667 to go
+  50/667 tools
+=== 2026-11-16 17:21:53 unit ceescore_llama_rotbench_noisy_s0 on ccc0351, job 12484086 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 1816 done, 572 to go
+  50/572 tools
+  100/572 tools
+=== 2026-11-16 21:00:31 unit ceescore_llama_rotbench_noisy_s0 on ccc0351, job 12484288 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 2051 done, 466 to go
+  50/466 tools
+  100/466 tools
+=== 2026-11-17 00:51:49 unit ceescore_llama_rotbench_noisy_s0 on ccc0351, job 12487677 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 2604 done, 323 to go
+  50/323 tools
+  100/323 tools
+  150/323 tools
+=== 2026-11-17 04:42:00 unit ceescore_llama_rotbench_noisy_s0 on ccc0420, job 12488531 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 3188 done, 152 to go
+=== 2026-11-17 07:34:17 unit ceescore_llama_rotbench_noisy_s0 on ccc0351, job 12488797 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 3493 done, 117 to go
+=== 2026-11-17 08:32:25 unit ceescore_llama_rotbench_noisy_s0 on ccc0351, job 12497396 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 3618 done, 73 to go
+  50/73 tools
+  73/73 tools
+rotbench_noisy done: 73 tools, 0 failed
+=== 2026-11-17 10:27:22 unit ceescore_llama_rotbench_noisy_s0 finished
