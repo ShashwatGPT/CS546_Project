@@ -60,7 +60,7 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score")  # units that judge atoms: SCORING_GPU only
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam")  # units that judge atoms: SCORING_GPU only
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
 E12 = ("vgc_kind_a", "vgc_kind_b")
@@ -233,6 +233,11 @@ def units():
     out += [(f"nr_{key}_{c}", (f"nr15score_{key}",)) for c in NR15 for key in SLUGS]
     for c in (NR8 if light else ()) + NR9 + NR10 + NR11:  # NR8 once its tables exist
         out += [(f"nr_{key}_{c}", ()) for key in SLUGS if nr_datasets(key, c)]
+    # Exp 32 (RQ3, 2026-11-16, Shashwat): familiarity of every clean tool for each target model (name -> description,
+    # scored by the judge, so H100 like the other scoring); the analysis also reads E16's rows. Exp 30 and Exp 31 make
+    # no model calls and are not units.
+    out += [(f"exp32fam_{key}", ()) for key in SLUGS]
+    out += [("exp32stats", tuple(f"exp32fam_{key}" for key in SLUGS))]
     return out
 
 
@@ -243,12 +248,12 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "exp16gate"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "exp16gate", "exp32stats"):  # CPU only (tables and token counts)
         return True
     if kind in ("x24nrewrite", "x24n"):  # every model; the large ones by size
         key = rest.partition("_")[0]
         return key not in LARGE or memory >= LARGE[key][1]
-    if kind in ("nr", "nr15score"):  # by model size, as E21
+    if kind in ("nr", "nr15score", "exp32fam"):  # by model size, as E21
         key = rest.partition("_")[0]
         return key not in LARGE or memory >= LARGE[key][1]
     if kind in X_KINDS:
@@ -361,6 +366,11 @@ def unit_paths(unit):
         return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/cee_matching.json"]]
     if kind == "exp16gate":
         return ["runs/analysis/exp16_gate.csv", "runs/analysis/exp16_gate.txt"]
+    if kind == "exp32fam":
+        return [f"runs/vgc/{model}/familiarity_gen.jsonl", f"runs/vgc/{model}/familiarity.jsonl"]
+    if kind == "exp32stats":
+        return ["runs/analysis/exp32_familiarity.csv", "runs/analysis/exp32_familiarity.md",
+                "runs/analysis/exp32_familiarity_tools.csv"]
     if kind == "nr15score":
         return [f"runs/vgc/{model}/regenerations_cn.jsonl", f"runs/vgc/{model}/scores_cn.jsonl"] + extra_files(model)
     if kind == "x18nbuild":

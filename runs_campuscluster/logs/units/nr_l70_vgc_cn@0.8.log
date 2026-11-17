@@ -1,0 +1,3 @@
+=== 2026-11-16 17:21:55 unit nr_l70_vgc_cn@0.8 on ccc0351, job 12484169 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/vgc_cn@0.8: cf=0.164 errors=0 5255s
+=== 2026-11-16 18:49:36 unit nr_l70_vgc_cn@0.8 finished
