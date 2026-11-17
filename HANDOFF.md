@@ -1,6 +1,6 @@
 # HANDOFF: the single source of information for CS546 VGC
 
-**As of 17 Nov 2026, 02:10 CST (08:10 UTC).** Latest `shashwat_runs` commit checked: `6d2d6af` (Exp 30–32).
+**As of 17 Nov 2026, 08:15 CST (14:15 UTC).** Latest `shashwat_runs` commit checked: `a4bc03f` (Exp 15 analysis; Exp 11 complete).
 Last updated by: Anushka's Claude Code session on ICRN.
 
 This file is the one place a person or an AI agent reads first to pick up this project: what it is, where everything
@@ -121,8 +121,8 @@ merge: PR #2).
 |---|---|
 | `Anushka_ICRN` lane | 14 units done (allotments 1 and 2), none failed; idle since 16 Nov 21:28Z, waiting for allotment 3. Container restarted 17 Nov 07:52Z; lane back at 07:54Z (new MIG slice, same setup) |
 | `Atharva_ICRN`, `Ishwar_ICRN` | Never checked in. Units went back to Campus Cluster after the 16 Nov 18:00Z deadline; the unclaimed 7B/8B ones became `Anushka_ICRN` allotment 2. Queues empty |
-| Experiments complete | Exp 1–6, 8, 9, 10, 28 |
-| Experiments in progress | Exp 7, 11 (two Llama 70B cells missing), 13, 14, 15, 16, 32 |
+| Experiments complete | Exp 1–6, 8, 9, 10, 11, 28 |
+| Experiments in progress | Exp 7, 13, 14, 15, 16, 32 |
 | E15 human labels | Annotator 1: 200 / 200 (114 Faithful, 48 Partial, 38 Unfaithful), in PR #5, not yet in `shashwat_runs`; annotator 2: not started |
 | PR #3 | Open, waiting for Shashwat's review |
 
@@ -186,10 +186,10 @@ scripts are `examples/exp*.py`, outputs `runs/analysis/exp*.{csv,md}`.
 | 8 | Light baselines at r = 0.9: last-k, LLMLingua-2, Selective-Context | done | `exp8_11_points` |
 | 9 | EASYTOOL rewrite + last-k (r = 0.75, 0.5) | done | `exp8_11_points` |
 | 10 | Retrieval k = 3/20/40 (BM25, dense) on MetaTool | done (all 30 units) | `exp8_11_points` |
-| 11 | Per-kind removal `drop_*` on larger models | 2 cells missing (Llama 70B `drop_optional_property`, BFCL and noisy RoTBench) | `exp8_11_points` |
-| 13 | `vgc_kind_b` + every optional property deleted | in progress (CC) | `exp13_dropopt_stack` |
+| 11 | Per-kind removal `drop_*` on larger models | done (Llama 70B `drop_optional_property` landed 17 Nov, `88c766e`) | `exp8_11_points` |
+| 13 | `vgc_kind_b` + every optional property deleted | in progress (CC); tables include Llama 70B since `a4bc03f` | `exp13_dropopt_stack` |
 | 14 | Random deletion matched to `vgc_keepstruct` (BFCL) | in progress (CC) | `exp14_random_ns` |
-| 15 | Clean-name rebuild: scoring, then `vgc_cn@0.8/0.5` | scoring fixed 16 Nov (`e3e74e0`); 32B and 70B `vgc_cn@0.8` landing | **no script yet** |
+| 15 | Clean-name rebuild: scoring, then `vgc_cn@0.8/0.5` | 14B, 32B, 70B `vgc_cn@0.8` and `@0.5` done (CC); 7B/8B `vgc_cn` not yet (earmarked for lanes) | `exp15_clean_names` (clean-name vs noisy-name VGC scores) |
 | 16 | VGC-CEE pilot: harm scoring, build, `vgccee@s`, then a pass/fail gate | scoring fixed 16 Nov; no gate verdict yet | `exp16_gate.py` prints `GATE: PASS/FAIL/INCOMPLETE` |
 | 17–25 | Follow-ups, only if the Exp 16 gate passes | not in the pool | |
 | 26, 27 | Held-out catalogue; CPU analysis | not in the pool | |
@@ -225,8 +225,8 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 ### 6.3 Analysis once units land
 
-- [ ] Write an analysis script for Exp 15 (the only experiment without one).
-- [ ] Rerun `exp8_11_points.py` when the two Exp 11 cells land.
+- [x] Write an analysis script for Exp 15: `examples/exp15_clean_names.py` (`a4bc03f`).
+- [x] Rerun the Exp 11 analysis with the last Llama 70B cells (`a4bc03f`: "Missing: none").
 - [ ] Run `exp16_gate.py` and record the verdict here.
 - [ ] Run `exp32_familiarity.py` once `exp32fam_*` and `exp32stats` are done.
 - [ ] Rerun `rotbench_noise.py`, `third_turn_failures.py` and `summarize_vgc.py` so their tables include new conditions.
@@ -238,7 +238,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
       noisy RoTBench; 13 significant losses, all on MetaTool, 11 of them text-only VGC).
 - [ ] **Add Exp 5 to RQ1/RQ2:** ρ ≈ −0.07 to −0.10 on BFCL (significant for Llama 8B and 70B), −0.44 on MetaTool for
       Llama 70B only, no effect on RoTBench.
-- [ ] **Interpret the analysis tables** (one or two sentences each): Exp 1–4, 7–11, 13, 14, 28, 30, 31.
+- [ ] **Interpret the analysis tables** (one or two sentences each): Exp 1–4, 7–11, 13, 14, 15, 28, 30, 31.
 - [ ] **Write the cluster experiments into README.md and PLAN.md** (E11–E24, the 14B/32B/70B models, the AnalysisVGC round).
 - [ ] **Bring TODOs.md up to date** with the AnalysisVGC round, VGC-CEE and the lanes, or point it here.
 - [ ] **Add the E15 results** once agreement is computed.
@@ -298,6 +298,8 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 | Date (UTC) | What | Where |
 |---|---|---|
+| 2026-11-17 | Exp 15 analysis script (clean-name vs noisy-name VGC scores); Exp 11 complete; Exp 13 with Llama 70B | `a4bc03f` |
+| 2026-11-17 | Large-model Exp 15 units done (`vgc_cn@0.8`, `@0.5` for 14B, 32B, 70B); Llama 70B `drop_optional_property` (Exp 11) | `ce186a5`, `2fac1f3`, `88c766e`, `5f30dd2` |
 | 2026-11-17 | `OPEN_TASKS.md` became this `HANDOFF.md`; added `CLAUDE.md` and `AGENTS.md` pointing every agent here | PR #4 |
 | 2026-11-17 | E15 annotator 1 labels opened as PR #5 (the lane-branch copy `a2097de` was a mistake) | PR #5 |
 | 2026-11-17 | ICRN container restart; `Anushka_ICRN` brought back with `~/cs546/restart.sh` | `lanes/Anushka_ICRN/status.md` |
