@@ -63,3 +63,7 @@ anything blocking you, questions for the coordinator, and your answers to `inbox
 - DONE 2026-11-16 19:35Z: allotment 1 finished (10/10; `nr_llama_easytool_last@0.5` DONE at 20:23Z). Allotment 2
   started by itself: `nr_qwen_bm25top20` at 20:23Z. Note on `nr_llama_easytool_last@0.5`: rotbench has 1 kept error row
   (`rotbench_60`, HTTP 500 "token repeat limit reached"), kept by the worker as designed. Machine unchanged.
+- 2026-11-17 07:55Z: the ICRN container restarted at 07:52Z (the lane was down from some time after 23:12Z until
+  07:54Z; it was idle, so no unit was interrupted). Restarted from the home folder: same Ollama 0.40.8, same models
+  and settings. New GPU slice: still an H200 NVL MIG `1g.18gb` (15.9 GiB available), `MIG-63bd9102-9624-5e4f-b105-5a5d035b45e1`. The worker is
+  IDLE, waiting for allotment 3.
