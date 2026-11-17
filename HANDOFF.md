@@ -1,6 +1,6 @@
 # HANDOFF: the single source of information for CS546 VGC
 
-**As of 17 Nov 2026, 10:45 CST (16:45 UTC).** Latest `shashwat_runs` commit checked: `e989536` (`ceescore_llama_rotbench_noisy_s0`).
+**As of 17 Nov 2026, 11:45 CST (17:45 UTC).** Latest `shashwat_runs` commit checked: `909685f` (`exp32stats`).
 Last updated by: Anushka's Claude Code session on ICRN.
 
 This file is the one place a person or an AI agent reads first to pick up this project: what it is, where everything
@@ -121,8 +121,8 @@ merge: PR #2).
 |---|---|
 | `Anushka_ICRN` lane | 14 units done (allotments 1 and 2), none failed; idle since 16 Nov 21:28Z, waiting for allotment 3. Container restarted 17 Nov 07:52Z; lane back at 07:54Z (new MIG slice, same setup) |
 | `Atharva_ICRN`, `Ishwar_ICRN` | Never checked in. Units went back to Campus Cluster after the 16 Nov 18:00Z deadline; the unclaimed 7B/8B ones became `Anushka_ICRN` allotment 2. Queues empty |
-| Experiments complete | Exp 1–6, 8, 9, 10, 11, 15, 28 |
-| Experiments in progress | Exp 7, 13, 14, 16, 32 |
+| Experiments complete | Exp 1–6, 8, 9, 10, 11, 15, 28, 32 |
+| Experiments in progress | Exp 7, 13, 14, 16 |
 | E15 human labels | Annotator 1: 200 / 200 (114 Faithful, 48 Partial, 38 Unfaithful), in PR #5, not yet in `shashwat_runs`; annotator 2: not started |
 | PR #3 | Open, waiting for Shashwat's review |
 
@@ -196,7 +196,7 @@ scripts are `examples/exp*.py`, outputs `runs/analysis/exp*.{csv,md}`.
 | 28 | Bandit replay | done | `exp28_bandit_replay` |
 | 30 | What VGC deletes by kind, 4 datasets × 5 models × 5 τ (no model calls) | done | `exp30_kind_by_tau` |
 | 31 | Tokens per prompt and per tool, tools that grow (no model calls) | done | `exp31_sizes` |
-| 32 | Familiarity: `exp32fam_<model>` units, then `exp32stats` | running on CC: `exp32fam_qwen`, `exp32fam_llama`, `exp32fam_q14`, `exp32fam_q32` done 17 Nov | `exp32_familiarity.py` (not run) |
+| 32 | Familiarity (RQ3): each model writes a tool's description from its name, judged against the real one; Spearman ρ against compressibility | done 17 Nov on CC (5 models + `exp32stats`, `909685f`) | `exp32_familiarity` (+ per-tool `exp32_familiarity_tools.csv`) |
 
 Exp 12 and 29 don't appear in the repo; ask the coordinator if they exist. Paper-plan experiments still referenced:
 E18 random control, E20 cross-model transfer, E12 kind-aware VGC, E15/E15b judge validation, E21 larger models, E24
@@ -220,7 +220,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 ### 6.2 Lanes
 
 - [ ] **Keep `Anushka_ICRN` alive while units can still come**; after a container restart run `bash ~/cs546/restart.sh`.
-- [ ] **Allotment 3, if sent.** Candidates: the 14 `vgccee@s` evaluations (Exp 16), `exp32fam_<model>` (Exp 32), and
+- [ ] **Allotment 3, if sent.** Candidates: the 14 `vgccee@s` evaluations (Exp 16) and
       7B/8B VGC-CEE scoring shards (`1e9cde4`). The worker starts queued units by itself. (Exp 15's 7B/8B units were
       run on Campus Cluster instead.)
 
@@ -229,7 +229,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 - [x] Write an analysis script for Exp 15: `examples/exp15_clean_names.py` (`a4bc03f`).
 - [x] Rerun the Exp 11 analysis with the last Llama 70B cells (`a4bc03f`: "Missing: none").
 - [ ] Run `exp16_gate.py` and record the verdict here.
-- [ ] Run `exp32_familiarity.py` once `exp32fam_*` and `exp32stats` are done.
+- [x] Run the Exp 32 analysis: `runs/analysis/exp32_familiarity.*` (`909685f`).
 - [ ] Rerun `rotbench_noise.py`, `third_turn_failures.py` and `summarize_vgc.py` so their tables include new conditions.
 - [ ] Reconcile `runs/baselines/rotbench_noisy_by_level.csv` (PR #3) with Exp 3 (`runs/analysis/exp3_noisy_by_level.*`).
 
@@ -239,7 +239,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
       noisy RoTBench; 13 significant losses, all on MetaTool, 11 of them text-only VGC).
 - [ ] **Add Exp 5 to RQ1/RQ2:** ρ ≈ −0.07 to −0.10 on BFCL (significant for Llama 8B and 70B), −0.44 on MetaTool for
       Llama 70B only, no effect on RoTBench.
-- [ ] **Interpret the analysis tables** (one or two sentences each): Exp 1–4, 7–11, 13, 14, 15, 28, 30, 31.
+- [ ] **Interpret the analysis tables** (one or two sentences each): Exp 1–4, 7–11, 13, 14, 15, 28, 30, 31, 32.
 - [ ] **Write the cluster experiments into README.md and PLAN.md** (E11–E24, the 14B/32B/70B models, the AnalysisVGC round).
 - [ ] **Bring TODOs.md up to date** with the AnalysisVGC round, VGC-CEE and the lanes, or point it here.
 - [ ] **Add the E15 results** once agreement is computed.
@@ -300,7 +300,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 | Date (UTC) | What | Where |
 |---|---|---|
 | 2026-11-17 | Exp 16 VGC-CEE scoring units landing on Campus Cluster | `e989536` |
-| 2026-11-17 | Exp 32 on Campus Cluster: `exp32fam_qwen`, `_llama`, `_q14`, `_q32` done | `4d577f5`, `02abb0b`, `8220959`, `23d7f66` |
+| 2026-11-17 | Exp 32 complete on Campus Cluster: familiarity for all 5 models, then `exp32stats` and its analysis (68 of 75 intervals exclude 0) | `4d577f5` … `1215b5b`, `909685f` |
 | 2026-11-17 | Exp 15 analysis script (clean-name vs noisy-name VGC scores); Exp 11 complete; Exp 13 with Llama 70B | `a4bc03f` |
 | 2026-11-17 | Exp 15 complete: all 10 `vgc_cn@0.8/0.5` units (7B/8B and 14B/32B/70B, on CC); Llama 70B `drop_optional_property` (Exp 11) | `b8c8ae4` … `5f30dd2`, `88c766e` |
 | 2026-11-17 | `OPEN_TASKS.md` became this `HANDOFF.md`; added `CLAUDE.md` and `AGENTS.md` pointing every agent here | PR #4 |
