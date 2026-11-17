@@ -1,6 +1,6 @@
 # HANDOFF: the single source of information for CS546 VGC
 
-**As of 17 Nov 2026, 10:15 CST (16:15 UTC).** Latest `shashwat_runs` commit checked: `8220959` (`exp32fam_q14`).
+**As of 17 Nov 2026, 10:45 CST (16:45 UTC).** Latest `shashwat_runs` commit checked: `e989536` (`ceescore_llama_rotbench_noisy_s0`).
 Last updated by: Anushka's Claude Code session on ICRN.
 
 This file is the one place a person or an AI agent reads first to pick up this project: what it is, where everything
@@ -190,13 +190,13 @@ scripts are `examples/exp*.py`, outputs `runs/analysis/exp*.{csv,md}`.
 | 13 | `vgc_kind_b` + every optional property deleted | in progress (CC); tables include Llama 70B since `a4bc03f` | `exp13_dropopt_stack` |
 | 14 | Random deletion matched to `vgc_keepstruct` (BFCL) | in progress (CC) | `exp14_random_ns` |
 | 15 | Clean-name rebuild: scoring, then `vgc_cn@0.8/0.5` | all 10 `vgc_cn` units done on CC, all five models (`b8c8ae4` … `5f30dd2`) | `exp15_clean_names` (clean-name vs noisy-name VGC scores) |
-| 16 | VGC-CEE pilot: harm scoring, build, `vgccee@s`, then a pass/fail gate | scoring fixed 16 Nov; no gate verdict yet | `exp16_gate.py` prints `GATE: PASS/FAIL/INCOMPLETE` |
+| 16 | VGC-CEE pilot: harm scoring, build, `vgccee@s`, then a pass/fail gate | scoring fixed 16 Nov; `ceescore_*` units landing on CC (e.g. `ceescore_llama_rotbench_noisy_s0`, `e989536`); no gate verdict yet | `exp16_gate.py` prints `GATE: PASS/FAIL/INCOMPLETE` |
 | 17–25 | Follow-ups, only if the Exp 16 gate passes | not in the pool | |
 | 26, 27 | Held-out catalogue; CPU analysis | not in the pool | |
 | 28 | Bandit replay | done | `exp28_bandit_replay` |
 | 30 | What VGC deletes by kind, 4 datasets × 5 models × 5 τ (no model calls) | done | `exp30_kind_by_tau` |
 | 31 | Tokens per prompt and per tool, tools that grow (no model calls) | done | `exp31_sizes` |
-| 32 | Familiarity: `exp32fam_<model>` units, then `exp32stats` | running on CC: `exp32fam_qwen`, `exp32fam_llama`, `exp32fam_q14` done 17 Nov (`4d577f5`, `02abb0b`, `8220959`) | `exp32_familiarity.py` (not run) |
+| 32 | Familiarity: `exp32fam_<model>` units, then `exp32stats` | running on CC: `exp32fam_qwen`, `exp32fam_llama`, `exp32fam_q14`, `exp32fam_q32` done 17 Nov | `exp32_familiarity.py` (not run) |
 
 Exp 12 and 29 don't appear in the repo; ask the coordinator if they exist. Paper-plan experiments still referenced:
 E18 random control, E20 cross-model transfer, E12 kind-aware VGC, E15/E15b judge validation, E21 larger models, E24
@@ -299,7 +299,8 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 | Date (UTC) | What | Where |
 |---|---|---|
-| 2026-11-17 | Exp 32 on Campus Cluster: `exp32fam_qwen`, `exp32fam_llama`, `exp32fam_q14` done | `4d577f5`, `02abb0b`, `8220959` |
+| 2026-11-17 | Exp 16 VGC-CEE scoring units landing on Campus Cluster | `e989536` |
+| 2026-11-17 | Exp 32 on Campus Cluster: `exp32fam_qwen`, `_llama`, `_q14`, `_q32` done | `4d577f5`, `02abb0b`, `8220959`, `23d7f66` |
 | 2026-11-17 | Exp 15 analysis script (clean-name vs noisy-name VGC scores); Exp 11 complete; Exp 13 with Llama 70B | `a4bc03f` |
 | 2026-11-17 | Exp 15 complete: all 10 `vgc_cn@0.8/0.5` units (7B/8B and 14B/32B/70B, on CC); Llama 70B `drop_optional_property` (Exp 11) | `b8c8ae4` … `5f30dd2`, `88c766e` |
 | 2026-11-17 | `OPEN_TASKS.md` became this `HANDOFF.md`; added `CLAUDE.md` and `AGENTS.md` pointing every agent here | PR #4 |
