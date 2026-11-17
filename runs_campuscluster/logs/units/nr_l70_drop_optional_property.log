@@ -1,0 +1,8 @@
+=== 2026-11-16 11:31:29 unit nr_l70_drop_optional_property on ccc0420, job 12477622 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M rotbench/drop_optional_property: cf=0.263 errors=0 501s
+=== 2026-11-17 06:22:29 unit nr_l70_drop_optional_property on ccc0457, job 12490983 (secondary), NVIDIA H100 NVL
+skip rotbench/drop_optional_property (done)
+resume rotbench_noisy/drop_optional_property: 1133 rows from drop_optional_property.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/drop_optional_property: cf=0.161 errors=0 312s
+llama3.3:70b-instruct-q4_K_M bfcl/drop_optional_property: arguments=0.873 errors=0 765s
+=== 2026-11-17 06:40:30 unit nr_l70_drop_optional_property finished
