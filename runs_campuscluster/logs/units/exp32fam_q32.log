@@ -1,0 +1,32 @@
+=== 2026-11-17 10:07:30 unit exp32fam_q32 on ccc0456, job 12497479 (secondary), NVIDIA H100 NVL
+generate with qwen2.5:32b-instruct-q8_0: 0 done, 1257 to go
+  100/1257 tools
+  200/1257 tools
+  300/1257 tools
+  400/1257 tools
+  500/1257 tools
+  600/1257 tools
+  700/1257 tools
+  800/1257 tools
+  900/1257 tools
+  1000/1257 tools
+  1100/1257 tools
+  1200/1257 tools
+  1257/1257 tools
+generate done: 1257 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 1257 to go
+  100/1257 tools
+  200/1257 tools
+  300/1257 tools
+  400/1257 tools
+  500/1257 tools
+  600/1257 tools
+  700/1257 tools
+  800/1257 tools
+  900/1257 tools
+  1000/1257 tools
+  1100/1257 tools
+  1200/1257 tools
+  1257/1257 tools
+judge done: 1257 tools, 0 failed
+=== 2026-11-17 10:24:53 unit exp32fam_q32 finished
