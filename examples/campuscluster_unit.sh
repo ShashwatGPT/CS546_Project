@@ -184,6 +184,10 @@ PYEOF
     else $PY examples/score_cee.py --model $m --datasets $cond; fi ;;
   ceebuild) $VENV examples/build_cee.py --models ${MODEL[qwen]} ${MODEL[llama]} ;;
   exp16gate) $PY examples/exp16_gate.py ;;
+  exp32fam)  # Exp 32 (RQ3): the model writes each clean tool's description from its name; the judge scores it
+    $PY examples/exp32_familiarity.py --phase generate --model $m
+    $PY examples/exp32_familiarity.py --phase judge --model $m --judge-model $JUDGE ;;
+  exp32stats) $PY examples/exp32_familiarity.py --phase analyse ;;
   nr15score)  # Exp 15: rebuild with the clean names put back, judge, then the vgc_cn@τ tables
     $PY examples/score_clean_names.py --phase regenerate --model $m
     $PY examples/score_clean_names.py --phase judge --model $m --judge-model $JUDGE
