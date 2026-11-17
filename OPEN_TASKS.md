@@ -1,6 +1,6 @@
 # Open tasks
 
-As of 17 Nov 2026, 02:15 CST (08:15 UTC). Latest `shashwat_runs` commit checked: `6d2d6af` (Exp 30–32). Campus
+As of 17 Nov 2026, 02:40 CST (08:40 UTC). Latest `shashwat_runs` commit checked: `6d2d6af` (Exp 30–32). Campus
 Cluster's live pool status is on the cluster (`examples/campuscluster_pool.py status`); the counts below come from
 commit messages and `lanes/`, not from the pool itself.
 
@@ -16,7 +16,7 @@ This file lists everything left. [TODOs.md](TODOs.md) keeps the run instructions
 | Experiments complete | Exp 1–6, 8, 9, 10 and 28 (Exp 10 since 16 Nov: all 30 retrieval units) |
 | Experiments in progress | Exp 7, 11 (two Llama 70B `drop_optional_property` cells missing), 13, 14, 15, 16, 32 |
 | PR #3 (`noisy-by-level` into `shashwat_runs`) | Open, review requested from Shashwat, merges cleanly; merge only when the pool is idle |
-| E15 human labels | Annotator 1: 75 / 200; annotator 2: not started (last checked 15 Nov) |
+| E15 human labels | Annotator 1: 200 / 200 (done 16 Nov 02:12Z; committed as `a2097de` on `Anushka_ICRN`, not yet in `shashwat_runs`); annotator 2: not started |
 
 ## 0. ICRN lanes
 
@@ -53,8 +53,11 @@ what is in the queue.
 
 ## 1. Needs people
 
-- [ ] **E15: finish annotator 1's labels** (75 / 200 when last checked) on the E15 labelling page. Label alone, and
-      don't look at the other annotator's labels.
+- [x] **E15: finish annotator 1's labels.** 200 / 200 on the E15 labelling page (last saved 16 Nov 02:12Z):
+      114 Faithful (2), 48 Partial (1), 38 Unfaithful (0), no notes.
+- [ ] **E15: get annotator 1's labels into `shashwat_runs`.** They are in `runs/labels/e15_sheet.csv` in commit
+      `a2097de`, which is only on the `Anushka_ICRN` lane branch; the coordinator copies only unit files from lane
+      branches, so the sheet in `shashwat_runs` is still empty.
 - [ ] **E15: give annotator 2 access to the page as Contributor.** Not Editor: Editors can read everyone's labels.
       Viewers can't save. Ask the page owner for the link.
 - [ ] **E15: when both are at 200, compute agreement.** Add `examples/e15_agreement.py`, which reads both label sets
@@ -136,6 +139,7 @@ CC is Campus Cluster (the coordinator's pool). Exp 16 decides whether VGC-CEE go
 
 | Date | What | Where |
 |---|---|---|
+| 2026-11-16 | E15: annotator 1's 200 labels committed (114 / 48 / 38 for 2 / 1 / 0) | `a2097de` (`Anushka_ICRN`) |
 | 2026-11-17 | ICRN container restart; `Anushka_ICRN` brought back with `~/cs546/restart.sh` (new MIG slice, same setup) | `lanes/Anushka_ICRN/status.md` |
 | 2026-11-17 | Exp 30–32 added: kind-by-τ and schema-size analyses (no model calls), familiarity scoring units queued | `6d2d6af` (`shashwat_runs`) |
 | 2026-11-16 | Exp 10 complete: retrieval curve over all 30 units | `0c6cb2f` (`shashwat_runs`) |
