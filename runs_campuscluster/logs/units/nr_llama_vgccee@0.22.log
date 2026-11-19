@@ -1,0 +1,4 @@
+=== 2026-11-19 01:56:04 unit nr_llama_vgccee@0.22 on ccc0420, job 12527790 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench/vgccee@0.22: cf=0.200 errors=0 385s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgccee@0.22: cf=0.137 errors=0 1984s
+=== 2026-11-19 02:35:40 unit nr_llama_vgccee@0.22 finished
