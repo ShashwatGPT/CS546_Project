@@ -1,0 +1,3 @@
+=== 2026-11-19 01:10:36 unit nr_llama_vgccee@0.07 on ccc0324, job 12523454 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 bfcl/vgccee@0.07: arguments=0.893 errors=0 166s
+=== 2026-11-19 01:13:28 unit nr_llama_vgccee@0.07 finished

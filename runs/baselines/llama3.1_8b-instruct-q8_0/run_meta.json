@@ -4931,6 +4931,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 NVL"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgccee@0.07",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 166.4,
+      "finished": "2026-11-19T07:13:28.457786+00:00",
+      "slurm": {
+        "job": "12523454",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
     }
   ],
   "server": {
@@ -4952,7 +4967,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "2bb0744d63a1d55275b6ca1162662f723de06901",
+    "git_commit": "4f91c6a9e72beae190a1202669e748d7df59e6fd",
     "git_dirty": false
   },
   "settings": {
@@ -4967,6 +4982,6 @@
     },
     "workers": 4,
     "tokenizer": "llama3.1",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 NVL)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA RTX A6000)"
   }
 }
