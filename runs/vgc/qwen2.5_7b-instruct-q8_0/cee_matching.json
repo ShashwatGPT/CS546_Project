@@ -1,0 +1,61 @@
+{
+  "metatool": {
+    "vgccee@0.14": {
+      "target": 0.14,
+      "achieved": 0.13997,
+      "gap_pp": -0.003
+    },
+    "vgccee@0.29": {
+      "target": 0.29,
+      "achieved": 0.28906,
+      "gap_pp": -0.094
+    }
+  },
+  "bfcl": {
+    "vgccee@0.07": {
+      "target": 0.07,
+      "achieved": 0.07127,
+      "gap_pp": 0.127
+    },
+    "vgccee@0.13": {
+      "target": 0.13,
+      "achieved": 0.13155,
+      "gap_pp": 0.155
+    }
+  },
+  "rotbench": {
+    "vgccee@0.11": {
+      "target": 0.11,
+      "achieved": 0.11099,
+      "gap_pp": 0.099
+    },
+    "vgccee@0.22": {
+      "target": 0.22,
+      "achieved": 0.22324,
+      "gap_pp": 0.324
+    },
+    "vgccee@0.33": {
+      "target": 0.33,
+      "achieved": 0.33497,
+      "gap_pp": 0.497
+    }
+  },
+  "rotbench_noisy": {
+    "vgccee@0.11": {
+      "target": 0.11,
+      "achieved": 0.11044,
+      "gap_pp": 0.044
+    },
+    "vgccee@0.22": {
+      "target": 0.22,
+      "achieved": 0.22391,
+      "gap_pp": 0.391
+    },
+    "vgccee@0.33": {
+      "target": 0.33,
+      "achieved": 0.33535,
+      "gap_pp": 0.535,
+      "skipped": true
+    }
+  }
+}

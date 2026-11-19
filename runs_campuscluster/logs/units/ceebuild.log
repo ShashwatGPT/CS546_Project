@@ -1,0 +1,11 @@
+=== 2026-11-19 01:04:48 unit ceebuild on ccc0324, job 12523454 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 metatool: 2 matched, largest gap 0.09 pp
+qwen2.5:7b-instruct-q8_0 bfcl: 2 matched, largest gap 0.15 pp
+qwen2.5:7b-instruct-q8_0 rotbench: 3 matched, largest gap 0.50 pp
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: 2 matched, largest gap 0.39 pp
+qwen2.5:7b-instruct-q8_0: skipped rotbench_noisy vgccee@0.33: saving 0.3354, target 0.3300 (not reachable)
+llama3.1:8b-instruct-q8_0 metatool: 2 matched, largest gap 0.06 pp
+llama3.1:8b-instruct-q8_0 bfcl: 2 matched, largest gap 0.13 pp
+llama3.1:8b-instruct-q8_0 rotbench: 3 matched, largest gap 0.38 pp
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 3 matched, largest gap 0.48 pp
+=== 2026-11-19 01:08:00 unit ceebuild finished
