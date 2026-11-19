@@ -1,0 +1,45 @@
+=== 2026-11-16 07:00:25 unit ceescore_llama_rotbench_noisy_s3 on ccc0351, job 12473087 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 159 done, 953 to go
+  50/953 tools
+=== 2026-11-16 08:45:35 unit ceescore_llama_rotbench_noisy_s3 on ccc0351, job 12479918 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 493 done, 886 to go
+  50/886 tools
+  100/886 tools
+=== 2026-11-16 14:10:51 unit ceescore_llama_rotbench_noisy_s3 on ccc0421, job 12484014 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 1273 done, 772 to go
+  50/772 tools
+  100/772 tools
+=== 2026-11-16 22:04:19 unit ceescore_llama_rotbench_noisy_s3 on ccc0421, job 12484170 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 2131 done, 666 to go
+  50/666 tools
+  100/666 tools
+=== 2026-11-17 03:39:33 unit ceescore_llama_rotbench_noisy_s3 on ccc0456, job 12488493 (secondary), NVIDIA H100 NVL
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 2975 done, 525 to go
+  50/525 tools
+=== 2026-11-17 07:34:40 unit ceescore_llama_rotbench_noisy_s3 on ccc0420, job 12490986 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 3493 done, 461 to go
+  50/461 tools
+=== 2026-11-17 17:38:31 unit ceescore_llama_rotbench_noisy_s3 on ccc0351, job 12501586 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 4226 done, 371 to go
+=== 2026-11-17 20:04:25 unit ceescore_llama_rotbench_noisy_s3 on ccc0351, job 12502525 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 4294 done, 336 to go
+  50/336 tools
+=== 2026-11-17 23:55:08 unit ceescore_llama_rotbench_noisy_s3 on ccc0351, job 12503349 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 4548 done, 259 to go
+  50/259 tools
+=== 2026-11-18 03:45:27 unit ceescore_llama_rotbench_noisy_s3 on ccc0351, job 12506629 (secondary), NVIDIA A100 80GB PCIe
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 4840 done, 187 to go
+  50/187 tools
+=== 2026-11-18 08:01:43 unit ceescore_llama_rotbench_noisy_s3 on ccc0324, job 12508072 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 5146 done, 107 to go
+=== 2026-11-18 11:51:53 unit ceescore_llama_rotbench_noisy_s3 on ccc0457, job 12498392 (secondary), NVIDIA H100 NVL
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 5319 done, 65 to go
+=== 2026-11-18 13:32:43 unit ceescore_llama_rotbench_noisy_s3 on ccc0324, job 12509212 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 5422 done, 44 to go
+=== 2026-11-18 15:42:04 unit ceescore_llama_rotbench_noisy_s3 on ccc0457, job 12499189 (secondary), NVIDIA H100 NVL
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 5554 done, 14 to go
+=== 2026-11-18 17:24:03 unit ceescore_llama_rotbench_noisy_s3 on ccc0457, job 12502898 (secondary), NVIDIA H100 NVL
+llama3.1:8b-instruct-q8_0 rotbench_noisy: 5576 done, 4 to go
+  4/4 tools
+rotbench_noisy done: 4 tools, 0 failed
+=== 2026-11-18 19:50:15 unit ceescore_llama_rotbench_noisy_s3 finished
