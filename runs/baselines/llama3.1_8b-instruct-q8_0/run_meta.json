@@ -5036,6 +5036,51 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "vgccee@0.29",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 591.6,
+      "finished": "2026-11-19T14:07:32.674285+00:00",
+      "slurm": {
+        "job": "12545413",
+        "node": "ccc0389.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA A100-SXM4-80GB"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgccee@0.33",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 163.1,
+      "finished": "2026-11-19T14:13:35.506156+00:00",
+      "slurm": {
+        "job": "12549916",
+        "node": "ccc0465.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA H200"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgccee@0.33",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 651.0,
+      "finished": "2026-11-19T14:24:26.704169+00:00",
+      "slurm": {
+        "job": "12549916",
+        "node": "ccc0465.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA H200"
+      }
     }
   ],
   "server": {
@@ -5057,7 +5102,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "f1f5996dc6a5626650eac2507356b2bf23a58387",
+    "git_commit": "8f02cf38e492262021c71e60bbf6563ef7a42593",
     "git_dirty": false
   },
   "settings": {
@@ -5072,6 +5117,6 @@
     },
     "workers": 4,
     "tokenizer": "llama3.1",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H200)"
   }
 }

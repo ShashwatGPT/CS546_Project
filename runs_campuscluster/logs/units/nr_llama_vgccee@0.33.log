@@ -1,0 +1,4 @@
+=== 2026-11-19 08:10:47 unit nr_llama_vgccee@0.33 on ccc0465, job 12549916 (IllinoisComputes-GPU), NVIDIA H200
+llama3.1:8b-instruct-q8_0 rotbench/vgccee@0.33: cf=0.206 errors=0 163s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgccee@0.33: cf=0.118 errors=0 651s
+=== 2026-11-19 08:24:27 unit nr_llama_vgccee@0.33 finished
