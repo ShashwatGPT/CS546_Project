@@ -17,8 +17,3 @@ nr_qwen_bm25top20
 nr_qwen_bm25top40
 nr_llama_bm25top20
 nr_llama_bm25top40
-# Allotment 3 (2026-11-19 07:15Z): Exp 16 VGC-CEE evaluations at the two largest budgets (all 4 datasets each). Merge origin/shashwat_runs first: the vgccee tables (compressed_tools_extra2.json) landed with the build at 07:08Z.
-nr_qwen_vgccee@0.33
-nr_llama_vgccee@0.33
-nr_qwen_vgccee@0.29
-nr_llama_vgccee@0.29
