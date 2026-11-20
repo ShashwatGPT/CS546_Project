@@ -1,0 +1,24 @@
+=== 2026-11-20 12:46:07 unit nr_q32_bm25top3_vgc_kind_b on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 286, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 253, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'bm25top3_vgc_kind_b'
+=== 2026-11-20 12:46:13 unit nr_q32_bm25top3_vgc_kind_b on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 286, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 253, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'bm25top3_vgc_kind_b'
+=== 2026-11-20 12:46:18 unit nr_q32_bm25top3_vgc_kind_b on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 286, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 253, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'bm25top3_vgc_kind_b'
+=== 2026-11-20 13:22:22 unit nr_q32_bm25top3_vgc_kind_b on ccc0351, job 12596201 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:32b-instruct-q8_0 metatool/bm25top3_vgc_kind_b: selection=0.464 errors=0 695s
+=== 2026-11-20 13:34:04 unit nr_q32_bm25top3_vgc_kind_b finished
