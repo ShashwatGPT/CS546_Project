@@ -81,6 +81,8 @@ NR11 = ("drop_description", "drop_param_description", "drop_optional_property", 
 NR13 = ("vgc_kind_b_dropopt",)
 NR14 = tuple(f"random_ns@{t:g}_s{s}" for t in (0.8, 0.5) for s in (0, 1, 2))
 NR15 = ("vgc_cn@0.8", "vgc_cn@0.5")  # after nr15score_<m> (examples/score_clean_names.py)
+# Exp 22 (2026-11-20): retrieval front-end + kind-aware VGC on MetaTool, k in {3, 5, 10, 20}; no new tables or scoring
+NR22 = tuple(f"{r}{k}_vgc_kind_b" for r in ("bm25top", "dense") for k in (3, 5, 10, 20))
 # Exp 16 (stage 2): VGC-CEE on Qwen 7B and Llama 8B at Exp 6's budgets; scoring by examples/score_cee.py, noisy RoTBench
 # in 6 shards; ceebuild makes the vgccee@s tables (cee_matching.json); exp16gate applies the pre-stated gate
 CEE = tuple(f"vgccee@{v:g}" for v in sorted({v for vs in NR_SAVINGS.values() for v in vs}))
@@ -103,7 +105,7 @@ def nr_datasets(key, condition):
         matching = json.loads(path.read_text()) if path.exists() else {}
         return tuple(d for d in datasets if d in matching and condition in matching[d]
                      and not matching[d][condition].get("skipped"))
-    if condition in NR10:
+    if condition in NR10 + NR22:
         return ("metatool",)
     if condition in NR11:
         if key not in LARGE:
@@ -236,6 +238,7 @@ def units():
     # Exp 32 (RQ3, 2026-11-16, Shashwat): familiarity of every clean tool for each target model (name -> description,
     # scored by the judge, so H100 like the other scoring); the analysis also reads E16's rows. Exp 30 and Exp 31 make
     # no model calls and are not units.
+    out += [(f"nr_{key}_{c}", ()) for c in NR22 for key in SLUGS]
     out += [(f"exp32fam_{key}", ()) for key in SLUGS]
     out += [("exp32stats", tuple(f"exp32fam_{key}" for key in SLUGS))]
     return out
