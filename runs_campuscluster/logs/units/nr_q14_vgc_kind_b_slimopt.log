@@ -1,0 +1,3 @@
+=== 2026-11-20 13:12:56 unit nr_q14_vgc_kind_b_slimopt on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+qwen2.5:14b-instruct-q8_0 bfcl/vgc_kind_b_slimopt: arguments=0.877 errors=0 450s
+=== 2026-11-20 13:20:32 unit nr_q14_vgc_kind_b_slimopt finished
