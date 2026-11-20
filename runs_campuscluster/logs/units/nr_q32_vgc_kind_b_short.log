@@ -1,0 +1,5 @@
+=== 2026-11-20 16:28:57 unit nr_q32_vgc_kind_b_short on ccc0420, job 12596205 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:32b-instruct-q8_0 bfcl/vgc_kind_b_short: arguments=0.970 errors=0 298s
+qwen2.5:32b-instruct-q8_0 rotbench/vgc_kind_b_short: cf=0.343 errors=0 247s
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/vgc_kind_b_short: cf=0.252 errors=0 1777s
+=== 2026-11-20 17:07:45 unit nr_q32_vgc_kind_b_short finished
