@@ -1,0 +1,20 @@
+{
+  "bfcl": {
+    "vgc_kind_b_slimopt": 0.25559,
+    "vgc_kind_b_rmopt": 0.34541,
+    "vgc_kind_b_fmt": 0.15106,
+    "vgc_kind_b_short": 0.15304
+  },
+  "rotbench": {
+    "vgc_kind_b_slimopt": 0.34616,
+    "vgc_kind_b_rmopt": 0.47975,
+    "vgc_kind_b_fmt": 0.04802,
+    "vgc_kind_b_short": 0.05716
+  },
+  "rotbench_noisy": {
+    "vgc_kind_b_slimopt": 0.33133,
+    "vgc_kind_b_rmopt": 0.4649,
+    "vgc_kind_b_fmt": 0.04204,
+    "vgc_kind_b_short": 0.0506
+  }
+}

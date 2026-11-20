@@ -1,0 +1,6 @@
+=== 2026-11-19 08:35:06 unit exp16gate on ccc0389, job 12545413 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+38 rows; 2 pairs missing; 0 significantly worse; datasets where VGC-CEE beats both arms in some cell: none
+  missing: qwen2.5_7b-instruct-q8_0 rotbench_noisy vgccee@0.33 vs vgcs_kind_b@0.33
+  missing: qwen2.5_7b-instruct-q8_0 rotbench_noisy vgccee@0.33 vs vgcs_text@0.33
+GATE: INCOMPLETE
+=== 2026-11-19 08:35:31 unit exp16gate finished

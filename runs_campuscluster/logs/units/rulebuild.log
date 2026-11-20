@@ -1,0 +1,17 @@
+=== 2026-11-20 12:48:30 unit rulebuild on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 bfcl: vgc_kind_b_slimopt 26.09%, vgc_kind_b_rmopt 35.07%, vgc_kind_b_fmt 15.37%, vgc_kind_b_short 15.72%
+qwen2.5:7b-instruct-q8_0 rotbench: vgc_kind_b_slimopt 35.06%, vgc_kind_b_rmopt 48.33%, vgc_kind_b_fmt 5.07%, vgc_kind_b_short 6.06%
+qwen2.5:7b-instruct-q8_0 rotbench_noisy: vgc_kind_b_slimopt 33.31%, vgc_kind_b_rmopt 46.58%, vgc_kind_b_fmt 4.10%, vgc_kind_b_short 5.08%
+llama3.1:8b-instruct-q8_0 bfcl: vgc_kind_b_slimopt 23.47%, vgc_kind_b_rmopt 32.45%, vgc_kind_b_fmt 14.03%, vgc_kind_b_short 14.24%
+llama3.1:8b-instruct-q8_0 rotbench: vgc_kind_b_slimopt 36.55%, vgc_kind_b_rmopt 49.89%, vgc_kind_b_fmt 7.07%, vgc_kind_b_short 8.18%
+llama3.1:8b-instruct-q8_0 rotbench_noisy: vgc_kind_b_slimopt 34.10%, vgc_kind_b_rmopt 47.44%, vgc_kind_b_fmt 5.59%, vgc_kind_b_short 6.66%
+qwen2.5:14b-instruct-q8_0 bfcl: vgc_kind_b_slimopt 28.04%, vgc_kind_b_rmopt 37.02%, vgc_kind_b_fmt 17.12%, vgc_kind_b_short 17.36%
+qwen2.5:14b-instruct-q8_0 rotbench: vgc_kind_b_slimopt 33.83%, vgc_kind_b_rmopt 47.10%, vgc_kind_b_fmt 3.74%, vgc_kind_b_short 4.61%
+qwen2.5:14b-instruct-q8_0 rotbench_noisy: vgc_kind_b_slimopt 32.32%, vgc_kind_b_rmopt 45.59%, vgc_kind_b_fmt 3.16%, vgc_kind_b_short 3.97%
+qwen2.5:32b-instruct-q8_0 bfcl: vgc_kind_b_slimopt 28.28%, vgc_kind_b_rmopt 37.26%, vgc_kind_b_fmt 16.98%, vgc_kind_b_short 17.30%
+qwen2.5:32b-instruct-q8_0 rotbench: vgc_kind_b_slimopt 34.94%, vgc_kind_b_rmopt 48.21%, vgc_kind_b_fmt 4.71%, vgc_kind_b_short 5.30%
+qwen2.5:32b-instruct-q8_0 rotbench_noisy: vgc_kind_b_slimopt 33.29%, vgc_kind_b_rmopt 46.56%, vgc_kind_b_fmt 3.88%, vgc_kind_b_short 4.68%
+llama3.3:70b-instruct-q4_K_M bfcl: vgc_kind_b_slimopt 25.56%, vgc_kind_b_rmopt 34.54%, vgc_kind_b_fmt 15.11%, vgc_kind_b_short 15.30%
+llama3.3:70b-instruct-q4_K_M rotbench: vgc_kind_b_slimopt 34.62%, vgc_kind_b_rmopt 47.98%, vgc_kind_b_fmt 4.80%, vgc_kind_b_short 5.72%
+llama3.3:70b-instruct-q4_K_M rotbench_noisy: vgc_kind_b_slimopt 33.13%, vgc_kind_b_rmopt 46.49%, vgc_kind_b_fmt 4.20%, vgc_kind_b_short 5.06%
+=== 2026-11-20 12:51:06 unit rulebuild finished
