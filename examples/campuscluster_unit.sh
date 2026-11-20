@@ -186,6 +186,8 @@ PYEOF
   exp16gate) $PY examples/exp16_gate.py ;;
   rulebuild)  # Exp 18-19: VGC-CEE (rule-only) tables for all 5 models; no model calls
     $VENV examples/build_rule_only.py --models ${MODEL[qwen]} ${MODEL[llama]} ${MODEL[q14]} ${MODEL[q32]} ${MODEL[l70]} ;;
+  exp22build)  # Exp 22: token counts of <retriever><k>_vgc_kind_b on MetaTool, all 5 models; no model calls
+    $VENV examples/build_exp22_counts.py --models ${MODEL[qwen]} ${MODEL[llama]} ${MODEL[q14]} ${MODEL[q32]} ${MODEL[l70]} ;;
   exp32fam)  # Exp 32 (RQ3): the model writes each clean tool's description from its name; the judge scores it
     $PY examples/exp32_familiarity.py --phase generate --model $m
     $PY examples/exp32_familiarity.py --phase judge --model $m --judge-model $JUDGE ;;

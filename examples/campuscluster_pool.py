@@ -243,7 +243,7 @@ def units():
     # Exp 32 (RQ3, 2026-11-16, Shashwat): familiarity of every clean tool for each target model (name -> description,
     # scored by the judge, so H100 like the other scoring); the analysis also reads E16's rows. Exp 30 and Exp 31 make
     # no model calls and are not units.
-    out += [(f"nr_{key}_{c}", ()) for c in NR22 for key in SLUGS]
+    out += [("exp22build", ())] + [(f"nr_{key}_{c}", ("exp22build",)) for c in NR22 for key in SLUGS]  # token counts first
     out += [("rulebuild", ())] + [(f"nr_{key}_{c}", ("rulebuild",)) for c in NR18 for key in SLUGS]
     out += [(f"exp32fam_{key}", ()) for key in SLUGS]
     out += [("exp32stats", tuple(f"exp32fam_{key}" for key in SLUGS))]
@@ -257,7 +257,7 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "rulebuild", "exp16gate", "exp32stats"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "rulebuild", "exp22build", "exp16gate", "exp32stats"):  # CPU only (tables and token counts)
         return True
     if kind in ("x24nrewrite", "x24n"):  # every model; the large ones by size
         key = rest.partition("_")[0]
@@ -375,6 +375,8 @@ def unit_paths(unit):
         return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/cee_matching.json"]]
     if kind == "rulebuild":
         return [f for m in SLUGS.values() for f in extra_files(m) + [f"runs/vgc/{m}/rule_only_savings.json"]]
+    if kind == "exp22build":
+        return [f for m in SLUGS.values() for f in extra_files(m, ("token_counts_extra",))]
     if kind == "exp16gate":
         return ["runs/analysis/exp16_gate.csv", "runs/analysis/exp16_gate.txt"]
     if kind == "exp32fam":
