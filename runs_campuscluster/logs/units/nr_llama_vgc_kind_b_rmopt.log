@@ -1,0 +1,5 @@
+=== 2026-11-20 13:59:24 unit nr_llama_vgc_kind_b_rmopt on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 bfcl/vgc_kind_b_rmopt: arguments=0.713 errors=0 373s
+llama3.1:8b-instruct-q8_0 rotbench/vgc_kind_b_rmopt: cf=0.280 errors=0 418s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc_kind_b_rmopt: cf=0.202 errors=1 2825s
+=== 2026-11-20 14:59:46 unit nr_llama_vgc_kind_b_rmopt finished
