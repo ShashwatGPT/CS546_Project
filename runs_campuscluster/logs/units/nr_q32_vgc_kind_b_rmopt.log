@@ -1,0 +1,9 @@
+=== 2026-11-20 15:41:46 unit nr_q32_vgc_kind_b_rmopt on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+qwen2.5:32b-instruct-q8_0 bfcl/vgc_kind_b_rmopt: arguments=0.723 errors=0 470s
+qwen2.5:32b-instruct-q8_0 rotbench/vgc_kind_b_rmopt: cf=0.423 errors=0 329s
+=== 2026-11-20 16:32:27 unit nr_q32_vgc_kind_b_rmopt on ccc0324, job 12596206 (secondary), NVIDIA RTX A6000
+skip bfcl/vgc_kind_b_rmopt (done)
+skip rotbench/vgc_kind_b_rmopt (done)
+resume rotbench_noisy/vgc_kind_b_rmopt: 1082 rows from vgc_kind_b_rmopt.rows.tmp
+qwen2.5:32b-instruct-q8_0 rotbench_noisy/vgc_kind_b_rmopt: cf=0.334 errors=0 389s
+=== 2026-11-20 16:39:02 unit nr_q32_vgc_kind_b_rmopt finished

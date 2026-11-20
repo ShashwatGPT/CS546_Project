@@ -4259,6 +4259,51 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_kind_b_short",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 297.7,
+      "finished": "2026-11-20T22:34:00.558662+00:00",
+      "slurm": {
+        "job": "12596205",
+        "node": "ccc0420.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_kind_b_short",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 247.0,
+      "finished": "2026-11-20T22:38:07.701355+00:00",
+      "slurm": {
+        "job": "12596205",
+        "node": "ccc0420.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgc_kind_b_rmopt",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 389.1,
+      "finished": "2026-11-20T22:39:01.952241+00:00",
+      "slurm": {
+        "job": "12596206",
+        "node": "ccc0324.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA RTX A6000"
+      }
     }
   ],
   "server": {
@@ -4280,7 +4325,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "1818edaf7ec6236bf26a5211c978061872d71c29",
+    "git_commit": "d5e771a48377fd0ad57a1a61989c6885f6dbbf20",
     "git_dirty": false
   },
   "settings": {
@@ -4295,6 +4340,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA RTX A6000)"
   }
 }
