@@ -4334,6 +4334,51 @@
         "partition": "secondary",
         "gpu": "NVIDIA RTX A6000"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_kind_b_short",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 298.9,
+      "finished": "2026-11-20T22:00:21.109943+00:00",
+      "slurm": {
+        "job": "12596203",
+        "node": "ccc0387.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA A100-SXM4-80GB"
+      }
+    },
+    {
+      "dataset": "rotbench",
+      "condition": "vgc_kind_b_short",
+      "tasks": 175,
+      "new_tasks": 175,
+      "errors": 0,
+      "seconds": 236.8,
+      "finished": "2026-11-20T22:04:18.160876+00:00",
+      "slurm": {
+        "job": "12596203",
+        "node": "ccc0387.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA A100-SXM4-80GB"
+      }
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "vgc_kind_b_short",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 2,
+      "seconds": 1851.2,
+      "finished": "2026-11-20T22:35:09.985948+00:00",
+      "slurm": {
+        "job": "12596203",
+        "node": "ccc0387.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA A100-SXM4-80GB"
+      }
     }
   ],
   "server": {
@@ -4355,7 +4400,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "7e43ad24ac7dbc6032e74405970edda2a08f4b3d",
+    "git_commit": "a5a30e98fc08edf82353227327fb6933cd81f608",
     "git_dirty": false
   },
   "settings": {
@@ -4370,6 +4415,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA RTX A6000)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA A100-SXM4-80GB)"
   }
 }

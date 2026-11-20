@@ -1,0 +1,5 @@
+=== 2026-11-20 15:55:15 unit nr_q14_vgc_kind_b_short on ccc0387, job 12596203 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+qwen2.5:14b-instruct-q8_0 bfcl/vgc_kind_b_short: arguments=0.963 errors=0 299s
+qwen2.5:14b-instruct-q8_0 rotbench/vgc_kind_b_short: cf=0.360 errors=0 237s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/vgc_kind_b_short: cf=0.238 errors=2 1851s
+=== 2026-11-20 16:35:10 unit nr_q14_vgc_kind_b_short finished
