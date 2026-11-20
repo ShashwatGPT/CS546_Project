@@ -1,0 +1,9 @@
+=== 2026-11-20 15:46:12 unit nr_l70_vgc_kind_b_rmopt on ccc0351, job 12596201 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M bfcl/vgc_kind_b_rmopt: arguments=0.715 errors=0 805s
+llama3.3:70b-instruct-q4_K_M rotbench/vgc_kind_b_rmopt: cf=0.297 errors=0 539s
+=== 2026-11-20 16:58:55 unit nr_l70_vgc_kind_b_rmopt on ccc0423, job 12596204 (secondary), NVIDIA H100 80GB HBM3
+skip bfcl/vgc_kind_b_rmopt (done)
+skip rotbench/vgc_kind_b_rmopt (done)
+resume rotbench_noisy/vgc_kind_b_rmopt: 649 rows from vgc_kind_b_rmopt.rows.tmp
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/vgc_kind_b_rmopt: cf=0.220 errors=0 1153s
+=== 2026-11-20 17:18:13 unit nr_l70_vgc_kind_b_rmopt finished
