@@ -41,7 +41,9 @@ E21_METHODS = ("vgc_keepstruct",)
 # optional property); Exp 14 `random_ns@τ_s<k>` (random deletion of non-structural atoms at vgc_keepstruct@τ's saving).
 NEXT_METHODS = ("vgcs_text", "vgcs_kind_b", "easytool_last", "random_ns", "vgc_cn",  # vgc_cn@τ: Exp 15, clean-name rebuild
                 "vgccee")  # vgccee@s: VGC-CEE (rule-only behavioural verifier, examples/build_cee.py), Exp 16
-NEXT_KINDS = ("vgc_kind_d03", "vgc_kind_d06", "vgc_kind_d07", "vgc_kind_b_dropopt")
+NEXT_KINDS = ("vgc_kind_d03", "vgc_kind_d06", "vgc_kind_d07", "vgc_kind_b_dropopt",
+              # Exp 18-19, VGC-CEE (rule-only) on top of vgc_kind_b (examples/build_rule_only.py)
+              "vgc_kind_b_slimopt", "vgc_kind_b_rmopt", "vgc_kind_b_fmt", "vgc_kind_b_short")
 STRUCT_KINDS = frozenset({"enum", "enum_value", "default"})
 # E24: `easytool`, descriptions rewritten by the target model (a fingerprint table, examples/build_tier1.py), and
 # `selective_context@r`, a text table like the other baselines (examples/build_selective_context.py).

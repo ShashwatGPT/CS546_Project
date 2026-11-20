@@ -82,6 +82,9 @@ NR13 = ("vgc_kind_b_dropopt",)
 NR14 = tuple(f"random_ns@{t:g}_s{s}" for t in (0.8, 0.5) for s in (0, 1, 2))
 NR15 = ("vgc_cn@0.8", "vgc_cn@0.5")  # after nr15score_<m> (examples/score_clean_names.py)
 # Exp 22 (2026-11-20): retrieval front-end + kind-aware VGC on MetaTool, k in {3, 5, 10, 20}; no new tables or scoring
+# Exp 18-19 (2026-11-20): VGC-CEE (rule-only) tables from examples/build_rule_only.py (unit rulebuild, CPU), all 5
+# models. vgc_kind_b_slimopt is vgc_kind_b_dropopt on RoTBench (no enums or defaults there), so it runs on BFCL only
+NR18 = ("vgc_kind_b_slimopt", "vgc_kind_b_rmopt", "vgc_kind_b_fmt", "vgc_kind_b_short")
 NR22 = tuple(f"{r}{k}_vgc_kind_b" for r in ("bm25top", "dense") for k in (3, 5, 10, 20))
 # Exp 16 (stage 2): VGC-CEE on Qwen 7B and Llama 8B at Exp 6's budgets; scoring by examples/score_cee.py, noisy RoTBench
 # in 6 shards; ceebuild makes the vgccee@s tables (cee_matching.json); exp16gate applies the pre-stated gate
@@ -107,6 +110,8 @@ def nr_datasets(key, condition):
                      and not matching[d][condition].get("skipped"))
     if condition in NR10 + NR22:
         return ("metatool",)
+    if condition in NR18:
+        return ("bfcl",) if condition == "vgc_kind_b_slimopt" else ("bfcl", "rotbench", "rotbench_noisy")
     if condition in NR11:
         if key not in LARGE:
             return ()
@@ -239,6 +244,7 @@ def units():
     # scored by the judge, so H100 like the other scoring); the analysis also reads E16's rows. Exp 30 and Exp 31 make
     # no model calls and are not units.
     out += [(f"nr_{key}_{c}", ()) for c in NR22 for key in SLUGS]
+    out += [("rulebuild", ())] + [(f"nr_{key}_{c}", ("rulebuild",)) for c in NR18 for key in SLUGS]
     out += [(f"exp32fam_{key}", ()) for key in SLUGS]
     out += [("exp32stats", tuple(f"exp32fam_{key}" for key in SLUGS))]
     return out
@@ -251,7 +257,7 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "exp16gate", "exp32stats"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "rulebuild", "exp16gate", "exp32stats"):  # CPU only (tables and token counts)
         return True
     if kind in ("x24nrewrite", "x24n"):  # every model; the large ones by size
         key = rest.partition("_")[0]
@@ -367,6 +373,8 @@ def unit_paths(unit):
         return [f"runs/vgc/{model}/cee_harm_{d}" + (f".s{shard}of6" if shard else "") + ".jsonl"]
     if kind == "ceebuild":
         return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/cee_matching.json"]]
+    if kind == "rulebuild":
+        return [f for m in SLUGS.values() for f in extra_files(m) + [f"runs/vgc/{m}/rule_only_savings.json"]]
     if kind == "exp16gate":
         return ["runs/analysis/exp16_gate.csv", "runs/analysis/exp16_gate.txt"]
     if kind == "exp32fam":
