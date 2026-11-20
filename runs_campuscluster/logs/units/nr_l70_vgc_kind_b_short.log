@@ -1,0 +1,5 @@
+=== 2026-11-20 16:33:37 unit nr_l70_vgc_kind_b_short on ccc0423, job 12596207 (secondary), NVIDIA H100 80GB HBM3
+llama3.3:70b-instruct-q4_K_M bfcl/vgc_kind_b_short: arguments=0.952 errors=0 551s
+llama3.3:70b-instruct-q4_K_M rotbench/vgc_kind_b_short: cf=0.217 errors=0 367s
+llama3.3:70b-instruct-q4_K_M rotbench_noisy/vgc_kind_b_short: cf=0.165 errors=0 2858s
+=== 2026-11-20 17:36:39 unit nr_l70_vgc_kind_b_short finished

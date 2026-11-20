@@ -31,19 +31,27 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | drop_enum |  |  | 0.868 (-0.027) | 2% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | drop_default |  |  | 0.887 (-0.008) | 1% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top10 | 0.531 (-0.033) | 95% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | bm25top10_vgc_kind_b | 0.524 (-0.040) | 95% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top10_vgc_text@0.8 | 0.525 (-0.039) | 95% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top20 | 0.559 (-0.005) | 90% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | bm25top20_vgc_kind_b | 0.544 (-0.020) | 90% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top3 | 0.470 (-0.094) | 98% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | bm25top3_vgc_kind_b | 0.467 (-0.097) | 99% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top40 | 0.575 (+0.011) | 78% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top5 | 0.492 (-0.072) | 97% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | bm25top5_vgc_kind_b | 0.487 (-0.077) | 98% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | bm25top5_vgc_text@0.8 | 0.490 (-0.074) | 98% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | dense10 | 0.648 (+0.084) | 95% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | dense10_vgc@0.5 | 0.558 (-0.006) | 96% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | dense10_vgc_kind_b | 0.638 (+0.074) | 95% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | dense10_vgc_text@0.8 | 0.636 (+0.072) | 95% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | dense20 | 0.659 (+0.095) | 90% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | dense20_vgc_kind_b | 0.650 (+0.086) | 90% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | dense3 | 0.605 (+0.041) | 99% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | dense3_vgc_kind_b | 0.603 (+0.039) | 99% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | dense40 | 0.670 (+0.106) | 80% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | dense5 | 0.634 (+0.070) | 98% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | dense5_vgc_kind_b | 0.623 (+0.059) | 98% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | dense5_vgc_text@0.8 | 0.621 (+0.057) | 98% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | easytool | 0.590 (+0.026) | 12% | 0.858 (-0.037) | 1% | 0.194 (-0.029) | 12% | 0.131 (-0.010) | 11% |
 | llama3.1_8b-instruct-q8_0 | easytool_last@0.5 | 0.492 (-0.072) | 35% | 0.835 (-0.060) | 14% | 0.171 (-0.051) | 28% | 0.114 (-0.026) | 28% |
@@ -94,6 +102,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | vgc_text_j70b@0.8 | 0.571 (+0.007) | 18% | 0.853 (-0.042) | 24% | 0.166 (-0.057) | 16% |  |  |
 | llama3.1_8b-instruct-q8_0 | vgc_text_j70b@0.95 | 0.564 (+0.000) | 0% | 0.892 (-0.003) | 9% | 0.223 (+0.000) | 4% |  |  |
 | llama3.1_8b-instruct-q8_0 | vgccee@0.14 | 0.528 (-0.036) | 14% |  |  |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | vgccee@0.29 | 0.526 (-0.038) | 29% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.14 | 0.533 (-0.031) | 14% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.29 | 0.488 (-0.076) | 29% |  |  |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | vgcs_text@0.14 | 0.535 (-0.029) | 14% |  |  |  |  |  |  |
@@ -103,6 +112,10 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | xfer_vgc@0.95 | 0.564 (+0.000) | 1% | 0.865 (-0.030) | 15% | 0.211 (-0.011) | 8% | 0.143 (+0.002) | 6% |
 | llama3.1_8b-instruct-q8_0 | vgc_keepstruct@0.5 |  |  | 0.845 (-0.050) | 30% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | vgc_keepstruct@0.8 |  |  | 0.867 (-0.028) | 19% |  |  |  |  |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_fmt |  |  | 0.893 (-0.002) | 14% | 0.200 (-0.023) | 7% | 0.146 (+0.006) | 6% |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_rmopt |  |  | 0.713 (-0.182) | 32% | 0.280 (+0.057) | 50% | 0.202 (+0.061) | 47% |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_short |  |  | 0.890 (-0.005) | 14% | 0.206 (-0.017) | 8% | 0.144 (+0.003) | 7% |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_slimopt |  |  | 0.770 (-0.125) | 23% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | vgccee@0.07 |  |  | 0.893 (-0.002) | 7% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | vgccee@0.13 |  |  | 0.893 (-0.002) | 13% |  |  |  |  |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.07 |  |  | 0.902 (+0.007) | 7% |  |  |  |  |
@@ -121,6 +134,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.1_8b-instruct-q8_0 | vgc_kind_b_dropopt |  |  |  |  | 0.200 (-0.023) | 37% | 0.144 (+0.003) | 34% |
 | llama3.1_8b-instruct-q8_0 | vgccee@0.11 |  |  |  |  | 0.229 (+0.006) | 11% | 0.132 (-0.008) | 11% |
 | llama3.1_8b-instruct-q8_0 | vgccee@0.22 |  |  |  |  | 0.200 (-0.023) | 22% | 0.137 (-0.003) | 22% |
+| llama3.1_8b-instruct-q8_0 | vgccee@0.33 |  |  |  |  | 0.206 (-0.017) | 33% | 0.118 (-0.022) | 33% |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.11 |  |  |  |  | 0.200 (-0.023) | 11% | 0.138 (-0.002) | 11% |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.22 |  |  |  |  | 0.206 (-0.017) | 22% | 0.130 (-0.011) | 22% |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.33 |  |  |  |  | 0.160 (-0.063) | 33% | 0.105 (-0.035) | 33% |
@@ -156,19 +170,27 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.3_70b-instruct-q4_K_M | drop_enum |  |  | 0.922 (-0.030) | 2% |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | drop_default |  |  | 0.942 (-0.010) | 1% |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | bm25top10 | 0.549 (-0.126) | 95% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | bm25top10_vgc_kind_b | 0.539 (-0.136) | 95% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | bm25top10_vgc_text@0.8 | 0.541 (-0.134) | 95% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | bm25top20 | 0.580 (-0.095) | 90% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | bm25top20_vgc_kind_b | 0.564 (-0.111) | 90% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | bm25top3 | 0.472 (-0.203) | 98% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | bm25top3_vgc_kind_b | 0.467 (-0.208) | 99% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | bm25top40 | 0.614 (-0.061) | 78% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | bm25top5 | 0.504 (-0.171) | 97% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | bm25top5_vgc_kind_b | 0.497 (-0.178) | 98% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | bm25top5_vgc_text@0.8 | 0.496 (-0.179) | 98% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | dense10 | 0.693 (+0.018) | 95% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | dense10_vgc@0.5 | 0.605 (-0.070) | 97% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | dense10_vgc_kind_b | 0.671 (-0.004) | 95% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | dense10_vgc_text@0.8 | 0.673 (-0.002) | 95% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | dense20 | 0.694 (+0.019) | 90% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | dense20_vgc_kind_b | 0.672 (-0.003) | 91% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | dense3 | 0.614 (-0.061) | 99% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | dense3_vgc_kind_b | 0.603 (-0.072) | 99% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | dense40 | 0.718 (+0.043) | 80% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | dense5 | 0.656 (-0.019) | 98% |  |  |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | dense5_vgc_kind_b | 0.649 (-0.026) | 98% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | dense5_vgc_text@0.8 | 0.649 (-0.026) | 98% |  |  |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | easytool | 0.662 (-0.013) | 21% | 0.950 (-0.002) | 6% | 0.234 (-0.034) | 15% | 0.150 (-0.011) | 15% |
 | llama3.3_70b-instruct-q4_K_M | easytool_last@0.5 | 0.604 (-0.071) | 39% | 0.912 (-0.040) | 17% | 0.206 (-0.063) | 30% | 0.132 (-0.029) | 30% |
@@ -216,6 +238,10 @@ Main metric per dataset (change against no compression) and the share of schema 
 | llama3.3_70b-instruct-q4_K_M | random_ns@0.8_s2 |  |  | 0.887 (-0.065) | 21% |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | vgc_keepstruct@0.5 |  |  | 0.900 (-0.052) | 31% |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | vgc_keepstruct@0.8 |  |  | 0.937 (-0.015) | 21% |  |  |  |  |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_fmt |  |  | 0.952 (+0.000) | 15% | 0.240 (-0.029) | 5% | 0.167 (+0.005) | 4% |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_rmopt |  |  | 0.715 (-0.237) | 35% | 0.297 (+0.029) | 48% | 0.220 (+0.058) | 46% |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_short |  |  | 0.952 (+0.000) | 15% | 0.217 (-0.051) | 6% | 0.165 (+0.003) | 5% |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_slimopt |  |  | 0.898 (-0.053) | 26% |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | vgcs_kind_b@0.07 |  |  | 0.943 (-0.008) | 7% |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | vgcs_kind_b@0.13 |  |  | 0.948 (-0.003) | 13% |  |  |  |  |
 | llama3.3_70b-instruct-q4_K_M | vgcs_text@0.07 |  |  | 0.948 (-0.003) | 7% |  |  |  |  |
@@ -262,19 +288,27 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_14b-instruct-q8_0 | drop_enum |  |  | 0.930 (-0.033) | 2% |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | drop_default |  |  | 0.953 (-0.010) | 1% |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | bm25top10 | 0.544 (-0.154) | 95% |  |  |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | bm25top10_vgc_kind_b | 0.537 (-0.161) | 96% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | bm25top10_vgc_text@0.8 | 0.536 (-0.162) | 96% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | bm25top20 | 0.580 (-0.118) | 90% |  |  |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | bm25top20_vgc_kind_b | 0.563 (-0.135) | 91% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | bm25top3 | 0.470 (-0.228) | 98% |  |  |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | bm25top3_vgc_kind_b | 0.465 (-0.233) | 99% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | bm25top40 | 0.616 (-0.082) | 78% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | bm25top5 | 0.506 (-0.192) | 97% |  |  |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | bm25top5_vgc_kind_b | 0.497 (-0.201) | 98% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | bm25top5_vgc_text@0.8 | 0.497 (-0.201) | 98% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | dense10 | 0.696 (-0.002) | 95% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | dense10_vgc@0.5 | 0.598 (-0.100) | 97% |  |  |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | dense10_vgc_kind_b | 0.665 (-0.033) | 96% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | dense10_vgc_text@0.8 | 0.665 (-0.033) | 96% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | dense20 | 0.710 (+0.012) | 90% |  |  |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | dense20_vgc_kind_b | 0.671 (-0.027) | 91% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | dense3 | 0.619 (-0.079) | 99% |  |  |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | dense3_vgc_kind_b | 0.603 (-0.095) | 99% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | dense40 | 0.725 (+0.027) | 80% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | dense5 | 0.657 (-0.041) | 98% |  |  |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | dense5_vgc_kind_b | 0.635 (-0.063) | 98% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | dense5_vgc_text@0.8 | 0.634 (-0.064) | 98% |  |  |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | easytool | 0.683 (-0.015) | 18% | 0.957 (-0.007) | 8% | 0.371 (+0.011) | 18% | 0.238 (-0.003) | 17% |
 | qwen2.5_14b-instruct-q8_0 | easytool_last@0.5 | 0.615 (-0.083) | 38% | 0.940 (-0.023) | 17% | 0.331 (-0.029) | 31% | 0.220 (-0.021) | 31% |
@@ -322,6 +356,10 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_14b-instruct-q8_0 | random_ns@0.8_s2 |  |  | 0.888 (-0.075) | 24% |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | vgc_keepstruct@0.5 |  |  | 0.918 (-0.045) | 31% |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | vgc_keepstruct@0.8 |  |  | 0.930 (-0.033) | 24% |  |  |  |  |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_fmt |  |  | 0.965 (+0.002) | 17% | 0.354 (-0.006) | 4% | 0.236 (-0.006) | 3% |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_rmopt |  |  | 0.730 (-0.233) | 37% | 0.429 (+0.069) | 47% | 0.318 (+0.077) | 46% |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_short |  |  | 0.963 (+0.000) | 17% | 0.360 (+0.000) | 5% | 0.238 (-0.004) | 4% |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_slimopt |  |  | 0.877 (-0.087) | 28% |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | vgcs_kind_b@0.07 |  |  | 0.962 (-0.002) | 7% |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | vgcs_kind_b@0.13 |  |  | 0.952 (-0.012) | 13% |  |  |  |  |
 | qwen2.5_14b-instruct-q8_0 | vgcs_text@0.07 |  |  | 0.965 (+0.002) | 7% |  |  |  |  |
@@ -368,19 +406,27 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_32b-instruct-q8_0 | drop_enum |  |  | 0.943 (-0.030) | 2% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | drop_default |  |  | 0.962 (-0.012) | 1% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | bm25top10 | 0.541 (-0.138) | 95% |  |  |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | bm25top10_vgc_kind_b | 0.523 (-0.156) | 95% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | bm25top10_vgc_text@0.8 | 0.523 (-0.156) | 95% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | bm25top20 | 0.575 (-0.104) | 90% |  |  |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | bm25top20_vgc_kind_b | 0.552 (-0.127) | 91% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | bm25top3 | 0.467 (-0.212) | 98% |  |  |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | bm25top3_vgc_kind_b | 0.464 (-0.215) | 99% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | bm25top40 | 0.611 (-0.068) | 78% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | bm25top5 | 0.500 (-0.179) | 97% |  |  |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | bm25top5_vgc_kind_b | 0.487 (-0.192) | 98% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | bm25top5_vgc_text@0.8 | 0.488 (-0.191) | 98% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | dense10 | 0.688 (+0.009) | 95% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | dense10_vgc@0.5 | 0.600 (-0.079) | 97% |  |  |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | dense10_vgc_kind_b | 0.644 (-0.035) | 96% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | dense10_vgc_text@0.8 | 0.645 (-0.034) | 96% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | dense20 | 0.706 (+0.027) | 90% |  |  |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | dense20_vgc_kind_b | 0.661 (-0.018) | 91% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | dense3 | 0.615 (-0.064) | 99% |  |  |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | dense3_vgc_kind_b | 0.594 (-0.085) | 99% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | dense40 | 0.720 (+0.041) | 80% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | dense5 | 0.659 (-0.020) | 98% |  |  |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | dense5_vgc_kind_b | 0.636 (-0.043) | 98% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | dense5_vgc_text@0.8 | 0.636 (-0.043) | 98% |  |  |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | easytool | 0.670 (-0.009) | 16% | 0.968 (-0.005) | 5% | 0.366 (+0.029) | 13% | 0.247 (-0.011) | 13% |
 | qwen2.5_32b-instruct-q8_0 | easytool_last@0.5 | 0.611 (-0.068) | 37% | 0.955 (-0.018) | 16% | 0.371 (+0.034) | 29% | 0.256 (-0.002) | 29% |
@@ -428,6 +474,10 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_32b-instruct-q8_0 | random_ns@0.8_s2 |  |  | 0.918 (-0.055) | 24% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | vgc_keepstruct@0.5 |  |  | 0.923 (-0.050) | 31% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | vgc_keepstruct@0.8 |  |  | 0.947 (-0.027) | 24% |  |  |  |  |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_fmt |  |  | 0.970 (-0.003) | 17% | 0.343 (+0.006) | 5% | 0.256 (-0.002) | 4% |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_rmopt |  |  | 0.723 (-0.250) | 37% | 0.423 (+0.086) | 48% | 0.334 (+0.076) | 47% |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_short |  |  | 0.970 (-0.003) | 17% | 0.343 (+0.006) | 5% | 0.252 (-0.006) | 5% |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_slimopt |  |  | 0.922 (-0.052) | 28% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | vgcs_kind_b@0.07 |  |  | 0.972 (-0.002) | 7% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | vgcs_kind_b@0.13 |  |  | 0.973 (+0.000) | 13% |  |  |  |  |
 | qwen2.5_32b-instruct-q8_0 | vgcs_text@0.07 |  |  | 0.975 (+0.002) | 7% |  |  |  |  |
@@ -472,19 +522,27 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | drop_enum |  |  | 0.923 (-0.033) | 2% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | drop_default |  |  | 0.947 (-0.010) | 1% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top10 | 0.529 (-0.058) | 95% |  |  |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | bm25top10_vgc_kind_b | 0.525 (-0.062) | 95% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top10_vgc_text@0.8 | 0.524 (-0.063) | 95% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top20 | 0.549 (-0.038) | 90% |  |  |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | bm25top20_vgc_kind_b | 0.541 (-0.046) | 90% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top3 | 0.463 (-0.124) | 98% |  |  |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | bm25top3_vgc_kind_b | 0.463 (-0.124) | 99% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top40 | 0.572 (-0.015) | 78% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top5 | 0.494 (-0.093) | 97% |  |  |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | bm25top5_vgc_kind_b | 0.494 (-0.093) | 98% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | bm25top5_vgc_text@0.8 | 0.494 (-0.093) | 98% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | dense10 | 0.664 (+0.077) | 95% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | dense10_vgc@0.5 | 0.549 (-0.038) | 97% |  |  |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | dense10_vgc_kind_b | 0.660 (+0.073) | 95% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | dense10_vgc_text@0.8 | 0.658 (+0.071) | 95% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | dense20 | 0.664 (+0.077) | 90% |  |  |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | dense20_vgc_kind_b | 0.666 (+0.079) | 91% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | dense3 | 0.599 (+0.012) | 99% |  |  |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | dense3_vgc_kind_b | 0.600 (+0.013) | 99% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | dense40 | 0.677 (+0.090) | 80% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | dense5 | 0.638 (+0.051) | 98% |  |  |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | dense5_vgc_kind_b | 0.631 (+0.044) | 98% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | dense5_vgc_text@0.8 | 0.631 (+0.044) | 98% |  |  |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | easytool | 0.594 (+0.007) | 18% | 0.915 (-0.042) | 8% | 0.286 (-0.011) | 18% | 0.207 (-0.007) | 18% |
 | qwen2.5_7b-instruct-q8_0 | easytool_last@0.5 | 0.535 (-0.052) | 38% | 0.893 (-0.063) | 17% | 0.240 (-0.057) | 31% | 0.178 (-0.035) | 31% |
@@ -545,6 +603,10 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | xfer_vgc@0.95 | 0.569 (-0.018) | 2% | 0.905 (-0.052) | 15% | 0.286 (-0.011) | 8% | 0.207 (-0.007) | 7% |
 | qwen2.5_7b-instruct-q8_0 | vgc_keepstruct@0.5 |  |  | 0.912 (-0.045) | 31% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | vgc_keepstruct@0.8 |  |  | 0.943 (-0.013) | 21% |  |  |  |  |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_fmt |  |  | 0.958 (+0.002) | 15% | 0.297 (+0.000) | 5% | 0.215 (+0.002) | 4% |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_rmopt |  |  | 0.718 (-0.238) | 35% | 0.411 (+0.114) | 48% | 0.287 (+0.074) | 47% |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_short |  |  | 0.958 (+0.002) | 16% | 0.291 (-0.006) | 6% | 0.211 (-0.002) | 5% |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_slimopt |  |  | 0.875 (-0.082) | 26% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | vgccee@0.07 |  |  | 0.952 (-0.005) | 7% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | vgccee@0.13 |  |  | 0.930 (-0.027) | 13% |  |  |  |  |
 | qwen2.5_7b-instruct-q8_0 | vgcs_kind_b@0.07 |  |  | 0.947 (-0.010) | 7% |  |  |  |  |
@@ -563,6 +625,7 @@ Main metric per dataset (change against no compression) and the share of schema 
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_b_dropopt |  |  |  |  | 0.263 (-0.034) | 35% | 0.210 (-0.003) | 33% |
 | qwen2.5_7b-instruct-q8_0 | vgccee@0.11 |  |  |  |  | 0.303 (+0.006) | 11% | 0.211 (-0.002) | 11% |
 | qwen2.5_7b-instruct-q8_0 | vgccee@0.22 |  |  |  |  | 0.297 (+0.000) | 22% | 0.189 (-0.024) | 22% |
+| qwen2.5_7b-instruct-q8_0 | vgccee@0.33 |  |  |  |  | 0.291 (-0.006) | 33% |  |  |
 | qwen2.5_7b-instruct-q8_0 | vgcs_kind_b@0.11 |  |  |  |  | 0.274 (-0.023) | 11% | 0.191 (-0.022) | 11% |
 | qwen2.5_7b-instruct-q8_0 | vgcs_kind_b@0.22 |  |  |  |  | 0.303 (+0.006) | 22% | 0.193 (-0.020) | 22% |
 | qwen2.5_7b-instruct-q8_0 | vgcs_kind_b@0.33 |  |  |  |  | 0.263 (-0.034) | 33% | 0.167 (-0.047) | 33% |
@@ -958,26 +1021,26 @@ Each VGC point against every baseline interpolated at the same schema saving, th
 
 | model | dataset | pareto_frontier |
 |---|---|---|
-| llama3.1_8b-instruct-q8_0 | bfcl | vgcs_kind_b@0.07 (7%, 0.902), vgccee@0.13 (13%, 0.893), vgc_text@0.9 (14%, 0.885), vgc_kind_b (16%, 0.883), vgc_kind_a (20%, 0.880), vgc_kind_d03 (22%, 0.873), vgc_text_j70b@0.8 (24%, 0.853), vgc_text@0.5 (29%, 0.850), vgc_text_j70b@0.5 (30%, 0.847), xfer_vgc_text@0.5 (31%, 0.842), xfer_vgc@0.5 (31%, 0.838), no_desc (38%, 0.717) |
-| llama3.1_8b-instruct-q8_0 | metatool | dense40 (80%, 0.670), dense20 (90%, 0.659), dense10 (95%, 0.648), dense10_vgc_text@0.8 (95%, 0.636), dense5 (98%, 0.634), dense5_vgc_text@0.8 (98%, 0.621), dense3 (99%, 0.605) |
-| llama3.1_8b-instruct-q8_0 | rotbench | xfer_vgc@0.8 (10%, 0.234), vgccee@0.11 (11%, 0.229), random@0.5_s0 (21%, 0.211), vgcs_kind_b@0.22 (22%, 0.206), vgc_kind_b_dropopt (37%, 0.200), no_desc (57%, 0.149) |
-| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_kind_d07 (7%, 0.149), vgc_text@0.8 (8%, 0.148), vgc@0.7 (8%, 0.144), vgc_kind_b_dropopt (34%, 0.144), llmlingua2@0.25 (34%, 0.107), no_desc (57%, 0.087) |
+| llama3.1_8b-instruct-q8_0 | bfcl | vgcs_kind_b@0.07 (7%, 0.902), vgc_kind_b_fmt (14%, 0.893), vgc_kind_b_short (14%, 0.890), vgc_kind_b (16%, 0.883), vgc_kind_a (20%, 0.880), vgc_kind_d03 (22%, 0.873), vgc_text_j70b@0.8 (24%, 0.853), vgc_text@0.5 (29%, 0.850), vgc_text_j70b@0.5 (30%, 0.847), xfer_vgc_text@0.5 (31%, 0.842), xfer_vgc@0.5 (31%, 0.838), no_desc (38%, 0.717) |
+| llama3.1_8b-instruct-q8_0 | metatool | dense40 (80%, 0.670), dense20 (90%, 0.659), dense20_vgc_kind_b (90%, 0.650), dense10 (95%, 0.648), dense10_vgc_kind_b (95%, 0.638), dense5 (98%, 0.634), dense5_vgc_kind_b (98%, 0.623), dense3 (99%, 0.605), dense3_vgc_kind_b (99%, 0.603) |
+| llama3.1_8b-instruct-q8_0 | rotbench | vgc_kind_b_rmopt (50%, 0.280), no_desc (57%, 0.149) |
+| llama3.1_8b-instruct-q8_0 | rotbench_noisy | vgc_kind_b_rmopt (47%, 0.202), no_desc (57%, 0.087) |
 | llama3.3_70b-instruct-q4_K_M | bfcl | llmlingua2@0.75 (7%, 0.957), vgc_kind_d03 (22%, 0.952), vgc_text@0.5 (31%, 0.907), vgc_keepstruct@0.5 (31%, 0.900), random_ns@0.5_s2 (31%, 0.878), random_ns@0.5_s1 (31%, 0.875), random_ns@0.5_s0 (31%, 0.870), vgc@0.5 (32%, 0.868), no_desc (38%, 0.852) |
-| llama3.3_70b-instruct-q4_K_M | metatool | dense40 (80%, 0.718), dense20 (90%, 0.694), dense10 (95%, 0.693), dense10_vgc_text@0.8 (95%, 0.673), dense5 (98%, 0.656), dense5_vgc_text@0.8 (98%, 0.649), dense3 (99%, 0.614) |
-| llama3.3_70b-instruct-q4_K_M | rotbench | vgcs_kind_b@0.33 (33%, 0.274), vgc_kind_b_dropopt (35%, 0.269), no_desc (57%, 0.194) |
-| llama3.3_70b-instruct-q4_K_M | rotbench_noisy | llmlingua2@0.9 (5%, 0.172), vgc_text@0.9 (5%, 0.171), vgc@0.95 (7%, 0.170), vgc_text@0.8 (8%, 0.169), vgc_kind_b_dropopt (33%, 0.167), vgcs_kind_b@0.33 (33%, 0.144), no_desc (57%, 0.112) |
-| qwen2.5_14b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.973), last@0.5 (13%, 0.960), vgc_kind_d07 (21%, 0.945), vgc_kind_d03 (23%, 0.943), vgc_text@0.8 (24%, 0.932), vgc_keepstruct@0.8 (24%, 0.930), vgc_keepstruct@0.5 (31%, 0.918), random_ns@0.5_s0 (31%, 0.867), vgc@0.5 (32%, 0.853), no_desc (38%, 0.852) |
-| qwen2.5_14b-instruct-q8_0 | metatool | dense40 (80%, 0.725), dense20 (90%, 0.710), dense10 (95%, 0.696), dense10_vgc_text@0.8 (96%, 0.665), dense5 (98%, 0.657), dense5_vgc_text@0.8 (98%, 0.634), dense3 (99%, 0.619) |
-| qwen2.5_14b-instruct-q8_0 | rotbench | random@0.95_s2 (6%, 0.377), easytool (18%, 0.371), vgcs_text@0.22 (22%, 0.366), vgcs_text@0.33 (33%, 0.360), no_desc (58%, 0.354) |
-| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | vgc_kind_b_dropopt (32%, 0.265), last@0.25 (34%, 0.224), llmlingua2@0.25 (34%, 0.206), no_desc (57%, 0.187) |
-| qwen2.5_32b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.977), vgcs_kind_b@0.13 (13%, 0.973), vgcs_text@0.13 (13%, 0.965), vgc_kind_d03 (23%, 0.963), vgc_keepstruct@0.8 (24%, 0.947), vgc_keepstruct@0.5 (31%, 0.923), random_ns@0.5_s1 (32%, 0.910), random_ns@0.5_s2 (32%, 0.905), no_desc (38%, 0.877) |
-| qwen2.5_32b-instruct-q8_0 | metatool | dense40 (80%, 0.720), dense20 (90%, 0.706), dense10 (95%, 0.688), dense5 (98%, 0.659), dense5_vgc_text@0.8 (98%, 0.636), dense3 (99%, 0.615) |
-| qwen2.5_32b-instruct-q8_0 | rotbench | vgc_kind_b_dropopt (35%, 0.440), no_desc (58%, 0.394) |
-| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | vgc_kind_b_dropopt (33%, 0.279), last@0.25 (34%, 0.254), llmlingua2@0.25 (34%, 0.217), no_desc (57%, 0.201) |
-| qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.960), vgc_text_j70b@0.95 (9%, 0.950), vgc_kind_d07 (18%, 0.947), vgc_kind_d03 (21%, 0.945), vgc@0.7 (22%, 0.925), vgc_k3@0.7 (23%, 0.923), vgc_text_j70b@0.8 (27%, 0.920), vgc_text_j70b@0.5 (31%, 0.913), vgc_j70b@0.5 (32%, 0.893), no_desc (38%, 0.833) |
-| qwen2.5_7b-instruct-q8_0 | metatool | dense40 (80%, 0.677), dense10 (95%, 0.664), dense10_vgc_text@0.8 (95%, 0.658), dense5 (98%, 0.638), dense5_vgc_text@0.8 (98%, 0.631), dense3 (99%, 0.599) |
-| qwen2.5_7b-instruct-q8_0 | rotbench | inverse@0.8 (10%, 0.314), vgcs_kind_b@0.22 (22%, 0.303), vgccee@0.22 (22%, 0.297), last@0.5 (23%, 0.286), random@0.5_s1 (25%, 0.280), vgc_kind_b_dropopt (35%, 0.263), no_desc (58%, 0.240) |
-| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | hist_vgc_text@0.8 (7%, 0.216), vgccee@0.11 (11%, 0.211), vgc_kind_b_dropopt (33%, 0.210), last@0.25 (34%, 0.167), llmlingua2@0.25 (34%, 0.166), no_desc (57%, 0.146) |
+| llama3.3_70b-instruct-q4_K_M | metatool | dense40 (80%, 0.718), dense20 (90%, 0.694), dense10 (95%, 0.693), dense10_vgc_text@0.8 (95%, 0.673), dense5 (98%, 0.656), dense5_vgc_kind_b (98%, 0.649), dense5_vgc_text@0.8 (98%, 0.649), dense3 (99%, 0.614), dense3_vgc_kind_b (99%, 0.603) |
+| llama3.3_70b-instruct-q4_K_M | rotbench | vgc_kind_b_rmopt (48%, 0.297), no_desc (57%, 0.194) |
+| llama3.3_70b-instruct-q4_K_M | rotbench_noisy | vgc_kind_b_rmopt (46%, 0.220), no_desc (57%, 0.112) |
+| qwen2.5_14b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.973), vgc_kind_b_fmt (17%, 0.965), vgc_kind_b_short (17%, 0.963), vgc_kind_d07 (21%, 0.945), vgc_kind_d03 (23%, 0.943), vgc_text@0.8 (24%, 0.932), vgc_keepstruct@0.8 (24%, 0.930), vgc_keepstruct@0.5 (31%, 0.918), random_ns@0.5_s0 (31%, 0.867), vgc@0.5 (32%, 0.853), no_desc (38%, 0.852) |
+| qwen2.5_14b-instruct-q8_0 | metatool | dense40 (80%, 0.725), dense20 (90%, 0.710), dense10 (95%, 0.696), dense10_vgc_kind_b (96%, 0.665), dense10_vgc_text@0.8 (96%, 0.665), dense5 (98%, 0.657), dense5_vgc_kind_b (98%, 0.635), dense3 (99%, 0.619), dense3_vgc_kind_b (99%, 0.603) |
+| qwen2.5_14b-instruct-q8_0 | rotbench | vgc_kind_b_rmopt (47%, 0.429), no_desc (58%, 0.354) |
+| qwen2.5_14b-instruct-q8_0 | rotbench_noisy | vgc_kind_b_rmopt (46%, 0.318), no_desc (57%, 0.187) |
+| qwen2.5_32b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.977), vgcs_kind_b@0.13 (13%, 0.973), vgc_kind_b_short (17%, 0.970), vgc_kind_d03 (23%, 0.963), vgc_keepstruct@0.8 (24%, 0.947), vgc_keepstruct@0.5 (31%, 0.923), random_ns@0.5_s1 (32%, 0.910), random_ns@0.5_s2 (32%, 0.905), no_desc (38%, 0.877) |
+| qwen2.5_32b-instruct-q8_0 | metatool | dense40 (80%, 0.720), dense20 (90%, 0.706), dense10 (95%, 0.688), dense5 (98%, 0.659), dense5_vgc_kind_b (98%, 0.636), dense5_vgc_text@0.8 (98%, 0.636), dense3 (99%, 0.615), dense3_vgc_kind_b (99%, 0.594) |
+| qwen2.5_32b-instruct-q8_0 | rotbench | vgc_kind_b_dropopt (35%, 0.440), vgc_kind_b_rmopt (48%, 0.423), no_desc (58%, 0.394) |
+| qwen2.5_32b-instruct-q8_0 | rotbench_noisy | vgc_kind_b_rmopt (47%, 0.334), no_desc (57%, 0.201) |
+| qwen2.5_7b-instruct-q8_0 | bfcl | llmlingua2@0.75 (7%, 0.960), vgc_kind_b_short (16%, 0.958), vgc_kind_d07 (18%, 0.947), vgc_kind_d03 (21%, 0.945), vgc@0.7 (22%, 0.925), vgc_k3@0.7 (23%, 0.923), vgc_text_j70b@0.8 (27%, 0.920), vgc_text_j70b@0.5 (31%, 0.913), vgc_j70b@0.5 (32%, 0.893), no_desc (38%, 0.833) |
+| qwen2.5_7b-instruct-q8_0 | metatool | dense40 (80%, 0.677), dense20_vgc_kind_b (91%, 0.666), dense10 (95%, 0.664), dense10_vgc_kind_b (95%, 0.660), dense5 (98%, 0.638), dense5_vgc_kind_b (98%, 0.631), dense5_vgc_text@0.8 (98%, 0.631), dense3_vgc_kind_b (99%, 0.600) |
+| qwen2.5_7b-instruct-q8_0 | rotbench | vgc_kind_b_rmopt (48%, 0.411), no_desc (58%, 0.240) |
+| qwen2.5_7b-instruct-q8_0 | rotbench_noisy | vgc_kind_b_rmopt (47%, 0.287), no_desc (57%, 0.146) |
 
 ### Monotonicity
 
@@ -1105,19 +1168,27 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc@0.7 | 0.563 [0.533, 0.594] | 1000 | 5823.000 | 0.050 | 0.981 | 0.073 | 0.011 | 0 | 4.629 | 11.426 | 4.651 | -0.001 | -0.019 | 0.017 | 41 | 42 | 1.000 |
 | vgc@0.5 | 0.477 [0.446, 0.508] | 1000 | 4205.000 | 0.314 | 0.978 | 0.097 | 0.014 | 0 | 3.464 | 7.636 | 5.500 | -0.087 | -0.113 | -0.061 | 49 | 136 | 0.000 |
 | bm25top10 | 0.531 [0.501, 0.563] | 1000 | 313.423 | 0.949 | 0.999 | 0.001 | 0.000 | 0 | 0.516 | 0.693 | 27.119 | -0.033 | -0.067 | 0.001 | 135 | 168 | 0.066 |
+| bm25top10_vgc_kind_b | 0.524 [0.493, 0.556] | 1000 | 298.366 | 0.951 | 0.996 | 0.002 | 0.000 | 0 | 1.319 | 1.895 | 10.551 | -0.040 | -0.074 | -0.006 | 135 | 175 | 0.027 |
 | bm25top10_vgc_text@0.8 | 0.525 [0.494, 0.557] | 1000 | 298.366 | 0.951 | 0.998 | 0.002 | 0.000 | 0 | 0.500 | 0.665 | 27.777 | -0.039 | -0.073 | -0.005 | 136 | 175 | 0.031 |
 | bm25top20 | 0.559 [0.529, 0.592] | 1000 | 638.076 | 0.896 | 0.995 | 0.002 | 0.002 | 0 | 2.994 | 3.998 | 4.897 | -0.005 | -0.038 | 0.028 | 141 | 146 | 0.813 |
+| bm25top20_vgc_kind_b | 0.544 [0.512, 0.575] | 1000 | 612.492 | 0.900 | 0.993 | 0.002 | 0.002 | 0 | 2.045 | 2.992 | 6.921 | -0.020 | -0.053 | 0.014 | 139 | 159 | 0.271 |
 | bm25top3 | 0.470 [0.439, 0.500] | 1000 | 92.862 | 0.985 | 0.995 | 0.000 | 0.000 | 0 | 1.610 | 4.045 | 73.103 | -0.094 | -0.128 | -0.059 | 113 | 207 | 0.000 |
+| bm25top3_vgc_kind_b | 0.467 [0.435, 0.497] | 1000 | 89.312 | 0.985 | 0.993 | 0.000 | 0.000 | 0 | 0.831 | 1.283 | 16.883 | -0.097 | -0.131 | -0.062 | 111 | 208 | 0.000 |
 | bm25top40 | 0.575 [0.545, 0.607] | 1000 | 1318.873 | 0.785 | 0.995 | 0.008 | 0.003 | 0 | 4.879 | 7.417 | 3.128 | 0.011 | -0.021 | 0.044 | 139 | 128 | 0.541 |
 | bm25top5 | 0.492 [0.462, 0.524] | 1000 | 155.727 | 0.975 | 0.997 | 0.001 | 0.000 | 0 | 0.604 | 0.843 | 21.981 | -0.072 | -0.106 | -0.038 | 119 | 191 | 0.000 |
+| bm25top5_vgc_kind_b | 0.487 [0.457, 0.518] | 1000 | 148.970 | 0.976 | 0.994 | 0.001 | 0.000 | 0 | 0.767 | 1.024 | 16.835 | -0.077 | -0.111 | -0.042 | 119 | 196 | 0.000 |
 | bm25top5_vgc_text@0.8 | 0.490 [0.460, 0.522] | 1000 | 148.970 | 0.976 | 0.994 | 0.001 | 0.000 | 0 | 0.639 | 0.900 | 20.529 | -0.074 | -0.108 | -0.039 | 122 | 196 | 0.000 |
 | dense10 | 0.648 [0.619, 0.677] | 1000 | 303.645 | 0.950 | 0.998 | 0.000 | 0.000 | 0 | 0.690 | 1.000 | 20.068 | 0.084 | 0.052 | 0.116 | 175 | 91 | 0.000 |
 | dense10_vgc@0.5 | 0.558 [0.527, 0.589] | 1000 | 216.073 | 0.965 | 0.993 | 0.000 | 0.000 | 0 | 0.438 | 0.599 | 31.375 | -0.006 | -0.040 | 0.028 | 148 | 154 | 0.774 |
+| dense10_vgc_kind_b | 0.638 [0.608, 0.669] | 1000 | 290.235 | 0.953 | 0.996 | 0.000 | 0.000 | 0 | 1.324 | 2.001 | 11.235 | 0.074 | 0.042 | 0.107 | 176 | 102 | 0.000 |
 | dense10_vgc_text@0.8 | 0.636 [0.606, 0.666] | 1000 | 290.235 | 0.953 | 0.997 | 0.000 | 0.000 | 0 | 0.501 | 0.677 | 28.031 | 0.072 | 0.040 | 0.105 | 173 | 101 | 0.000 |
 | dense20 | 0.659 [0.629, 0.689] | 1000 | 610.096 | 0.901 | 1.000 | 0.000 | 0.000 | 0 | 2.795 | 3.757 | 5.169 | 0.095 | 0.064 | 0.126 | 178 | 83 | 0.000 |
+| dense20_vgc_kind_b | 0.650 [0.620, 0.680] | 1000 | 584.026 | 0.905 | 1.000 | 0.000 | 0.000 | 0 | 1.535 | 2.368 | 9.532 | 0.086 | 0.054 | 0.117 | 177 | 91 | 0.000 |
 | dense3 | 0.605 [0.575, 0.636] | 1000 | 90.945 | 0.985 | 0.999 | 0.000 | 0.000 | 0 | 1.017 | 1.446 | 12.731 | 0.041 | 0.009 | 0.074 | 157 | 116 | 0.015 |
+| dense3_vgc_kind_b | 0.603 [0.573, 0.634] | 1000 | 86.397 | 0.986 | 0.999 | 0.000 | 0.000 | 0 | 0.751 | 1.030 | 17.978 | 0.039 | 0.007 | 0.071 | 154 | 115 | 0.020 |
 | dense40 | 0.670 [0.640, 0.700] | 1000 | 1226.887 | 0.800 | 0.998 | 0.005 | 0.001 | 0 | 4.705 | 6.793 | 3.200 | 0.106 | 0.077 | 0.136 | 171 | 65 | 0.000 |
 | dense5 | 0.634 [0.604, 0.664] | 1000 | 151.674 | 0.975 | 0.997 | 0.000 | 0.000 | 0 | 0.578 | 0.812 | 23.607 | 0.070 | 0.038 | 0.102 | 170 | 100 | 0.000 |
+| dense5_vgc_kind_b | 0.623 [0.593, 0.654] | 1000 | 144.299 | 0.976 | 0.995 | 0.000 | 0.000 | 0 | 0.803 | 1.081 | 16.228 | 0.059 | 0.027 | 0.092 | 166 | 107 | 0.000 |
 | dense5_vgc_text@0.8 | 0.621 [0.591, 0.652] | 1000 | 144.299 | 0.976 | 0.994 | 0.000 | 0.000 | 0 | 0.534 | 0.725 | 25.294 | 0.057 | 0.024 | 0.090 | 167 | 110 | 0.001 |
 | easytool | 0.590 [0.561, 0.620] | 1000 | 5386.000 | 0.122 | 0.987 | 0.050 | 0.006 | 0 | 0.932 | 1.539 | 18.719 | 0.026 | 0.004 | 0.048 | 74 | 48 | 0.023 |
 | easytool_last@0.5 | 0.492 [0.462, 0.523] | 1000 | 4007.000 | 0.347 | 0.982 | 0.091 | 0.008 | 0 | 1.290 | 2.189 | 12.855 | -0.072 | -0.098 | -0.046 | 53 | 125 | 0.000 |
@@ -1168,6 +1239,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text_j70b@0.8 | 0.571 [0.540, 0.601] | 1000 | 5046.000 | 0.177 | 0.983 | 0.074 | 0.008 | 0 | 0.458 | 0.700 | 35.821 | 0.007 | -0.014 | 0.028 | 62 | 55 | 0.579 |
 | vgc_text_j70b@0.95 | 0.564 [0.535, 0.595] | 1000 | 6123.000 | 0.001 | 0.981 | 0.064 | 0.011 | 0 | 0.499 | 0.720 | 33.389 | 0.000 | -0.009 | 0.009 | 10 | 10 | 1.000 |
 | vgccee@0.14 | 0.528 [0.498, 0.560] | 1000 | 5270.000 | 0.141 | 0.984 | 0.074 | 0.008 | 0 | 0.623 | 0.910 | 22.247 | -0.036 | -0.059 | -0.013 | 50 | 86 | 0.003 |
+| vgccee@0.29 | 0.526 [0.495, 0.557] | 1000 | 4354.000 | 0.290 | 0.990 | 0.101 | 0.006 | 0 | 2.162 | 3.962 | 9.021 | -0.038 | -0.066 | -0.010 | 81 | 119 | 0.009 |
 | vgcs_kind_b@0.14 | 0.533 [0.501, 0.563] | 1000 | 5272.000 | 0.140 | 0.984 | 0.079 | 0.008 | 0 | 0.723 | 1.195 | 26.807 | -0.031 | -0.053 | -0.009 | 49 | 80 | 0.008 |
 | vgcs_kind_b@0.29 | 0.488 [0.456, 0.519] | 1000 | 4348.000 | 0.291 | 0.987 | 0.084 | 0.008 | 0 | 0.622 | 0.973 | 27.795 | -0.076 | -0.102 | -0.050 | 53 | 129 | 0.000 |
 | vgcs_text@0.14 | 0.535 [0.504, 0.567] | 1000 | 5273.000 | 0.140 | 0.980 | 0.079 | 0.010 | 0 | 0.448 | 0.685 | 34.462 | -0.029 | -0.051 | -0.007 | 46 | 75 | 0.011 |
@@ -1247,6 +1319,10 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_keepstruct@0.8 | 0.995 [0.988, 1.000] | 0.867 [0.838, 0.890] | 600 | 216.808 | 0.186 | 1.000 | 0.000 | 0.000 | 0 | 1.385 | 2.113 | 38.268 | -0.028 | -0.050 | -0.008 | 13 | 30 | 0.014 |
 | vgc_kind_a | 0.993 [0.987, 0.998] | 0.880 [0.853, 0.903] | 600 | 211.892 | 0.205 | 1.000 | 0.002 | 0.000 | 0 | 1.282 | 2.010 | 41.750 | -0.015 | -0.035 | 0.005 | 15 | 24 | 0.200 |
 | vgc_kind_b | 0.995 [0.988, 1.000] | 0.883 [0.857, 0.907] | 600 | 222.835 | 0.164 | 1.000 | 0.000 | 0.000 | 0 | 1.033 | 1.649 | 52.820 | -0.012 | -0.030 | 0.007 | 14 | 21 | 0.311 |
+| vgc_kind_b_fmt | 0.995 [0.988, 1.000] | 0.893 [0.868, 0.917] | 600 | 229.032 | 0.140 | 1.000 | 0.000 | 0.000 | 0 | 4.118 | 6.380 | 12.927 | -0.002 | -0.017 | 0.013 | 10 | 11 | 1.000 |
+| vgc_kind_b_rmopt | 0.990 [0.982, 0.997] | 0.713 [0.677, 0.747] | 600 | 179.960 | 0.324 | 1.000 | 0.002 | 0.002 | 0 | 2.294 | 3.595 | 21.224 | -0.182 | -0.218 | -0.143 | 22 | 131 | 0.000 |
+| vgc_kind_b_short | 0.995 [0.988, 1.000] | 0.890 [0.865, 0.912] | 600 | 228.470 | 0.142 | 1.000 | 0.000 | 0.000 | 0 | 2.679 | 4.020 | 20.055 | -0.005 | -0.020 | 0.010 | 10 | 13 | 0.678 |
+| vgc_kind_b_slimopt | 0.995 [0.988, 1.000] | 0.770 [0.737, 0.802] | 600 | 203.890 | 0.235 | 1.000 | 0.000 | 0.000 | 0 | 1.111 | 1.889 | 47.895 | -0.125 | -0.157 | -0.095 | 13 | 88 | 0.000 |
 | vgc_kind_d03 | 0.992 [0.983, 0.998] | 0.873 [0.847, 0.898] | 600 | 208.863 | 0.216 | 1.000 | 0.002 | 0.000 | 0 | 1.080 | 1.877 | 48.184 | -0.022 | -0.043 | -0.002 | 14 | 27 | 0.060 |
 | vgc_kind_d06 | 0.993 [0.987, 0.998] | 0.880 [0.853, 0.903] | 600 | 220.407 | 0.173 | 1.000 | 0.002 | 0.000 | 0 | 1.116 | 1.845 | 47.008 | -0.015 | -0.035 | 0.003 | 13 | 22 | 0.175 |
 | vgc_kind_d07 | 0.995 [0.988, 1.000] | 0.877 [0.850, 0.900] | 600 | 222.835 | 0.164 | 1.000 | 0.000 | 0.000 | 0 | 1.047 | 1.533 | 50.695 | -0.018 | -0.037 | 0.000 | 12 | 23 | 0.090 |
@@ -1332,6 +1408,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.531 [0.457, 0.606] | 0.240 [0.177, 0.303] | 0.177 [0.126, 0.234] | 175 | 955.349 | 0.138 | 0.954 | 0.000 | 0.097 | 0 | 3.036 | 11.548 | 42.814 | -0.046 | -0.091 | 0.000 | 5 | 13 | 0.096 |
 | vgc_kind_b | 0.577 [0.497, 0.651] | 0.274 [0.211, 0.343] | 0.223 [0.160, 0.286] | 175 | 1009.651 | 0.089 | 0.937 | 0.000 | 0.154 | 0 | 3.113 | 10.840 | 48.652 | 0.000 | -0.040 | 0.040 | 7 | 7 | 1.000 |
 | vgc_kind_b_dropopt | 0.560 [0.486, 0.634] | 0.246 [0.183, 0.309] | 0.200 [0.143, 0.263] | 175 | 703.509 | 0.366 | 0.949 | 0.000 | 0.114 | 0 | 5.406 | 24.503 | 21.564 | -0.023 | -0.069 | 0.023 | 6 | 10 | 0.454 |
+| vgc_kind_b_fmt | 0.543 [0.469, 0.617] | 0.251 [0.189, 0.314] | 0.200 [0.143, 0.263] | 175 | 1030.463 | 0.071 | 0.949 | 0.000 | 0.166 | 0 | 9.420 | 38.181 | 13.515 | -0.023 | -0.057 | 0.011 | 3 | 7 | 0.344 |
+| vgc_kind_b_rmopt | 0.520 [0.446, 0.594] | 0.400 [0.326, 0.474] | 0.280 [0.217, 0.349] | 175 | 555.686 | 0.499 | 0.977 | 0.000 | 0.097 | 0 | 7.196 | 23.511 | 20.897 | 0.057 | -0.011 | 0.120 | 23 | 13 | 0.132 |
+| vgc_kind_b_short | 0.554 [0.480, 0.629] | 0.240 [0.177, 0.303] | 0.206 [0.149, 0.269] | 175 | 1018.160 | 0.082 | 0.937 | 0.006 | 0.154 | 0 | 6.990 | 25.060 | 21.060 | -0.017 | -0.057 | 0.017 | 4 | 7 | 0.549 |
 | vgc_kind_d03 | 0.531 [0.457, 0.606] | 0.257 [0.194, 0.326] | 0.206 [0.149, 0.269] | 175 | 944.949 | 0.148 | 0.943 | 0.006 | 0.120 | 0 | 3.066 | 11.639 | 47.060 | -0.017 | -0.063 | 0.029 | 7 | 10 | 0.629 |
 | vgc_kind_d06 | 0.549 [0.474, 0.623] | 0.246 [0.183, 0.314] | 0.206 [0.149, 0.269] | 175 | 1002.160 | 0.096 | 0.943 | 0.006 | 0.137 | 0 | 3.175 | 11.271 | 47.625 | -0.017 | -0.057 | 0.017 | 4 | 7 | 0.549 |
 | vgc_kind_d07 | 0.554 [0.480, 0.629] | 0.257 [0.194, 0.326] | 0.206 [0.149, 0.269] | 175 | 1009.651 | 0.089 | 0.943 | 0.000 | 0.137 | 0 | 2.760 | 10.818 | 48.352 | -0.017 | -0.063 | 0.023 | 6 | 9 | 0.607 |
@@ -1340,6 +1419,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text_j70b@0.95 | 0.577 [0.503, 0.646] | 0.269 [0.206, 0.337] | 0.223 [0.166, 0.286] | 175 | 1062.131 | 0.042 | 0.960 | 0.006 | 0.109 | 0 | 3.007 | 10.755 | 47.244 | 0.000 | -0.034 | 0.034 | 5 | 5 | 1.000 |
 | vgccee@0.11 | 0.577 [0.503, 0.651] | 0.280 [0.217, 0.349] | 0.229 [0.171, 0.291] | 175 | 985.120 | 0.112 | 0.949 | 0.000 | 0.183 | 0 | 3.122 | 10.715 | 49.748 | 0.006 | -0.029 | 0.046 | 6 | 5 | 1.000 |
 | vgccee@0.22 | 0.537 [0.469, 0.617] | 0.246 [0.183, 0.309] | 0.200 [0.143, 0.257] | 175 | 861.754 | 0.223 | 0.949 | 0.000 | 0.114 | 0 | 6.194 | 22.399 | 23.031 | -0.023 | -0.069 | 0.023 | 6 | 10 | 0.454 |
+| vgccee@0.33 | 0.514 [0.440, 0.589] | 0.251 [0.189, 0.320] | 0.206 [0.149, 0.269] | 175 | 738.726 | 0.334 | 0.943 | 0.000 | 0.114 | 0 | 2.219 | 13.897 | 50.931 | -0.017 | -0.063 | 0.029 | 7 | 10 | 0.629 |
 | vgcs_kind_b@0.11 | 0.537 [0.463, 0.611] | 0.251 [0.189, 0.314] | 0.200 [0.143, 0.257] | 175 | 984.417 | 0.112 | 0.943 | 0.000 | 0.109 | 0 | 2.859 | 10.039 | 52.832 | -0.023 | -0.069 | 0.023 | 6 | 10 | 0.454 |
 | vgcs_kind_b@0.22 | 0.571 [0.497, 0.640] | 0.246 [0.183, 0.314] | 0.206 [0.149, 0.269] | 175 | 862.663 | 0.222 | 0.949 | 0.000 | 0.137 | 0 | 3.746 | 13.984 | 38.659 | -0.017 | -0.069 | 0.034 | 8 | 11 | 0.648 |
 | vgcs_kind_b@0.33 | 0.491 [0.417, 0.566] | 0.200 [0.143, 0.263] | 0.160 [0.109, 0.217] | 175 | 738.857 | 0.334 | 0.949 | 0.000 | 0.080 | 0 | 2.363 | 9.395 | 55.536 | -0.063 | -0.114 | -0.017 | 4 | 15 | 0.019 |
@@ -1413,11 +1493,15 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.456 [0.427, 0.482] | 0.200 [0.176, 0.222] | 0.135 [0.114, 0.153] | 1225 | 997.291 | 0.121 | 0.960 | 0.035 | 0.130 | 1 | 2.816 | 10.568 | 47.847 | -0.006 | -0.020 | 0.008 | 35 | 42 | 0.494 |
 | vgc_kind_b | 0.473 [0.444, 0.501] | 0.216 [0.192, 0.239] | 0.144 [0.124, 0.164] | 1225 | 1053.840 | 0.072 | 0.958 | 0.031 | 0.129 | 0 | 2.507 | 8.948 | 56.295 | 0.004 | -0.008 | 0.017 | 35 | 30 | 0.620 |
 | vgc_kind_b_dropopt | 0.470 [0.442, 0.498] | 0.208 [0.184, 0.230] | 0.144 [0.124, 0.163] | 1225 | 747.966 | 0.341 | 0.973 | 0.034 | 0.111 | 0 | 6.625 | 24.426 | 20.481 | 0.003 | -0.011 | 0.018 | 43 | 39 | 0.741 |
+| vgc_kind_b_fmt | 0.473 [0.444, 0.500] | 0.216 [0.192, 0.240] | 0.146 [0.126, 0.166] | 1225 | 1071.639 | 0.056 | 0.960 | 0.031 | 0.140 | 0 | 7.845 | 39.783 | 16.719 | 0.006 | -0.007 | 0.018 | 33 | 26 | 0.435 |
+| vgc_kind_b_rmopt | 0.447 [0.419, 0.474] | 0.336 [0.309, 0.364] | 0.202 [0.178, 0.224] | 1225 | 596.552 | 0.474 | 0.972 | 0.024 | 0.114 | 1 | 6.509 | 23.723 | 20.881 | 0.061 | 0.040 | 0.082 | 126 | 51 | 0.000 |
+| vgc_kind_b_short | 0.471 [0.442, 0.499] | 0.213 [0.188, 0.237] | 0.144 [0.123, 0.164] | 1225 | 1059.526 | 0.067 | 0.964 | 0.034 | 0.134 | 0 | 3.167 | 12.350 | 43.363 | 0.003 | -0.009 | 0.016 | 32 | 28 | 0.699 |
 | vgc_kind_d03 | 0.447 [0.419, 0.475] | 0.199 [0.176, 0.220] | 0.138 [0.118, 0.157] | 1225 | 985.696 | 0.132 | 0.962 | 0.038 | 0.128 | 0 | 3.179 | 11.641 | 43.892 | -0.002 | -0.016 | 0.012 | 39 | 42 | 0.824 |
 | vgc_kind_d06 | 0.480 [0.451, 0.508] | 0.215 [0.190, 0.238] | 0.144 [0.123, 0.163] | 1225 | 1044.761 | 0.080 | 0.955 | 0.036 | 0.115 | 1 | 3.298 | 11.453 | 44.763 | 0.003 | -0.010 | 0.016 | 34 | 30 | 0.708 |
 | vgc_kind_d07 | 0.478 [0.448, 0.505] | 0.217 [0.192, 0.242] | 0.149 [0.127, 0.168] | 1225 | 1053.816 | 0.072 | 0.961 | 0.033 | 0.137 | 0 | 4.759 | 21.388 | 29.957 | 0.008 | -0.005 | 0.021 | 38 | 28 | 0.268 |
 | vgccee@0.11 | 0.464 [0.435, 0.491] | 0.191 [0.168, 0.212] | 0.132 [0.113, 0.151] | 1225 | 1007.410 | 0.112 | 0.963 | 0.035 | 0.128 | 0 | 3.007 | 10.727 | 46.880 | -0.008 | -0.021 | 0.005 | 27 | 37 | 0.260 |
 | vgccee@0.22 | 0.471 [0.443, 0.498] | 0.190 [0.168, 0.213] | 0.137 [0.118, 0.157] | 1225 | 883.186 | 0.222 | 0.963 | 0.024 | 0.132 | 0 | 4.333 | 21.363 | 31.782 | -0.003 | -0.018 | 0.011 | 38 | 42 | 0.738 |
+| vgccee@0.33 | 0.438 [0.410, 0.466] | 0.181 [0.158, 0.203] | 0.118 [0.100, 0.136] | 1225 | 755.032 | 0.335 | 0.964 | 0.029 | 0.113 | 0 | 1.425 | 5.509 | 93.938 | -0.022 | -0.038 | -0.007 | 33 | 60 | 0.007 |
 | vgcs_kind_b@0.11 | 0.473 [0.446, 0.501] | 0.205 [0.182, 0.227] | 0.138 [0.119, 0.157] | 1225 | 1007.407 | 0.112 | 0.965 | 0.033 | 0.113 | 0 | 3.138 | 11.258 | 44.968 | -0.002 | -0.016 | 0.011 | 35 | 38 | 0.815 |
 | vgcs_kind_b@0.22 | 0.443 [0.415, 0.471] | 0.192 [0.169, 0.213] | 0.130 [0.112, 0.149] | 1225 | 883.189 | 0.222 | 0.967 | 0.033 | 0.133 | 1 | 3.134 | 10.921 | 46.521 | -0.011 | -0.025 | 0.004 | 35 | 48 | 0.187 |
 | vgcs_kind_b@0.33 | 0.418 [0.390, 0.445] | 0.170 [0.149, 0.190] | 0.105 [0.088, 0.122] | 1225 | 756.624 | 0.333 | 0.975 | 0.039 | 0.113 | 0 | 2.958 | 10.112 | 48.248 | -0.035 | -0.051 | -0.020 | 28 | 71 | 0.000 |
@@ -1457,19 +1541,27 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text@0.7 | 0.660 [0.631, 0.689] | 1000 | 5647.000 | 0.079 | 0.999 | 0.016 | 0.001 | 0 | 1.500 | 2.186 | 10.729 | -0.015 | -0.034 | 0.004 | 40 | 55 | 0.151 |
 | vgc_text@0.5 | 0.552 [0.522, 0.583] | 1000 | 3832.000 | 0.375 | 0.998 | 0.026 | 0.002 | 0 | 1.256 | 1.839 | 11.702 | -0.123 | -0.150 | -0.096 | 38 | 161 | 0.000 |
 | bm25top10 | 0.549 [0.519, 0.581] | 1000 | 313.423 | 0.949 | 1.000 | 0.000 | 0.000 | 0 | 3.795 | 5.013 | 3.855 | -0.126 | -0.158 | -0.095 | 74 | 200 | 0.000 |
+| bm25top10_vgc_kind_b | 0.539 [0.508, 0.570] | 1000 | 295.959 | 0.952 | 1.000 | 0.000 | 0.000 | 0 | 6.110 | 8.087 | 2.284 | -0.136 | -0.168 | -0.105 | 69 | 205 | 0.000 |
 | bm25top10_vgc_text@0.8 | 0.541 [0.510, 0.572] | 1000 | 295.959 | 0.952 | 1.000 | 0.000 | 0.000 | 0 | 3.636 | 4.968 | 4.088 | -0.134 | -0.167 | -0.103 | 70 | 204 | 0.000 |
 | bm25top20 | 0.580 [0.549, 0.612] | 1000 | 638.076 | 0.896 | 1.000 | 0.002 | 0.000 | 0 | 3.385 | 4.549 | 4.254 | -0.095 | -0.125 | -0.065 | 74 | 169 | 0.000 |
+| bm25top20_vgc_kind_b | 0.564 [0.532, 0.595] | 1000 | 605.782 | 0.901 | 1.000 | 0.002 | 0.000 | 0 | 10.013 | 13.504 | 1.436 | -0.111 | -0.142 | -0.081 | 72 | 183 | 0.000 |
 | bm25top3 | 0.472 [0.442, 0.501] | 1000 | 92.862 | 0.985 | 0.999 | 0.001 | 0.000 | 0 | 1.289 | 1.836 | 10.748 | -0.203 | -0.236 | -0.171 | 59 | 262 | 0.000 |
+| bm25top3_vgc_kind_b | 0.467 [0.436, 0.497] | 1000 | 86.704 | 0.986 | 1.000 | 0.001 | 0.000 | 0 | 3.420 | 4.679 | 3.968 | -0.208 | -0.241 | -0.176 | 57 | 265 | 0.000 |
 | bm25top40 | 0.614 [0.584, 0.644] | 1000 | 1318.873 | 0.785 | 1.000 | 0.007 | 0.000 | 0 | 6.477 | 8.432 | 2.258 | -0.061 | -0.090 | -0.032 | 85 | 146 | 0.000 |
 | bm25top5 | 0.504 [0.473, 0.536] | 1000 | 155.727 | 0.975 | 1.000 | 0.001 | 0.000 | 0 | 2.552 | 3.445 | 5.464 | -0.171 | -0.204 | -0.139 | 65 | 236 | 0.000 |
+| bm25top5_vgc_kind_b | 0.497 [0.466, 0.528] | 1000 | 145.638 | 0.976 | 1.000 | 0.002 | 0.000 | 0 | 3.928 | 5.376 | 3.442 | -0.178 | -0.211 | -0.146 | 62 | 240 | 0.000 |
 | bm25top5_vgc_text@0.8 | 0.496 [0.465, 0.527] | 1000 | 145.638 | 0.976 | 1.000 | 0.001 | 0.000 | 0 | 2.448 | 3.249 | 5.710 | -0.179 | -0.212 | -0.147 | 62 | 241 | 0.000 |
 | dense10 | 0.693 [0.665, 0.722] | 1000 | 303.645 | 0.950 | 1.000 | 0.000 | 0.000 | 0 | 3.680 | 5.096 | 4.001 | 0.018 | -0.008 | 0.045 | 100 | 82 | 0.208 |
 | dense10_vgc@0.5 | 0.605 [0.575, 0.636] | 1000 | 185.015 | 0.970 | 1.000 | 0.000 | 0.000 | 0 | 2.839 | 3.874 | 5.278 | -0.070 | -0.098 | -0.041 | 75 | 145 | 0.000 |
+| dense10_vgc_kind_b | 0.671 [0.643, 0.700] | 1000 | 276.934 | 0.955 | 0.996 | 0.000 | 0.000 | 0 | 4.006 | 5.553 | 3.483 | -0.004 | -0.030 | 0.022 | 93 | 97 | 0.828 |
 | dense10_vgc_text@0.8 | 0.673 [0.645, 0.702] | 1000 | 276.934 | 0.955 | 1.000 | 0.000 | 0.000 | 0 | 3.476 | 4.753 | 4.168 | -0.002 | -0.029 | 0.024 | 95 | 97 | 0.942 |
 | dense20 | 0.694 [0.666, 0.721] | 1000 | 610.096 | 0.901 | 1.000 | 0.000 | 0.000 | 0 | 6.176 | 8.269 | 2.320 | 0.019 | -0.007 | 0.045 | 95 | 76 | 0.168 |
+| dense20_vgc_kind_b | 0.672 [0.642, 0.701] | 1000 | 555.706 | 0.909 | 1.000 | 0.000 | 0.000 | 0 | 3.004 | 4.156 | 4.807 | -0.003 | -0.029 | 0.023 | 86 | 89 | 0.880 |
 | dense3 | 0.614 [0.584, 0.645] | 1000 | 90.945 | 0.985 | 1.000 | 0.000 | 0.000 | 0 | 1.288 | 1.847 | 10.591 | -0.061 | -0.090 | -0.031 | 85 | 146 | 0.000 |
+| dense3_vgc_kind_b | 0.603 [0.573, 0.634] | 1000 | 82.403 | 0.987 | 1.000 | 0.000 | 0.000 | 0 | 2.010 | 2.966 | 6.753 | -0.072 | -0.102 | -0.042 | 81 | 153 | 0.000 |
 | dense40 | 0.718 [0.690, 0.746] | 1000 | 1226.887 | 0.800 | 1.000 | 0.002 | 0.000 | 0 | 8.835 | 12.768 | 1.698 | 0.043 | 0.019 | 0.067 | 98 | 55 | 0.001 |
 | dense5 | 0.656 [0.626, 0.686] | 1000 | 151.674 | 0.975 | 1.000 | 0.000 | 0.000 | 0 | 2.461 | 3.424 | 5.808 | -0.019 | -0.047 | 0.009 | 92 | 111 | 0.206 |
+| dense5_vgc_kind_b | 0.649 [0.619, 0.679] | 1000 | 137.804 | 0.978 | 1.000 | 0.000 | 0.000 | 0 | 2.256 | 3.248 | 6.223 | -0.026 | -0.054 | 0.002 | 91 | 117 | 0.083 |
 | dense5_vgc_text@0.8 | 0.649 [0.619, 0.679] | 1000 | 137.804 | 0.978 | 1.000 | 0.000 | 0.000 | 0 | 2.405 | 3.183 | 5.767 | -0.026 | -0.054 | 0.002 | 90 | 116 | 0.081 |
 | easytool | 0.662 [0.634, 0.690] | 1000 | 4832.000 | 0.212 | 0.999 | 0.027 | 0.001 | 0 | 1.536 | 2.281 | 10.100 | -0.013 | -0.032 | 0.006 | 43 | 56 | 0.228 |
 | easytool_last@0.5 | 0.604 [0.575, 0.635] | 1000 | 3742.000 | 0.390 | 0.998 | 0.047 | 0.002 | 0 | 1.202 | 1.956 | 12.169 | -0.071 | -0.096 | -0.045 | 50 | 121 | 0.000 |
@@ -1579,6 +1671,10 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_keepstruct@0.8 | 0.997 [0.992, 1.000] | 0.937 [0.917, 0.955] | 600 | 209.952 | 0.212 | 0.998 | 0.000 | 0.000 | 0 | 2.870 | 4.393 | 14.804 | -0.015 | -0.035 | 0.005 | 14 | 23 | 0.188 |
 | vgc_kind_a | 0.997 [0.992, 1.000] | 0.950 [0.932, 0.967] | 600 | 208.617 | 0.217 | 0.998 | 0.000 | 0.000 | 0 | 4.844 | 7.951 | 8.461 | -0.002 | -0.020 | 0.015 | 14 | 15 | 1.000 |
 | vgc_kind_b | 0.998 [0.995, 1.000] | 0.945 [0.927, 0.963] | 600 | 217.318 | 0.184 | 1.000 | 0.000 | 0.000 | 0 | 4.957 | 8.159 | 8.294 | -0.007 | -0.025 | 0.010 | 13 | 17 | 0.585 |
+| vgc_kind_b_fmt | 0.997 [0.992, 1.000] | 0.952 [0.933, 0.968] | 600 | 226.165 | 0.151 | 0.998 | 0.000 | 0.000 | 0 | 2.969 | 4.584 | 14.097 | 0.000 | -0.015 | 0.015 | 10 | 10 | 1.000 |
+| vgc_kind_b_rmopt | 0.990 [0.982, 0.997] | 0.715 [0.678, 0.752] | 600 | 174.388 | 0.345 | 0.993 | 0.000 | 0.000 | 0 | 4.629 | 7.885 | 8.515 | -0.237 | -0.273 | -0.200 | 7 | 149 | 0.000 |
+| vgc_kind_b_short | 0.998 [0.995, 1.000] | 0.952 [0.935, 0.968] | 600 | 225.637 | 0.153 | 1.000 | 0.000 | 0.000 | 0 | 3.063 | 4.786 | 13.768 | 0.000 | -0.015 | 0.015 | 11 | 11 | 1.000 |
+| vgc_kind_b_slimopt | 0.997 [0.992, 1.000] | 0.898 [0.873, 0.923] | 600 | 198.318 | 0.256 | 0.998 | 0.000 | 0.000 | 0 | 3.014 | 4.715 | 14.331 | -0.053 | -0.077 | -0.030 | 11 | 43 | 0.000 |
 | vgc_kind_d03 | 0.995 [0.988, 1.000] | 0.952 [0.933, 0.968] | 600 | 206.895 | 0.223 | 0.997 | 0.000 | 0.000 | 0 | 4.940 | 7.833 | 8.391 | 0.000 | -0.017 | 0.017 | 14 | 14 | 1.000 |
 | vgc_kind_d06 | 0.997 [0.992, 1.000] | 0.950 [0.932, 0.967] | 600 | 215.073 | 0.193 | 0.998 | 0.000 | 0.000 | 0 | 4.883 | 8.077 | 8.424 | -0.002 | -0.018 | 0.015 | 14 | 15 | 1.000 |
 | vgc_kind_d07 | 0.997 [0.992, 1.000] | 0.947 [0.928, 0.963] | 600 | 217.225 | 0.185 | 0.998 | 0.000 | 0.000 | 0 | 3.272 | 5.119 | 12.865 | -0.005 | -0.023 | 0.012 | 13 | 16 | 0.711 |
@@ -1645,6 +1741,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.463 [0.389, 0.537] | 0.280 [0.217, 0.349] | 0.246 [0.183, 0.309] | 175 | 919.194 | 0.171 | 0.794 | 0.000 | 0.006 | 0 | 11.862 | 28.521 | 6.643 | -0.023 | -0.069 | 0.023 | 7 | 11 | 0.481 |
 | vgc_kind_b | 0.469 [0.394, 0.543] | 0.263 [0.194, 0.331] | 0.229 [0.166, 0.291] | 175 | 1028.440 | 0.072 | 0.777 | 0.000 | 0.006 | 0 | 11.959 | 28.375 | 7.708 | -0.040 | -0.086 | 0.006 | 5 | 12 | 0.143 |
 | vgc_kind_b_dropopt | 0.463 [0.389, 0.537] | 0.303 [0.240, 0.366] | 0.269 [0.206, 0.331] | 175 | 724.989 | 0.346 | 0.771 | 0.000 | 0.011 | 0 | 6.170 | 14.780 | 13.290 | 0.000 | -0.051 | 0.051 | 10 | 10 | 1.000 |
+| vgc_kind_b_fmt | 0.520 [0.446, 0.594] | 0.274 [0.211, 0.343] | 0.240 [0.177, 0.303] | 175 | 1055.571 | 0.048 | 0.840 | 0.000 | 0.006 | 0 | 7.216 | 19.589 | 11.452 | -0.029 | -0.069 | 0.011 | 4 | 9 | 0.267 |
+| vgc_kind_b_rmopt | 0.423 [0.349, 0.497] | 0.366 [0.297, 0.440] | 0.297 [0.229, 0.366] | 175 | 576.857 | 0.480 | 0.851 | 0.006 | 0.011 | 0 | 9.517 | 29.557 | 7.446 | 0.029 | -0.046 | 0.097 | 23 | 18 | 0.533 |
+| vgc_kind_b_short | 0.469 [0.389, 0.543] | 0.251 [0.189, 0.314] | 0.217 [0.154, 0.280] | 175 | 1045.434 | 0.057 | 0.800 | 0.000 | 0.006 | 0 | 7.024 | 16.017 | 11.764 | -0.051 | -0.097 | -0.011 | 3 | 12 | 0.035 |
 | vgc_kind_d03 | 0.429 [0.354, 0.503] | 0.251 [0.189, 0.314] | 0.217 [0.160, 0.280] | 175 | 910.897 | 0.178 | 0.806 | 0.000 | 0.006 | 0 | 12.042 | 30.574 | 6.771 | -0.051 | -0.097 | -0.006 | 4 | 13 | 0.049 |
 | vgc_kind_d06 | 0.463 [0.389, 0.537] | 0.269 [0.206, 0.337] | 0.234 [0.171, 0.297] | 175 | 1010.417 | 0.089 | 0.783 | 0.000 | 0.011 | 0 | 12.602 | 48.485 | 6.658 | -0.034 | -0.086 | 0.017 | 7 | 13 | 0.263 |
 | vgc_kind_d07 | 0.480 [0.406, 0.554] | 0.280 [0.217, 0.349] | 0.240 [0.177, 0.303] | 175 | 1028.440 | 0.072 | 0.777 | 0.000 | 0.011 | 0 | 7.356 | 23.747 | 11.165 | -0.029 | -0.074 | 0.011 | 5 | 10 | 0.302 |
@@ -1715,6 +1814,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.364 [0.337, 0.391] | 0.220 [0.197, 0.243] | 0.159 [0.138, 0.180] | 1225 | 963.762 | 0.151 | 0.753 | 0.024 | 0.007 | 0 | 7.585 | 17.958 | 11.270 | -0.002 | -0.019 | 0.013 | 47 | 50 | 0.839 |
 | vgc_kind_b | 0.411 [0.384, 0.438] | 0.241 [0.216, 0.264] | 0.165 [0.144, 0.185] | 1225 | 1063.008 | 0.063 | 0.763 | 0.018 | 0.005 | 0 | 16.517 | 38.927 | 5.496 | 0.003 | -0.008 | 0.015 | 28 | 24 | 0.678 |
 | vgc_kind_b_dropopt | 0.409 [0.379, 0.438] | 0.249 [0.225, 0.273] | 0.167 [0.146, 0.188] | 1225 | 758.987 | 0.331 | 0.776 | 0.012 | 0.007 | 0 | 6.932 | 16.186 | 12.331 | 0.006 | -0.008 | 0.020 | 44 | 37 | 0.505 |
+| vgc_kind_b_fmt | 0.418 [0.389, 0.445] | 0.241 [0.216, 0.265] | 0.167 [0.144, 0.188] | 1225 | 1087.358 | 0.042 | 0.795 | 0.015 | 0.007 | 0 | 8.526 | 19.571 | 10.540 | 0.005 | -0.007 | 0.016 | 28 | 22 | 0.480 |
+| vgc_kind_b_rmopt | 0.389 [0.362, 0.417] | 0.335 [0.307, 0.361] | 0.220 [0.197, 0.243] | 1225 | 607.380 | 0.465 | 0.835 | 0.012 | 0.006 | 0 | 8.883 | 22.527 | 8.564 | 0.058 | 0.035 | 0.081 | 141 | 70 | 0.000 |
+| vgc_kind_b_short | 0.414 [0.384, 0.441] | 0.235 [0.211, 0.258] | 0.165 [0.144, 0.184] | 1225 | 1077.639 | 0.051 | 0.789 | 0.018 | 0.005 | 0 | 7.997 | 18.820 | 11.022 | 0.003 | -0.009 | 0.015 | 29 | 25 | 0.683 |
 | vgc_kind_d03 | 0.370 [0.342, 0.398] | 0.225 [0.203, 0.249] | 0.161 [0.140, 0.181] | 1225 | 955.038 | 0.159 | 0.750 | 0.024 | 0.006 | 0 | 13.919 | 34.285 | 6.105 | -0.001 | -0.016 | 0.015 | 46 | 47 | 1.000 |
 | vgc_kind_d06 | 0.433 [0.405, 0.461] | 0.247 [0.223, 0.271] | 0.169 [0.148, 0.190] | 1225 | 1048.558 | 0.076 | 0.803 | 0.016 | 0.005 | 0 | 13.221 | 32.473 | 6.744 | 0.007 | -0.005 | 0.020 | 36 | 27 | 0.314 |
 | vgc_kind_d07 | 0.423 [0.393, 0.451] | 0.241 [0.216, 0.264] | 0.164 [0.143, 0.184] | 1225 | 1063.008 | 0.063 | 0.787 | 0.018 | 0.007 | 0 | 8.233 | 19.616 | 10.740 | 0.002 | -0.009 | 0.014 | 28 | 25 | 0.784 |
@@ -1751,19 +1853,27 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text@0.7 | 0.681 [0.652, 0.709] | 1000 | 5472.000 | 0.109 | 1.000 | 0.007 | 0.000 | 0 | 1.247 | 1.712 | 12.908 | -0.017 | -0.038 | 0.003 | 46 | 63 | 0.125 |
 | vgc_text@0.5 | 0.579 [0.550, 0.609] | 1000 | 3454.000 | 0.438 | 1.000 | 0.010 | 0.000 | 0 | 1.009 | 1.437 | 15.708 | -0.119 | -0.147 | -0.091 | 46 | 165 | 0.000 |
 | bm25top10 | 0.544 [0.512, 0.576] | 1000 | 314.009 | 0.949 | 0.997 | 0.011 | 0.001 | 0 | 1.300 | 1.784 | 9.984 | -0.154 | -0.185 | -0.124 | 55 | 209 | 0.000 |
+| bm25top10_vgc_kind_b | 0.537 [0.505, 0.568] | 1000 | 274.840 | 0.955 | 0.999 | 0.002 | 0.000 | 0 | 1.592 | 2.137 | 8.687 | -0.161 | -0.194 | -0.129 | 67 | 228 | 0.000 |
 | bm25top10_vgc_text@0.8 | 0.536 [0.504, 0.567] | 1000 | 274.840 | 0.955 | 0.998 | 0.003 | 0.000 | 0 | 1.246 | 1.729 | 10.765 | -0.162 | -0.195 | -0.130 | 67 | 229 | 0.000 |
 | bm25top20 | 0.580 [0.549, 0.612] | 1000 | 639.917 | 0.896 | 0.999 | 0.005 | 0.000 | 0 | 1.210 | 1.752 | 12.375 | -0.118 | -0.148 | -0.089 | 61 | 179 | 0.000 |
+| bm25top20_vgc_kind_b | 0.563 [0.532, 0.594] | 1000 | 559.644 | 0.909 | 1.000 | 0.002 | 0.000 | 0 | 2.284 | 3.082 | 6.267 | -0.135 | -0.167 | -0.104 | 69 | 204 | 0.000 |
 | bm25top3 | 0.470 [0.439, 0.500] | 1000 | 92.969 | 0.985 | 0.964 | 0.068 | 0.006 | 0 | 0.564 | 0.892 | 24.281 | -0.228 | -0.261 | -0.196 | 47 | 275 | 0.000 |
+| bm25top3_vgc_kind_b | 0.465 [0.434, 0.495] | 1000 | 82.980 | 0.986 | 0.974 | 0.051 | 0.003 | 0 | 1.193 | 1.809 | 11.171 | -0.233 | -0.266 | -0.201 | 48 | 281 | 0.000 |
 | bm25top40 | 0.616 [0.586, 0.646] | 1000 | 1324.464 | 0.784 | 0.999 | 0.001 | 0.000 | 0 | 2.829 | 3.716 | 5.362 | -0.082 | -0.111 | -0.054 | 67 | 149 | 0.000 |
 | bm25top5 | 0.506 [0.476, 0.538] | 1000 | 155.934 | 0.975 | 0.981 | 0.032 | 0.001 | 0 | 1.000 | 1.397 | 13.188 | -0.192 | -0.225 | -0.161 | 55 | 247 | 0.000 |
+| bm25top5_vgc_kind_b | 0.497 [0.465, 0.529] | 1000 | 137.717 | 0.978 | 0.986 | 0.020 | 0.001 | 0 | 1.210 | 1.675 | 10.927 | -0.201 | -0.235 | -0.168 | 61 | 262 | 0.000 |
 | bm25top5_vgc_text@0.8 | 0.497 [0.465, 0.529] | 1000 | 137.717 | 0.978 | 0.987 | 0.021 | 0.001 | 0 | 0.954 | 1.337 | 13.548 | -0.201 | -0.235 | -0.168 | 61 | 262 | 0.000 |
 | dense10 | 0.696 [0.669, 0.723] | 1000 | 303.923 | 0.951 | 1.000 | 0.003 | 0.000 | 0 | 1.312 | 1.801 | 10.010 | -0.002 | -0.028 | 0.023 | 81 | 83 | 0.938 |
 | dense10_vgc@0.5 | 0.598 [0.568, 0.630] | 1000 | 172.515 | 0.972 | 1.000 | 0.000 | 0.000 | 0 | 0.521 | 0.805 | 27.176 | -0.100 | -0.130 | -0.070 | 72 | 172 | 0.000 |
+| dense10_vgc_kind_b | 0.665 [0.636, 0.694] | 1000 | 276.268 | 0.955 | 0.999 | 0.001 | 0.000 | 0 | 1.562 | 2.113 | 9.161 | -0.033 | -0.061 | -0.005 | 84 | 117 | 0.024 |
 | dense10_vgc_text@0.8 | 0.665 [0.635, 0.694] | 1000 | 276.268 | 0.955 | 0.998 | 0.001 | 0.000 | 0 | 1.225 | 1.684 | 10.804 | -0.033 | -0.061 | -0.005 | 84 | 117 | 0.024 |
 | dense20 | 0.710 [0.683, 0.738] | 1000 | 610.657 | 0.901 | 1.000 | 0.001 | 0.000 | 0 | 1.015 | 1.596 | 13.882 | 0.012 | -0.013 | 0.037 | 85 | 73 | 0.382 |
+| dense20_vgc_kind_b | 0.671 [0.640, 0.699] | 1000 | 553.048 | 0.910 | 1.000 | 0.001 | 0.000 | 0 | 2.259 | 3.059 | 6.226 | -0.027 | -0.056 | 0.001 | 89 | 116 | 0.069 |
 | dense3 | 0.619 [0.590, 0.650] | 1000 | 91.032 | 0.985 | 0.989 | 0.009 | 0.002 | 0 | 0.581 | 0.943 | 24.147 | -0.079 | -0.109 | -0.050 | 72 | 151 | 0.000 |
+| dense3_vgc_kind_b | 0.603 [0.574, 0.635] | 1000 | 81.635 | 0.987 | 0.993 | 0.011 | 0.002 | 0 | 1.017 | 1.378 | 13.154 | -0.095 | -0.125 | -0.065 | 70 | 165 | 0.000 |
 | dense40 | 0.725 [0.697, 0.752] | 1000 | 1228.259 | 0.800 | 1.000 | 0.000 | 0.000 | 0 | 1.631 | 2.238 | 9.445 | 0.027 | 0.004 | 0.050 | 80 | 53 | 0.024 |
 | dense5 | 0.657 [0.628, 0.687] | 1000 | 151.814 | 0.975 | 0.998 | 0.002 | 0.000 | 0 | 0.681 | 0.902 | 19.714 | -0.041 | -0.068 | -0.014 | 77 | 118 | 0.004 |
+| dense5_vgc_kind_b | 0.635 [0.607, 0.665] | 1000 | 137.020 | 0.978 | 0.996 | 0.002 | 0.000 | 0 | 1.275 | 1.720 | 10.443 | -0.063 | -0.092 | -0.034 | 80 | 143 | 0.000 |
 | dense5_vgc_text@0.8 | 0.634 [0.606, 0.664] | 1000 | 137.020 | 0.978 | 0.996 | 0.001 | 0.000 | 0 | 0.943 | 1.288 | 14.091 | -0.064 | -0.093 | -0.035 | 80 | 144 | 0.000 |
 | easytool | 0.683 [0.655, 0.711] | 1000 | 5026.000 | 0.182 | 1.000 | 0.009 | 0.000 | 0 | 1.191 | 1.563 | 14.162 | -0.015 | -0.033 | 0.003 | 36 | 51 | 0.133 |
 | easytool_last@0.5 | 0.615 [0.584, 0.645] | 1000 | 3813.000 | 0.379 | 1.000 | 0.004 | 0.000 | 0 | 0.860 | 1.380 | 24.039 | -0.083 | -0.110 | -0.057 | 51 | 134 | 0.000 |
@@ -1873,6 +1983,10 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_keepstruct@0.8 | 0.995 [0.988, 1.000] | 0.930 [0.908, 0.950] | 600 | 203.387 | 0.238 | 1.000 | 0.002 | 0.000 | 0 | 2.068 | 3.132 | 20.722 | -0.033 | -0.050 | -0.018 | 3 | 23 | 0.000 |
 | vgc_kind_a | 0.997 [0.992, 1.000] | 0.943 [0.925, 0.960] | 600 | 206.467 | 0.226 | 1.000 | 0.000 | 0.000 | 0 | 2.035 | 3.160 | 20.813 | -0.020 | -0.035 | -0.005 | 5 | 17 | 0.017 |
 | vgc_kind_b | 0.997 [0.992, 1.000] | 0.945 [0.927, 0.962] | 600 | 211.318 | 0.208 | 1.000 | 0.000 | 0.000 | 0 | 2.051 | 3.222 | 20.523 | -0.018 | -0.033 | -0.003 | 5 | 16 | 0.027 |
+| vgc_kind_b_fmt | 0.997 [0.992, 1.000] | 0.965 [0.948, 0.978] | 600 | 221.130 | 0.171 | 1.000 | 0.000 | 0.000 | 0 | 1.578 | 2.492 | 26.868 | 0.002 | -0.010 | 0.013 | 6 | 5 | 1.000 |
+| vgc_kind_b_rmopt | 0.993 [0.987, 0.998] | 0.730 [0.693, 0.767] | 600 | 168.028 | 0.370 | 0.998 | 0.000 | 0.000 | 0 | 2.524 | 3.880 | 15.181 | -0.233 | -0.270 | -0.197 | 7 | 147 | 0.000 |
+| vgc_kind_b_short | 0.997 [0.992, 1.000] | 0.963 [0.947, 0.977] | 600 | 220.480 | 0.174 | 1.000 | 0.000 | 0.000 | 0 | 1.823 | 3.069 | 23.830 | 0.000 | -0.010 | 0.010 | 5 | 5 | 1.000 |
+| vgc_kind_b_slimopt | 0.995 [0.988, 1.000] | 0.877 [0.850, 0.902] | 600 | 191.995 | 0.280 | 0.998 | 0.000 | 0.000 | 0 | 2.778 | 4.596 | 15.244 | -0.087 | -0.112 | -0.062 | 6 | 58 | 0.000 |
 | vgc_kind_d03 | 0.997 [0.992, 1.000] | 0.943 [0.925, 0.962] | 600 | 206.198 | 0.227 | 1.000 | 0.000 | 0.000 | 0 | 1.622 | 2.566 | 26.511 | -0.020 | -0.037 | -0.005 | 6 | 18 | 0.023 |
 | vgc_kind_d06 | 0.997 [0.992, 1.000] | 0.943 [0.925, 0.960] | 600 | 209.395 | 0.215 | 1.000 | 0.000 | 0.000 | 0 | 1.698 | 2.760 | 25.579 | -0.020 | -0.035 | -0.005 | 5 | 17 | 0.017 |
 | vgc_kind_d07 | 0.997 [0.992, 1.000] | 0.945 [0.927, 0.962] | 600 | 211.217 | 0.208 | 1.000 | 0.000 | 0.000 | 0 | 1.630 | 2.538 | 26.720 | -0.018 | -0.033 | -0.003 | 5 | 16 | 0.027 |
@@ -1939,6 +2053,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.629 [0.554, 0.697] | 0.394 [0.326, 0.463] | 0.320 [0.251, 0.389] | 175 | 945.926 | 0.153 | 0.983 | 0.000 | 0.017 | 0 | 4.182 | 15.248 | 16.550 | -0.040 | -0.097 | 0.017 | 9 | 16 | 0.230 |
 | vgc_kind_b | 0.657 [0.589, 0.726] | 0.394 [0.320, 0.469] | 0.320 [0.257, 0.394] | 175 | 1049.154 | 0.061 | 0.989 | 0.006 | 0.006 | 0 | 4.553 | 14.594 | 15.646 | -0.040 | -0.097 | 0.011 | 8 | 15 | 0.210 |
 | vgc_kind_b_dropopt | 0.634 [0.560, 0.703] | 0.423 [0.354, 0.503] | 0.343 [0.274, 0.417] | 175 | 739.240 | 0.338 | 0.977 | 0.006 | 0.017 | 0 | 5.195 | 17.158 | 13.095 | -0.017 | -0.080 | 0.046 | 14 | 17 | 0.720 |
+| vgc_kind_b_fmt | 0.674 [0.606, 0.743] | 0.423 [0.354, 0.497] | 0.354 [0.286, 0.423] | 175 | 1075.434 | 0.037 | 0.994 | 0.011 | 0.006 | 0 | 3.247 | 9.937 | 20.583 | -0.006 | -0.046 | 0.034 | 5 | 6 | 1.000 |
+| vgc_kind_b_rmopt | 0.611 [0.537, 0.686] | 0.514 [0.440, 0.594] | 0.429 [0.354, 0.503] | 175 | 591.011 | 0.471 | 0.983 | 0.000 | 0.011 | 0 | 4.549 | 17.710 | 13.265 | 0.069 | -0.017 | 0.149 | 33 | 21 | 0.134 |
+| vgc_kind_b_short | 0.686 [0.617, 0.754] | 0.429 [0.360, 0.503] | 0.360 [0.291, 0.429] | 175 | 1065.760 | 0.046 | 0.994 | 0.011 | 0.006 | 0 | 4.337 | 12.725 | 16.450 | 0.000 | -0.046 | 0.046 | 8 | 8 | 1.000 |
 | vgc_kind_d03 | 0.623 [0.549, 0.697] | 0.366 [0.297, 0.440] | 0.286 [0.223, 0.354] | 175 | 932.737 | 0.165 | 0.977 | 0.000 | 0.017 | 0 | 3.354 | 11.658 | 21.555 | -0.074 | -0.131 | -0.017 | 7 | 20 | 0.019 |
 | vgc_kind_d06 | 0.651 [0.583, 0.720] | 0.411 [0.343, 0.486] | 0.337 [0.269, 0.406] | 175 | 995.760 | 0.109 | 0.989 | 0.006 | 0.006 | 0 | 3.392 | 11.603 | 21.085 | -0.023 | -0.069 | 0.023 | 7 | 11 | 0.481 |
 | vgc_kind_d07 | 0.669 [0.600, 0.737] | 0.406 [0.331, 0.480] | 0.337 [0.269, 0.406] | 175 | 1049.154 | 0.061 | 0.994 | 0.006 | 0.006 | 0 | 3.477 | 11.492 | 20.829 | -0.023 | -0.069 | 0.023 | 7 | 11 | 0.481 |
@@ -2009,6 +2126,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.550 [0.522, 0.578] | 0.331 [0.304, 0.358] | 0.227 [0.203, 0.250] | 1225 | 982.522 | 0.141 | 0.979 | 0.012 | 0.012 | 1 | 4.138 | 13.633 | 17.808 | -0.015 | -0.033 | 0.003 | 55 | 73 | 0.133 |
 | vgc_kind_b | 0.588 [0.559, 0.617] | 0.355 [0.327, 0.383] | 0.237 [0.213, 0.261] | 1225 | 1083.553 | 0.052 | 0.985 | 0.018 | 0.011 | 0 | 2.840 | 9.393 | 26.912 | -0.005 | -0.020 | 0.010 | 40 | 46 | 0.590 |
 | vgc_kind_b_dropopt | 0.589 [0.562, 0.616] | 0.379 [0.353, 0.407] | 0.265 [0.241, 0.290] | 1225 | 773.952 | 0.323 | 0.990 | 0.019 | 0.006 | 1 | 5.997 | 19.855 | 11.937 | 0.024 | 0.004 | 0.043 | 91 | 62 | 0.023 |
+| vgc_kind_b_fmt | 0.592 [0.563, 0.620] | 0.351 [0.323, 0.377] | 0.236 [0.211, 0.259] | 1225 | 1107.456 | 0.032 | 0.984 | 0.016 | 0.009 | 1 | 3.784 | 12.156 | 19.577 | -0.006 | -0.020 | 0.008 | 33 | 40 | 0.483 |
+| vgc_kind_b_rmopt | 0.547 [0.518, 0.573] | 0.454 [0.425, 0.481] | 0.318 [0.293, 0.344] | 1225 | 622.193 | 0.456 | 0.986 | 0.016 | 0.009 | 0 | 5.067 | 17.376 | 12.679 | 0.077 | 0.051 | 0.103 | 183 | 89 | 0.000 |
+| vgc_kind_b_short | 0.587 [0.558, 0.615] | 0.352 [0.325, 0.378] | 0.238 [0.213, 0.260] | 1225 | 1098.131 | 0.040 | 0.984 | 0.017 | 0.010 | 2 | 4.641 | 15.098 | 16.059 | -0.004 | -0.019 | 0.010 | 37 | 42 | 0.653 |
 | vgc_kind_d03 | 0.552 [0.524, 0.580] | 0.328 [0.302, 0.354] | 0.224 [0.200, 0.247] | 1225 | 970.611 | 0.151 | 0.979 | 0.013 | 0.008 | 2 | 3.788 | 12.258 | 19.887 | -0.018 | -0.037 | 0.000 | 54 | 76 | 0.065 |
 | vgc_kind_d06 | 0.559 [0.531, 0.587] | 0.336 [0.309, 0.362] | 0.226 [0.202, 0.250] | 1225 | 1040.855 | 0.090 | 0.984 | 0.018 | 0.008 | 0 | 3.885 | 12.603 | 19.629 | -0.016 | -0.032 | 0.001 | 43 | 62 | 0.078 |
 | vgc_kind_d07 | 0.586 [0.558, 0.615] | 0.347 [0.320, 0.373] | 0.232 [0.207, 0.256] | 1225 | 1083.553 | 0.052 | 0.985 | 0.017 | 0.008 | 0 | 3.837 | 12.140 | 19.951 | -0.010 | -0.025 | 0.006 | 38 | 50 | 0.241 |
@@ -2045,19 +2165,27 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text@0.7 | 0.662 [0.631, 0.692] | 1000 | 5293.000 | 0.139 | 1.000 | 0.006 | 0.000 | 0 | 2.077 | 2.974 | 7.459 | -0.017 | -0.039 | 0.005 | 53 | 70 | 0.149 |
 | vgc_text@0.5 | 0.562 [0.533, 0.593] | 1000 | 3453.000 | 0.438 | 1.000 | 0.011 | 0.000 | 0 | 0.939 | 1.405 | 18.989 | -0.117 | -0.144 | -0.090 | 41 | 158 | 0.000 |
 | bm25top10 | 0.541 [0.511, 0.573] | 1000 | 314.009 | 0.949 | 0.991 | 0.035 | 0.002 | 0 | 2.026 | 2.721 | 6.585 | -0.138 | -0.168 | -0.108 | 57 | 195 | 0.000 |
+| bm25top10_vgc_kind_b | 0.523 [0.491, 0.554] | 1000 | 277.547 | 0.955 | 0.987 | 0.025 | 0.002 | 0 | 4.273 | 6.423 | 3.257 | -0.156 | -0.188 | -0.125 | 61 | 217 | 0.000 |
 | bm25top10_vgc_text@0.8 | 0.523 [0.491, 0.554] | 1000 | 277.547 | 0.955 | 0.986 | 0.026 | 0.002 | 0 | 2.340 | 3.132 | 5.785 | -0.156 | -0.188 | -0.125 | 61 | 217 | 0.000 |
 | bm25top20 | 0.575 [0.545, 0.607] | 1000 | 639.917 | 0.896 | 0.993 | 0.041 | 0.001 | 0 | 2.059 | 2.866 | 6.859 | -0.104 | -0.134 | -0.076 | 62 | 166 | 0.000 |
+| bm25top20_vgc_kind_b | 0.552 [0.521, 0.583] | 1000 | 560.566 | 0.909 | 0.995 | 0.022 | 0.000 | 0 | 5.825 | 8.105 | 2.431 | -0.127 | -0.159 | -0.097 | 67 | 194 | 0.000 |
 | bm25top3 | 0.467 [0.435, 0.497] | 1000 | 92.969 | 0.985 | 0.944 | 0.076 | 0.003 | 0 | 0.829 | 1.310 | 15.954 | -0.212 | -0.243 | -0.182 | 42 | 254 | 0.000 |
+| bm25top3_vgc_kind_b | 0.464 [0.433, 0.493] | 1000 | 81.161 | 0.987 | 0.954 | 0.058 | 0.002 | 0 | 2.065 | 2.875 | 6.374 | -0.215 | -0.246 | -0.185 | 45 | 260 | 0.000 |
 | bm25top40 | 0.611 [0.581, 0.642] | 1000 | 1324.464 | 0.784 | 1.000 | 0.011 | 0.001 | 0 | 4.687 | 6.381 | 3.088 | -0.068 | -0.096 | -0.041 | 68 | 136 | 0.000 |
 | bm25top5 | 0.500 [0.469, 0.532] | 1000 | 155.934 | 0.975 | 0.962 | 0.039 | 0.001 | 0 | 1.432 | 1.910 | 9.142 | -0.179 | -0.210 | -0.149 | 53 | 232 | 0.000 |
+| bm25top5_vgc_kind_b | 0.487 [0.456, 0.518] | 1000 | 136.973 | 0.978 | 0.964 | 0.027 | 0.002 | 0 | 2.396 | 3.378 | 5.538 | -0.192 | -0.224 | -0.160 | 56 | 248 | 0.000 |
 | bm25top5_vgc_text@0.8 | 0.488 [0.457, 0.520] | 1000 | 136.973 | 0.978 | 0.966 | 0.026 | 0.002 | 0 | 1.390 | 1.828 | 9.427 | -0.191 | -0.223 | -0.159 | 56 | 247 | 0.000 |
 | dense10 | 0.688 [0.660, 0.716] | 1000 | 303.923 | 0.951 | 1.000 | 0.002 | 0.000 | 0 | 2.394 | 3.216 | 5.492 | 0.009 | -0.017 | 0.034 | 87 | 78 | 0.534 |
 | dense10_vgc@0.5 | 0.600 [0.569, 0.630] | 1000 | 165.294 | 0.973 | 0.999 | 0.001 | 0.001 | 0 | 1.502 | 2.118 | 9.179 | -0.079 | -0.108 | -0.050 | 74 | 153 | 0.000 |
+| dense10_vgc_kind_b | 0.644 [0.615, 0.674] | 1000 | 262.687 | 0.957 | 0.992 | 0.002 | 0.000 | 0 | 1.178 | 1.744 | 11.616 | -0.035 | -0.063 | -0.008 | 83 | 118 | 0.016 |
 | dense10_vgc_text@0.8 | 0.645 [0.616, 0.675] | 1000 | 262.687 | 0.957 | 1.000 | 0.002 | 0.000 | 0 | 2.250 | 3.049 | 5.926 | -0.034 | -0.062 | -0.006 | 85 | 119 | 0.021 |
 | dense20 | 0.706 [0.678, 0.735] | 1000 | 610.657 | 0.901 | 1.000 | 0.000 | 0.000 | 0 | 1.848 | 2.642 | 7.726 | 0.027 | 0.002 | 0.051 | 96 | 69 | 0.043 |
+| dense20_vgc_kind_b | 0.661 [0.632, 0.690] | 1000 | 526.919 | 0.914 | 1.000 | 0.000 | 0.000 | 0 | 2.914 | 3.893 | 5.067 | -0.018 | -0.047 | 0.011 | 98 | 116 | 0.245 |
 | dense3 | 0.615 [0.585, 0.645] | 1000 | 91.032 | 0.985 | 0.990 | 0.011 | 0.001 | 0 | 1.176 | 1.618 | 11.529 | -0.064 | -0.093 | -0.036 | 73 | 137 | 0.000 |
+| dense3_vgc_kind_b | 0.594 [0.564, 0.625] | 1000 | 76.610 | 0.988 | 0.991 | 0.008 | 0.003 | 0 | 3.056 | 4.399 | 4.274 | -0.085 | -0.114 | -0.056 | 68 | 153 | 0.000 |
 | dense40 | 0.720 [0.692, 0.747] | 1000 | 1228.259 | 0.800 | 1.000 | 0.000 | 0.000 | 0 | 3.461 | 5.091 | 4.419 | 0.041 | 0.019 | 0.063 | 85 | 44 | 0.000 |
 | dense5 | 0.659 [0.629, 0.689] | 1000 | 151.814 | 0.975 | 0.998 | 0.003 | 0.002 | 0 | 1.435 | 1.933 | 9.226 | -0.020 | -0.048 | 0.007 | 85 | 105 | 0.168 |
+| dense5_vgc_kind_b | 0.636 [0.605, 0.666] | 1000 | 129.655 | 0.979 | 0.998 | 0.000 | 0.002 | 0 | 3.283 | 4.698 | 4.137 | -0.043 | -0.072 | -0.014 | 85 | 128 | 0.004 |
 | dense5_vgc_text@0.8 | 0.636 [0.605, 0.666] | 1000 | 129.655 | 0.979 | 0.998 | 0.001 | 0.002 | 0 | 1.357 | 1.796 | 9.615 | -0.043 | -0.072 | -0.014 | 85 | 128 | 0.004 |
 | easytool | 0.670 [0.642, 0.699] | 1000 | 5177.000 | 0.157 | 1.000 | 0.005 | 0.000 | 0 | 1.305 | 1.783 | 10.163 | -0.009 | -0.027 | 0.010 | 40 | 49 | 0.397 |
 | easytool_last@0.5 | 0.611 [0.580, 0.642] | 1000 | 3899.000 | 0.365 | 1.000 | 0.010 | 0.000 | 0 | 1.303 | 1.935 | 12.599 | -0.068 | -0.093 | -0.043 | 46 | 114 | 0.000 |
@@ -2167,6 +2295,10 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_keepstruct@0.8 | 0.995 [0.988, 1.000] | 0.947 [0.928, 0.963] | 600 | 203.237 | 0.238 | 1.000 | 0.000 | 0.000 | 0 | 4.084 | 6.301 | 10.339 | -0.027 | -0.042 | -0.013 | 2 | 18 | 0.000 |
 | vgc_kind_a | 0.998 [0.995, 1.000] | 0.963 [0.947, 0.977] | 600 | 206.028 | 0.228 | 1.000 | 0.000 | 0.000 | 0 | 3.245 | 4.958 | 12.853 | -0.010 | -0.023 | 0.002 | 4 | 10 | 0.180 |
 | vgc_kind_b | 0.998 [0.995, 1.000] | 0.963 [0.947, 0.977] | 600 | 211.015 | 0.209 | 1.000 | 0.000 | 0.000 | 0 | 4.083 | 6.150 | 10.270 | -0.010 | -0.023 | 0.002 | 4 | 10 | 0.180 |
+| vgc_kind_b_fmt | 0.998 [0.995, 1.000] | 0.970 [0.955, 0.982] | 600 | 221.510 | 0.170 | 1.000 | 0.000 | 0.000 | 0 | 1.847 | 2.812 | 23.490 | -0.003 | -0.015 | 0.007 | 4 | 6 | 0.754 |
+| vgc_kind_b_rmopt | 0.997 [0.992, 1.000] | 0.723 [0.687, 0.760] | 600 | 167.382 | 0.373 | 1.000 | 0.000 | 0.000 | 0 | 2.956 | 4.566 | 12.948 | -0.250 | -0.287 | -0.215 | 3 | 153 | 0.000 |
+| vgc_kind_b_short | 0.998 [0.995, 1.000] | 0.970 [0.955, 0.982] | 600 | 220.653 | 0.173 | 1.000 | 0.000 | 0.000 | 0 | 1.888 | 2.879 | 22.848 | -0.003 | -0.015 | 0.007 | 4 | 6 | 0.754 |
+| vgc_kind_b_slimopt | 0.998 [0.995, 1.000] | 0.922 [0.898, 0.942] | 600 | 191.348 | 0.283 | 1.000 | 0.000 | 0.000 | 0 | 3.268 | 5.225 | 13.098 | -0.052 | -0.073 | -0.032 | 4 | 35 | 0.000 |
 | vgc_kind_d03 | 0.998 [0.995, 1.000] | 0.963 [0.947, 0.977] | 600 | 205.927 | 0.228 | 1.000 | 0.000 | 0.000 | 0 | 3.238 | 5.029 | 12.948 | -0.010 | -0.023 | 0.002 | 4 | 10 | 0.180 |
 | vgc_kind_d06 | 0.998 [0.995, 1.000] | 0.963 [0.947, 0.977] | 600 | 209.050 | 0.216 | 1.000 | 0.000 | 0.000 | 0 | 2.880 | 4.465 | 15.138 | -0.010 | -0.023 | 0.002 | 4 | 10 | 0.180 |
 | vgc_kind_d07 | 0.998 [0.995, 1.000] | 0.963 [0.947, 0.977] | 600 | 210.935 | 0.209 | 1.000 | 0.000 | 0.000 | 0 | 3.271 | 5.004 | 12.833 | -0.010 | -0.023 | 0.002 | 4 | 10 | 0.180 |
@@ -2233,6 +2365,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.720 [0.651, 0.789] | 0.440 [0.366, 0.514] | 0.354 [0.286, 0.429] | 175 | 945.400 | 0.154 | 0.977 | 0.006 | 0.006 | 0 | 7.010 | 28.109 | 10.701 | 0.017 | -0.034 | 0.069 | 13 | 10 | 0.678 |
 | vgc_kind_b | 0.731 [0.663, 0.794] | 0.429 [0.354, 0.503] | 0.337 [0.269, 0.406] | 175 | 1038.137 | 0.071 | 0.977 | 0.006 | 0.006 | 0 | 7.391 | 27.908 | 10.419 | 0.000 | -0.046 | 0.046 | 8 | 8 | 1.000 |
 | vgc_kind_b_dropopt | 0.731 [0.669, 0.800] | 0.537 [0.463, 0.611] | 0.440 [0.366, 0.514] | 175 | 726.937 | 0.349 | 0.989 | 0.006 | 0.000 | 0 | 6.211 | 26.473 | 11.244 | 0.103 | 0.046 | 0.160 | 24 | 6 | 0.001 |
+| vgc_kind_b_fmt | 0.737 [0.674, 0.800] | 0.446 [0.377, 0.520] | 0.343 [0.274, 0.417] | 175 | 1064.566 | 0.047 | 0.983 | 0.006 | 0.011 | 0 | 4.282 | 14.853 | 19.173 | 0.006 | -0.040 | 0.051 | 9 | 8 | 1.000 |
+| vgc_kind_b_rmopt | 0.663 [0.589, 0.731] | 0.543 [0.469, 0.623] | 0.423 [0.349, 0.497] | 175 | 578.617 | 0.482 | 0.989 | 0.006 | 0.006 | 0 | 5.462 | 23.879 | 11.397 | 0.086 | 0.017 | 0.160 | 28 | 13 | 0.028 |
+| vgc_kind_b_short | 0.737 [0.669, 0.800] | 0.446 [0.371, 0.520] | 0.343 [0.269, 0.417] | 175 | 1057.994 | 0.053 | 0.989 | 0.006 | 0.006 | 0 | 4.338 | 16.090 | 18.453 | 0.006 | -0.040 | 0.051 | 8 | 7 | 1.000 |
 | vgc_kind_d03 | 0.731 [0.663, 0.794] | 0.451 [0.377, 0.526] | 0.366 [0.297, 0.440] | 175 | 936.583 | 0.162 | 0.983 | 0.006 | 0.006 | 0 | 6.929 | 25.473 | 10.561 | 0.029 | -0.029 | 0.086 | 15 | 10 | 0.424 |
 | vgc_kind_d06 | 0.737 [0.674, 0.800] | 0.463 [0.394, 0.537] | 0.366 [0.297, 0.440] | 175 | 1015.309 | 0.091 | 0.983 | 0.006 | 0.006 | 0 | 6.404 | 22.813 | 11.765 | 0.029 | -0.011 | 0.069 | 9 | 4 | 0.267 |
 | vgc_kind_d07 | 0.731 [0.663, 0.794] | 0.429 [0.354, 0.503] | 0.337 [0.269, 0.406] | 175 | 1037.806 | 0.071 | 0.977 | 0.006 | 0.006 | 0 | 7.334 | 27.256 | 10.494 | 0.000 | -0.046 | 0.046 | 8 | 8 | 1.000 |
@@ -2301,6 +2436,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.631 [0.602, 0.658] | 0.373 [0.346, 0.400] | 0.247 [0.221, 0.270] | 1225 | 983.726 | 0.140 | 0.988 | 0.008 | 0.002 | 0 | 9.363 | 31.492 | 8.179 | -0.011 | -0.029 | 0.007 | 55 | 69 | 0.243 |
 | vgc_kind_b | 0.672 [0.644, 0.696] | 0.387 [0.360, 0.415] | 0.263 [0.238, 0.287] | 1225 | 1073.900 | 0.061 | 0.985 | 0.011 | 0.006 | 0 | 8.607 | 28.354 | 9.244 | 0.005 | -0.011 | 0.021 | 52 | 46 | 0.614 |
 | vgc_kind_b_dropopt | 0.643 [0.614, 0.670] | 0.424 [0.395, 0.452] | 0.279 [0.254, 0.304] | 1225 | 762.904 | 0.333 | 0.993 | 0.008 | 0.002 | 0 | 6.911 | 25.066 | 10.645 | 0.021 | 0.000 | 0.042 | 99 | 73 | 0.056 |
+| vgc_kind_b_fmt | 0.666 [0.640, 0.692] | 0.374 [0.348, 0.402] | 0.256 [0.233, 0.282] | 1225 | 1099.147 | 0.039 | 0.987 | 0.012 | 0.007 | 0 | 4.639 | 14.809 | 17.784 | -0.002 | -0.017 | 0.014 | 43 | 45 | 0.915 |
+| vgc_kind_b_rmopt | 0.607 [0.580, 0.635] | 0.487 [0.460, 0.515] | 0.334 [0.309, 0.360] | 1225 | 611.090 | 0.466 | 0.993 | 0.009 | 0.004 | 0 | 6.100 | 23.478 | 11.016 | 0.076 | 0.051 | 0.101 | 169 | 76 | 0.000 |
+| vgc_kind_b_short | 0.662 [0.636, 0.689] | 0.371 [0.344, 0.398] | 0.252 [0.229, 0.277] | 1225 | 1090.011 | 0.047 | 0.989 | 0.011 | 0.003 | 0 | 4.624 | 15.375 | 17.989 | -0.006 | -0.021 | 0.009 | 42 | 49 | 0.530 |
 | vgc_kind_d03 | 0.626 [0.598, 0.653] | 0.366 [0.339, 0.393] | 0.238 [0.216, 0.263] | 1225 | 972.736 | 0.149 | 0.984 | 0.010 | 0.003 | 0 | 7.779 | 25.962 | 9.843 | -0.020 | -0.038 | -0.002 | 51 | 75 | 0.040 |
 | vgc_kind_d06 | 0.669 [0.640, 0.695] | 0.386 [0.359, 0.414] | 0.260 [0.235, 0.285] | 1225 | 1051.389 | 0.081 | 0.990 | 0.011 | 0.002 | 0 | 7.266 | 25.158 | 10.846 | 0.002 | -0.015 | 0.018 | 53 | 51 | 0.922 |
 | vgc_kind_d07 | 0.666 [0.638, 0.691] | 0.384 [0.358, 0.412] | 0.263 [0.238, 0.287] | 1225 | 1073.862 | 0.061 | 0.985 | 0.011 | 0.005 | 1 | 8.065 | 28.318 | 9.698 | 0.005 | -0.011 | 0.020 | 52 | 46 | 0.614 |
@@ -2330,19 +2468,27 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc@0.7 | 0.552 [0.521, 0.583] | 1000 | 5648.000 | 0.081 | 1.000 | 0.052 | 0.000 | 0 | 2.704 | 5.984 | 7.505 | -0.035 | -0.057 | -0.012 | 47 | 82 | 0.003 |
 | vgc@0.5 | 0.486 [0.456, 0.517] | 1000 | 3601.000 | 0.414 | 1.000 | 0.048 | 0.000 | 0 | 1.816 | 3.961 | 8.144 | -0.101 | -0.130 | -0.072 | 63 | 164 | 0.000 |
 | bm25top10 | 0.529 [0.497, 0.562] | 1000 | 314.009 | 0.949 | 0.998 | 0.033 | 0.000 | 0 | 0.694 | 0.960 | 20.031 | -0.058 | -0.087 | -0.030 | 80 | 138 | 0.000 |
+| bm25top10_vgc_kind_b | 0.525 [0.493, 0.556] | 1000 | 292.377 | 0.952 | 1.000 | 0.034 | 0.000 | 0 | 0.647 | 1.283 | 20.490 | -0.062 | -0.092 | -0.033 | 84 | 146 | 0.000 |
 | bm25top10_vgc_text@0.8 | 0.524 [0.492, 0.555] | 1000 | 292.377 | 0.952 | 1.000 | 0.035 | 0.000 | 0 | 0.613 | 0.846 | 22.918 | -0.063 | -0.093 | -0.034 | 84 | 147 | 0.000 |
 | bm25top20 | 0.549 [0.516, 0.581] | 1000 | 639.917 | 0.896 | 1.000 | 0.045 | 0.000 | 0 | 2.473 | 3.423 | 5.881 | -0.038 | -0.068 | -0.009 | 92 | 130 | 0.013 |
+| bm25top20_vgc_kind_b | 0.541 [0.508, 0.573] | 1000 | 599.912 | 0.902 | 1.000 | 0.051 | 0.000 | 0 | 0.955 | 1.984 | 12.742 | -0.046 | -0.076 | -0.016 | 91 | 137 | 0.003 |
 | bm25top3 | 0.463 [0.431, 0.493] | 1000 | 92.969 | 0.985 | 0.979 | 0.062 | 0.000 | 0 | 0.739 | 1.146 | 17.288 | -0.124 | -0.154 | -0.094 | 66 | 190 | 0.000 |
+| bm25top3_vgc_kind_b | 0.463 [0.431, 0.493] | 1000 | 87.118 | 0.986 | 0.980 | 0.058 | 0.000 | 0 | 0.795 | 1.207 | 16.892 | -0.124 | -0.154 | -0.094 | 66 | 190 | 0.000 |
 | bm25top40 | 0.572 [0.541, 0.604] | 1000 | 1324.464 | 0.784 | 1.000 | 0.039 | 0.000 | 0 | 4.338 | 5.963 | 3.695 | -0.015 | -0.045 | 0.013 | 102 | 117 | 0.344 |
 | bm25top5 | 0.494 [0.463, 0.526] | 1000 | 155.934 | 0.975 | 0.992 | 0.034 | 0.000 | 0 | 0.567 | 0.815 | 23.062 | -0.093 | -0.123 | -0.064 | 73 | 166 | 0.000 |
+| bm25top5_vgc_kind_b | 0.494 [0.462, 0.525] | 1000 | 145.053 | 0.976 | 0.992 | 0.032 | 0.000 | 0 | 0.917 | 1.329 | 14.749 | -0.093 | -0.124 | -0.063 | 77 | 170 | 0.000 |
 | bm25top5_vgc_text@0.8 | 0.494 [0.462, 0.525] | 1000 | 145.053 | 0.976 | 0.990 | 0.032 | 0.000 | 0 | 0.343 | 0.462 | 37.979 | -0.093 | -0.124 | -0.063 | 77 | 170 | 0.000 |
 | dense10 | 0.664 [0.635, 0.694] | 1000 | 303.923 | 0.951 | 1.000 | 0.001 | 0.000 | 0 | 0.456 | 0.607 | 29.816 | 0.077 | 0.050 | 0.104 | 144 | 67 | 0.000 |
 | dense10_vgc@0.5 | 0.549 [0.519, 0.581] | 1000 | 188.275 | 0.969 | 1.000 | 0.003 | 0.000 | 0 | 0.617 | 0.858 | 22.951 | -0.038 | -0.068 | -0.009 | 97 | 135 | 0.015 |
+| dense10_vgc_kind_b | 0.660 [0.629, 0.688] | 1000 | 280.555 | 0.954 | 1.000 | 0.001 | 0.000 | 0 | 0.513 | 1.161 | 21.043 | 0.073 | 0.044 | 0.102 | 153 | 80 | 0.000 |
 | dense10_vgc_text@0.8 | 0.658 [0.628, 0.687] | 1000 | 280.555 | 0.954 | 1.000 | 0.001 | 0.000 | 0 | 0.443 | 0.592 | 30.584 | 0.071 | 0.042 | 0.100 | 151 | 80 | 0.000 |
 | dense20 | 0.664 [0.635, 0.693] | 1000 | 610.657 | 0.901 | 1.000 | 0.002 | 0.000 | 0 | 2.426 | 3.332 | 6.078 | 0.077 | 0.050 | 0.104 | 135 | 58 | 0.000 |
+| dense20_vgc_kind_b | 0.666 [0.637, 0.695] | 1000 | 564.020 | 0.908 | 1.000 | 0.002 | 0.000 | 0 | 1.354 | 1.768 | 10.264 | 0.079 | 0.051 | 0.107 | 148 | 69 | 0.000 |
 | dense3 | 0.599 [0.569, 0.630] | 1000 | 91.032 | 0.985 | 0.997 | 0.013 | 0.000 | 0 | 0.993 | 1.360 | 12.930 | 0.012 | -0.017 | 0.041 | 118 | 106 | 0.462 |
+| dense3_vgc_kind_b | 0.600 [0.570, 0.632] | 1000 | 83.517 | 0.986 | 0.998 | 0.012 | 0.000 | 0 | 0.750 | 0.988 | 16.837 | 0.013 | -0.017 | 0.043 | 123 | 110 | 0.432 |
 | dense40 | 0.677 [0.650, 0.706] | 1000 | 1228.259 | 0.800 | 0.999 | 0.004 | 0.000 | 0 | 4.033 | 5.460 | 3.919 | 0.090 | 0.064 | 0.116 | 139 | 49 | 0.000 |
 | dense5 | 0.638 [0.609, 0.669] | 1000 | 151.814 | 0.975 | 1.000 | 0.004 | 0.000 | 0 | 0.531 | 0.752 | 25.835 | 0.051 | 0.022 | 0.080 | 135 | 84 | 0.001 |
+| dense5_vgc_kind_b | 0.631 [0.601, 0.662] | 1000 | 139.649 | 0.977 | 0.998 | 0.003 | 0.000 | 0 | 1.110 | 1.623 | 11.771 | 0.044 | 0.014 | 0.073 | 138 | 94 | 0.005 |
 | dense5_vgc_text@0.8 | 0.631 [0.601, 0.662] | 1000 | 139.649 | 0.977 | 0.998 | 0.003 | 0.000 | 0 | 0.346 | 0.458 | 37.469 | 0.044 | 0.014 | 0.073 | 138 | 94 | 0.005 |
 | easytool | 0.594 [0.563, 0.625] | 1000 | 5037.000 | 0.180 | 1.000 | 0.037 | 0.000 | 0 | 0.701 | 0.990 | 26.342 | 0.007 | -0.012 | 0.027 | 53 | 46 | 0.547 |
 | easytool_last@0.5 | 0.535 [0.505, 0.565] | 1000 | 3817.000 | 0.379 | 1.000 | 0.032 | 0.000 | 0 | 1.201 | 1.722 | 13.069 | -0.052 | -0.081 | -0.023 | 89 | 141 | 0.001 |
@@ -2473,6 +2619,10 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_keepstruct@0.8 | 0.997 [0.992, 1.000] | 0.943 [0.923, 0.962] | 600 | 210.812 | 0.210 | 0.998 | 0.002 | 0.000 | 0 | 1.047 | 1.663 | 40.235 | -0.013 | -0.030 | 0.003 | 8 | 16 | 0.152 |
 | vgc_kind_a | 0.995 [0.988, 1.000] | 0.945 [0.925, 0.963] | 600 | 210.778 | 0.210 | 0.997 | 0.002 | 0.000 | 0 | 0.824 | 1.292 | 52.419 | -0.012 | -0.027 | 0.003 | 6 | 13 | 0.167 |
 | vgc_kind_b | 0.995 [0.988, 1.000] | 0.945 [0.925, 0.963] | 600 | 217.542 | 0.185 | 0.997 | 0.002 | 0.000 | 0 | 0.864 | 1.338 | 49.981 | -0.012 | -0.025 | 0.002 | 4 | 11 | 0.118 |
+| vgc_kind_b_fmt | 0.995 [0.988, 1.000] | 0.958 [0.942, 0.973] | 600 | 225.795 | 0.154 | 0.997 | 0.002 | 0.000 | 0 | 2.689 | 4.216 | 15.746 | 0.002 | -0.008 | 0.012 | 5 | 4 | 1.000 |
+| vgc_kind_b_rmopt | 0.982 [0.972, 0.992] | 0.718 [0.682, 0.753] | 600 | 173.230 | 0.351 | 0.987 | 0.002 | 0.000 | 0 | 1.781 | 2.733 | 21.888 | -0.238 | -0.273 | -0.203 | 3 | 146 | 0.000 |
+| vgc_kind_b_short | 0.995 [0.988, 1.000] | 0.958 [0.942, 0.973] | 600 | 224.862 | 0.157 | 0.997 | 0.002 | 0.000 | 0 | 2.558 | 3.817 | 16.728 | 0.002 | -0.008 | 0.012 | 5 | 4 | 1.000 |
+| vgc_kind_b_slimopt | 0.995 [0.988, 1.000] | 0.875 [0.848, 0.900] | 600 | 197.197 | 0.261 | 0.997 | 0.002 | 0.000 | 0 | 0.796 | 1.218 | 53.435 | -0.082 | -0.107 | -0.058 | 7 | 56 | 0.000 |
 | vgc_kind_d03 | 0.993 [0.987, 0.998] | 0.945 [0.925, 0.963] | 600 | 209.830 | 0.214 | 0.997 | 0.003 | 0.000 | 0 | 0.801 | 1.233 | 52.795 | -0.012 | -0.027 | 0.003 | 6 | 13 | 0.167 |
 | vgc_kind_d06 | 0.995 [0.988, 1.000] | 0.945 [0.927, 0.963] | 600 | 215.172 | 0.194 | 0.997 | 0.002 | 0.000 | 0 | 0.870 | 1.374 | 49.733 | -0.012 | -0.025 | 0.002 | 5 | 12 | 0.143 |
 | vgc_kind_d07 | 0.995 [0.988, 1.000] | 0.947 [0.928, 0.963] | 600 | 217.542 | 0.185 | 0.997 | 0.002 | 0.000 | 0 | 0.808 | 1.232 | 52.164 | -0.010 | -0.023 | 0.002 | 4 | 10 | 0.180 |
@@ -2558,6 +2708,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.646 [0.577, 0.714] | 0.314 [0.251, 0.383] | 0.280 [0.217, 0.349] | 175 | 937.600 | 0.161 | 0.931 | 0.000 | 0.017 | 0 | 1.358 | 4.416 | 52.377 | -0.017 | -0.063 | 0.029 | 7 | 10 | 0.629 |
 | vgc_kind_b | 0.697 [0.629, 0.760] | 0.337 [0.274, 0.411] | 0.286 [0.223, 0.354] | 175 | 1037.280 | 0.072 | 0.954 | 0.000 | 0.017 | 0 | 1.568 | 5.535 | 44.444 | -0.011 | -0.046 | 0.023 | 4 | 6 | 0.754 |
 | vgc_kind_b_dropopt | 0.651 [0.583, 0.720] | 0.320 [0.257, 0.389] | 0.263 [0.200, 0.326] | 175 | 725.531 | 0.351 | 0.943 | 0.000 | 0.017 | 0 | 2.661 | 9.488 | 24.777 | -0.034 | -0.080 | 0.011 | 5 | 11 | 0.210 |
+| vgc_kind_b_fmt | 0.674 [0.611, 0.743] | 0.343 [0.274, 0.411] | 0.297 [0.234, 0.366] | 175 | 1060.549 | 0.051 | 0.931 | 0.000 | 0.017 | 0 | 4.686 | 14.870 | 15.467 | 0.000 | -0.034 | 0.034 | 5 | 5 | 1.000 |
+| vgc_kind_b_rmopt | 0.634 [0.560, 0.709] | 0.514 [0.446, 0.589] | 0.411 [0.337, 0.486] | 175 | 577.320 | 0.483 | 0.943 | 0.000 | 0.011 | 0 | 2.868 | 11.112 | 21.202 | 0.114 | 0.034 | 0.194 | 36 | 16 | 0.008 |
+| vgc_kind_b_short | 0.680 [0.611, 0.749] | 0.337 [0.269, 0.411] | 0.291 [0.229, 0.360] | 175 | 1049.509 | 0.061 | 0.937 | 0.000 | 0.017 | 0 | 4.171 | 15.113 | 15.606 | -0.006 | -0.034 | 0.023 | 3 | 4 | 1.000 |
 | vgc_kind_d03 | 0.669 [0.600, 0.737] | 0.320 [0.257, 0.389] | 0.280 [0.217, 0.349] | 175 | 925.229 | 0.172 | 0.943 | 0.006 | 0.017 | 0 | 1.460 | 4.752 | 47.841 | -0.017 | -0.069 | 0.029 | 8 | 11 | 0.648 |
 | vgc_kind_d06 | 0.674 [0.606, 0.743] | 0.326 [0.263, 0.394] | 0.291 [0.229, 0.360] | 175 | 985.857 | 0.118 | 0.949 | 0.000 | 0.011 | 0 | 1.784 | 6.311 | 40.226 | -0.006 | -0.051 | 0.040 | 7 | 8 | 1.000 |
 | vgc_kind_d07 | 0.669 [0.600, 0.737] | 0.320 [0.257, 0.389] | 0.274 [0.211, 0.343] | 175 | 1037.280 | 0.072 | 0.943 | 0.000 | 0.023 | 0 | 1.445 | 5.027 | 46.001 | -0.023 | -0.063 | 0.017 | 5 | 9 | 0.424 |
@@ -2566,6 +2719,7 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_text_j70b@0.95 | 0.686 [0.617, 0.754] | 0.331 [0.269, 0.406] | 0.286 [0.217, 0.354] | 175 | 1078.783 | 0.034 | 0.949 | 0.000 | 0.011 | 0 | 1.466 | 4.939 | 46.208 | -0.011 | -0.051 | 0.029 | 5 | 7 | 0.774 |
 | vgccee@0.11 | 0.674 [0.606, 0.743] | 0.366 [0.297, 0.440] | 0.303 [0.234, 0.371] | 175 | 993.234 | 0.111 | 0.937 | 0.000 | 0.017 | 0 | 1.478 | 4.839 | 46.462 | 0.006 | -0.029 | 0.040 | 5 | 4 | 1.000 |
 | vgccee@0.22 | 0.674 [0.606, 0.743] | 0.349 [0.280, 0.423] | 0.297 [0.234, 0.366] | 175 | 867.823 | 0.223 | 0.949 | 0.000 | 0.011 | 0 | 2.868 | 10.224 | 23.817 | 0.000 | -0.046 | 0.046 | 8 | 8 | 1.000 |
+| vgccee@0.33 | 0.663 [0.594, 0.731] | 0.349 [0.280, 0.423] | 0.291 [0.223, 0.360] | 175 | 742.994 | 0.335 | 0.949 | 0.000 | 0.023 | 0 | 2.017 | 11.615 | 33.280 | -0.006 | -0.057 | 0.046 | 10 | 11 | 1.000 |
 | vgcs_kind_b@0.11 | 0.680 [0.611, 0.749] | 0.331 [0.269, 0.406] | 0.274 [0.211, 0.343] | 175 | 991.669 | 0.112 | 0.943 | 0.000 | 0.017 | 0 | 1.467 | 4.529 | 45.138 | -0.023 | -0.063 | 0.017 | 4 | 8 | 0.388 |
 | vgcs_kind_b@0.22 | 0.697 [0.629, 0.766] | 0.366 [0.297, 0.440] | 0.303 [0.234, 0.371] | 175 | 868.726 | 0.222 | 0.949 | 0.000 | 0.017 | 0 | 1.398 | 5.362 | 48.112 | 0.006 | -0.040 | 0.051 | 9 | 8 | 1.000 |
 | vgcs_kind_b@0.33 | 0.663 [0.594, 0.731] | 0.314 [0.251, 0.389] | 0.263 [0.200, 0.331] | 175 | 744.623 | 0.334 | 0.937 | 0.000 | 0.011 | 0 | 1.450 | 5.605 | 49.090 | -0.034 | -0.080 | 0.011 | 5 | 11 | 0.210 |
@@ -2639,6 +2793,9 @@ Per method, from no compression in order of saving: the steps where accuracy ros
 | vgc_kind_a | 0.550 [0.522, 0.577] | 0.257 [0.232, 0.282] | 0.191 [0.168, 0.212] | 1225 | 979.966 | 0.143 | 0.949 | 0.026 | 0.015 | 0 | 1.508 | 4.904 | 47.029 | -0.022 | -0.039 | -0.005 | 42 | 69 | 0.013 |
 | vgc_kind_b | 0.582 [0.553, 0.610] | 0.284 [0.259, 0.310] | 0.207 [0.184, 0.229] | 1225 | 1075.171 | 0.060 | 0.937 | 0.020 | 0.016 | 0 | 1.543 | 5.396 | 47.190 | -0.006 | -0.019 | 0.007 | 29 | 36 | 0.457 |
 | vgc_kind_b_dropopt | 0.560 [0.531, 0.587] | 0.281 [0.255, 0.306] | 0.210 [0.186, 0.233] | 1225 | 762.598 | 0.333 | 0.947 | 0.019 | 0.013 | 0 | 3.223 | 12.049 | 21.082 | -0.003 | -0.020 | 0.013 | 50 | 54 | 0.769 |
+| vgc_kind_b_fmt | 0.584 [0.555, 0.611] | 0.291 [0.266, 0.318] | 0.215 [0.190, 0.238] | 1225 | 1096.636 | 0.041 | 0.941 | 0.020 | 0.016 | 0 | 5.179 | 16.989 | 14.321 | 0.002 | -0.011 | 0.015 | 34 | 32 | 0.902 |
+| vgc_kind_b_rmopt | 0.507 [0.478, 0.535] | 0.411 [0.384, 0.438] | 0.287 [0.262, 0.313] | 1225 | 610.911 | 0.466 | 0.943 | 0.018 | 0.011 | 0 | 2.925 | 11.839 | 21.308 | 0.074 | 0.050 | 0.099 | 166 | 75 | 0.000 |
+| vgc_kind_b_short | 0.571 [0.544, 0.598] | 0.283 [0.258, 0.309] | 0.211 [0.188, 0.233] | 1225 | 1085.423 | 0.051 | 0.943 | 0.020 | 0.018 | 0 | 4.753 | 15.633 | 15.452 | -0.002 | -0.014 | 0.011 | 29 | 31 | 0.897 |
 | vgc_kind_d03 | 0.553 [0.525, 0.580] | 0.265 [0.239, 0.290] | 0.196 [0.173, 0.217] | 1225 | 969.305 | 0.152 | 0.952 | 0.027 | 0.016 | 0 | 1.746 | 5.991 | 40.737 | -0.017 | -0.034 | -0.001 | 44 | 65 | 0.055 |
 | vgc_kind_d06 | 0.564 [0.536, 0.591] | 0.268 [0.242, 0.291] | 0.203 [0.180, 0.225] | 1225 | 1035.034 | 0.095 | 0.945 | 0.018 | 0.017 | 0 | 2.075 | 7.431 | 34.981 | -0.010 | -0.024 | 0.004 | 33 | 45 | 0.213 |
 | vgc_kind_d07 | 0.582 [0.554, 0.610] | 0.278 [0.253, 0.304] | 0.207 [0.184, 0.229] | 1225 | 1075.171 | 0.060 | 0.939 | 0.021 | 0.020 | 0 | 1.809 | 6.465 | 40.038 | -0.006 | -0.019 | 0.007 | 29 | 36 | 0.457 |
@@ -3157,6 +3314,12 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | llama3.1_8b-instruct-q8_0 | vgc_kind_b | 3 | 70 | 0.343 | 0.090 | 0.000 | [-0.071, +0.071] | 4 | 4 | 1.000 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_b_dropopt | 1 | 105 | 0.124 | 0.370 | -0.019 | [-0.067, +0.029] | 2 | 4 | 0.688 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_b_dropopt | 3 | 70 | 0.314 | 0.358 | -0.029 | [-0.114, +0.057] | 4 | 6 | 0.754 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_fmt | 1 | 105 | 0.133 | 0.071 | -0.010 | [-0.048, +0.029] | 2 | 3 | 1.000 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_fmt | 3 | 70 | 0.300 | 0.070 | -0.043 | [-0.100, +0.014] | 1 | 4 | 0.375 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_rmopt | 1 | 105 | 0.248 | 0.503 | 0.105 | [+0.019, +0.200] | 18 | 7 | 0.043 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_rmopt | 3 | 70 | 0.329 | 0.492 | -0.014 | [-0.100, +0.086] | 5 | 6 | 1.000 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_short | 1 | 105 | 0.143 | 0.083 | 0.000 | [-0.038, +0.038] | 2 | 2 | 1.000 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_short | 3 | 70 | 0.300 | 0.080 | -0.043 | [-0.114, +0.029] | 2 | 5 | 0.453 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_d03 | 1 | 105 | 0.152 | 0.147 | 0.010 | [-0.048, +0.067] | 5 | 4 | 1.000 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_d03 | 3 | 70 | 0.286 | 0.149 | -0.057 | [-0.143, +0.014] | 2 | 6 | 0.289 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_d06 | 1 | 105 | 0.124 | 0.096 | -0.019 | [-0.057, +0.019] | 1 | 3 | 0.625 |
@@ -3173,6 +3336,8 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | llama3.1_8b-instruct-q8_0 | vgccee@0.11 | 3 | 70 | 0.357 | 0.110 | 0.014 | [-0.043, +0.071] | 3 | 2 | 1.000 |
 | llama3.1_8b-instruct-q8_0 | vgccee@0.22 | 1 | 105 | 0.133 | 0.223 | -0.010 | [-0.048, +0.029] | 2 | 3 | 1.000 |
 | llama3.1_8b-instruct-q8_0 | vgccee@0.22 | 3 | 70 | 0.300 | 0.222 | -0.043 | [-0.129, +0.043] | 4 | 7 | 0.549 |
+| llama3.1_8b-instruct-q8_0 | vgccee@0.33 | 1 | 105 | 0.114 | 0.332 | -0.029 | [-0.086, +0.029] | 3 | 6 | 0.508 |
+| llama3.1_8b-instruct-q8_0 | vgccee@0.33 | 3 | 70 | 0.343 | 0.337 | 0.000 | [-0.071, +0.086] | 4 | 4 | 1.000 |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.11 | 1 | 105 | 0.124 | 0.112 | -0.019 | [-0.067, +0.029] | 3 | 5 | 0.727 |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.11 | 3 | 70 | 0.314 | 0.112 | -0.029 | [-0.100, +0.057] | 3 | 5 | 0.727 |
 | llama3.1_8b-instruct-q8_0 | vgcs_kind_b@0.22 | 1 | 105 | 0.114 | 0.225 | -0.029 | [-0.086, +0.029] | 4 | 7 | 0.549 |
@@ -3305,6 +3470,12 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_b | 3 | 70 | 0.386 | 0.073 | -0.071 | [-0.157, +0.014] | 2 | 7 | 0.180 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_b_dropopt | 1 | 105 | 0.162 | 0.352 | 0.019 | [-0.038, +0.076] | 6 | 4 | 0.754 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_b_dropopt | 3 | 70 | 0.429 | 0.338 | -0.029 | [-0.114, +0.057] | 4 | 6 | 0.754 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_fmt | 1 | 105 | 0.114 | 0.049 | -0.029 | [-0.076, +0.019] | 2 | 5 | 0.453 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_fmt | 3 | 70 | 0.429 | 0.047 | -0.029 | [-0.100, +0.043] | 2 | 4 | 0.688 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_rmopt | 1 | 105 | 0.210 | 0.485 | 0.067 | [-0.029, +0.162] | 18 | 11 | 0.265 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_rmopt | 3 | 70 | 0.429 | 0.472 | -0.029 | [-0.129, +0.071] | 5 | 7 | 0.774 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_short | 1 | 105 | 0.095 | 0.059 | -0.048 | [-0.105, +0.000] | 2 | 7 | 0.180 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_short | 3 | 70 | 0.400 | 0.054 | -0.057 | [-0.129, +0.000] | 1 | 5 | 0.219 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_d03 | 1 | 105 | 0.124 | 0.178 | -0.019 | [-0.076, +0.029] | 3 | 5 | 0.727 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_d03 | 3 | 70 | 0.357 | 0.180 | -0.100 | [-0.186, -0.029] | 1 | 8 | 0.039 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_d06 | 1 | 105 | 0.124 | 0.089 | -0.019 | [-0.086, +0.048] | 5 | 7 | 0.774 |
@@ -3431,6 +3602,12 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_b | 3 | 70 | 0.386 | 0.062 | -0.057 | [-0.143, +0.029] | 3 | 7 | 0.344 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_b_dropopt | 1 | 105 | 0.314 | 0.343 | 0.010 | [-0.067, +0.086] | 9 | 8 | 1.000 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_b_dropopt | 3 | 70 | 0.386 | 0.331 | -0.057 | [-0.157, +0.043] | 5 | 9 | 0.424 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_fmt | 1 | 105 | 0.305 | 0.038 | 0.000 | [-0.048, +0.048] | 3 | 3 | 1.000 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_fmt | 3 | 70 | 0.429 | 0.037 | -0.014 | [-0.086, +0.043] | 2 | 3 | 1.000 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_rmopt | 1 | 105 | 0.438 | 0.475 | 0.133 | [+0.019, +0.257] | 28 | 14 | 0.044 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_rmopt | 3 | 70 | 0.414 | 0.464 | -0.029 | [-0.129, +0.071] | 5 | 7 | 0.774 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_short | 1 | 105 | 0.314 | 0.048 | 0.010 | [-0.048, +0.067] | 5 | 4 | 1.000 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_short | 3 | 70 | 0.429 | 0.044 | -0.014 | [-0.086, +0.057] | 3 | 4 | 1.000 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_d03 | 1 | 105 | 0.257 | 0.164 | -0.048 | [-0.114, +0.019] | 4 | 9 | 0.267 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_d03 | 3 | 70 | 0.329 | 0.166 | -0.114 | [-0.214, -0.014] | 3 | 11 | 0.057 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_d06 | 1 | 105 | 0.295 | 0.108 | -0.010 | [-0.067, +0.048] | 4 | 5 | 1.000 |
@@ -3557,6 +3734,12 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_b | 3 | 70 | 0.457 | 0.070 | 0.014 | [-0.057, +0.086] | 4 | 3 | 1.000 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_b_dropopt | 1 | 105 | 0.371 | 0.355 | 0.105 | [+0.029, +0.181] | 14 | 3 | 0.013 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_b_dropopt | 3 | 70 | 0.543 | 0.341 | 0.100 | [+0.000, +0.200] | 10 | 3 | 0.092 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_fmt | 1 | 105 | 0.248 | 0.049 | -0.019 | [-0.076, +0.038] | 4 | 6 | 0.754 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_fmt | 3 | 70 | 0.486 | 0.045 | 0.043 | [-0.029, +0.114] | 5 | 2 | 0.453 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_rmopt | 1 | 105 | 0.352 | 0.487 | 0.086 | [+0.000, +0.171] | 16 | 7 | 0.093 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_rmopt | 3 | 70 | 0.529 | 0.474 | 0.086 | [-0.029, +0.200] | 12 | 6 | 0.238 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_short | 1 | 105 | 0.248 | 0.056 | -0.019 | [-0.076, +0.029] | 3 | 5 | 0.727 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_short | 3 | 70 | 0.486 | 0.049 | 0.043 | [-0.029, +0.114] | 5 | 2 | 0.453 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_d03 | 1 | 105 | 0.295 | 0.161 | 0.029 | [-0.038, +0.095] | 8 | 5 | 0.581 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_d03 | 3 | 70 | 0.471 | 0.163 | 0.029 | [-0.071, +0.129] | 7 | 5 | 0.774 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_d06 | 1 | 105 | 0.286 | 0.092 | 0.019 | [-0.029, +0.076] | 5 | 3 | 0.727 |
@@ -3695,6 +3878,12 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_b | 3 | 70 | 0.400 | 0.072 | -0.043 | [-0.114, +0.014] | 1 | 4 | 0.375 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_b_dropopt | 1 | 105 | 0.200 | 0.355 | 0.000 | [-0.057, +0.048] | 4 | 4 | 1.000 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_b_dropopt | 3 | 70 | 0.357 | 0.343 | -0.086 | [-0.171, -0.014] | 1 | 7 | 0.070 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_fmt | 1 | 105 | 0.229 | 0.051 | 0.029 | [-0.010, +0.076] | 4 | 1 | 0.375 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_fmt | 3 | 70 | 0.400 | 0.050 | -0.043 | [-0.114, +0.014] | 1 | 4 | 0.375 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_rmopt | 1 | 105 | 0.429 | 0.488 | 0.229 | [+0.114, +0.333] | 32 | 8 | 0.000 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_rmopt | 3 | 70 | 0.386 | 0.477 | -0.057 | [-0.157, +0.043] | 4 | 8 | 0.388 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_short | 1 | 105 | 0.219 | 0.062 | 0.019 | [-0.019, +0.057] | 3 | 1 | 0.625 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_short | 3 | 70 | 0.400 | 0.058 | -0.043 | [-0.100, +0.000] | 0 | 3 | 0.250 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_d03 | 1 | 105 | 0.200 | 0.171 | 0.000 | [-0.057, +0.048] | 4 | 4 | 1.000 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_d03 | 3 | 70 | 0.400 | 0.173 | -0.043 | [-0.129, +0.043] | 4 | 7 | 0.549 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_d06 | 1 | 105 | 0.200 | 0.117 | 0.000 | [-0.048, +0.048] | 3 | 3 | 1.000 |
@@ -3711,6 +3900,8 @@ Content filling per turn: first-turn tasks and the third-turn tasks (`turn3/*`, 
 | qwen2.5_7b-instruct-q8_0 | vgccee@0.11 | 3 | 70 | 0.400 | 0.112 | -0.043 | [-0.100, +0.000] | 0 | 3 | 0.250 |
 | qwen2.5_7b-instruct-q8_0 | vgccee@0.22 | 1 | 105 | 0.229 | 0.223 | 0.029 | [-0.019, +0.076] | 5 | 2 | 0.453 |
 | qwen2.5_7b-instruct-q8_0 | vgccee@0.22 | 3 | 70 | 0.400 | 0.223 | -0.043 | [-0.129, +0.043] | 3 | 6 | 0.508 |
+| qwen2.5_7b-instruct-q8_0 | vgccee@0.33 | 1 | 105 | 0.210 | 0.335 | 0.010 | [-0.048, +0.067] | 6 | 5 | 1.000 |
+| qwen2.5_7b-instruct-q8_0 | vgccee@0.33 | 3 | 70 | 0.414 | 0.335 | -0.029 | [-0.114, +0.057] | 4 | 6 | 0.754 |
 | qwen2.5_7b-instruct-q8_0 | vgcs_kind_b@0.11 | 1 | 105 | 0.200 | 0.112 | 0.000 | [-0.038, +0.038] | 2 | 2 | 1.000 |
 | qwen2.5_7b-instruct-q8_0 | vgcs_kind_b@0.11 | 3 | 70 | 0.386 | 0.112 | -0.057 | [-0.143, +0.014] | 2 | 6 | 0.289 |
 | qwen2.5_7b-instruct-q8_0 | vgcs_kind_b@0.22 | 1 | 105 | 0.238 | 0.225 | 0.038 | [+0.000, +0.086] | 5 | 1 | 0.219 |
@@ -3809,6 +4000,10 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | llama3.1_8b-instruct-q8_0 | vgc_keepstruct@0.8 | 80 | 3 | 13 | 0 | 4 | 60 | 0 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_a | 72 | 4 | 11 | 0 | 3 | 54 | 0 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_b | 70 | 3 | 11 | 0 | 4 | 52 | 0 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_fmt | 64 | 3 | 9 | 0 | 4 | 48 | 0 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_rmopt | 172 | 6 | 17 | 17 | 96 | 36 | 0 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_short | 66 | 3 | 10 | 0 | 4 | 49 | 0 |
+| llama3.1_8b-instruct-q8_0 | vgc_kind_b_slimopt | 138 | 3 | 9 | 0 | 3 | 123 | 0 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_d03 | 76 | 5 | 12 | 0 | 3 | 56 | 0 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_d06 | 72 | 4 | 12 | 0 | 4 | 52 | 0 |
 | llama3.1_8b-instruct-q8_0 | vgc_kind_d07 | 74 | 3 | 12 | 0 | 4 | 55 | 0 |
@@ -3892,6 +4087,10 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | llama3.3_70b-instruct-q4_K_M | vgc_keepstruct@0.8 | 38 | 1 | 5 | 1 | 3 | 27 | 1 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_a | 30 | 1 | 5 | 0 | 1 | 22 | 1 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_b | 33 | 1 | 5 | 0 | 2 | 25 | 0 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_fmt | 29 | 1 | 5 | 0 | 3 | 19 | 1 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_rmopt | 171 | 2 | 9 | 0 | 134 | 22 | 4 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_short | 29 | 1 | 5 | 0 | 2 | 21 | 0 |
+| llama3.3_70b-instruct-q4_K_M | vgc_kind_b_slimopt | 61 | 1 | 6 | 2 | 1 | 50 | 1 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_d03 | 29 | 1 | 5 | 0 | 0 | 21 | 2 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_d06 | 30 | 1 | 5 | 0 | 0 | 23 | 1 |
 | llama3.3_70b-instruct-q4_K_M | vgc_kind_d07 | 32 | 1 | 5 | 0 | 1 | 24 | 1 |
@@ -3964,6 +4163,10 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | qwen2.5_14b-instruct-q8_0 | vgc_keepstruct@0.8 | 42 | 3 | 2 | 0 | 0 | 37 | 0 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_a | 34 | 2 | 3 | 0 | 0 | 29 | 0 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_b | 33 | 2 | 3 | 0 | 0 | 28 | 0 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_fmt | 21 | 2 | 4 | 0 | 0 | 15 | 0 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_rmopt | 162 | 3 | 3 | 2 | 136 | 17 | 1 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_short | 22 | 2 | 4 | 0 | 1 | 15 | 0 |
+| qwen2.5_14b-instruct-q8_0 | vgc_kind_b_slimopt | 74 | 2 | 3 | 0 | 2 | 66 | 1 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_d03 | 34 | 2 | 3 | 0 | 0 | 29 | 0 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_d06 | 34 | 2 | 3 | 0 | 0 | 29 | 0 |
 | qwen2.5_14b-instruct-q8_0 | vgc_kind_d07 | 33 | 2 | 3 | 0 | 0 | 28 | 0 |
@@ -4036,6 +4239,10 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | qwen2.5_32b-instruct-q8_0 | vgc_keepstruct@0.8 | 32 | 3 | 2 | 0 | 0 | 27 | 0 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_a | 22 | 1 | 2 | 0 | 0 | 19 | 0 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_b | 22 | 1 | 2 | 0 | 0 | 19 | 0 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_fmt | 18 | 1 | 1 | 0 | 0 | 16 | 0 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_rmopt | 166 | 2 | 3 | 0 | 140 | 21 | 0 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_short | 18 | 1 | 1 | 0 | 0 | 16 | 0 |
+| qwen2.5_32b-instruct-q8_0 | vgc_kind_b_slimopt | 47 | 1 | 3 | 0 | 1 | 42 | 0 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_d03 | 22 | 1 | 2 | 0 | 0 | 19 | 0 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_d06 | 22 | 1 | 2 | 0 | 0 | 19 | 0 |
 | qwen2.5_32b-instruct-q8_0 | vgc_kind_d07 | 22 | 1 | 2 | 0 | 0 | 19 | 0 |
@@ -4110,6 +4317,10 @@ Checked in order: wrong function, wrong number of calls, an unexpected parameter
 | qwen2.5_7b-instruct-q8_0 | vgc_keepstruct@0.8 | 34 | 1 | 3 | 0 | 0 | 29 | 1 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_a | 33 | 1 | 2 | 0 | 0 | 28 | 2 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_b | 33 | 1 | 3 | 0 | 0 | 27 | 2 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_fmt | 25 | 1 | 3 | 0 | 0 | 19 | 2 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_rmopt | 169 | 3 | 4 | 6 | 123 | 25 | 8 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_short | 25 | 1 | 3 | 0 | 0 | 19 | 2 |
+| qwen2.5_7b-instruct-q8_0 | vgc_kind_b_slimopt | 75 | 1 | 3 | 0 | 1 | 68 | 2 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_d03 | 33 | 2 | 2 | 0 | 0 | 27 | 2 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_d06 | 33 | 1 | 2 | 0 | 0 | 28 | 2 |
 | qwen2.5_7b-instruct-q8_0 | vgc_kind_d07 | 32 | 1 | 3 | 0 | 0 | 26 | 2 |
