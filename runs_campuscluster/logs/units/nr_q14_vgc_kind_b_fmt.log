@@ -1,0 +1,5 @@
+=== 2026-11-20 14:59:45 unit nr_q14_vgc_kind_b_fmt on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+qwen2.5:14b-instruct-q8_0 bfcl/vgc_kind_b_fmt: arguments=0.965 errors=0 248s
+qwen2.5:14b-instruct-q8_0 rotbench/vgc_kind_b_fmt: cf=0.354 errors=0 189s
+qwen2.5:14b-instruct-q8_0 rotbench_noisy/vgc_kind_b_fmt: cf=0.236 errors=1 1487s
+=== 2026-11-20 15:31:55 unit nr_q14_vgc_kind_b_fmt finished
