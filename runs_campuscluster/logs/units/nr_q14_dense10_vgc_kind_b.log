@@ -1,0 +1,24 @@
+=== 2026-11-20 12:45:44 unit nr_q14_dense10_vgc_kind_b on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 286, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 253, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'dense10_vgc_kind_b'
+=== 2026-11-20 12:45:49 unit nr_q14_dense10_vgc_kind_b on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 286, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 253, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'dense10_vgc_kind_b'
+=== 2026-11-20 12:45:55 unit nr_q14_dense10_vgc_kind_b on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 286, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 253, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'dense10_vgc_kind_b'
+=== 2026-11-20 13:57:18 unit nr_q14_dense10_vgc_kind_b on ccc0324, job 12596200 (secondary), NVIDIA RTX A6000
+qwen2.5:14b-instruct-q8_0 metatool/dense10_vgc_kind_b: selection=0.665 errors=0 387s
+=== 2026-11-20 14:03:50 unit nr_q14_dense10_vgc_kind_b finished
