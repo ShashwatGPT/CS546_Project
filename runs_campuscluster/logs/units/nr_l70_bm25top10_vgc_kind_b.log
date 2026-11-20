@@ -1,0 +1,10 @@
+=== 2026-11-20 12:54:53 unit nr_l70_bm25top10_vgc_kind_b on ccc0351, job 12596201 (secondary), NVIDIA A100 80GB PCIe
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 286, in <module>
+    sys.exit(main())
+  File "/scratch/sg129/CS546_Project/examples/run_baselines.py", line 253, in main
+    counts[dataset][condition], args.workers, checkpoint=partial)
+KeyError: 'bm25top10_vgc_kind_b'
+=== 2026-11-20 14:23:13 unit nr_l70_bm25top10_vgc_kind_b on ccc0351, job 12596201 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/bm25top10_vgc_kind_b: selection=0.539 errors=0 1548s
+=== 2026-11-20 14:49:08 unit nr_l70_bm25top10_vgc_kind_b finished
