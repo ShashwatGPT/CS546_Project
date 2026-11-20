@@ -1,0 +1,5 @@
+=== 2026-11-20 14:09:06 unit nr_llama_vgc_kind_b_fmt on ccc0387, job 12596203 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+llama3.1:8b-instruct-q8_0 bfcl/vgc_kind_b_fmt: arguments=0.893 errors=0 737s
+llama3.1:8b-instruct-q8_0 rotbench/vgc_kind_b_fmt: cf=0.200 errors=0 681s
+llama3.1:8b-instruct-q8_0 rotbench_noisy/vgc_kind_b_fmt: cf=0.146 errors=0 3815s
+=== 2026-11-20 15:36:29 unit nr_llama_vgc_kind_b_fmt finished
