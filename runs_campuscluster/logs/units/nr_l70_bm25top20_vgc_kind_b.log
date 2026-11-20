@@ -1,0 +1,3 @@
+=== 2026-11-20 14:49:13 unit nr_l70_bm25top20_vgc_kind_b on ccc0351, job 12596201 (secondary), NVIDIA A100 80GB PCIe
+llama3.3:70b-instruct-q4_K_M metatool/bm25top20_vgc_kind_b: selection=0.564 errors=0 2525s
+=== 2026-11-20 15:31:24 unit nr_l70_bm25top20_vgc_kind_b finished
