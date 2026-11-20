@@ -4094,6 +4094,21 @@
         "partition": "IllinoisComputes-GPU",
         "gpu": "NVIDIA A100-SXM4-80GB"
       }
+    },
+    {
+      "dataset": "metatool",
+      "condition": "bm25top20_vgc_kind_b",
+      "tasks": 1000,
+      "new_tasks": 1000,
+      "errors": 0,
+      "seconds": 1470.8,
+      "finished": "2026-11-20T20:53:46.249274+00:00",
+      "slurm": {
+        "job": "12596203",
+        "node": "ccc0387.campuscluster.illinois.edu",
+        "partition": "IllinoisComputes-GPU",
+        "gpu": "NVIDIA A100-SXM4-80GB"
+      }
     }
   ],
   "server": {
@@ -4115,7 +4130,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "bc427dee3dfe5a4038af52ca6990890cf1f51b40",
+    "git_commit": "1f05dcff9e39a851c4469cf831d40cc5d8a59786",
     "git_dirty": false
   },
   "settings": {
