@@ -1,7 +1,8 @@
 # HANDOFF: the single source of information for CS546 VGC
 
-**As of 17 Nov 2026, 11:45 CST (17:45 UTC).** Latest `shashwat_runs` commit checked: `909685f` (`exp32stats`).
-Last updated by: Anushka's Claude Code session on ICRN.
+**As of 21 Nov 2026, 22:50 UTC.** Latest `shashwat_runs` commit seen: `43c6719`; only the E15 entries were rechecked
+against it (the rest is as of 17 Nov, `909685f`).
+Last updated by: Ishwar's Claude Code session (E15 annotator 2).
 
 This file is the one place a person or an AI agent reads first to pick up this project: what it is, where everything
 lives, what is running, what is left, and what has gone wrong before. It links out for detail instead of copying it.
@@ -61,8 +62,7 @@ are computed once per model, so a τ sweep costs no extra model calls. Details: 
 | Shashwat | `ShashwatGPT` (repo owner) | Coordinator: Campus Cluster pool, `shashwat_runs`, queues and inbox entries for the lanes, all large-model runs and analyses |
 | Anushka | `anushkacodez` | `Anushka_ICRN` lane; E15 annotator 1; PRs #4 and #5 |
 | Atharva | | `Atharva_ICRN` lane (never checked in) |
-| Ishwar | | `Ishwar_ICRN` lane (never checked in) |
-| Annotator 2 | | E15, not assigned yet |
+| Ishwar | | E15 annotator 2 (done, branch `e15-annotator2-labels`); `Ishwar_ICRN` lane (never checked in) |
 
 ### 2.2 Repo and branches
 
@@ -76,6 +76,7 @@ merge: PR #2).
 | `Anushka_ICRN`, `Atharva_ICRN`, `Ishwar_ICRN` | Lane branches: unit results, `progress.txt`, `status.md` only (section 4) |
 | `open-tasks` | PR #4: this file, `CLAUDE.md`, `AGENTS.md` |
 | `e15-annotator1-labels` | PR #5: annotator 1's E15 labels |
+| `e15-annotator2-labels` | Annotator 2's E15 labels, built on `e15-annotator1-labels` (PR not opened yet) |
 | `noisy-by-level` | PR #3: noisy-RoTBench analysis |
 | `shashwat_baselines` | E22: retrieval alone and with VGC on MetaTool |
 | `other_runs` | Plan for every VGC experiment with gpt-4o-mini; nothing run |
@@ -85,6 +86,7 @@ merge: PR #2).
 
 | PR | Branch → base | State | What |
 |---|---|---|---|
+| (not opened yet) | `e15-annotator2-labels` → `shashwat_runs` | Branch pushed (`c1b426f`) | Annotator 2's 200 E15 labels; changes only `label_annotator_2`. Built on PR #5, so merge #5 first |
 | [#5](https://github.com/ShashwatGPT/CS546_Project/pull/5) | `e15-annotator1-labels` → `shashwat_runs` | Open | Annotator 1's 200 E15 labels; changes only `label_annotator_1` in `runs/labels/e15_sheet.csv` |
 | [#4](https://github.com/ShashwatGPT/CS546_Project/pull/4) | `open-tasks` → `shashwat_runs` | Open | This handoff file (was `OPEN_TASKS.md`), `CLAUDE.md`, `AGENTS.md`; docs only |
 | [#3](https://github.com/ShashwatGPT/CS546_Project/pull/3) | `noisy-by-level` → `shashwat_runs` | Open, review requested from Shashwat | Noisy RoTBench by level and turn, clean-vs-noisy robustness, RQ3 with noisy tools separate, third-turn explanation. Merge only when the pool is idle (it changes `examples/`) |
@@ -110,7 +112,8 @@ merge: PR #2).
 
 | Link | What | Owner, access |
 |---|---|---|
-| [E15 Atom Labels](https://claude.ai/artifact/MKgwqBrNaLxZqQYpcitoh4) | Blind labelling page for the 200 E15 atoms (0/1/2 scale, per-annotator saved sets) | Anushka; share with annotator 2 as **Contributor** (Editors can read everyone's labels, Viewers can't save) |
+| [E15 Atom Labels](https://claude.ai/artifact/MKgwqBrNaLxZqQYpcitoh4) | Blind labelling page for the 200 E15 atoms (0/1/2 scale, per-annotator saved sets) | Anushka. Annotator 2 did not use it (see the next row) |
+| [E15 Annotator 2](https://claude.ai/artifact/TrequGDJGykfWuwTVNHckh) | Ishwar's own blind labelling page: same 200 atoms, shuffled (seed 546), no judge fields; its 0/1/2 definitions were written from the semantic judge's prompt, not copied from the E15 Atom Labels page | Ishwar; private |
 | [CS546 VGC To-Do](https://claude.ai/artifact/3VDFcqfX51i9CdFHykJjxt) | Claude Docs to-do list, snapshot of 15 Nov | Anushka; **superseded by this file**, kept for history |
 | Coordinator's Claude session | `https://claude.ai/code/session_012xkKjhayFgwrW5DJeu9tF2` (named in the coordinator's commit messages) | Shashwat; private |
 | AnalysisVGC 10.3 plan | Defines Exp 1–32 and VGC-CEE | **Not in the repo and no link known** (open task, section 6.1) |
@@ -123,7 +126,7 @@ merge: PR #2).
 | `Atharva_ICRN`, `Ishwar_ICRN` | Never checked in. Units went back to Campus Cluster after the 16 Nov 18:00Z deadline; the unclaimed 7B/8B ones became `Anushka_ICRN` allotment 2. Queues empty |
 | Experiments complete | Exp 1–6, 8, 9, 10, 11, 15, 28, 32 |
 | Experiments in progress | Exp 7, 13, 14, 16 |
-| E15 human labels | Annotator 1: 200 / 200 (114 Faithful, 48 Partial, 38 Unfaithful), in PR #5, not yet in `shashwat_runs`; annotator 2: not started |
+| E15 human labels | Annotator 1: 200 / 200 (114 Faithful, 48 Partial, 38 Unfaithful), in PR #5, not yet in `shashwat_runs`; annotator 2: 200 / 200 (106 Faithful, 48 Partial, 46 Unfaithful), on branch `e15-annotator2-labels` (`c1b426f`), not yet in `shashwat_runs`. The two annotators labelled on different pages with separately written rubrics |
 | PR #3 | Open, waiting for Shashwat's review |
 
 ## 4. Infrastructure and how to run things
@@ -207,7 +210,9 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 ### 6.1 Needs people
 
 - [ ] **E15: merge PR #5** (annotator 1's labels into `shashwat_runs`).
-- [ ] **E15: give annotator 2 access to the labelling page as Contributor**, and have them label all 200 alone.
+- [x] **E15: annotator 2 labels all 200 alone** (Ishwar, on a separate page, 21 Nov; `c1b426f`).
+- [ ] **E15: open the PR for `e15-annotator2-labels` and merge it after PR #5.**
+- [ ] **E15: compare the two labelling pages' 0/1/2 definitions** before reading κ (they were written separately).
 - [ ] **E15: when both are at 200, compute agreement.** Add `examples/e15_agreement.py`: Cohen's κ annotator vs
       annotator and each annotator vs the judge (judge score ≥ 0.8 vs label 2), weighted κ on 0/1/2, split into the
       128 description atoms (LLM judge) and the 72 enum, default and optional-property atoms (rule judges).
@@ -291,7 +296,6 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 ## 9. Open questions
 
 - Where is the AnalysisVGC 10.3 plan, and what are Exp 12 and 29?
-- Who is annotator 2?
 - Will Atharva's and Ishwar's lanes come back, or are they retired?
 - What is the Campus Cluster pool's current count of units left? (Only `campuscluster_pool.py status` on the cluster knows.)
 
@@ -299,6 +303,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 | Date (UTC) | What | Where |
 |---|---|---|
+| 2026-11-21 | E15: annotator 2 (Ishwar) finished 200/200 on a separate blind page; labels on branch `e15-annotator2-labels` | `c1b426f` |
 | 2026-11-17 | Exp 16 VGC-CEE scoring units landing on Campus Cluster | `e989536` |
 | 2026-11-17 | Exp 32 complete on Campus Cluster: familiarity for all 5 models, then `exp32stats` and its analysis (68 of 75 intervals exclude 0) | `4d577f5` … `1215b5b`, `909685f` |
 | 2026-11-17 | Exp 15 analysis script (clean-name vs noisy-name VGC scores); Exp 11 complete; Exp 13 with Llama 70B | `a4bc03f` |
