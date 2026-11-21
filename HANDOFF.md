@@ -86,7 +86,7 @@ merge: PR #2).
 
 | PR | Branch → base | State | What |
 |---|---|---|---|
-| (not opened yet) | `e15-annotator2-labels` → `shashwat_runs` | Branch pushed (`c1b426f`) | Annotator 2's 200 E15 labels; changes only `label_annotator_2`. Built on PR #5, so merge #5 first |
+| (not opened yet) | `e15-annotator2-labels` → `shashwat_runs` | Branch pushed (`c1b426f`, `78af9c1`) | Annotator 2's 200 E15 labels (changes only `label_annotator_2`) and `examples/e15_agreement.py` with its results. Built on PR #5, so merge #5 first; adds a file to `examples/`, so merge when the pool is idle |
 | [#5](https://github.com/ShashwatGPT/CS546_Project/pull/5) | `e15-annotator1-labels` → `shashwat_runs` | Open | Annotator 1's 200 E15 labels; changes only `label_annotator_1` in `runs/labels/e15_sheet.csv` |
 | [#4](https://github.com/ShashwatGPT/CS546_Project/pull/4) | `open-tasks` → `shashwat_runs` | Open | This handoff file (was `OPEN_TASKS.md`), `CLAUDE.md`, `AGENTS.md`; docs only |
 | [#3](https://github.com/ShashwatGPT/CS546_Project/pull/3) | `noisy-by-level` → `shashwat_runs` | Open, review requested from Shashwat | Noisy RoTBench by level and turn, clean-vs-noisy robustness, RQ3 with noisy tools separate, third-turn explanation. Merge only when the pool is idle (it changes `examples/`) |
@@ -213,9 +213,10 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 - [x] **E15: annotator 2 labels all 200 alone** (Ishwar, on a separate page, 21 Nov; `c1b426f`).
 - [ ] **E15: open the PR for `e15-annotator2-labels` and merge it after PR #5.**
 - [ ] **E15: compare the two labelling pages' 0/1/2 definitions** before reading κ (they were written separately).
-- [ ] **E15: when both are at 200, compute agreement.** Add `examples/e15_agreement.py`: Cohen's κ annotator vs
-      annotator and each annotator vs the judge (judge score ≥ 0.8 vs label 2), weighted κ on 0/1/2, split into the
-      128 description atoms (LLM judge) and the 72 enum, default and optional-property atoms (rule judges).
+- [x] **E15: compute agreement**: `examples/e15_agreement.py` → `runs/analysis/e15_agreement.{csv,md}` (`78af9c1`,
+      on `e15-annotator2-labels`). All 200: annotator κ 0.51 [0.41, 0.60], weighted 0.60; each annotator vs the judge
+      (label 2 vs score ≥ 0.8) κ 0.50 and 0.56. Text atoms (LLM judge): annotator κ 0.35, vs judge 0.44 and 0.50.
+      Value atoms (rule judges): annotator κ 0.78, vs judge 0.62 and 0.67.
 - [ ] **PR #3: Shashwat to review, then merge when the pool is idle** (a worker whose `examples/` differ fails
       `check_environment.py`).
 - [ ] **PR #4: review and merge** this file.
@@ -303,6 +304,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 | Date (UTC) | What | Where |
 |---|---|---|
+| 2026-11-21 | E15 agreement script and results (annotator κ 0.51; text atoms 0.35, value atoms 0.78) | `78af9c1` |
 | 2026-11-21 | E15: annotator 2 (Ishwar) finished 200/200 on a separate blind page; labels on branch `e15-annotator2-labels` | `c1b426f` |
 | 2026-11-17 | Exp 16 VGC-CEE scoring units landing on Campus Cluster | `e989536` |
 | 2026-11-17 | Exp 32 complete on Campus Cluster: familiarity for all 5 models, then `exp32stats` and its analysis (68 of 75 intervals exclude 0) | `4d577f5` … `1215b5b`, `909685f` |
