@@ -114,7 +114,7 @@ merge: PR #2).
 |---|---|---|
 | [E15 Atom Labels](https://claude.ai/artifact/MKgwqBrNaLxZqQYpcitoh4) | Blind labelling page for the 200 E15 atoms (0/1/2 scale, per-annotator saved sets) | Anushka. Annotator 2 did not use it (see the next row) |
 | [E15 Annotator 2](https://claude.ai/artifact/TrequGDJGykfWuwTVNHckh) | Ishwar's own blind labelling page: same 200 atoms, shuffled (seed 546), no judge fields; its 0/1/2 definitions were written from the semantic judge's prompt, not copied from the E15 Atom Labels page | Ishwar; private |
-| [ToolQA Experiment Plan](https://claude.ai/artifact/1miUDoEgxuTy2KhvJU29xY) | Proposal to run ToolQA end to end with VGC-compressed schemas (8 conditions, 2 models, pilot gate); repo copy in `docs/toolqa_plan.md` | Ishwar; private until shared |
+| [ToolQA Experiment Plan](https://claude.ai/artifact/1miUDoEgxuTy2KhvJU29xY) | Proposal to run ToolQA end to end with VGC-compressed schemas (8 conditions, 2 models, pilot gate); repo copy in `docs/toolqa_plan.md` | Ishwar; anyone with the link can view |
 | [CS546 VGC To-Do](https://claude.ai/artifact/3VDFcqfX51i9CdFHykJjxt) | Claude Docs to-do list, snapshot of 15 Nov | Anushka; **superseded by this file**, kept for history |
 | Coordinator's Claude session | `https://claude.ai/code/session_012xkKjhayFgwrW5DJeu9tF2` (named in the coordinator's commit messages) | Shashwat; private |
 | AnalysisVGC 10.3 plan | Defines Exp 1–32 and VGC-CEE | **Not in the repo and no link known** (open task, section 6.1) |
