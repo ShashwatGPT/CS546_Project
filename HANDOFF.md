@@ -114,6 +114,7 @@ merge: PR #2).
 |---|---|---|
 | [E15 Atom Labels](https://claude.ai/artifact/MKgwqBrNaLxZqQYpcitoh4) | Blind labelling page for the 200 E15 atoms (0/1/2 scale, per-annotator saved sets) | Anushka. Annotator 2 did not use it (see the next row) |
 | [E15 Annotator 2](https://claude.ai/artifact/TrequGDJGykfWuwTVNHckh) | Ishwar's own blind labelling page: same 200 atoms, shuffled (seed 546), no judge fields; its 0/1/2 definitions were written from the semantic judge's prompt, not copied from the E15 Atom Labels page | Ishwar; private |
+| [ToolQA Experiment Plan](https://claude.ai/artifact/1miUDoEgxuTy2KhvJU29xY) | Proposal to run ToolQA end to end with VGC-compressed schemas (8 conditions, 2 models, pilot gate); repo copy in `docs/toolqa_plan.md` | Ishwar; private until shared |
 | [CS546 VGC To-Do](https://claude.ai/artifact/3VDFcqfX51i9CdFHykJjxt) | Claude Docs to-do list, snapshot of 15 Nov | Anushka; **superseded by this file**, kept for history |
 | Coordinator's Claude session | `https://claude.ai/code/session_012xkKjhayFgwrW5DJeu9tF2` (named in the coordinator's commit messages) | Shashwat; private |
 | AnalysisVGC 10.3 plan | Defines Exp 1–32 and VGC-CEE | **Not in the repo and no link known** (open task, section 6.1) |
@@ -220,6 +221,9 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 - [ ] **PR #3: Shashwat to review, then merge when the pool is idle** (a worker whose `examples/` differ fails
       `check_environment.py`).
 - [ ] **PR #4: review and merge** this file.
+- [ ] **Decide on the ToolQA downstream experiment** (run it or keep it as future work; if run, who owns it).
+      Plan: `docs/toolqa_plan.md` ([live doc](https://claude.ai/artifact/1miUDoEgxuTy2KhvJU29xY)). It would reverse
+      the "no fourth benchmark" line in `TODOs.md`; pilot first (about 5–13 GPU-hours), full run 45–130.
 - [ ] **Commit or link the AnalysisVGC 10.3 plan.** Exp 1–32 and VGC-CEE are defined there; it isn't in the repo.
 - [ ] **Update `lanes/ALLOTMENT.md`** (coordinator): its log stops at allotment 1.
 
@@ -304,6 +308,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 | Date (UTC) | What | Where |
 |---|---|---|
+| 2026-11-21 | ToolQA experiment plan proposed (awaiting team decision) | `docs/toolqa_plan.md` |
 | 2026-11-21 | E15 agreement script and results (annotator κ 0.51; text atoms 0.35, value atoms 0.78) | `78af9c1` |
 | 2026-11-21 | E15: annotator 2 (Ishwar) finished 200/200 on a separate blind page; labels on branch `e15-annotator2-labels` | `c1b426f` |
 | 2026-11-17 | Exp 16 VGC-CEE scoring units landing on Campus Cluster | `e989536` |
