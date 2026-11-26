@@ -1,0 +1,3 @@
+=== 2026-11-26 03:53:41 unit ho_llama_vgc@0.5 on ccc0424, job 12749444 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 bfcl/vgc@0.5: arguments=0.520 errors=0 1605s
+=== 2026-11-26 04:20:27 unit ho_llama_vgc@0.5 finished
