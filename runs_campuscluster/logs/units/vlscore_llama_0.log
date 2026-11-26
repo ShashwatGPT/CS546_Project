@@ -1,0 +1,15 @@
+=== 2026-11-26 01:22:58 unit vlscore_llama_0 on ccc0421, job 12749445 (secondary), NVIDIA H100 80GB HBM3
+compress llama3.1:8b-instruct-q8_0 shard 0/3: 0 done, 424 to go
+  50/424 tools
+  100/424 tools
+  150/424 tools
+=== 2026-11-26 05:44:02 unit vlscore_llama_0 on ccc0421, job 12750989 (secondary), NVIDIA H100 80GB HBM3
+compress llama3.1:8b-instruct-q8_0 shard 0/3: 153 done, 271 to go
+  50/271 tools
+  100/271 tools
+  150/271 tools
+  200/271 tools
+  250/271 tools
+  271/271 tools
+compress done: 271 tools, 0 failed
+=== 2026-11-26 07:52:58 unit vlscore_llama_0 finished
