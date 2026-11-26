@@ -1,0 +1,32 @@
+=== 2026-11-26 00:27:03 unit tqscore_qwen on ccc0424, job 12749442 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+RetrieveAgenda: 5 atoms, judge failures 0
+  0.30 description: 'Retrieve the agenda entries most related to the provided keyword.' -- Candidate preserves core retrieval capability but misses critical details: specific output limit (3 entries), corpus context (personal event
+  0.85 description/0: 'Retrieve the event agenda for a given keyword.' -- Candidate preserves core functionality (retrieving agenda items based on keywords) but omits specific constraint 'most related' and replaces
+  0.30 description/1: 'The agenda corpus holds structured meeting notes and event details from various ' -- Candidate captures the general purpose (holding event data) but fails to specify critical structural details found in reference: 'short desc
+  0.50 description/2: 'Returns a list of agenda entries that are most relevant to the provided keyword ' -- Candidate preserves the core function (returning relevant entries based on a query) but fails to specify the exact quantity ('three') and ch
+  0.30 parameters/properties/keyword/description: 'for which the system will search the agenda corpus to find the most relevant ent' -- Candidate captures the core intent (searching an agenda corpus for relevant entries) but fails to specify the input format (free-text query 
+Calculate: 7 atoms, judge failures 0
+  0.50 description: 'Calculate a mathematical formula and return the result of the evaluation.' -- The candidate preserves the core capability (calculating formulas) but misses specific constraints found in the reference: the requirement t
+  0.50 description/0: 'Calculate arithmetic operations on values.' -- The candidate preserves the core capability of performing calculations but fails to specify the required input format (mathematical formula)
+  0.60 description/1: 'Calculate a mathematical formula and return the numeric result. Use this tool fo' -- Candidate preserves core capability (arithmetic/statistical calculation) but misses specific context from reference regarding 'values alread
+  0.00 description/2: 'Calculate a mathematical formula and return the numeric result. Use this tool fo' -- The candidate completely contradicts the reference by claiming the tool performs calculations (mathematical formulas, arithmetic, functions)
+  0.30 parameters/properties/formula/description: '"parameters": {\n    "type": "dict",\n    "properties": {\n      "formula": {\n     ' -- The candidate preserves the core capability of evaluating a formula string but fails to specify allowed operators (+, -, *, /, parentheses) 
+  0.00 parameters/properties/formula/description/0: 'The formula to be evaluated, using available functions like mean, sum, max, min,' -- Candidate completely fails to preserve the reference's core capability (using basic arithmetic operators + - * /) and instead introduces unr
+judge smoke test passed
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 13 to go
+  13/13 tools
+regenerate done: 13 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 13 to go
+  13/13 tools
+judge done: 13 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs_toolqa/vgc/qwen2.5_7b-instruct-q8_0/compressed_tools.json and atom reports for 13 tools
+qwen2.5:7b-instruct-q8_0 catalogue A (13 tools, 2199 tokens): no_desc 57.5%, vgc@0.8 7.9%, vgc@0.5 35.1%, vgc_text@0.8 3.9%, vgc_kind_b 0.9%, last@s 8.3%, random@s 8.0%; last r = 0.84, random atoms = 10
+qwen2.5:7b-instruct-q8_0 catalogue B (25 tools, 4310 tokens): no_desc 48.2%, vgc@0.8 17.3%, vgc@0.5 35.1%, vgc_text@0.8 14.3%, vgc_kind_b 11.2%, last@s 17.2%, random@s 17.2%; last r = 0.56, random atoms = 34
+=== 2026-11-26 00:32:34 unit tqscore_qwen finished
