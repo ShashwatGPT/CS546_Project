@@ -35,6 +35,7 @@ from vgc.baselines import HIST_METHODS, TABLE_METHODS, apply_table, conditions, 
 from vgc.benchmarks import DATASETS, history_messages, load_tasks, messages, score
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / os.environ.get("VGC_DATA_ROOT", "data")  # benchmark files; Exp 26 reads data_heldout
 RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 
 
@@ -198,7 +199,7 @@ def main(argv=None):
     parser.add_argument("--server-settings", default=os.environ.get("VGC_OLLAMA_SETTINGS"),
                         help="How `ollama serve` was started (its environment is not visible to this client)")
     args = parser.parse_args(argv)
-    baselines = ROOT / "data/baselines"
+    baselines = DATA / "baselines"
     table = json.loads((baselines / "compressed_text.json").read_text(encoding="utf-8"))
     counts = json.loads((baselines / "token_counts.json").read_text())[tokenizer_label(args.model)]
     extra = RUNS / "text_baselines"  # E24 selective_context@r (examples/build_selective_context.py)
@@ -231,7 +232,7 @@ def main(argv=None):
                         "tokenizer": tokenizer_label(args.model),
                         "server_settings": args.server_settings}
     for dataset in args.datasets:
-        tasks = load_tasks(dataset, ROOT / "data", args.limit)
+        tasks = load_tasks(dataset, DATA, args.limit)
         for condition in args.conditions:
             path = out / dataset / f"{condition}.jsonl"
             ids = {t.id for t in tasks}

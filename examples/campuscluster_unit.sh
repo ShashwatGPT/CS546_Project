@@ -117,7 +117,18 @@ PYEOF
   rm -rf $smoke
 }
 echo "=== $(date '+%F %T') unit $unit on $(hostname -s), job ${SLURM_JOB_ID:-none} (${SLURM_JOB_PARTITION:-}), ${VGC_GPU:-}"
+# Exp 26: the held-out catalogue has its own benchmark files and results root (examples/fetch_heldout.py)
+if [[ $kind == ho* ]]; then export VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout; fi
 case $kind in
+  hobase) $VENV examples/build_baselines.py --datasets bfcl --device cuda ;;
+  hoscore)
+    smoke_test $m bfcl
+    $PY examples/score_vgc.py --phase regenerate --model $m --datasets bfcl
+    $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets bfcl
+    $PY examples/score_vgc.py --phase compress --model $m --datasets bfcl
+    $VENV examples/build_vgc.py --model $m --datasets bfcl
+    $VENV examples/build_rule_only.py --with-base --datasets bfcl --models $m ;;
+  ho) $PY examples/run_baselines.py --model $m --datasets bfcl --conditions $cond ;;
   base|vgc) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
   score|x10score)
     smoke_test $m rotbench_noisy

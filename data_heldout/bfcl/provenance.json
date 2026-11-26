@@ -1,0 +1,23 @@
+{
+  "dataset": "BFCL v3 live (held-out catalogue, Exp 26)",
+  "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+  "source_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+  "sources": {
+    "live_simple": {
+      "questions_sha256": "b398743e6c0dfd2a87cee97a3bc1b9b90b81edc228c3153a820a93b51186fc00",
+      "answers_sha256": "4a1988780cdd8a723967587614cb84a9f53aa5d6fd37f83c78a0dd7acc2f3d15",
+      "source_items": 258,
+      "sampled": 258
+    },
+    "live_multiple": {
+      "questions_sha256": "af2520ac5bb0b05aa9b8abe14a79b87198e5a3137a707d4f5633c792330f0cee",
+      "answers_sha256": "97e90d59c5bd76c55a2920ce93e5566e9046307d3f558578f085f9d3a56c3084",
+      "source_items": 1053,
+      "sampled": 342
+    }
+  },
+  "seed": 0,
+  "sampling": "every live_simple item; random.Random(seed).sample of live_multiple up to 600 items in all, in file order",
+  "sample_sha256": "dfa67383d43e47475220d142a50ee9d87c0c75214e2a1fa38d9f2e9f378fa0a0",
+  "license": "Apache-2.0 (gorilla repository LICENSE)"
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import platform
 import sys
@@ -22,6 +23,7 @@ from vgc.baselines import apply_table, compressor_for, conditions, descriptions,
 from vgc.benchmarks import DATASETS, load_tasks, messages, tool_block
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / os.environ.get("VGC_DATA_ROOT", "data")  # benchmark files; Exp 26 reads data_heldout
 
 
 class HFTokenizer:
@@ -40,15 +42,16 @@ class HFTokenizer:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "data/baselines")
+    parser.add_argument("--out", type=Path, default=DATA / "baselines")
     parser.add_argument("--device", default="mps")
+    parser.add_argument("--datasets", nargs="+", default=list(DATASETS), choices=DATASETS)
     args = parser.parse_args(argv)
     import torch
     import transformers
     import llmlingua
     from llmlingua import PromptCompressor
 
-    tasks = {d: load_tasks(d, ROOT / "data") for d in DATASETS}
+    tasks = {d: load_tasks(d, DATA) for d in args.datasets}
     texts = sorted({text for ts in tasks.values() for t in ts for tool in t.tools for text in descriptions(tool)})
     print(f"{len(texts)} distinct descriptions across {sum(map(len, tasks.values()))} tasks.", flush=True)
 

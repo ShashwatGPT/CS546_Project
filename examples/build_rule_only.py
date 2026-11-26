@@ -46,6 +46,7 @@ from vgc.benchmarks import DATASETS, load_tasks, messages, tool_block
 from vgc.core import coarsest, is_within
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / os.environ.get("VGC_DATA_ROOT", "data")  # benchmark files; Exp 26 reads data_heldout
 RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")
 CONDITIONS = ("vgc_kind_b_slimopt", "vgc_kind_b_rmopt", "vgc_kind_b_fmt", "vgc_kind_b_short")
 RULE_DATASETS = ("bfcl", "rotbench", "rotbench_noisy")  # MetaTool schemas have no parameters and few format spans
@@ -91,7 +92,7 @@ def rule_deletions(tool, scores):
             short += [c for c in parts[:-1] if not has_format(tool, c)]
     unique = lambda chosen: coarsest(dict.fromkeys(chosen))
     return ({"vgc_kind_b_slimopt": unique(base + slim), "vgc_kind_b_rmopt": unique(base + optional),
-             "vgc_kind_b_fmt": unique(fmt), "vgc_kind_b_short": unique(short)}, optional)
+             "vgc_kind_b_fmt": unique(fmt), "vgc_kind_b_short": unique(short), "vgc_kind_b": base}, optional)
 
 
 def without(data, paths):
@@ -119,11 +120,14 @@ def build(model, args, atomizer, tools, tasks, base_counts):
     if missing:
         raise SystemExit(f"{model}: {len(missing)} tools of {args.datasets} are not scored")
     old = shards.load(folder, "compressed_tools_extra")
-    table = {c: {} for c in CONDITIONS}
+    conditions = CONDITIONS + (("vgc_kind_b",) if args.with_base else ())
+    table = {c: {} for c in conditions}
     for fp, s in scores.items():
         schema = ToolSchema(tools[fp][0])
         deletions, optional = rule_deletions(tools[fp][0], s)
         for c, chosen in deletions.items():
+            if c not in table:
+                continue
             table[c][fp] = atomizer.delete(schema, chosen).to_dict()
         table["vgc_kind_b_rmopt"][fp] = without(table["vgc_kind_b_rmopt"][fp], [a.path for a in optional])
 
@@ -131,7 +135,7 @@ def build(model, args, atomizer, tools, tasks, base_counts):
     for d in args.datasets:
         counts[d] = {}
         none = sum(r[0] for r in base_counts[label][d]["none"].values())
-        for condition in CONDITIONS:
+        for condition in conditions:
             rows = {}
             for task in tasks[d]:
                 compressed = [table[condition][ToolSchema(t).fingerprint()] for t in task.tools]
@@ -164,12 +168,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--datasets", nargs="+", default=list(RULE_DATASETS), choices=DATASETS)
     parser.add_argument("--models", nargs="+", required=True)
+    parser.add_argument("--with-base", action="store_true",
+                        help="also write vgc_kind_b itself (Exp 26: a catalogue examples/build_tier1.py has not built)")
     parser.add_argument("--dry-run", action="store_true", help="print the savings, write nothing")
     args = parser.parse_args(argv)
     atomizer = ToolSchemaAtomizer()
     tools = unique_tools(args.datasets)
-    tasks = {d: load_tasks(d, ROOT / "data") for d in args.datasets}
-    base_counts = json.loads((ROOT / "data/baselines/token_counts.json").read_text())
+    tasks = {d: load_tasks(d, DATA) for d in args.datasets}
+    base_counts = json.loads((DATA / "baselines/token_counts.json").read_text())
     for model in args.models:  # one build per model folder at a time (each writes only its own model's files)
         with (RUNS / "vgc" / slug(model) / ".build.lock.tmp").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)

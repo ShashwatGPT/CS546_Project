@@ -39,6 +39,7 @@ from vgc.baselines import DROP_KINDS, VGC_TEXT_KINDS
 from vgc.benchmarks import DATASETS, load_tasks
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / os.environ.get("VGC_DATA_ROOT", "data")  # benchmark files; Exp 26 reads data_heldout
 RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 NUM_CTX = HYPERPARAMETERS.eval_num_ctx  # the loaded context size; a different value makes Ollama reload the model
 
@@ -51,7 +52,7 @@ def unique_tools(datasets=DATASETS):
     """{fingerprint: (tool dict, [datasets])} over every task's inventory."""
     tools = {}
     for dataset in datasets:
-        for task in load_tasks(dataset, ROOT / "data"):
+        for task in load_tasks(dataset, DATA):
             for tool in task.tools:
                 entry = tools.setdefault(ToolSchema(tool).fingerprint(), (tool, []))
                 if dataset not in entry[1]:

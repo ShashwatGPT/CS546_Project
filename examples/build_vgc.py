@@ -22,6 +22,7 @@ from vgc.baselines import apply_table
 from vgc.benchmarks import DATASETS, load_tasks, messages, tool_block
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / os.environ.get("VGC_DATA_ROOT", "data")  # benchmark files; Exp 26 reads data_heldout
 RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")  # results root; another setting writes its own (e.g. runs_campuscluster)
 
 
@@ -39,7 +40,7 @@ def main(argv=None):
         counts[dataset] = {}
         for condition in table:
             rows = {}
-            for task in load_tasks(dataset, ROOT / "data"):
+            for task in load_tasks(dataset, DATA):
                 tools = [apply_table(tool, condition, table) for tool in task.tools]
                 system, user = messages(task, tools)
                 rows[task.id] = [len(tokenizer.encode(tool_block(task, tools))),

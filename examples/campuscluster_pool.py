@@ -60,7 +60,7 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam")  # units that judge atoms: SCORING_GPU only
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "hoscore")  # units that judge atoms: SCORING_GPU only
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
 E12 = ("vgc_kind_a", "vgc_kind_b")
@@ -85,6 +85,13 @@ NR15 = ("vgc_cn@0.8", "vgc_cn@0.5")  # after nr15score_<m> (examples/score_clean
 # Exp 18-19 (2026-11-20): VGC-CEE (rule-only) tables from examples/build_rule_only.py (unit rulebuild, CPU), all 5
 # models. vgc_kind_b_slimopt is vgc_kind_b_dropopt on RoTBench (no enums or defaults there), so it runs on BFCL only
 NR18 = ("vgc_kind_b_slimopt", "vgc_kind_b_rmopt", "vgc_kind_b_fmt", "vgc_kind_b_short")
+# Exp 26 (2026-11-25): the held-out catalogue (BFCL v3 live_simple + live_multiple, examples/fetch_heldout.py), read from
+# data_heldout/ and written to runs_heldout/ (VGC_DATA_ROOT, VGC_RUNS_ROOT). 7B/8B only. hobase builds the text
+# baselines' tables, hoscore_<m> scores the atoms and builds the VGC and rule-only tables, ho_<m>_<cond> evaluates.
+HO_MODELS = ("qwen", "llama")
+HO_TEXT = ("none", "first@0.5", "last@0.5", "llmlingua2@0.5", "no_desc")
+HO_VGC = ("vgc@0.95", "vgc@0.8", "vgc@0.5", "vgc_text@0.8", "drop_optional_property", "vgc_kind_b", "vgc_kind_b_slimopt",
+          "vgc_kind_b_rmopt", "vgc_kind_b_fmt", "vgc_kind_b_short")
 NR22 = tuple(f"{r}{k}_vgc_kind_b" for r in ("bm25top", "dense") for k in (3, 5, 10, 20))
 # Exp 16 (stage 2): VGC-CEE on Qwen 7B and Llama 8B at Exp 6's budgets; scoring by examples/score_cee.py, noisy RoTBench
 # in 6 shards; ceebuild makes the vgccee@s tables (cee_matching.json); exp16gate applies the pre-stated gate
@@ -246,6 +253,9 @@ def units():
     out += [("exp22build", ())] + [(f"nr_{key}_{c}", ("exp22build",)) for c in NR22 for key in SLUGS]  # token counts first
     out += [("rulebuild", ())] + [(f"nr_{key}_{c}", ("rulebuild",)) for c in NR18 for key in SLUGS]
     out += [(f"exp32fam_{key}", ()) for key in SLUGS]
+    out += [("hobase", ())] + [(f"hoscore_{k}", ("hobase",)) for k in HO_MODELS]
+    out += [(f"ho_{k}_{c}", ("hobase",)) for c in HO_TEXT for k in HO_MODELS]
+    out += [(f"ho_{k}_{c}", (f"hoscore_{k}",)) for c in HO_VGC for k in HO_MODELS]
     out += [("exp32stats", tuple(f"exp32fam_{key}" for key in SLUGS))]
     return out
 
@@ -377,6 +387,12 @@ def unit_paths(unit):
         return [f for m in SLUGS.values() for f in extra_files(m) + [f"runs/vgc/{m}/rule_only_savings.json"]]
     if kind == "exp22build":
         return [f for m in SLUGS.values() for f in extra_files(m, ("token_counts_extra",))]
+    if kind == "hobase":
+        return ["data_heldout/baselines"]
+    if kind == "hoscore":
+        return [f"runs_heldout/vgc/{model}"]
+    if kind == "ho":
+        return [f"runs_heldout/baselines/{model}/bfcl/{condition}.jsonl", f"runs_heldout/baselines/{model}/run_meta.json"]
     if kind == "exp16gate":
         return ["runs/analysis/exp16_gate.csv", "runs/analysis/exp16_gate.txt"]
     if kind == "exp32fam":
