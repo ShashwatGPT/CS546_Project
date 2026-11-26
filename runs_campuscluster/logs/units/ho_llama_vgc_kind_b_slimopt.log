@@ -1,0 +1,5 @@
+=== 2026-11-26 03:54:12 unit ho_llama_vgc_kind_b_slimopt on ccc0421, job 12749447 (secondary), NVIDIA H100 80GB HBM3
+=== 2026-11-26 05:13:10 unit ho_llama_vgc_kind_b_slimopt on ccc0421, job 12750989 (secondary), NVIDIA H100 80GB HBM3
+resume bfcl/vgc_kind_b_slimopt: 20 rows from vgc_kind_b_slimopt.rows.tmp
+llama3.1:8b-instruct-q8_0 bfcl/vgc_kind_b_slimopt: arguments=0.647 errors=20 1856s
+=== 2026-11-26 05:44:10 unit ho_llama_vgc_kind_b_slimopt finished
