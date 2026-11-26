@@ -1,0 +1,32 @@
+=== 2026-11-26 00:27:23 unit tqscore_llama on ccc0424, job 12749442 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.1:8b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+RetrieveAgenda: 5 atoms, judge failures 0
+  0.30 description: 'Retrieve the agenda entries most related to the search query.' -- Candidate preserves core retrieval intent but misses critical details: specific output limit (3 entries), corpus context (personal events wi
+  0.50 description/0: 'Retrieve the agenda for a specific person or event.' -- Candidate preserves the core action (retrieving agenda) but fails to capture the critical filtering logic of the reference ('most related to
+  0.25 description/1: 'The agenda corpus holds a large collection of entries related to various events ' -- Candidate captures the general purpose (agenda corpus for events) but fails to preserve specific attributes defined in reference: personal n
+  0.30 description/2: 'Returns a list of agenda entries that match the keyword query, ranked by relevan' -- Candidate fails to preserve the specific constraint of 'three closest entries' (limit) and replaces it with an undefined 'keyword query' mec
+  0.50 parameters/properties/keyword/description: 'A free-text query that the agenda entries will be matched against.' -- The candidate correctly identifies the input format (free-text query) and the target entity type (agenda entries). However, it completely om
+Calculate: 7 atoms, judge failures 0
+  0.60 description: 'Calculate a mathematical formula and return the result.' -- The candidate preserves the core capability (calculating formulas and returning results). However, it misses specific constraints present in
+  0.50 description/0: 'Calculate mathematical expressions.' -- The candidate preserves the core capability of calculating mathematical expressions but fails to specify the required output format (numeric
+  0.50 description/1: 'Use this tool for simple calculations that involve basic arithmetic operations a' -- The candidate captures the general purpose (arithmetic/math) but fails to preserve specific examples of use cases provided in the reference 
+  0.00 description/2: 'Use this tool for any arithmetic on values you have already read, such as a diff' -- The candidate completely contradicts the reference by claiming the tool performs arithmetic and mathematical operations, whereas the referen
+  0.60 parameters/properties/formula/description: 'The formula to evaluate, written in a syntax similar to that used by most calcul' -- Candidate preserves the core capability of evaluating formulas but fails to specify the exact syntax (numbers, + - * /, parentheses) or list
+  0.50 parameters/properties/formula/description/0: 'The formula parameter is used to specify the mathematical formula to be calculat' -- Candidate correctly identifies the input as a formula parameter but fails to preserve specific constraints present in the reference: it omit
+judge smoke test passed
+regenerate with llama3.1:8b-instruct-q8_0: 0 done, 13 to go
+  13/13 tools
+regenerate done: 13 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 13 to go
+  13/13 tools
+judge done: 13 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs_toolqa/vgc/llama3.1_8b-instruct-q8_0/compressed_tools.json and atom reports for 13 tools
+llama3.1:8b-instruct-q8_0 catalogue A (13 tools, 2175 tokens): no_desc 57.1%, vgc@0.8 4.2%, vgc@0.5 26.5%, vgc_text@0.8 1.2%, vgc_kind_b 1.2%, last@s 4.3%, random@s 3.4%; last r = 0.92, random atoms = 5
+llama3.1:8b-instruct-q8_0 catalogue B (25 tools, 4286 tokens): no_desc 47.9%, vgc@0.8 11.5%, vgc@0.5 30.2%, vgc_text@0.8 9.6%, vgc_kind_b 8.5%, last@s 11.7%, random@s 11.5%; last r = 0.70, random atoms = 25
+=== 2026-11-26 00:31:57 unit tqscore_llama finished
