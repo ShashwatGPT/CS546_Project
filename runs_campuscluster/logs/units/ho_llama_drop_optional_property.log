@@ -1,0 +1,5 @@
+=== 2026-11-26 03:54:00 unit ho_llama_drop_optional_property on ccc0421, job 12749445 (secondary), NVIDIA H100 80GB HBM3
+=== 2026-11-26 05:12:34 unit ho_llama_drop_optional_property on ccc0421, job 12750989 (secondary), NVIDIA H100 80GB HBM3
+resume bfcl/drop_optional_property: 16 rows from drop_optional_property.rows.tmp
+llama3.1:8b-instruct-q8_0 bfcl/drop_optional_property: arguments=0.522 errors=16 1801s
+=== 2026-11-26 05:42:37 unit ho_llama_drop_optional_property finished
