@@ -5225,6 +5225,21 @@
         "partition": "IllinoisComputes-GPU",
         "gpu": "NVIDIA H200"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_greedy@0.9",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 615.1,
+      "finished": "2026-11-26T17:26:26.039630+00:00",
+      "slurm": {
+        "job": "12754895",
+        "node": "ccc0420.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
     }
   ],
   "server": {
@@ -5261,6 +5276,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H200)"
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
   }
 }
