@@ -1,0 +1,12 @@
+=== 2026-11-26 01:21:11 unit gdscore_llama_5 on ccc0421, job 12749447 (secondary), NVIDIA H100 80GB HBM3
+greedy llama3.1:8b-instruct-q8_0 bfcl shard 5/6: 0 done, 125 to go
+  20/125 tools
+  40/125 tools
+  60/125 tools
+  80/125 tools
+=== 2026-11-26 05:26:11 unit gdscore_llama_5 on ccc0421, job 12751041 (secondary), NVIDIA H100 80GB HBM3
+greedy llama3.1:8b-instruct-q8_0 bfcl shard 5/6: 91 done, 34 to go
+  20/34 tools
+  34/34 tools
+greedy done: 34 tools, 0 failed
+=== 2026-11-26 06:11:08 unit gdscore_llama_5 finished
