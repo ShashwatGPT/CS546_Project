@@ -10,3 +10,10 @@ greedy qwen2.5:7b-instruct-q8_0 bfcl shard 3/6: 53 done, 72 to go
   72/72 tools
 greedy done: 72 tools, 0 failed
 === 2026-11-26 06:32:03 unit gdscore_qwen_3 finished
+=== 2026-11-26 10:20:02 unit gdscore_qwen_3 on ccc0420, job 12754844 (secondary), NVIDIA H100 80GB HBM3
+greedy qwen2.5:7b-instruct-q8_0 bfcl shard 3/6: 82 done, 43 to go
+  20/43 tools
+  40/43 tools
+  43/43 tools
+greedy done: 43 tools, 0 failed
+=== 2026-11-26 10:42:23 unit gdscore_qwen_3 finished
