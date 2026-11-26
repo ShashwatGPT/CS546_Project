@@ -60,7 +60,7 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "hoscore", "tqscore", "gdscore")  # units that judge atoms: SCORING_GPU only
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "hoscore", "tqscore", "gdscore", "vlscore")  # units that judge atoms: SCORING_GPU only
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
 E12 = ("vgc_kind_a", "vgc_kind_b")
@@ -99,6 +99,11 @@ TQ_MODELS = ("qwen", "llama")
 # Exp 33 (2026-11-25): iterative greedy deletion with re-scoring (examples/score_vgc_greedy.py), BFCL, 7B/8B.
 # gdscore_<m>_<i> builds shard i of the deletion paths, gdbuild the vgc_greedy@τ tables, gd_<m>_<cond> evaluates.
 GD_SHARDS = 6
+# Exp 34 (2026-11-25): verifier-guided compression (examples/score_vgc_compress.py), MetaTool/BFCL/RoTBench, 7B/8B.
+# vlscore_<m>_<i> scores shard i of the LLMLingua-2 candidates, vlbuild the vgc_ll@τ / vgc_lld@τ tables, vl_<m>_<cond> evaluates.
+VL_SHARDS = 3
+VL = ("vgc_ll@0.8", "vgc_ll@0.5", "vgc_lld@0.8", "vgc_lld@0.5")
+VL_DATASETS = ("metatool", "bfcl", "rotbench")
 GD = ("vgc_greedy@0.95", "vgc_greedy@0.9", "vgc_greedy@0.8", "vgc_greedy@0.7", "vgc_greedy@0.5")
 NR22 = tuple(f"{r}{k}_vgc_kind_b" for r in ("bm25top", "dense") for k in (3, 5, 10, 20))
 # Exp 16 (stage 2): VGC-CEE on Qwen 7B and Llama 8B at Exp 6's budgets; scoring by examples/score_cee.py, noisy RoTBench
@@ -269,6 +274,9 @@ def units():
     out += [(f"gdscore_{k}_{i}", ()) for i in range(GD_SHARDS) for k in MODELS]
     out += [("gdbuild", tuple(f"gdscore_{k}_{i}" for i in range(GD_SHARDS) for k in MODELS))]
     out += [(f"gd_{k}_{c}", ("gdbuild",)) for c in GD for k in MODELS]
+    out += [(f"vlscore_{k}_{i}", ()) for i in range(VL_SHARDS) for k in MODELS]
+    out += [("vlbuild", tuple(f"vlscore_{k}_{i}" for i in range(VL_SHARDS) for k in MODELS))]
+    out += [(f"vl_{k}_{c}", ("vlbuild",)) for c in VL for k in MODELS]
     out += [("exp32stats", tuple(f"exp32fam_{key}" for key in SLUGS))]
     return out
 
@@ -280,7 +288,7 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "rulebuild", "exp22build", "exp16gate", "exp32stats", "gdbuild"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "rulebuild", "exp22build", "exp16gate", "exp32stats", "gdbuild", "vlbuild"):  # CPU only (tables and token counts)
         return True
     if kind in ("x24nrewrite", "x24n"):  # every model; the large ones by size
         key = rest.partition("_")[0]
@@ -412,6 +420,12 @@ def unit_paths(unit):
         return [f"runs_heldout/vgc/{model}"]
     if kind == "ho":
         return [f"runs_heldout/baselines/{model}/bfcl/{condition}.jsonl", f"runs_heldout/baselines/{model}/run_meta.json"]
+    if kind == "vlscore":
+        return [f"runs/vgc/{model}/compress/s{condition}of{VL_SHARDS}.jsonl"]
+    if kind == "vlbuild":
+        return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/compress_stats.json"]]
+    if kind == "vl":
+        return [f"runs/baselines/{model}/{d}/{condition}.jsonl" for d in VL_DATASETS] + meta
     if kind == "gdscore":
         return [f"runs/vgc/{model}/greedy/bfcl.s{condition}of{GD_SHARDS}.jsonl"]
     if kind == "gdbuild":
