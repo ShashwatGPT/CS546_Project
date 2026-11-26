@@ -60,7 +60,7 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "hoscore", "tqscore")  # units that judge atoms: SCORING_GPU only
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "hoscore", "tqscore", "gdscore")  # units that judge atoms: SCORING_GPU only
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
 E12 = ("vgc_kind_a", "vgc_kind_b")
@@ -96,6 +96,10 @@ HO_VGC = ("vgc@0.95", "vgc@0.8", "vgc@0.5", "vgc_text@0.8", "drop_optional_prope
 # runs_toolqa/). tqprep builds the offline tables and retrieval embeddings; tqscore_<m> scores the 13 tool schemas and
 # builds the 8 conditions of both catalogues; tq_<m>_<A|B> runs the pilot (80 questions) under all 8 conditions.
 TQ_MODELS = ("qwen", "llama")
+# Exp 33 (2026-11-25): iterative greedy deletion with re-scoring (examples/score_vgc_greedy.py), BFCL, 7B/8B.
+# gdscore_<m>_<i> builds shard i of the deletion paths, gdbuild the vgc_greedy@τ tables, gd_<m>_<cond> evaluates.
+GD_SHARDS = 6
+GD = ("vgc_greedy@0.95", "vgc_greedy@0.9", "vgc_greedy@0.8", "vgc_greedy@0.7", "vgc_greedy@0.5")
 NR22 = tuple(f"{r}{k}_vgc_kind_b" for r in ("bm25top", "dense") for k in (3, 5, 10, 20))
 # Exp 16 (stage 2): VGC-CEE on Qwen 7B and Llama 8B at Exp 6's budgets; scoring by examples/score_cee.py, noisy RoTBench
 # in 6 shards; ceebuild makes the vgccee@s tables (cee_matching.json); exp16gate applies the pre-stated gate
@@ -262,6 +266,9 @@ def units():
     out += [("hobase", ())] + [(f"hoscore_{k}", ("hobase",)) for k in HO_MODELS]
     out += [(f"ho_{k}_{c}", ("hobase",)) for c in HO_TEXT for k in HO_MODELS]
     out += [(f"ho_{k}_{c}", (f"hoscore_{k}",)) for c in HO_VGC for k in HO_MODELS]
+    out += [(f"gdscore_{k}_{i}", ()) for i in range(GD_SHARDS) for k in MODELS]
+    out += [("gdbuild", tuple(f"gdscore_{k}_{i}" for i in range(GD_SHARDS) for k in MODELS))]
+    out += [(f"gd_{k}_{c}", ("gdbuild",)) for c in GD for k in MODELS]
     out += [("exp32stats", tuple(f"exp32fam_{key}" for key in SLUGS))]
     return out
 
@@ -273,7 +280,7 @@ def fits(unit, gpu, memory):
         return False
     if kind == "e15bjudge":
         return memory >= LARGE["l70"][1]
-    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "rulebuild", "exp22build", "exp16gate", "exp32stats"):  # CPU only (tables and token counts)
+    if kind in ("e21kbuild", "e21ksbuild", "x24build", "x18nbuild", "x24nbuild", "x24nsc", "ceebuild", "rulebuild", "exp22build", "exp16gate", "exp32stats", "gdbuild"):  # CPU only (tables and token counts)
         return True
     if kind in ("x24nrewrite", "x24n"):  # every model; the large ones by size
         key = rest.partition("_")[0]
@@ -405,6 +412,12 @@ def unit_paths(unit):
         return [f"runs_heldout/vgc/{model}"]
     if kind == "ho":
         return [f"runs_heldout/baselines/{model}/bfcl/{condition}.jsonl", f"runs_heldout/baselines/{model}/run_meta.json"]
+    if kind == "gdscore":
+        return [f"runs/vgc/{model}/greedy/bfcl.s{condition}of{GD_SHARDS}.jsonl"]
+    if kind == "gdbuild":
+        return [f for m in MODELS.values() for f in extra_files(m) + [f"runs/vgc/{m}/greedy_stats.json"]]
+    if kind == "gd":
+        return [f"runs/baselines/{model}/bfcl/{condition}.jsonl"] + meta
     if kind == "exp16gate":
         return ["runs/analysis/exp16_gate.csv", "runs/analysis/exp16_gate.txt"]
     if kind == "exp32fam":

@@ -33,7 +33,7 @@ HIST_METHODS = ("hist_vgc", "hist_vgc_text")
 ALT_SCORE_METHODS = ("vgc_j70b", "vgc_text_j70b", "vgc_k3", "vgc_contrast")  # E13: vgc_contrast, MetaTool
 # E21 (examples/build_e21_kinds.py): `vgc_keepstruct@τ`, VGC that never deletes the structural atoms (STRUCT_KINDS; the
 # atomizer has no type atoms, so types are never deleted anyway).
-E21_METHODS = ("vgc_keepstruct",)
+E21_METHODS = ("vgc_keepstruct", "vgc_greedy")
 # Next round (2026-11-15, examples/build_next_round.py): Exp 6 budget-matched VGC `vgcs_text@s` / `vgcs_kind_b@s` (atoms
 # deleted in score order, or in order of score minus the kind's vgc_kind_b threshold, until the dataset's schema saving
 # is s); Exp 7 `vgc_kind_d03/_d06/_d07` (vgc_kind with tool descriptions at τ 0.3/0.6/0.7, parameter descriptions 0.9);

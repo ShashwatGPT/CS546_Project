@@ -143,6 +143,10 @@ case $kind in
     $VENV examples/build_vgc.py --model $m --datasets bfcl
     $VENV examples/build_rule_only.py --with-base --datasets bfcl --models $m ;;
   ho) $PY examples/run_baselines.py --model $m --datasets bfcl --conditions $cond ;;
+  gdscore)  # Exp 33: greedy deletion paths with re-scoring, shard $cond of 6 (resumable)
+    $PY examples/score_vgc_greedy.py --model $m --judge-model $JUDGE --dataset bfcl --shard $cond/6 ;;
+  gdbuild) $VENV examples/build_greedy.py --models ${MODEL[qwen]} ${MODEL[llama]} ;;
+  gd) $PY examples/run_baselines.py --model $m --datasets bfcl --conditions $cond ;;
   base|vgc) $PY examples/run_baselines.py --model $m --datasets rotbench_noisy --conditions $cond ;;
   score|x10score)
     smoke_test $m rotbench_noisy
