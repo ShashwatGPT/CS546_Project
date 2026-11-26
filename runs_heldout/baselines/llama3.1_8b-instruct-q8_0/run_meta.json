@@ -1,0 +1,55 @@
+{
+  "runs": [
+    {
+      "dataset": "bfcl",
+      "condition": "first@0.5",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 1743.8,
+      "finished": "2026-11-26T07:22:44.448543+00:00",
+      "slurm": {
+        "job": "12749445",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    }
+  ],
+  "server": {
+    "ollama_version": "0.40.8",
+    "model": "llama3.1:8b-instruct-q8_0",
+    "digest": "b158ded76fa05be6bce8a682099ce5df8c5571340a04cf63a2923464679db576",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "8.0B",
+      "quantization_level": "Q8_0"
+    },
+    "machine": {
+      "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
+      "cpu": null,
+      "memory_bytes": null
+    },
+    "git_commit": "f77728ef70626b753c082402e7aa52fcdde6ff80",
+    "git_dirty": false
+  },
+  "settings": {
+    "temperature": 0.0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "max_tokens": {
+      "metatool": 64,
+      "bfcl": 512,
+      "rotbench": 512,
+      "rotbench_noisy": 512
+    },
+    "workers": 4,
+    "tokenizer": "llama3.1",
+    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+  }
+}
