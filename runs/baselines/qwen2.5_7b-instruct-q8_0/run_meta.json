@@ -5165,6 +5165,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_greedy@0.7",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 532.4,
+      "finished": "2026-11-26T13:36:54.803643+00:00",
+      "slurm": {
+        "job": "12751041",
+        "node": "ccc0421.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
     }
   ],
   "server": {
@@ -5186,7 +5201,7 @@
       "cpu": null,
       "memory_bytes": null
     },
-    "git_commit": "726eebbd10dcffc8b41e9ac3aa8cbe7348a47c25",
+    "git_commit": "ea2a79c2288116e97a1daa7813095dcadd5fa77e",
     "git_dirty": false
   },
   "settings": {
