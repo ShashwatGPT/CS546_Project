@@ -9,3 +9,10 @@ greedy llama3.1:8b-instruct-q8_0 bfcl shard 2/6: 0 done, 126 to go
   126/126 tools
 greedy done: 126 tools, 0 failed
 === 2026-11-26 03:29:27 unit gdscore_llama_2 finished
+=== 2026-11-26 10:14:14 unit gdscore_llama_2 on ccc0420, job 12754844 (secondary), NVIDIA H100 80GB HBM3
+greedy llama3.1:8b-instruct-q8_0 bfcl shard 2/6: 75 done, 51 to go
+  20/51 tools
+  40/51 tools
+  51/51 tools
+greedy done: 51 tools, 0 failed
+=== 2026-11-26 10:41:10 unit gdscore_llama_2 finished
