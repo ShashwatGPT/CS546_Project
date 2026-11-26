@@ -13,3 +13,9 @@ compress qwen2.5:7b-instruct-q8_0 shard 2/3: 308 done, 115 to go
   115/115 tools
 compress done: 115 tools, 0 failed
 === 2026-11-26 08:24:12 unit vlscore_qwen_2 finished
+=== 2026-11-26 10:58:05 unit vlscore_qwen_2 on ccc0424, job 12754868 (secondary), NVIDIA H100 80GB HBM3
+compress qwen2.5:7b-instruct-q8_0 shard 2/3: 364 done, 59 to go
+  50/59 tools
+  59/59 tools
+compress done: 59 tools, 0 failed
+=== 2026-11-26 11:33:16 unit vlscore_qwen_2 finished
