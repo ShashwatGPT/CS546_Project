@@ -1,0 +1,5 @@
+=== 2026-11-26 03:53:54 unit ho_llama_vgc_text@0.8 on ccc0424, job 12749442 (secondary), NVIDIA H100 80GB HBM3
+=== 2026-11-26 04:20:47 unit ho_llama_vgc_text@0.8 on ccc0424, job 12749444 (secondary), NVIDIA H100 80GB HBM3
+resume bfcl/vgc_text@0.8: 448 rows from vgc_text@0.8.rows.tmp
+llama3.1:8b-instruct-q8_0 bfcl/vgc_text@0.8: arguments=0.658 errors=0 388s
+=== 2026-11-26 04:27:17 unit ho_llama_vgc_text@0.8 finished
