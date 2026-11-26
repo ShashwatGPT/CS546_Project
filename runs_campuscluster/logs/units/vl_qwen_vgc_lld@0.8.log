@@ -1,0 +1,9 @@
+=== 2026-11-26 14:04:39 unit vl_qwen_vgc_lld@0.8 on ccc0424, job 12754882 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 metatool/vgc_lld@0.8: selection=0.565 errors=0 610s
+qwen2.5:7b-instruct-q8_0 bfcl/vgc_lld@0.8: arguments=0.908 errors=0 627s
+=== 2026-11-26 15:49:44 unit vl_qwen_vgc_lld@0.8 on ccc0387, job 12758437 (IllinoisComputes-GPU), NVIDIA A100-SXM4-80GB
+skip metatool/vgc_lld@0.8 (done)
+skip bfcl/vgc_lld@0.8 (done)
+resume rotbench/vgc_lld@0.8: 155 rows from vgc_lld@0.8.rows.tmp
+qwen2.5:7b-instruct-q8_0 rotbench/vgc_lld@0.8: cf=0.269 errors=0 145s
+=== 2026-11-26 15:52:20 unit vl_qwen_vgc_lld@0.8 finished
