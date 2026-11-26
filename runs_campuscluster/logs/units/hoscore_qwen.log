@@ -1,0 +1,130 @@
+=== 2026-11-26 00:41:28 unit hoscore_qwen on ccc0424, job 12749442 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_user_info: 7 atoms, judge failures 0
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+TypeError: 'NoneType' object is not subscriptable
+=== 2026-11-26 01:07:56 unit hoscore_qwen on ccc0424, job 12749442 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_user_info: 7 atoms, judge failures 0
+  0.80 description: 'Retrieve details about a specific user from the database based on the provided u' -- The candidate preserves the core capability of retrieving user details by unique identifier (user ID). However, it adds an unsupported claim
+  0.50 parameters/properties/user_id/description: 'The unique identifier of the user that you want to retrieve details for.' -- Candidate preserves the core definition (unique identifier) and general purpose (retrieving details). However, it omits specific implementat
+  0.80 parameters/properties/user_id/description/0: 'The unique identifier for the user It is used to fetch the specific user details' -- Candidate preserves the core definition (unique identifier) but adds an unsupported functional claim regarding fetching user details from a 
+  0.50 parameters/properties/user_id/description/1: 'The unique identifier of the user. It is used to fetch specific user details fro' -- Candidate correctly identifies the tool's purpose (fetching user details) and adds a valid attribute ('unique identifier'). However, it chan
+  0.50 parameters/properties/special/description: 'Any special requirements or flags that modify the retrieval process.' -- The candidate captures the general intent of handling special conditions for data retrieval but fails to preserve specific terminology ('use
+github_star: 7 atoms, judge failures 0
+  0.80 description: 'Generates a URL that tracks the star history of specified GitHub repositories.' -- Candidate preserves core functionality (generating a URL for tracking star history) but misses the optional capability to align repositories
+  0.50 parameters/properties/repos/description: 'A comma-separated list of GitHub repository names or URLs.' -- Candidate preserves the core concept of a comma-separated list but fails to specify the required 'owner/repo' format and loses the specific 
+  0.50 parameters/properties/aligned/description: 'Whether to align the star history on the same timeline for the specified reposit' -- The candidate preserves the core concept of aligning star histories but omits the specific condition 'If true' and the critical detail that 
+  0.50 parameters/properties/aligned/description/0: 'Whether to align the star history on the same timeline. If true, the star histor' -- The candidate correctly identifies the core capability (aligning timelines) but introduces an unsupported specific condition: it claims alig
+  0.50 parameters/properties/aligned/description/1: 'If true, the repositories will be aligned on the same timeline for comparison.' -- The candidate preserves the core condition (true) and the concept of temporal alignment (same point/timeline). However, it omits specific qu
+judge smoke test passed
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 775 to go
+  50/775 tools
+  100/775 tools
+  150/775 tools
+  200/775 tools
+  250/775 tools
+  300/775 tools
+  350/775 tools
+  400/775 tools
+  450/775 tools
+  500/775 tools
+  550/775 tools
+=== 2026-11-26 04:20:40 unit hoscore_qwen on ccc0424, job 12749444 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_user_info: 7 atoms, judge failures 0
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+TypeError: 'NoneType' object is not subscriptable
+=== 2026-11-26 05:12:17 unit hoscore_qwen on ccc0421, job 12750989 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_user_info: 7 atoms, judge failures 0
+  0.80 description: 'Retrieve details about a specific user from the database based on the provided u' -- The candidate preserves the core capability of retrieving user details by unique identifier (user ID). However, it adds an unsupported claim
+  1.00 parameters/properties/user_id/description: 'The unique identifier of the user to retrieve details for.' -- Candidate preserves all core claims regarding the unique identifier's purpose (retrieving user details) without adding unsupported side effe
+  0.80 parameters/properties/user_id/description/0: 'The unique identifier for the user It is used to fetch the specific user details' -- Candidate preserves the core definition (unique identifier) but adds an unsupported functional claim regarding fetching user details from a 
+  0.50 parameters/properties/user_id/description/1: 'The unique identifier of the user. It is used to fetch specific user details fro' -- Candidate correctly identifies the purpose (fetching user details) but fails to specify the source ('database' vs 'system') and incorrectly 
+  1.00 parameters/properties/special/description: 'Any special requirements or flags that should be applied during the retrieval of' -- The candidate preserves all semantic meaning of the reference. 'Special information/parameters' maps to 'requirements/flags', and 'considere
+github_star: 7 atoms, judge failures 0
+  0.80 description: 'Generates a URL to track the star history of specified GitHub repositories.' -- Candidate preserves core functionality (generating URLs for tracking star history) but omits the optional capability to align repositories o
+  0.50 parameters/properties/repos/description: 'A comma-separated list of GitHub repository names or URLs.' -- Candidate preserves the core concept of a comma-separated list but fails to specify the required 'owner/repo' format and loses the specific 
+  0.50 parameters/properties/aligned/description: 'Whether to align the star history on the same timeline for the specified reposit' -- The candidate preserves the core concept of aligning star histories but fails to capture the specific condition (the 'If true' branch) and t
+  0.50 parameters/properties/aligned/description/0: 'Whether to align the star history on the same timeline. If true, the star histor' -- The candidate correctly identifies the core capability (aligning timelines) but introduces an unsupported specific condition: it claims alig
+  0.50 parameters/properties/aligned/description/1: 'If true, the repositories will be aligned on the same timeline for comparison.' -- The candidate preserves the core condition (true) and the concept of temporal alignment (same point/timeline). However, it omits specific qu
+judge smoke test passed
+regenerate with qwen2.5:7b-instruct-q8_0: 586 done, 189 to go
+  50/189 tools
+  100/189 tools
+  150/189 tools
+  189/189 tools
+regenerate done: 189 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 775 to go
+  50/775 tools
+=== 2026-11-26 09:02:00 unit hoscore_qwen on ccc0324, job 12754692 (secondary), NVIDIA RTX A6000
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_user_info: 7 atoms, judge failures 0
+  0.80 description: 'Retrieve details about a specific user from the database based on the provided u' -- The candidate preserves the core capability of retrieving user details by unique identifier (user ID). However, it adds an unsupported claim
+  0.50 parameters/properties/user_id/description: 'The unique identifier of the user that you want to retrieve details for.' -- Candidate preserves the core definition (unique identifier) and general purpose (retrieving details). However, it omits specific implementat
+  0.50 parameters/properties/user_id/description/0: 'The unique identifier for the user It is used to fetch the specific user details' -- Candidate preserves the core definition (unique identifier for the user) but adds an unsupported functional claim regarding fetching specifi
+  0.50 parameters/properties/user_id/description/1: 'The unique identifier of the user. It is used to fetch specific user details fro' -- Candidate correctly identifies the tool's purpose (fetching user details) but fails to specify the data source ('database' vs 'system'). Add
+  1.00 parameters/properties/special/description: 'Any special requirements or flags that should be applied during the retrieval of' -- The candidate preserves all semantic meaning of the reference. 'Special information/parameters' maps to 'requirements/flags', and 'considere
+github_star: 7 atoms, judge failures 0
+  0.80 description: 'Generates a URL that tracks the star history of specified GitHub repositories.' -- Candidate preserves core functionality (generating a URL for tracking star history) but omits the optional capability to align repositories 
+  0.50 parameters/properties/repos/description: 'A comma-separated list of GitHub repository names or URLs.' -- The candidate preserves the core concept of a comma-separated list but fails to specify the required format ('owner/repo') and the specific 
+  0.60 parameters/properties/aligned/description: 'whether to align the star history on the same timeline for the specified reposit' -- The candidate captures the core intent (aligning star history) but omits critical details present in the reference: the specific condition '
+  0.50 parameters/properties/aligned/description/0: 'Whether to align the star history on the same timeline. If true, the star histor' -- The candidate correctly identifies the core capability (aligning timelines) but introduces an unsupported specific condition: it claims alig
+  0.50 parameters/properties/aligned/description/1: 'If true, the repositories will be aligned on the same timeline for comparison.' -- The candidate preserves the core condition ('If true') and the concept of temporal alignment ('same point' vs 'same timeline'). However, it 
+judge smoke test passed
+regenerate with qwen2.5:7b-instruct-q8_0: 775 done, 0 to go
+regenerate done: 0 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 74 done, 701 to go
+  50/701 tools
+  100/701 tools
+  150/701 tools
+  200/701 tools
+  250/701 tools
+  300/701 tools
+  350/701 tools
+  400/701 tools
+  450/701 tools
+  500/701 tools
+  550/701 tools
+  600/701 tools
+  650/701 tools
+  700/701 tools
+  701/701 tools
+judge done: 701 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs_heldout/vgc/qwen2.5_7b-instruct-q8_0/compressed_tools.json and atom reports for 775 tools
+Wrote /scratch/sg129/CS546_Project/runs_heldout/vgc/qwen2.5_7b-instruct-q8_0/token_counts.json
+qwen2.5:7b-instruct-q8_0 bfcl: vgc_kind_b_slimopt 27.02%, vgc_kind_b_rmopt 50.72%, vgc_kind_b_fmt 8.98%, vgc_kind_b_short 9.19%, vgc_kind_b 16.29%
+=== 2026-11-26 09:55:51 unit hoscore_qwen finished
