@@ -128,3 +128,48 @@ Wrote /scratch/sg129/CS546_Project/runs_heldout/vgc/qwen2.5_7b-instruct-q8_0/com
 Wrote /scratch/sg129/CS546_Project/runs_heldout/vgc/qwen2.5_7b-instruct-q8_0/token_counts.json
 qwen2.5:7b-instruct-q8_0 bfcl: vgc_kind_b_slimopt 27.02%, vgc_kind_b_rmopt 50.72%, vgc_kind_b_fmt 8.98%, vgc_kind_b_short 9.19%, vgc_kind_b 16.29%
 === 2026-11-26 09:55:51 unit hoscore_qwen finished
+=== 2026-11-26 10:04:18 unit hoscore_qwen on ccc0421, job 12754829 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with qwen2.5:7b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_user_info: 7 atoms, judge failures 0
+  0.80 description: 'Retrieve details about a specific user from the database based on the provided u' -- The candidate preserves the core capability of retrieving user details by unique identifier (user ID). However, it adds an unsupported claim
+  0.50 parameters/properties/user_id/description: 'The unique identifier of the user that you want to retrieve details for.' -- Candidate preserves the core definition (unique identifier) and general purpose (retrieving details). However, it omits specific implementat
+  0.80 parameters/properties/user_id/description/0: 'The unique identifier for the user It is used to fetch the specific user details' -- Candidate preserves the core definition (unique identifier) but adds an unsupported functional claim regarding fetching user details from a 
+  0.50 parameters/properties/user_id/description/1: 'The unique identifier of the user. It is used to fetch specific user details fro' -- Candidate correctly identifies the purpose (fetching user details) but fails to specify the source ('database' vs 'system') and incorrectly 
+  0.50 parameters/properties/special/description: 'Any special requirements or flags that modify the retrieval process.' -- The candidate captures the general intent of handling special inputs for data retrieval but fails to preserve specific terminology ('user de
+github_star: 7 atoms, judge failures 0
+  0.80 description: 'Generates a URL to track the star history of specified GitHub repositories.' -- Candidate preserves core functionality (generating URLs for tracking star history) but omits the optional capability to align repositories o
+  0.50 parameters/properties/repos/description: 'A comma-separated list of GitHub repository names or URLs.' -- Candidate preserves the core concept of a comma-separated list but fails to specify the required 'owner/repo' format and loses the specific 
+  0.50 parameters/properties/aligned/description: 'Whether to align the star history on the same timeline for the specified reposit' -- The candidate preserves the core concept of aligning star histories but fails to capture the specific condition (the 'If true' branch) and t
+  0.50 parameters/properties/aligned/description/0: 'Whether to align the star history on the same timeline. If true, the star histor' -- The candidate correctly identifies the core capability (aligning timelines) but introduces an unsupported specific condition: it claims alig
+  0.50 parameters/properties/aligned/description/1: 'If true, the repositories will be aligned on the same timeline for comparison.' -- The candidate preserves the core condition (true) and the concept of temporal alignment (same point/timeline). However, it omits specific qu
+judge smoke test passed
+regenerate with qwen2.5:7b-instruct-q8_0: 380 done, 395 to go
+  50/395 tools
+  100/395 tools
+  150/395 tools
+  200/395 tools
+  250/395 tools
+  300/395 tools
+  350/395 tools
+  395/395 tools
+regenerate done: 395 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 380 done, 395 to go
+  50/395 tools
+  100/395 tools
+  150/395 tools
+  200/395 tools
+  250/395 tools
+  300/395 tools
+  350/395 tools
+  395/395 tools
+judge done: 395 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs_heldout/vgc/qwen2.5_7b-instruct-q8_0/compressed_tools.json and atom reports for 775 tools
+Wrote /scratch/sg129/CS546_Project/runs_heldout/vgc/qwen2.5_7b-instruct-q8_0/token_counts.json
+qwen2.5:7b-instruct-q8_0 bfcl: vgc_kind_b_slimopt 27.15%, vgc_kind_b_rmopt 50.85%, vgc_kind_b_fmt 9.09%, vgc_kind_b_short 9.31%, vgc_kind_b 16.52%
+=== 2026-11-26 12:02:06 unit hoscore_qwen finished
