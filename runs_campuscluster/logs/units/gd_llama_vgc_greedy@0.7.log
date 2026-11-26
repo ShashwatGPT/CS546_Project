@@ -1,0 +1,3 @@
+=== 2026-11-26 07:32:52 unit gd_llama_vgc_greedy@0.7 on ccc0421, job 12750989 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 bfcl/vgc_greedy@0.7: arguments=0.867 errors=0 625s
+=== 2026-11-26 07:43:26 unit gd_llama_vgc_greedy@0.7 finished
