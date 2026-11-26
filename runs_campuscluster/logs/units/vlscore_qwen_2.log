@@ -1,0 +1,15 @@
+=== 2026-11-26 01:27:21 unit vlscore_qwen_2 on ccc0421, job 12749447 (secondary), NVIDIA H100 80GB HBM3
+compress qwen2.5:7b-instruct-q8_0 shard 2/3: 0 done, 423 to go
+  50/423 tools
+  100/423 tools
+  150/423 tools
+  200/423 tools
+  250/423 tools
+  300/423 tools
+=== 2026-11-26 05:56:47 unit vlscore_qwen_2 on ccc0421, job 12751041 (secondary), NVIDIA H100 80GB HBM3
+compress qwen2.5:7b-instruct-q8_0 shard 2/3: 308 done, 115 to go
+  50/115 tools
+  100/115 tools
+  115/115 tools
+compress done: 115 tools, 0 failed
+=== 2026-11-26 08:24:12 unit vlscore_qwen_2 finished
