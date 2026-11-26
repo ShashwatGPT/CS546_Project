@@ -1,0 +1,96 @@
+=== 2026-11-26 00:32:40 unit tq_qwen_B on ccc0420, job 12749443 (secondary), NVIDIA H100 80GB HBM3
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_toolqa.py", line 189, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/run_toolqa.py", line 176, in main
+    for row in pool.map(work, pending):
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/run_toolqa.py", line 169, in work
+    row = episode(q, tools, client, count, client.num_ctx)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/run_toolqa.py", line 105, in episode
+    observation = env.call(name, arguments)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 346, in call
+    return str(getattr(self, "_" + name)(args)).strip("\n").strip()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 435, in _LoadGraph
+    RESOURCES.graphs()
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 278, in graphs
+    self.graph = {"PaperNet": (load("paper_net.pkl"), load("title2id_dict.pkl"), load("id2title_dict.pkl")),
+                               ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 277, in load
+    return _SafeUnpickler(stream).load()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 259, in find_class
+    raise pickle.UnpicklingError(f"{full} is not allowed")
+_pickle.UnpicklingError: numpy.core.multiarray.scalar is not allowed
+=== 2026-11-26 00:47:15 unit tq_qwen_B on ccc0420, job 12749443 (secondary), NVIDIA H100 80GB HBM3
+Traceback (most recent call last):
+  File "/scratch/sg129/CS546_Project/examples/run_toolqa.py", line 189, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/run_toolqa.py", line 176, in main
+    for row in pool.map(work, pending):
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/scratch/sg129/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/run_toolqa.py", line 169, in work
+    row = episode(q, tools, client, count, client.num_ctx)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/run_toolqa.py", line 105, in episode
+    observation = env.call(name, arguments)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 346, in call
+    return f"The arguments of {name} are missing or malformed. It needs: {', '.join(schema['required'])}."
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 435, in _LoadGraph
+    def _LoadGraph(self, a):
+        ^^^^^^^^^^^^^^^^^^
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 278, in graphs
+    def load(name):
+                    
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 277, in load
+    if self.graph is None:
+                       ^^^^
+  File "/scratch/sg129/CS546_Project/examples/toolqa_tools.py", line 259, in find_class
+    if full in self.NUMPY:  # the graphs' attribute values are numpy scalars: data only
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_pickle.UnpicklingError: numpy.core.multiarray.scalar is not allowed
+=== 2026-11-26 00:50:13 unit tq_qwen_B on ccc0420, job 12749443 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 toolqa_B/none: success=0.200 finished=0.688 steps=5.94 schema_tokens=4310 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/no_desc: success=0.013 finished=0.537 steps=7.20 schema_tokens=2233 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc@0.8: success=0.200 finished=0.650 steps=6.19 schema_tokens=3565 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc@0.5: success=0.037 finished=0.512 steps=7.16 schema_tokens=2796 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc_text@0.8: success=0.225 finished=0.725 steps=5.50 schema_tokens=3693 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc_kind_b: success=0.188 finished=0.713 steps=5.91 schema_tokens=3826 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/last@s: success=0.163 finished=0.613 steps=6.81 schema_tokens=3569 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/random@s: success=0.050 finished=0.625 steps=6.39 schema_tokens=3568 n=80
+=== 2026-11-26 03:29:50 unit tq_qwen_B finished
