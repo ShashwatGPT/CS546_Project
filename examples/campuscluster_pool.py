@@ -60,7 +60,7 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "hoscore")  # units that judge atoms: SCORING_GPU only
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "hoscore", "tqscore")  # units that judge atoms: SCORING_GPU only
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
 E12 = ("vgc_kind_a", "vgc_kind_b")
@@ -92,6 +92,10 @@ HO_MODELS = ("qwen", "llama")
 HO_TEXT = ("none", "first@0.5", "last@0.5", "llmlingua2@0.5", "no_desc")
 HO_VGC = ("vgc@0.95", "vgc@0.8", "vgc@0.5", "vgc_text@0.8", "drop_optional_property", "vgc_kind_b", "vgc_kind_b_slimopt",
           "vgc_kind_b_rmopt", "vgc_kind_b_fmt", "vgc_kind_b_short")
+# ToolQA end to end (2026-11-25, docs/toolqa_plan.md; inputs frozen in data_toolqa/ by examples/fetch_toolqa.py, results in
+# runs_toolqa/). tqprep builds the offline tables and retrieval embeddings; tqscore_<m> scores the 13 tool schemas and
+# builds the 8 conditions of both catalogues; tq_<m>_<A|B> runs the pilot (80 questions) under all 8 conditions.
+TQ_MODELS = ("qwen", "llama")
 NR22 = tuple(f"{r}{k}_vgc_kind_b" for r in ("bm25top", "dense") for k in (3, 5, 10, 20))
 # Exp 16 (stage 2): VGC-CEE on Qwen 7B and Llama 8B at Exp 6's budgets; scoring by examples/score_cee.py, noisy RoTBench
 # in 6 shards; ceebuild makes the vgccee@s tables (cee_matching.json); exp16gate applies the pre-stated gate
@@ -253,6 +257,8 @@ def units():
     out += [("exp22build", ())] + [(f"nr_{key}_{c}", ("exp22build",)) for c in NR22 for key in SLUGS]  # token counts first
     out += [("rulebuild", ())] + [(f"nr_{key}_{c}", ("rulebuild",)) for c in NR18 for key in SLUGS]
     out += [(f"exp32fam_{key}", ()) for key in SLUGS]
+    out += [("tqprep", ())] + [(f"tqscore_{k}", ()) for k in TQ_MODELS]
+    out += [(f"tq_{k}_{c}", ("tqprep", f"tqscore_{k}")) for c in ("A", "B") for k in TQ_MODELS]
     out += [("hobase", ())] + [(f"hoscore_{k}", ("hobase",)) for k in HO_MODELS]
     out += [(f"ho_{k}_{c}", ("hobase",)) for c in HO_TEXT for k in HO_MODELS]
     out += [(f"ho_{k}_{c}", (f"hoscore_{k}",)) for c in HO_VGC for k in HO_MODELS]
@@ -387,6 +393,12 @@ def unit_paths(unit):
         return [f for m in SLUGS.values() for f in extra_files(m) + [f"runs/vgc/{m}/rule_only_savings.json"]]
     if kind == "exp22build":
         return [f for m in SLUGS.values() for f in extra_files(m, ("token_counts_extra",))]
+    if kind == "tqprep":
+        return ["runs_toolqa/prep.json"]
+    if kind == "tqscore":
+        return [f"runs_toolqa/vgc/{model}", f"runs_toolqa/catalogues/{model}"]
+    if kind == "tq":
+        return [f"runs_toolqa/baselines/{model}/toolqa_{condition}"]
     if kind == "hobase":
         return ["data_heldout/baselines"]
     if kind == "hoscore":

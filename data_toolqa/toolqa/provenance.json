@@ -1,0 +1,29 @@
+{
+  "dataset": "ToolQA easy questions",
+  "source_url": "https://github.com/night-chen/ToolQA",
+  "revision": "acf55534d6dcd81df84df7b5d01ebdd14508367a",
+  "questions": 800,
+  "domains": [
+    "flight",
+    "coffee",
+    "agenda",
+    "yelp",
+    "dblp",
+    "scirex",
+    "gsm8k",
+    "airbnb"
+  ],
+  "pilot_per_domain": 10,
+  "seed": 0,
+  "pilot_sampling": "sorted(random.Random(f'{seed}:{domain}').sample(ids, 10)) per domain",
+  "distractor_sampling": "random.Random(f'{seed}:distractors').sample(unique tools of data/bfcl/sample_600.json, 12)",
+  "tools": "13 JSON function schemas written from ToolQA's tool documentation (examples/toolqa_tools.py)",
+  "sha256": {
+    "tools": "203938b3e1846a1aa504031dd6bcd8074ec311288e92baff8490b785a00ee4c1",
+    "pilot": "e29e2969070ed63a38ead4ff1a42c7c962a027d33349a9a2e0bd0f4b9e198671",
+    "distractors": "9e33d6863f0d05c3ac9ec56b9d01fa16367fe5c888518e7fb3d2cee66b196e3a",
+    "bfcl_item": "5b3372e9c8063a161df81da80f34859dd50a9adfaff2e86054aa9ab5bfbe2aea",
+    "questions": "da3546a22cc47f065166537f7aec7f247220873faad903466fb9c7f2509c8a0e"
+  },
+  "license": "Apache-2.0 (ToolQA repository LICENSE)"
+}

@@ -1,0 +1,336 @@
+[
+  {
+    "name": "calculate_area_under_curve",
+    "description": "Calculate the area under a mathematical function within a given interval.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "function": {
+          "type": "string",
+          "description": "The mathematical function as a string."
+        },
+        "interval": {
+          "type": "array",
+          "items": {
+            "type": "float"
+          },
+          "description": "An array that defines the interval to calculate the area under the curve from the start to the end point."
+        },
+        "method": {
+          "type": "string",
+          "description": "The numerical method to approximate the area under the curve. The default value is 'trapezoidal'."
+        }
+      },
+      "required": [
+        "function",
+        "interval"
+      ]
+    }
+  },
+  {
+    "name": "hotel_bookings.book_room",
+    "description": "Book a hotel room based on specific criteria like location, room type, and check-in and check-out dates.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA"
+        },
+        "room_type": {
+          "type": "string",
+          "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+        },
+        "check_in_date": {
+          "type": "string",
+          "description": "Check-in date for the hotel. Format - DD-MM-YYYY."
+        },
+        "no_of_nights": {
+          "type": "integer",
+          "description": "Number of nights for the stay."
+        },
+        "no_of_rooms": {
+          "type": "integer",
+          "description": "Number of rooms to book. Default is 1.",
+          "default": 1
+        }
+      },
+      "required": [
+        "location",
+        "room_type",
+        "check_in_date",
+        "no_of_nights"
+      ]
+    }
+  },
+  {
+    "name": "sports_ranking",
+    "description": "Get the ranking of a team in a given sports league and season.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "team": {
+          "type": "string",
+          "description": "The name of the team."
+        },
+        "league": {
+          "type": "string",
+          "description": "The name of the sports league."
+        },
+        "season": {
+          "type": "string",
+          "description": "The season for which ranking needs to be obtained."
+        }
+      },
+      "required": [
+        "team",
+        "league",
+        "season"
+      ]
+    }
+  },
+  {
+    "name": "guitar_price.find",
+    "description": "Retrieve the price of a specific used guitar model based on its condition and location.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "The model of the guitar."
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "Poor",
+            "Good",
+            "Excellent"
+          ],
+          "description": "The condition of the guitar."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location where the guitar is being sold."
+        }
+      },
+      "required": [
+        "model",
+        "condition",
+        "location"
+      ]
+    }
+  },
+  {
+    "name": "park_search.find",
+    "description": "Search for parks based on facilities and location.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "facilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of facilities in the park."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location or city where the park is."
+        }
+      },
+      "required": [
+        "facilities",
+        "location"
+      ]
+    }
+  },
+  {
+    "name": "european_history.war_details",
+    "description": "Get details of a specific historical European war.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "war": {
+          "type": "string",
+          "description": "Name of the war"
+        }
+      },
+      "required": [
+        "war"
+      ]
+    }
+  },
+  {
+    "name": "religious_history.get_papal_biography",
+    "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "papal_name": {
+          "type": "string",
+          "description": "The papal name of the Pope."
+        },
+        "include_contributions": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include main contributions of the Pope in the response if true."
+        }
+      },
+      "required": [
+        "papal_name",
+        "include_contributions"
+      ]
+    }
+  },
+  {
+    "name": "maps.route_times",
+    "description": "Estimates the time it will take to travel from one location to another by a specific mode of transportation.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "route": {
+          "type": "string",
+          "description": "The string representation of the route."
+        },
+        "mode": {
+          "type": "string",
+          "description": "The mode of transportation (walk, bike, transit, drive).",
+          "default": "walk"
+        }
+      },
+      "required": [
+        "route"
+      ]
+    }
+  },
+  {
+    "name": "send_email",
+    "description": "Send an email to the specified email address.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "The email address to send to."
+        },
+        "subject": {
+          "type": "string",
+          "description": "The subject of the email."
+        },
+        "body": {
+          "type": "string",
+          "description": "The body content of the email."
+        },
+        "cc": {
+          "type": "string",
+          "description": "The email address to carbon copy. Default is ''."
+        },
+        "bcc": {
+          "type": "string",
+          "description": "The email address to blind carbon copy. Default is ''."
+        }
+      },
+      "required": [
+        "to",
+        "subject",
+        "body"
+      ]
+    }
+  },
+  {
+    "name": "tourist_spot_info",
+    "description": "Retrieve information about a specific tourist spot.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "spot": {
+          "type": "string",
+          "description": "The name of the tourist spot you want to get information for."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city where the tourist spot is located."
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "timing",
+              "attractions",
+              "tickets",
+              "accessibility",
+              "history"
+            ]
+          },
+          "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+          "default": "timing, attractions"
+        }
+      },
+      "required": [
+        "spot",
+        "city"
+      ]
+    }
+  },
+  {
+    "name": "get_stock_price",
+    "description": "Retrieves the current stock price of the specified companies",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "company_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The list of companies for which to retrieve the stock price."
+        }
+      },
+      "required": [
+        "company_names"
+      ]
+    }
+  },
+  {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+      "type": "dict",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "The city where the hotel is located."
+        },
+        "from_date": {
+          "type": "string",
+          "description": "The start date of the booking. The format is MM-DD-YYYY."
+        },
+        "to_date": {
+          "type": "string",
+          "description": "The end date of the booking. The format is MM-DD-YYYY."
+        },
+        "adults": {
+          "type": "integer",
+          "description": "The number of adults for the booking."
+        },
+        "children": {
+          "type": "integer",
+          "description": "The number of children for the booking."
+        },
+        "room_type": {
+          "type": "string",
+          "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'.",
+          "default": "Standard"
+        }
+      },
+      "required": [
+        "city",
+        "from_date",
+        "to_date",
+        "adults",
+        "children"
+      ]
+    }
+  }
+]

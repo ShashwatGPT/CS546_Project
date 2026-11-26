@@ -119,7 +119,21 @@ PYEOF
 echo "=== $(date '+%F %T') unit $unit on $(hostname -s), job ${SLURM_JOB_ID:-none} (${SLURM_JOB_PARTITION:-}), ${VGC_GPU:-}"
 # Exp 26: the held-out catalogue has its own benchmark files and results root (examples/fetch_heldout.py)
 if [[ $kind == ho* ]]; then export VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout; fi
+# ToolQA end to end: its own results root; the tool schemas are scored from data_toolqa (examples/fetch_toolqa.py)
+if [[ $kind == tq* ]]; then export VGC_RUNS_ROOT=runs_toolqa TOOLQA_HOME=${TOOLQA_HOME:-/scratch/sg129/toolqa_src}; fi
+if [[ $kind == tqscore ]]; then export VGC_DATA_ROOT=data_toolqa; fi
 case $kind in
+  tqprep)
+    $TOOLQA_HOME/venv/bin/python examples/toolqa_prep.py --tables
+    $VENV examples/toolqa_prep.py --embeddings ;;
+  tqscore)
+    smoke_test $m bfcl
+    $PY examples/score_vgc.py --phase regenerate --model $m --datasets bfcl
+    $PY examples/score_vgc.py --phase judge --model $m --judge-model $JUDGE --datasets bfcl
+    $PY examples/score_vgc.py --phase compress --model $m --datasets bfcl
+    $VENV examples/build_toolqa.py --model $m ;;
+  tq) $VENV examples/run_toolqa.py --model $m --catalogue $cond --questions pilot \
+        --conditions none no_desc vgc@0.8 vgc@0.5 vgc_text@0.8 vgc_kind_b last@s random@s ;;
   hobase) $VENV examples/build_baselines.py --datasets bfcl --device cuda ;;
   hoscore)
     smoke_test $m bfcl
