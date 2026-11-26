@@ -1,0 +1,50 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "dataset": "bfcl",
+  "tools": 753,
+  "floor": 0.5,
+  "by_tau": {
+    "0.95": {
+      "greedy_saving": 0.18613,
+      "independent_saving": 0.18183,
+      "greedy_steps": 1555,
+      "tools_same_schema": 423,
+      "tools_greedy_keeps_more": 160,
+      "tools_greedy_keeps_less": 167
+    },
+    "0.9": {
+      "greedy_saving": 0.18646,
+      "independent_saving": 0.18275,
+      "greedy_steps": 1558,
+      "tools_same_schema": 421,
+      "tools_greedy_keeps_more": 162,
+      "tools_greedy_keeps_less": 167
+    },
+    "0.8": {
+      "greedy_saving": 0.25171,
+      "independent_saving": 0.24031,
+      "greedy_steps": 1972,
+      "tools_same_schema": 349,
+      "tools_greedy_keeps_more": 181,
+      "tools_greedy_keeps_less": 223
+    },
+    "0.7": {
+      "greedy_saving": 0.25213,
+      "independent_saving": 0.24015,
+      "greedy_steps": 1973,
+      "tools_same_schema": 349,
+      "tools_greedy_keeps_more": 181,
+      "tools_greedy_keeps_less": 223
+    },
+    "0.5": {
+      "greedy_saving": 0.40896,
+      "independent_saving": 0.37479,
+      "greedy_steps": 2956,
+      "tools_same_schema": 306,
+      "tools_greedy_keeps_more": 142,
+      "tools_greedy_keeps_less": 300
+    }
+  },
+  "rescored_atoms": 7480,
+  "failures": 18
+}
