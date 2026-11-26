@@ -1,0 +1,61 @@
+=== 2026-11-26 00:49:26 unit hoscore_llama on ccc0424, job 12749444 (secondary), NVIDIA H100 80GB HBM3
+judge qwen3.5:4b-nvfp4: smoke test
+regenerate with llama3.1:8b-instruct-q8_0: 0 done, 2 to go
+  2/2 tools
+regenerate done: 2 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 2 to go
+  2/2 tools
+judge done: 2 tools, 0 failed
+get_user_info: 7 atoms, judge failures 0
+  0.95 description: 'Retrieve details about a specific user, including their profile information, con' -- The candidate preserves the core capability of retrieving user details by identifier but expands the scope to include specific categories (p
+  0.50 parameters/properties/user_id/description: 'The unique identifier of the user.' -- Candidate preserves the definition of the field (unique identifier) but misses the critical functional claim regarding its usage to fetch sp
+  1.00 parameters/properties/user_id/description/0: 'The unique identifier of the user.' -- Exact text match.
+  0.00 parameters/properties/user_id/description/1: 'It is a unique identifier assigned to each user.' -- The candidate completely fails to describe the tool's function (fetching user details) and instead describes a static attribute (unique iden
+  0.50 parameters/properties/special/description: 'Any special access rights or permissions.' -- The candidate captures the core concept of 'special requirements' but fails to preserve specific qualifiers ('information', 'parameters') an
+github_star: 7 atoms, judge failures 0
+  0.80 description: 'Generates a URL that can be used to track the star history of the specified GitH' -- The candidate preserves the core capability (generating a URL for tracking star history) but misses the specific condition regarding the opt
+  0.50 parameters/properties/repos/description: 'A comma-separated list of GitHub repository names.' -- The candidate preserves the core concept of a comma-separated list but fails to specify the required 'owner/repo' format and loses the speci
+  0.50 parameters/properties/aligned/description: 'Whether to align the repositories on the same timeline.' -- The candidate preserves the primary condition (aligning repositories) but misses the specific consequence and default behavior described in 
+  0.80 parameters/properties/aligned/description/0: 'Whether to align the star history of all repositories on the same timeline.' -- Candidate preserves the core intent of aligning repositories on a shared timeline but adds an unsupported specific detail ('star history') n
+  0.50 parameters/properties/aligned/description/1: 'If true, the repositories will be aligned on the same timeline for comparison pu' -- The candidate preserves the core condition ('If true') and the concept of temporal alignment ('same point' vs 'aligned on the same timeline'
+judge smoke test passed
+regenerate with llama3.1:8b-instruct-q8_0: 0 done, 775 to go
+  50/775 tools
+  100/775 tools
+  150/775 tools
+  200/775 tools
+  250/775 tools
+  300/775 tools
+  350/775 tools
+  400/775 tools
+  450/775 tools
+  500/775 tools
+  550/775 tools
+  600/775 tools
+  650/775 tools
+  700/775 tools
+  750/775 tools
+  775/775 tools
+regenerate done: 775 tools, 0 failed
+judge with qwen3.5:4b-nvfp4: 0 done, 775 to go
+  50/775 tools
+  100/775 tools
+  150/775 tools
+  200/775 tools
+  250/775 tools
+  300/775 tools
+  350/775 tools
+  400/775 tools
+  450/775 tools
+  500/775 tools
+  550/775 tools
+  600/775 tools
+  650/775 tools
+  700/775 tools
+  750/775 tools
+  775/775 tools
+judge done: 775 tools, 0 failed
+Wrote /scratch/sg129/CS546_Project/runs_heldout/vgc/llama3.1_8b-instruct-q8_0/compressed_tools.json and atom reports for 775 tools
+Wrote /scratch/sg129/CS546_Project/runs_heldout/vgc/llama3.1_8b-instruct-q8_0/token_counts.json
+llama3.1:8b-instruct-q8_0 bfcl: vgc_kind_b_slimopt 22.88%, vgc_kind_b_rmopt 46.43%, vgc_kind_b_fmt 6.52%, vgc_kind_b_short 6.72%, vgc_kind_b 11.41%
+=== 2026-11-26 03:53:31 unit hoscore_llama finished
