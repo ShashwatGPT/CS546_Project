@@ -60,7 +60,7 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "hoscore", "tqscore", "gdscore", "vlscore")  # units that judge atoms: SCORING_GPU only
+SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "gdscore", "vlscore")  # units that judge atoms: SCORING_GPU only (tqscore and hoscore score a whole model in one unit, so any GPU: 2026-11-25, the H100s are a day away)
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
 E12 = ("vgc_kind_a", "vgc_kind_b")
