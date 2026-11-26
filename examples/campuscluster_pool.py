@@ -60,6 +60,7 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
+SMALL_KINDS = ("tqprep", "tqscore", "tq", "hobase", "hoscore", "ho", "gdscore", "gdbuild", "gd", "vlscore", "vlbuild", "vl")
 SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "gdscore", "vlscore")  # units that judge atoms: SCORING_GPU only (tqscore and hoscore score a whole model in one unit, so any GPU: 2026-11-25, the H100s are a day away)
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
@@ -474,7 +475,10 @@ def main(argv) -> int:
             lane = args[4] if len(args) > 4 else "A"  # packed workers (PACK=1) run lanes A and B in one job
             small = len(args) > 5 and args[5] == "small"  # lane B: next-round and VGC-CEE scoring units of the 7B/8B models only
             for unit, deps in units():
-                if small and not (unit.startswith(("nr_", "ceescore_")) and unit.split("_")[1] in MODELS):
+                # extra lanes: 7B/8B units only (next round, VGC-CEE scoring, and since 2026-11-25 every kind of
+                # Exp 26, ToolQA, Exp 33 and Exp 34, which only use the 7B/8B models)
+                if small and not ((unit.startswith(("nr_", "ceescore_")) and unit.split("_")[1] in MODELS)
+                                  or unit.split("_")[0] in SMALL_KINDS):
                     continue
                 if unit in done or failures.get(unit, 0) >= MAX_FAILURES or not all(d in done for d in deps):
                     continue

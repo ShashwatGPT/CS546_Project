@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --account=ag175-ic
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=96G
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
 #SBATCH --time=04:00:00
 #SBATCH --job-name=vgc-pool
 #SBATCH --output=/scratch/sg129/vgc-pool/slurm/%j.out
@@ -160,17 +160,17 @@ lane() {  # lane NAME [small]
   while :; do
     left=$(( end - $(date +%s) ))
     [ $left -lt 1500 ] && { log "lane $name: less than 25 min left; no new unit"; break; }
-    if [ "$name" = B ]; then
+    if [ "$name" != A ]; then
       held=$(cat $POOL/lanes/$SLURM_JOB_ID.A 2>/dev/null)
       [ "$held" = stop ] && break
       if [ "$VGC_GPU_MEM" -lt 60000 ] && [[ "$held" == *_q32_* || "$held" == *_l70_* ]]; then sleep 60; continue; fi
     fi
     local mem=$VGC_GPU_MEM  # lane A next to a busy lane B on a 48 GB GPU: up to Qwen 14B
-    if [ "$name" = A ] && [ "${PACK:-0}" = 1 ] && [ "$VGC_GPU_MEM" -lt 60000 ] && [ -s $POOL/lanes/$SLURM_JOB_ID.B ]; then
+    if [ "$name" = A ] && [ "${PACK:-0}" = 1 ] && [ "$VGC_GPU_MEM" -lt 60000 ] && [ -n "$(cat $POOL/lanes/$SLURM_JOB_ID.[B-D] 2>/dev/null)" ]; then
       mem=40000; fi
     unit=$(pool claim $SLURM_JOB_ID $restarts "$VGC_GPU" "$mem" $name $only)
     if [ -z "$unit" ]; then
-      [ "$name" = B ] && [ -n "$(cat $POOL/lanes/$SLURM_JOB_ID.A 2>/dev/null)" ] && { sleep 60; continue; }
+      [ "$name" != A ] && [ -n "$(cat $POOL/lanes/$SLURM_JOB_ID.A 2>/dev/null)" ] && { sleep 60; continue; }
       log "lane $name: no claimable unit"; break
     fi
     echo $unit > $POOL/lanes/$SLURM_JOB_ID.$name
@@ -189,12 +189,35 @@ lane() {  # lane NAME [small]
   done
   [ "$name" = A ] && echo stop > $POOL/lanes/$SLURM_JOB_ID.A
 }
+# 2026-11-25 (Shashwat: fit several models on a GPU): every extra lane has its OWN `ollama serve` with the lock's
+# settings on its own port, so each lane keeps a target model and the judge loaded (one shared server holds two models,
+# and a scoring unit next to another model's unit kept evicting one). A 7B/8B target with 4 x 8,192 tokens of KV plus
+# the judge is about 15 GB: three extra lanes on a GPU of 70 GB or more, one below that. Extra lanes take 7B/8B units
+# only. Latency columns of packed runs are not comparable with unpacked ones.
+extra_server() {  # extra_server NAME: sets OLLAMA_HOST and OLLAMA_HOST_URL for this lane, or fails
+  local p=$(/usr/bin/python3 -c "import socket; s=socket.socket(); s.bind(('127.0.0.1', 0)); print(s.getsockname()[1])")
+  export OLLAMA_HOST=127.0.0.1:$p OLLAMA_HOST_URL=http://127.0.0.1:$p
+  $OLLAMA_BIN serve > $L/ollama/ollama-$SLURM_JOB_ID.$1.log 2>&1 &
+  local pid=$!
+  trap "kill $pid 2>/dev/null" EXIT
+  for i in $(seq 60); do curl -s $OLLAMA_HOST_URL/api/version > /dev/null && break; sleep 1; done
+  for i in $(seq 60); do grep -q 'msg="inference compute"' $L/ollama/ollama-$SLURM_JOB_ID.$1.log && break; sleep 1; done
+  grep -qi 'msg="inference compute".*library=cuda' $L/ollama/ollama-$SLURM_JOB_ID.$1.log || return 1
+  HF_HUB_OFFLINE=1 /usr/bin/python3 examples/check_environment.py --lock $LOCK
+}
 if [ "${PACK:-0}" = 1 ]; then
-  log "packed: lanes A and B"
-  lane B small &
-  lane_b=$!
+  extra=(B); [ "$VGC_GPU_MEM" -ge 70000 ] && extra=(B C D)
+  log "packed: lanes A ${extra[*]}, one server each"
+  pids=()
+  for name in "${extra[@]}"; do
+    ( extra_server $name || { log "lane $name: server or environment check failed; lane not started"; exit 1; }
+      log "lane $name: ollama serve on $OLLAMA_HOST"
+      lane $name small ) &
+    pids+=($!)
+    sleep 20  # stagger the model loads
+  done
   lane A
-  wait $lane_b
+  wait "${pids[@]}"
 else
   lane A
 fi
