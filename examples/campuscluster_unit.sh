@@ -108,7 +108,7 @@ for r in rows:
   print(f"{r['name']}: {len(r['scores'])} atoms, judge failures {r['judge_failures']}")
   for j in r["judgements"][:6]:
       print(f"  {j['score']:.2f} {'/'.join(map(str, j['path']))}: {regen[r['fingerprint']].get(tuple(j['path']), '')[:80]!r}"
-            f" -- {j['reason'][:140]}")
+            f" -- {(j['reason'] or '')[:140]}")
 scores = [s["score"] for r in rows for s in r["scores"]]
 ok = len(rows) == 2 and scores and len(set(scores)) > 1
 print("judge smoke test", "passed" if ok else "FAILED")
