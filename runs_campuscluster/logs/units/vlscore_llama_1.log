@@ -13,3 +13,9 @@ compress llama3.1:8b-instruct-q8_0 shard 1/3: 57 done, 366 to go
   366/366 tools
 compress done: 366 tools, 0 failed
 === 2026-11-26 08:46:50 unit vlscore_llama_1 finished
+=== 2026-11-26 10:54:59 unit vlscore_llama_1 on ccc0420, job 12754844 (secondary), NVIDIA H100 80GB HBM3
+compress llama3.1:8b-instruct-q8_0 shard 1/3: 344 done, 79 to go
+  50/79 tools
+  79/79 tools
+compress done: 79 tools, 0 failed
+=== 2026-11-26 11:31:12 unit vlscore_llama_1 finished
