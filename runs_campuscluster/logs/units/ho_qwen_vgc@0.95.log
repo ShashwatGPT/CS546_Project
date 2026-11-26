@@ -1,0 +1,3 @@
+=== 2026-11-26 12:02:59 unit ho_qwen_vgc@0.95 on ccc0424, job 12754882 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 bfcl/vgc@0.95: arguments=0.720 errors=0 656s
+=== 2026-11-26 12:13:58 unit ho_qwen_vgc@0.95 finished
