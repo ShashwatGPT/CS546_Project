@@ -1,0 +1,13 @@
+=== 2026-11-26 00:27:35 unit hobase on ccc0424, job 12749442 (secondary), NVIDIA H100 80GB HBM3
+3047 distinct descriptions across 600 tasks.
+  first@0.75: 0.3s
+  first@0.5: 0.3s
+  first@0.25: 0.2s
+  last@0.75: 0.3s
+  last@0.5: 0.3s
+  last@0.25: 0.2s
+  llmlingua2@0.75: 72.1s
+  llmlingua2@0.5: 167.8s
+  llmlingua2@0.25: 234.1s
+Wrote /scratch/sg129/CS546_Project/data_heldout/baselines; longest prompts (tokens): {'qwen2.5/bfcl': 6613, 'llama3.1/bfcl': 6590}; LLMLingua-2 fallbacks: 0
+=== 2026-11-26 00:40:58 unit hobase finished
