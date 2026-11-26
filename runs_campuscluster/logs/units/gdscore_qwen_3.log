@@ -1,0 +1,12 @@
+=== 2026-11-26 01:01:09 unit gdscore_qwen_3 on ccc0420, job 12749448 (secondary), NVIDIA H100 80GB HBM3
+greedy qwen2.5:7b-instruct-q8_0 bfcl shard 3/6: 0 done, 125 to go
+  20/125 tools
+  40/125 tools
+=== 2026-11-26 05:26:09 unit gdscore_qwen_3 on ccc0421, job 12751041 (secondary), NVIDIA H100 80GB HBM3
+greedy qwen2.5:7b-instruct-q8_0 bfcl shard 3/6: 53 done, 72 to go
+  20/72 tools
+  40/72 tools
+  60/72 tools
+  72/72 tools
+greedy done: 72 tools, 0 failed
+=== 2026-11-26 06:32:03 unit gdscore_qwen_3 finished
