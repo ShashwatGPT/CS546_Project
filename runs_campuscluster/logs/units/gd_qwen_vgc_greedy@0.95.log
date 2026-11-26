@@ -1,3 +1,6 @@
 === 2026-11-26 06:53:21 unit gd_qwen_vgc_greedy@0.95 on ccc0421, job 12751041 (secondary), NVIDIA H100 80GB HBM3
 qwen2.5:7b-instruct-q8_0 bfcl/vgc_greedy@0.95: arguments=0.930 errors=0 637s
 === 2026-11-26 07:06:17 unit gd_qwen_vgc_greedy@0.95 finished
+=== 2026-11-26 11:14:43 unit gd_qwen_vgc_greedy@0.95 on ccc0424, job 12754882 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 bfcl/vgc_greedy@0.95: arguments=0.927 errors=0 581s
+=== 2026-11-26 11:24:36 unit gd_qwen_vgc_greedy@0.95 finished
