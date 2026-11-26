@@ -1,0 +1,3 @@
+=== 2026-11-26 01:00:03 unit ho_llama_no_desc on ccc0421, job 12749447 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 bfcl/no_desc: arguments=0.503 errors=0 1614s
+=== 2026-11-26 01:27:00 unit ho_llama_no_desc finished
