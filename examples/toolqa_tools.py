@@ -249,12 +249,15 @@ def run_python(code: str, timeout: float = 20.0) -> str:
 class _SafeUnpickler(pickle.Unpickler):
     """The DBLP pickles hold networkx graphs and plain dicts; nothing else may be constructed while loading them."""
     ALLOWED = ("networkx.", "builtins.", "collections.", "copyreg.")
+    NUMPY = {"numpy.core.multiarray.scalar", "numpy._core.multiarray.scalar", "numpy.dtype"}
     BUILTINS = {"dict", "list", "set", "frozenset", "tuple", "str", "int", "float", "bool", "bytes", "object", "complex"}
 
     def find_class(self, module, name):
         full = f"{module}.{name}"
         if module == "builtins" and name not in self.BUILTINS:
             raise pickle.UnpicklingError(f"{full} is not allowed")
+        if full in self.NUMPY:  # the graphs' attribute values are numpy scalars: data only
+            return super().find_class(module, name)
         if not full.startswith(self.ALLOWED) or (module == "copyreg" and name != "_reconstructor"):
             raise pickle.UnpicklingError(f"{full} is not allowed")
         return super().find_class(module, name)
