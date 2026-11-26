@@ -1,0 +1,20 @@
+=== 2026-11-25 23:09:09 unit tqprep on ccc0504, job 12749588 (cpu-interactive), 
+flights: 4078318 rows, 61 columns
+coffee: 5746 rows, 7 columns
+/scratch/sg129/CS546_Project/examples/toolqa_prep.py:42: DtypeWarning: Columns (25) have mixed types. Specify dtype option on import or set low_memory=False.
+  data = pd.read_csv(path)
+airbnb: 102599 rows, 26 columns
+yelp: 150346 rows, 14 columns
+agenda: 9494 documents embedded
+scirex: 9542 documents embedded
+=== 2026-11-25 23:35:40 unit tqprep finished
+=== 2026-11-26 00:26:43 unit tqprep on ccc0424, job 12749442 (secondary), NVIDIA H100 80GB HBM3
+flights: 4078318 rows, 61 columns
+coffee: 5746 rows, 7 columns
+/scratch/sg129/CS546_Project/examples/toolqa_prep.py:42: DtypeWarning: Columns (25) have mixed types. Specify dtype option on import or set low_memory=False.
+  data = pd.read_csv(path)
+airbnb: 102599 rows, 26 columns
+yelp: 150346 rows, 14 columns
+agenda: 9494 documents embedded
+scirex: 9542 documents embedded
+=== 2026-11-26 00:31:31 unit tqprep finished

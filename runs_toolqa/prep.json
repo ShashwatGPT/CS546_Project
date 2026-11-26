@@ -1,0 +1,36 @@
+{
+  "tables": {
+    "flights": {
+      "rows": 4078318,
+      "columns": 61,
+      "bytes": 1523363840
+    },
+    "coffee": {
+      "rows": 5746,
+      "columns": 7,
+      "bytes": 303104
+    },
+    "airbnb": {
+      "rows": 102599,
+      "columns": 26,
+      "bytes": 41431040
+    },
+    "yelp": {
+      "rows": 150346,
+      "columns": 14,
+      "bytes": 111157248
+    }
+  },
+  "embeddings": {
+    "agenda": {
+      "docs": 9494,
+      "dim": 768,
+      "model": "sentence-transformers/all-mpnet-base-v2"
+    },
+    "scirex": {
+      "docs": 9542,
+      "dim": 768,
+      "model": "sentence-transformers/all-mpnet-base-v2"
+    }
+  }
+}
