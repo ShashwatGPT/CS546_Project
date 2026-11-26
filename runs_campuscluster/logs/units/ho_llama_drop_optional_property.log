@@ -3,3 +3,6 @@
 resume bfcl/drop_optional_property: 16 rows from drop_optional_property.rows.tmp
 llama3.1:8b-instruct-q8_0 bfcl/drop_optional_property: arguments=0.522 errors=16 1801s
 === 2026-11-26 05:42:37 unit ho_llama_drop_optional_property finished
+=== 2026-11-26 10:05:10 unit ho_llama_drop_optional_property on ccc0421, job 12754829 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 bfcl/drop_optional_property: arguments=0.538 errors=0 49s
+=== 2026-11-26 10:06:00 unit ho_llama_drop_optional_property finished
