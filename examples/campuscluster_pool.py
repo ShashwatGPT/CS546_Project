@@ -474,6 +474,10 @@ def main(argv) -> int:
             memory = int(float(args[3])) if len(args) > 3 else 0
             lane = args[4] if len(args) > 4 else "A"  # packed workers (PACK=1) run lanes A and B in one job
             small = len(args) > 5 and args[5] == "small"  # lane B: next-round and VGC-CEE scoring units of the 7B/8B models only
+            # 2026-11-26: four lanes on one H100 ran the judge's runner out of GPU memory (failed scorings were kept
+            # as score 0). Lanes C and D of workers already queued get no unit; one extra lane (B) at most.
+            if lane in ("C", "D"):
+                return 0
             for unit, deps in units():
                 # extra lanes: 7B/8B units only (next round, VGC-CEE scoring, and since 2026-11-25 every kind of
                 # Exp 26, ToolQA, Exp 33 and Exp 34, which only use the 7B/8B models)
