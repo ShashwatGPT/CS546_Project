@@ -1,0 +1,5 @@
+=== 2026-11-26 16:00:17 unit vl_llama_vgc_lld@0.5 on ccc0465, job 12758514 (IllinoisComputes-GPU), NVIDIA H200
+llama3.1:8b-instruct-q8_0 metatool/vgc_lld@0.5: selection=0.432 errors=0 265s
+llama3.1:8b-instruct-q8_0 bfcl/vgc_lld@0.5: arguments=0.763 errors=0 308s
+llama3.1:8b-instruct-q8_0 rotbench/vgc_lld@0.5: cf=0.166 errors=0 289s
+=== 2026-11-26 16:14:44 unit vl_llama_vgc_lld@0.5 finished
