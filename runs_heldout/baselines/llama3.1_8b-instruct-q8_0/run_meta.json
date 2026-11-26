@@ -134,6 +134,21 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_kind_b",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 392.8,
+      "finished": "2026-11-26T10:27:43.156492+00:00",
+      "slurm": {
+        "job": "12749444",
+        "node": "ccc0424.campuscluster.illinois.edu",
+        "partition": "secondary",
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
     }
   ],
   "server": {
