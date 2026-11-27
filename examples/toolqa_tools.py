@@ -313,6 +313,15 @@ class Resources:
 
 
 RESOURCES = Resources()
+
+
+def _plain(value):
+    """The graphs hold numpy scalars; numpy 2 prints them as np.int64(2021), ToolQA's observations show 2021."""
+    if isinstance(value, dict):
+        return {k: _plain(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_plain(v) for v in value]
+    return value.item() if hasattr(value, "item") and not isinstance(value, (str, bytes)) else value
 _LOCAL = threading.local()
 
 
@@ -454,7 +463,7 @@ class Environment:
     def _NodeCheck(self, a):
         try:
             graph, to_id, _ = self._graph(a)
-            return str(graph.nodes[to_id[a["node"]]])
+            return str(_plain(graph.nodes[to_id[a["node"]]]))
         except KeyError:
             return "The node does not exist in the graph. Please modify it."
         except Exception:
@@ -467,7 +476,7 @@ class Environment:
             if a["graph_name"] == "AuthorNet" and "papers" in edge:
                 titles = RESOURCES.graphs()["PaperNet"][2]
                 edge["papers"] = [titles.get(p, p) for p in edge["papers"]]
-            return str(edge)
+            return str(_plain(edge))
         except KeyError:
             return "There is no edge between the two nodes. Please modify it."
         except Exception:

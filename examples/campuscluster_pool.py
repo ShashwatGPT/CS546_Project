@@ -60,7 +60,7 @@ E21K_MODELS = ("q14", "q32")
 E21KS = ("vgc_keepstruct@0.8", "vgc_keepstruct@0.5")
 E21KS_MODELS = ("qwen", "llama", "l70")
 E24 = ("easytool",) + tuple(f"selective_context@{r:g}" for r in (0.75, 0.5, 0.25))
-SMALL_KINDS = ("tqprep", "tqscore", "tq", "hobase", "hoscore", "ho", "gdscore", "gdbuild", "gd", "vlscore", "vlbuild", "vl")
+SMALL_KINDS = ("tqprep", "tqscore", "tq", "tqr", "hobase", "hoscore", "ho", "gdscore", "gdbuild", "gd", "vlscore", "vlbuild", "vl")
 SCORING_KINDS = ("score", "e21score", "e15bjudge", "e11judge", "x10score", "nr15score", "exp32fam", "gdscore", "vlscore")  # units that judge atoms: SCORING_GPU only (tqscore and hoscore score a whole model in one unit, so any GPU: 2026-11-25, the H100s are a day away)
 # Extensions at scale (2026-11-09) for the E21 models: noisy RoTBench (exp 10), E18 controls, E12 and E24
 E18 = TIER1[:12]  # random@τ_s<k>, inverse@τ
@@ -97,6 +97,7 @@ HO_VGC = ("vgc@0.95", "vgc@0.8", "vgc@0.5", "vgc_text@0.8", "drop_optional_prope
 # runs_toolqa/). tqprep builds the offline tables and retrieval embeddings; tqscore_<m> scores the 13 tool schemas and
 # builds the 8 conditions of both catalogues; tq_<m>_<A|B> runs the pilot (80 questions) under all 8 conditions.
 TQ_MODELS = ("qwen", "llama")
+# ToolQA with the few-shot agent (2026-11-26, examples/run_toolqa.py --agent react): tqr_<m>_<A|B> reruns the pilot.
 # Exp 33 (2026-11-25): iterative greedy deletion with re-scoring (examples/score_vgc_greedy.py), BFCL, 7B/8B.
 # gdscore_<m>_<i> builds shard i of the deletion paths, gdbuild the vgc_greedy@τ tables, gd_<m>_<cond> evaluates.
 GD_SHARDS = 6
@@ -269,6 +270,7 @@ def units():
     out += [(f"exp32fam_{key}", ()) for key in SLUGS]
     out += [("tqprep", ())] + [(f"tqscore_{k}", ()) for k in TQ_MODELS]
     out += [(f"tq_{k}_{c}", ("tqprep", f"tqscore_{k}")) for c in ("A", "B") for k in TQ_MODELS]
+    out += [(f"tqr_{k}_{c}", ("tqprep", f"tqscore_{k}")) for c in ("A", "B") for k in TQ_MODELS]
     out += [("hobase", ())] + [(f"hoscore_{k}", ("hobase",)) for k in HO_MODELS]
     out += [(f"ho_{k}_{c}", ("hobase",)) for c in HO_TEXT for k in HO_MODELS]
     out += [(f"ho_{k}_{c}", (f"hoscore_{k}",)) for c in HO_VGC for k in HO_MODELS]
@@ -415,6 +417,8 @@ def unit_paths(unit):
         return [f"runs_toolqa/vgc/{model}", f"runs_toolqa/catalogues/{model}"]
     if kind == "tq":
         return [f"runs_toolqa/baselines/{model}/toolqa_{condition}"]
+    if kind == "tqr":
+        return [f"runs_toolqa/react/{model}/toolqa_{condition}"]
     if kind == "hobase":
         return ["data_heldout/baselines"]
     if kind == "hoscore":

@@ -134,6 +134,8 @@ case $kind in
     $VENV examples/build_toolqa.py --model $m ;;
   tq) $VENV examples/run_toolqa.py --model $m --catalogue $cond --questions pilot \
         --conditions none no_desc vgc@0.8 vgc@0.5 vgc_text@0.8 vgc_kind_b last@s random@s ;;
+  tqr) $VENV examples/run_toolqa.py --agent react --model $m --catalogue $cond --questions pilot \
+        --conditions none no_desc vgc@0.8 vgc@0.5 vgc_text@0.8 vgc_kind_b last@s random@s ;;
   hobase) $VENV examples/build_baselines.py --datasets bfcl --device cuda ;;
   hoscore)
     smoke_test $m bfcl
