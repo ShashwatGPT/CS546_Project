@@ -10,7 +10,7 @@ Gate for the full 800-question run: `none` success at least 20% for both models.
 (optional arguments the model filled in `none` episodes); with fewer than MIN_FILLS the frozen rule keeps optional
 properties (vgc_kind_b).
 
-`--agent react` reads runs_toolqa/react/ (the few-shot agent) and writes exp_toolqa_react.*. There the headline metric
+`--agent react` reads runs_toolqa/fewshot/ (the few-shot agent) and writes exp_toolqa_react.*. There the headline metric
 is `match` (ToolQA's exact match, or a numerically equal answer); ToolQA's strict exact match is the `strict` column.
 For the zero-shot pilot the headline stays the strict match, as first reported, and `match` is the extra column.
 Also a per-domain table of `none`.
@@ -72,7 +72,7 @@ def match(row):
 
 def main():
     agent = "react" if "react" in sys.argv[1:] else "zero"
-    source, name, head = ("react", "exp_toolqa_react", "match") if agent == "react" else ("baselines", "exp_toolqa", "correct")
+    source, name, head = ("fewshot", "exp_toolqa_react", "match") if agent == "react" else ("baselines", "exp_toolqa", "correct")
     other = "correct" if head == "match" else "match"
     rows, notes, domains = [], [], []
     for folder in sorted((RUNS / source).glob("*/toolqa_*")):

@@ -418,7 +418,7 @@ def unit_paths(unit):
     if kind == "tq":
         return [f"runs_toolqa/baselines/{model}/toolqa_{condition}"]
     if kind == "tqr":
-        return [f"runs_toolqa/react/{model}/toolqa_{condition}"]
+        return [f"runs_toolqa/fewshot/{model}/toolqa_{condition}"]
     if kind == "hobase":
         return ["data_heldout/baselines"]
     if kind == "hoscore":

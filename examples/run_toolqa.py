@@ -11,7 +11,7 @@ Two agents (--agent):
             rows in runs_toolqa/baselines/
     react   ToolQA's own protocol: its easy demonstrations (data_toolqa/toolqa/demos.json, examples/toolqa_demos.py)
             in the system prompt after the tool catalogue, and a "thought" field before each call; 16,384-token
-            context so that no condition is cut short by the window; rows in runs_toolqa/react/
+            context so that no condition is cut short by the window; rows in runs_toolqa/fewshot/
 The demonstrations are the same text under every condition: only the tool catalogue changes.
 
 Rows (runs_toolqa/baselines/<model>/toolqa_<A|B>/<condition>.jsonl): id, domain, correct, answer, key, finished, steps
@@ -29,6 +29,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import threading
@@ -72,6 +73,31 @@ NUM_CTX = {"zero": HYPERPARAMETERS.eval_num_ctx, "react": 16384}
 NOT_JSON = ("Your reply was not a JSON function call. Reply with only one JSON object: "
             '{"name": "function_name", "arguments": {...}}.')
 MULTIPLE = "You are sending multiple actions at once. Please send one action at a time."
+
+
+def first_call(reply):
+    """The few-shot agent's call: the first JSON object in the reply that has a "name".
+
+    Qwen often writes the thought and the call as two objects ({"thought": ...} then {"name": ...}) and may go on to
+    invent the observation and later steps. As in ReAct, only the first action counts and the rest is dropped; with
+    extract_json alone the thought object was taken and the call rejected (42% of Qwen's steps in the first pilot).
+    None if no object has a name."""
+    text, decoder, i, thought = re.sub(r"```[a-zA-Z]*", "", reply), json.JSONDecoder(), 0, None
+    while i < len(text):
+        if text[i] == "{":
+            try:
+                value, end = decoder.raw_decode(text, i)
+            except ValueError:
+                i += 1
+                continue
+            if isinstance(value, dict) and isinstance(value.get("name"), str):
+                return value if thought is None or "thought" in value else {"thought": thought, **value}
+            if isinstance(value, dict) and isinstance(value.get("thought"), str):
+                thought = value["thought"]
+            i = end
+        else:
+            i += 1
+    return None
 
 
 def render_demos(demos):
@@ -129,7 +155,7 @@ def episode(question, tools, client, count, num_ctx, demos=None):
         row["steps"] += 1
         row["schema_tokens_episode"] += schema_tokens
         row["prompt_tokens_episode"] += prompt_tokens
-        call = extract_json(reply)
+        call = first_call(reply) if demos else extract_json(reply)
         if isinstance(call, list):
             call = call[0] if len(call) == 1 else MULTIPLE if call else None
         name = arguments = None
@@ -158,6 +184,8 @@ def episode(question, tools, client, count, num_ctx, demos=None):
                 row["invalid_arguments"] += observation.startswith(f"The arguments of {name} are missing")
         observation = observation[:OBSERVATION_CHARS]
         calls.append({"name": name, "arguments": arguments, "observation": observation[:300]})
+        if demos and name is not None:  # the history keeps the one action that ran, not text the model wrote after it
+            reply = json.dumps(call, ensure_ascii=False)
         turn = [{"role": "assistant", "content": reply}, {"role": "user", "content": "Observation: " + observation}]
         history += turn
         used += sum(count(m["content"]) + 4 for m in turn)
@@ -204,7 +232,7 @@ def main(argv=None):
     demos = None
     if args.agent == "react":
         demos = render_demos(json.loads((DATA / "demos.json").read_text(encoding="utf-8"))["demos"])
-    out = args.out or RUNS / ("react" if args.agent == "react" else "baselines")
+    out = args.out or RUNS / ("fewshot" if args.agent == "react" else "baselines")
     folder = out / slug(args.model) / f"toolqa_{args.catalogue}"
     folder.mkdir(parents=True, exist_ok=True)
     for condition in args.conditions:
