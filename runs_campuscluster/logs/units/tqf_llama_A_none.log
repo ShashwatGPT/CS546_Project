@@ -1,0 +1,9 @@
+=== 2026-11-27 07:06:51 unit tqf_llama_A_none on ccc0333, job 12767698 (secondary), NVIDIA A40
+=== 2026-11-27 13:01:56 unit tqf_llama_A_none on ccc0333, job 12776949 (secondary), NVIDIA A40
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+llama3.1:8b-instruct-q8_0 toolqa_A/none: success=0.291 match=0.347 finished=0.689 steps=7.06 schema_tokens=2175 n=800
+=== 2026-11-27 16:04:16 unit tqf_llama_A_none finished
