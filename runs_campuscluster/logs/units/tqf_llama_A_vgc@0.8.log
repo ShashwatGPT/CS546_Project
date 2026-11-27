@@ -1,0 +1,6 @@
+=== 2026-11-27 14:43:15 unit tqf_llama_A_vgc@0.8 on ccc0424, job 12778316 (secondary), NVIDIA H100 80GB HBM3
+<unknown>:2: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+llama3.1:8b-instruct-q8_0 toolqa_A/vgc@0.8: success=0.287 match=0.333 finished=0.677 steps=7.12 schema_tokens=2084 n=800
+=== 2026-11-27 17:31:49 unit tqf_llama_A_vgc@0.8 finished
