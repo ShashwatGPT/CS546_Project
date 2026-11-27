@@ -1,0 +1,10 @@
+=== 2026-11-27 05:38:03 unit tqr_llama_B on ccc0421, job 12767701 (secondary), NVIDIA H100 80GB HBM3
+llama3.1:8b-instruct-q8_0 toolqa_B/none: success=0.225 match=0.275 finished=0.662 steps=7.11 schema_tokens=4286 n=80
+llama3.1:8b-instruct-q8_0 toolqa_B/no_desc: success=0.188 match=0.212 finished=0.600 steps=7.60 schema_tokens=2233 n=80
+llama3.1:8b-instruct-q8_0 toolqa_B/vgc@0.8: success=0.188 match=0.237 finished=0.650 steps=7.28 schema_tokens=3794 n=80
+llama3.1:8b-instruct-q8_0 toolqa_B/vgc@0.5: success=0.188 match=0.225 finished=0.688 steps=7.09 schema_tokens=2993 n=80
+llama3.1:8b-instruct-q8_0 toolqa_B/vgc_text@0.8: success=0.200 match=0.237 finished=0.713 steps=6.88 schema_tokens=3874 n=80
+llama3.1:8b-instruct-q8_0 toolqa_B/vgc_kind_b: success=0.200 match=0.250 finished=0.700 steps=7.11 schema_tokens=3921 n=80
+llama3.1:8b-instruct-q8_0 toolqa_B/last@s: success=0.212 match=0.237 finished=0.688 steps=7.06 schema_tokens=3785 n=80
+llama3.1:8b-instruct-q8_0 toolqa_B/random@s: success=0.237 match=0.263 finished=0.688 steps=7.01 schema_tokens=3795 n=80
+=== 2026-11-27 06:44:01 unit tqr_llama_B finished
