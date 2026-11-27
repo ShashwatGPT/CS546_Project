@@ -1,0 +1,10 @@
+=== 2026-11-27 05:37:32 unit tqr_qwen_B on ccc0424, job 12767700 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 toolqa_B/none: success=0.263 match=0.300 finished=0.762 steps=5.69 schema_tokens=4310 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/no_desc: success=0.200 match=0.212 finished=0.700 steps=6.06 schema_tokens=2233 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc@0.8: success=0.250 match=0.287 finished=0.850 steps=4.96 schema_tokens=3565 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc@0.5: success=0.212 match=0.225 finished=0.625 steps=6.79 schema_tokens=2796 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc_text@0.8: success=0.325 match=0.338 finished=0.812 steps=5.36 schema_tokens=3693 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc_kind_b: success=0.312 match=0.350 finished=0.750 steps=5.92 schema_tokens=3826 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/last@s: success=0.263 match=0.325 finished=0.750 steps=5.56 schema_tokens=3569 n=80
+qwen2.5:7b-instruct-q8_0 toolqa_B/random@s: success=0.263 match=0.287 finished=0.825 steps=5.16 schema_tokens=3568 n=80
+=== 2026-11-27 06:46:48 unit tqr_qwen_B finished

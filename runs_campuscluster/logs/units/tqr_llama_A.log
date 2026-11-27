@@ -1,0 +1,12 @@
+=== 2026-11-27 03:37:29 unit tqr_llama_A on ccc0333, job 12767698 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 toolqa_A/none: success=0.200 match=0.237 finished=0.700 steps=7.03 schema_tokens=2175 n=80
+=== 2026-11-27 04:10:08 unit tqr_llama_A on ccc0333, job 12767698 (secondary), NVIDIA A40
+llama3.1:8b-instruct-q8_0 toolqa_A/none: success=0.200 match=0.237 finished=0.725 steps=7.16 schema_tokens=2175 n=80
+llama3.1:8b-instruct-q8_0 toolqa_A/no_desc: success=0.225 match=0.250 finished=0.637 steps=7.44 schema_tokens=934 n=80
+llama3.1:8b-instruct-q8_0 toolqa_A/vgc@0.8: success=0.225 match=0.237 finished=0.688 steps=7.10 schema_tokens=2084 n=80
+llama3.1:8b-instruct-q8_0 toolqa_A/vgc@0.5: success=0.237 match=0.287 finished=0.700 steps=6.59 schema_tokens=1599 n=80
+llama3.1:8b-instruct-q8_0 toolqa_A/vgc_text@0.8: success=0.200 match=0.225 finished=0.675 steps=7.06 schema_tokens=2149 n=80
+llama3.1:8b-instruct-q8_0 toolqa_A/vgc_kind_b: success=0.212 match=0.237 finished=0.650 steps=7.29 schema_tokens=2149 n=80
+llama3.1:8b-instruct-q8_0 toolqa_A/last@s: success=0.225 match=0.250 finished=0.688 steps=7.11 schema_tokens=2081 n=80
+llama3.1:8b-instruct-q8_0 toolqa_A/random@s: success=0.212 match=0.250 finished=0.713 steps=7.11 schema_tokens=2100 n=80
+=== 2026-11-27 06:55:56 unit tqr_llama_A finished
