@@ -136,6 +136,8 @@ case $kind in
         --conditions none no_desc vgc@0.8 vgc@0.5 vgc_text@0.8 vgc_kind_b last@s random@s ;;
   tqr) $VENV examples/run_toolqa.py --agent react --model $m --catalogue $cond --questions pilot \
         --conditions none no_desc vgc@0.8 vgc@0.5 vgc_text@0.8 vgc_kind_b last@s random@s ;;
+  tqf)  # full run, one condition per unit: $cond is <A|B>_<condition>; resumable (<condition>.rows.tmp)
+    $VENV examples/run_toolqa.py --agent react --model $m --catalogue ${cond%%_*} --questions all --conditions ${cond#*_} ;;
   hobase) $VENV examples/build_baselines.py --datasets bfcl --device cuda ;;
   hoscore)
     smoke_test $m bfcl
