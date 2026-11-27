@@ -1,0 +1,4 @@
+=== 2026-11-27 07:06:47 unit tqf_qwen_A_none on ccc0333, job 12767698 (secondary), NVIDIA A40
+=== 2026-11-27 13:01:42 unit tqf_qwen_A_none on ccc0333, job 12776949 (secondary), NVIDIA A40
+qwen2.5:7b-instruct-q8_0 toolqa_A/none: success=0.310 match=0.383 finished=0.759 steps=5.57 schema_tokens=2199 n=800
+=== 2026-11-27 15:53:02 unit tqf_qwen_A_none finished
