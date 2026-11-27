@@ -1,0 +1,3 @@
+=== 2026-11-27 14:42:20 unit tqf_qwen_A_vgc@0.8 on ccc0424, job 12778316 (secondary), NVIDIA H100 80GB HBM3
+qwen2.5:7b-instruct-q8_0 toolqa_A/vgc@0.8: success=0.334 match=0.396 finished=0.784 steps=5.41 schema_tokens=2025 n=800
+=== 2026-11-27 17:24:41 unit tqf_qwen_A_vgc@0.8 finished
