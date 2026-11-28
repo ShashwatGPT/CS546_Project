@@ -1,0 +1,3 @@
+=== 2026-11-28 15:34:58 unit tqf_llama_B_last@s on ccc0324, job 12807726 (secondary), NVIDIA RTX A6000
+llama3.1:8b-instruct-q8_0 toolqa_B/last@s: success=0.251 match=0.297 finished=0.694 steps=6.74 schema_tokens=3785 n=800
+=== 2026-11-28 16:15:51 unit tqf_llama_B_last@s stopped (exit 0): last@s.jsonl 800 rows, last@s.rows.tmp 0 rows
