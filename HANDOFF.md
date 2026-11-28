@@ -1,8 +1,8 @@
 # HANDOFF: the single source of information for CS546 VGC
 
-**As of 28 Nov 2026.** Latest `shashwat_runs` commit seen: `bd2b725` (27 Nov). Sections 2.2, 2.3, 3, 5, 6, 9 and 10
-were rechecked against it; sections 4, 7 and 8 are as of 17 Nov (`909685f`).
-Last updated by: Anushka's Claude Code session (task list from the coordinator's 27 Nov handoff).
+**As of 28 Nov 2026 (evening).** Latest `shashwat_runs` commit seen: `94ef250` (ToolQA full run analysis). Sections
+2.2, 2.3, 3, 5, 6, 9 and 10 were rechecked against it; sections 4, 7 and 8 are as of 17 Nov (`909685f`).
+Last updated by: Anushka's Claude Code session (ToolQA full run finished and analysed).
 
 This file is the one place a person or an AI agent reads first to pick up this project: what it is, where everything
 lives, what is running, what is left, and what has gone wrong before. It links out for detail instead of copying it.
@@ -123,11 +123,11 @@ merge: PR #2).
 
 | Item | State |
 |---|---|
-| Campus Cluster pool | **Stopped.** Every `vgc-pool` job was cancelled 27 Nov 17:56 CST and no new runs start there. 990 of 1,014 units done; the 24 left are the ToolQA full run (`bd2b725`) |
+| Campus Cluster pool | **Stopped.** Every `vgc-pool` job was cancelled 27 Nov 17:56 CST and no new runs start there. 990 of 1,014 units done; the 24 left (the ToolQA full run) were then run by Anushka under `ag175-ic` (section 6.1) |
 | `Anushka_ICRN` lane | 14 units done (allotments 1 and 2), none failed. Allotment 3 (four Exp 16 evaluations) was sent 19 Nov (`72167fd`) and taken back the same day to run on Campus Cluster (`8f02cf3`). Last lane commit 17 Nov (`81cd2ea`) |
 | `Atharva_ICRN`, `Ishwar_ICRN` | Never checked in. Units went back to Campus Cluster after the 16 Nov 18:00Z deadline; the unclaimed 7B/8B ones became `Anushka_ICRN` allotment 2. Queues empty |
-| Experiments complete | Exp 1–15, 18, 19, 22, 26, 28, 30–36, and the ToolQA pilot (coordinator: "finished and analysed", `bd2b725`) |
-| Experiments in progress | ToolQA full run: 8 of 32 conditions done; the other 24 queued on Campus Cluster by Anushka (28 Nov, section 6.1) |
+| Experiments complete | Exp 1–15, 18, 19, 22, 26, 28, 30–36 (coordinator: "finished and analysed", `bd2b725`), and ToolQA, pilot and full run (`94ef250`) |
+| Experiments in progress | None |
 | Stopped or waiting for a decision | Exp 16 (gate `INCOMPLETE`, `903b097`); Exp 17, 20, 21, 23–25, 27 not run |
 | E15 human labels | Annotator 1: 200 / 200 (114 Faithful, 48 Partial, 38 Unfaithful), in PR #5, not yet in `shashwat_runs`; annotator 2: 200 / 200 (106 Faithful, 48 Partial, 46 Unfaithful), on branch `e15-annotator2-labels` (`c1b426f`), not yet in `shashwat_runs`. The two annotators labelled on different pages with separately written rubrics |
 | PRs #3, #4, #5, #6 | All open (checked on GitHub 28 Nov) |
@@ -210,7 +210,7 @@ scripts are `examples/exp*.py`, outputs `runs/analysis/exp*.{csv,md}`.
 | 34 | Verifier-guided compression: VGC's check picks each description's LLMLingua-2 rate | done (`ce867c9`) | `exp34_compress` |
 | 35 | VGC-Adapt replay | done (`dd7bd4a`) | `exp35_adaptive` |
 | 36 | VGC-Adapt with a label-free probe, mechanism table, Pareto frontiers | done (`ad73156`) | `exp36_*` (`exp36_pareto.csv` is the frontier) |
-| ToolQA | End to end, few-shot ReAct agent, 800 easy questions, 8 conditions × 2 models × 2 catalogues | pilot done, gate passes (`61ff7b1`); full run 8 of 32 conditions (section 6.1) | `exp_toolqa_react` (pilot; the full run replaces it) |
+| ToolQA | End to end, few-shot ReAct agent, 800 easy questions, 8 conditions × 2 models × 2 catalogues | done: pilot (`61ff7b1`), full run all 32 conditions × 800 questions (`ae28ba9` … `17c74b0`), analysis `94ef250` | `exp_toolqa_react` (full run) |
 
 Exp 12 and 29 don't appear in the repo; ask the coordinator if they exist. Paper-plan experiments still referenced:
 E18 random control, E20 cross-model transfer, E12 kind-aware VGC, E15/E15b judge validation, E21 larger models, E24
@@ -220,30 +220,23 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 ### 6.1 Needs people
 
-- [ ] **ToolQA full run: 24 of 32 conditions left. Owner: Anushka** (taken over from Shashwat on 28 Nov, at his
-      request; his Campus Cluster pool stopped on 27 Nov). Queued 28 Nov on Campus Cluster under `ag175-ic`, partition
-      `secondary`: a one-time prep job (tables and embeddings, checked against the committed `prep.json`), then one
-      job per condition that starts only if prep passes. It is a separate setup from Shashwat's pool: Anushka's own
-      scratch copies of Ollama 0.40.8 (checksum and both model digests checked against
-      `environment.lock.campuscluster.json`), the ToolQA corpus and the venv (Python 3.12.15). Nothing has run yet;
-      results will be committed to `shashwat_runs` as conditions finish. About 13,000 episodes, roughly 50–60
-      condition-hours. Do not restart the `vgc-pool` `tqf_*` units meanwhile (two runners on one condition file).
-      Setup, run, commit and analysis steps are in `HANDOFF.md` §2 on `shashwat_runs` (`bd2b725`). Keep to them:
-      - Ollama 0.40.8 with the pinned model digests; record the GPU in the commit message.
-      - Conditions in priority order: `vgc_kind_b`, `vgc@0.5`, `no_desc`, `random@s` (these four answer the main
-        question), then `vgc_text@0.8`, `last@s`.
-      - Runs resume from the committed `.rows.tmp` files. Never run two processes on one condition file, and do not
-        analyse partial files (they cover only the first domains).
-      - If Campus Cluster is used again, clear the stale `tqf_*` claims first (`bd2b725` §4).
+- [x] **ToolQA full run** (Anushka, 28 Nov, Campus Cluster, `ag175-ic`, `secondary`, her own setup with the pinned
+      Ollama 0.40.8 and model digests). All 32 condition files have 800 rows, 800 unique question ids each; one commit
+      per condition with its GPUs (`ae28ba9`, `3118999`, `4d69918`, `854da01`, `5a94efc`, `17c74b0`). Analysis
+      `runs/analysis/exp_toolqa_react.{md,csv}` (`94ef250`). Match, change against `none` in points, Holm p:
 
-      | model | cat | none | vgc@0.8 | vgc_kind_b | vgc@0.5 | no_desc | random@s | vgc_text@0.8 | last@s |
-      |---|---|---|---|---|---|---|---|---|---|
-      | qwen2.5:7b | A | done | done | 629 | 392 | 334 | 58 | pilot | pilot |
-      | qwen2.5:7b | B | done | done | 499 | 308 | 39 | 381 | pilot | pilot |
-      | llama3.1:8b | A | done | done | 526 | 480 | 11 | 316 | pilot | pilot |
-      | llama3.1:8b | B | done | done | 506 | 396 | 79 | 367 | pilot | pilot |
+      | condition | Qwen A | Qwen B | Llama A | Llama B |
+      |---|---|---|---|---|
+      | `vgc@0.8` | +1.4 (1.0) | −0.1 (1.0) | −1.5 (0.88) | −0.1 (1.0) |
+      | `vgc_kind_b` | +1.8 (0.57) | −0.7 (1.0) | −0.3 (1.0) | −1.8 (0.81) |
+      | `vgc_text@0.8` | 0.0 (1.0) | +0.5 (1.0) | +0.1 (1.0) | −1.1 (1.0) |
+      | `random@s` | +0.7 (1.0) | −0.9 (1.0) | −1.1 (1.0) | −0.3 (1.0) |
+      | `last@s` | +0.9 (1.0) | −3.1 (0.21) | −0.6 (1.0) | −2.2 (0.75) |
+      | `vgc@0.5` | **−6.5 (<0.001)** | **−7.4 (<0.001)** | −3.4 (0.10) | +1.8 (0.81) |
+      | `no_desc` | **−9.5 (<0.001)** | **−9.6 (<0.001)** | **−6.1 (0.0003)** | −0.9 (1.0) |
 
-      (Numbers are rows in `.rows.tmp` out of 800; "pilot" is the 80 pilot rows only.)
+      Schema savings at τ 0.8 are small (1–17%). Note for re-runs: the job scripts set `HF_HUB_OFFLINE=1`, so the HF
+      cache needs `refs/main` for both tokenizers (a first attempt crashed on this and nothing was written).
 - [x] **Decide on the ToolQA downstream experiment**: run (plan `docs/toolqa_plan.md`). Pilot done, gate passes for
       both models on both catalogues (`61ff7b1`); full run started on Campus Cluster and stopped at 8 of 32 (`bd2b725`).
 - [ ] **Coordinator's open decisions** (Shashwat, `bd2b725` §3):
@@ -278,9 +271,9 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 - [x] Rerun the Exp 11 analysis with the last Llama 70B cells (`a4bc03f`: "Missing: none").
 - [x] Run `exp16_gate.py` and record the verdict: `GATE: INCOMPLETE` (`903b097`; see section 5).
 - [x] Run the Exp 32 analysis: `runs/analysis/exp32_familiarity.*` (`909685f`).
-- [ ] **ToolQA, once all 32 files have 800 rows:** `python3 examples/exp_toolqa.py react`, commit
-      `runs/analysis/exp_toolqa_react.{md,csv}`. Report against `none` and against `random@s` and `last@s` at the
-      matched saving, labelled "matched by construction" (`examples/build_toolqa.py`), not interpolated.
+- [x] **ToolQA analysis:** `python3 examples/exp_toolqa.py react` on all 32 files (`94ef250`). In the write-up,
+      label the `random@s` / `last@s` comparison "matched by construction" (`examples/build_toolqa.py`), not
+      interpolated.
 - [ ] **Confidence intervals on the frontier table** (`exp36_pareto.csv`), so "on the frontier" claims carry
       uncertainty (no GPU).
 - [ ] **RoTBench: check the "None" answers for a scoring artefact** (no GPU).
@@ -295,8 +288,10 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
       is ToolQA (the full run above).
 - [ ] **State where VGC is on the accuracy-against-savings frontier**: on it for BFCL, RoTBench and noisy RoTBench, not
       on MetaTool (`exp36_pareto.csv`).
-- [ ] **ToolQA caveat:** in the pilot even `no_desc` did not lose detectably (the 7 worked examples show how each tool
-      is called). The full `no_desc` and `random@s` results decide whether ToolQA shows anything specific to VGC.
+- [ ] **Write up ToolQA** (`94ef250`, table in section 6.1). Descriptions matter in the full run (`no_desc` loses
+      significantly in 3 of 4 pairs, unlike the pilot). VGC at τ 0.8 keeps accuracy, but so do `random@s` and `last@s`
+      at the same saving: ToolQA does not separate VGC from random deletion at these savings (1–17%). `vgc@0.5`
+      (26–35% saving) loses significantly for Qwen.
 - [ ] **Reword the RQ2 headline in README.md** to match Exp 6 (mostly ties; 5 significant wins, 3 on BFCL and 2 on
       noisy RoTBench; 13 significant losses, all on MetaTool, 11 of them text-only VGC).
 - [ ] **Add Exp 5 to RQ1/RQ2:** ρ ≈ −0.07 to −0.10 on BFCL (significant for Llama 8B and 70B), −0.44 on MetaTool for
@@ -365,6 +360,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 | Date (UTC) | What | Where |
 |---|---|---|
+| 2026-11-28 | ToolQA full run finished (all 32 conditions × 800) and analysed; pushed to `shashwat_runs` | `ae28ba9` … `94ef250` |
 | 2026-11-28 | ToolQA full run taken over by Anushka: 24 conditions queued on Campus Cluster (`ag175-ic`, `secondary`) | section 6.1 |
 | 2026-11-28 | Task list updated from the coordinator's handoff: ToolQA full run is the main open task; Exp 7, 13, 14, 18, 19, 22, 26, 33–36 marked done; Exp 16 gate `INCOMPLETE`; PR #6 listed | this file |
 | 2026-11-27 | Campus Cluster runs stopped; 990 of 1,014 units done; ToolQA full run 8 of 32 conditions; coordinator's `HANDOFF.md` on `shashwat_runs` | `bd2b725` |
