@@ -1,1 +1,4 @@
 === 2026-11-27 16:23:08 unit tqf_qwen_B_random@s on ccc0423, job 12778343 (secondary), NVIDIA H100 80GB HBM3
+=== 2026-11-28 14:33:58 unit tqf_qwen_B_random@s on ccc0351, job 12807716 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 toolqa_B/random@s: success=0.287 match=0.333 finished=0.723 steps=5.86 schema_tokens=3568 n=800
+=== 2026-11-28 15:10:03 unit tqf_qwen_B_random@s stopped (exit 0): random@s.jsonl 800 rows, random@s.rows.tmp 0 rows
