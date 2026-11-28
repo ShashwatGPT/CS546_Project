@@ -1,8 +1,8 @@
 # HANDOFF: the single source of information for CS546 VGC
 
-**As of 21 Nov 2026, 22:50 UTC.** Latest `shashwat_runs` commit seen: `43c6719`; only the E15 entries were rechecked
-against it (the rest is as of 17 Nov, `909685f`).
-Last updated by: Ishwar's Claude Code session (E15 annotator 2).
+**As of 28 Nov 2026.** Latest `shashwat_runs` commit seen: `bd2b725` (27 Nov). Sections 2.2, 2.3, 3, 5, 6, 9 and 10
+were rechecked against it; sections 4, 7 and 8 are as of 17 Nov (`909685f`).
+Last updated by: Anushka's Claude Code session (task list from the coordinator's 27 Nov handoff).
 
 This file is the one place a person or an AI agent reads first to pick up this project: what it is, where everything
 lives, what is running, what is left, and what has gone wrong before. It links out for detail instead of copying it.
@@ -71,12 +71,12 @@ merge: PR #2).
 
 | Branch | What it is |
 |---|---|
-| `shashwat_runs` | Trunk: all code, data, results, analyses, lane queues and inboxes |
+| `shashwat_runs` | Trunk: all code, data, results, analyses, lane queues and inboxes. Since `bd2b725` (27 Nov) it also has its own `HANDOFF.md`, the coordinator's handoff of the ToolQA full run (see section 6.1) |
 | `main` | Stale: atomizer and local MetaTool runner only (PRs #1, #2) |
 | `Anushka_ICRN`, `Atharva_ICRN`, `Ishwar_ICRN` | Lane branches: unit results, `progress.txt`, `status.md` only (section 4) |
 | `open-tasks` | PR #4: this file, `CLAUDE.md`, `AGENTS.md` |
 | `e15-annotator1-labels` | PR #5: annotator 1's E15 labels |
-| `e15-annotator2-labels` | Annotator 2's E15 labels, built on `e15-annotator1-labels` (PR not opened yet) |
+| `e15-annotator2-labels` | PR #6: annotator 2's E15 labels and the agreement script, built on `e15-annotator1-labels` |
 | `noisy-by-level` | PR #3: noisy-RoTBench analysis |
 | `shashwat_baselines` | E22: retrieval alone and with VGC on MetaTool |
 | `other_runs` | Plan for every VGC experiment with gpt-4o-mini; nothing run |
@@ -86,7 +86,7 @@ merge: PR #2).
 
 | PR | Branch → base | State | What |
 |---|---|---|---|
-| (not opened yet) | `e15-annotator2-labels` → `shashwat_runs` | Branch pushed (`c1b426f`, `78af9c1`) | Annotator 2's 200 E15 labels (changes only `label_annotator_2`) and `examples/e15_agreement.py` with its results. Built on PR #5, so merge #5 first; adds a file to `examples/`, so merge when the pool is idle |
+| [#6](https://github.com/ShashwatGPT/CS546_Project/pull/6) | `e15-annotator2-labels` → `shashwat_runs` | Open (since 21 Nov) | Annotator 2's 200 E15 labels (changes only `label_annotator_2`) and `examples/e15_agreement.py` with its results. Built on PR #5, so merge #5 first; adds a file to `examples/`, so merge when the pool is idle |
 | [#5](https://github.com/ShashwatGPT/CS546_Project/pull/5) | `e15-annotator1-labels` → `shashwat_runs` | Open | Annotator 1's 200 E15 labels; changes only `label_annotator_1` in `runs/labels/e15_sheet.csv` |
 | [#4](https://github.com/ShashwatGPT/CS546_Project/pull/4) | `open-tasks` → `shashwat_runs` | Open | This handoff file (was `OPEN_TASKS.md`), `CLAUDE.md`, `AGENTS.md`; docs only |
 | [#3](https://github.com/ShashwatGPT/CS546_Project/pull/3) | `noisy-by-level` → `shashwat_runs` | Open, review requested from Shashwat | Noisy RoTBench by level and turn, clean-vs-noisy robustness, RQ3 with noisy tools separate, third-turn explanation. Merge only when the pool is idle (it changes `examples/`) |
@@ -123,12 +123,14 @@ merge: PR #2).
 
 | Item | State |
 |---|---|
-| `Anushka_ICRN` lane | 14 units done (allotments 1 and 2), none failed; idle since 16 Nov 21:28Z, waiting for allotment 3. Container restarted 17 Nov 07:52Z; lane back at 07:54Z (new MIG slice, same setup) |
+| Campus Cluster pool | **Stopped.** Every `vgc-pool` job was cancelled 27 Nov 17:56 CST and no new runs start there. 990 of 1,014 units done; the 24 left are the ToolQA full run (`bd2b725`) |
+| `Anushka_ICRN` lane | 14 units done (allotments 1 and 2), none failed. Allotment 3 (four Exp 16 evaluations) was sent 19 Nov (`72167fd`) and taken back the same day to run on Campus Cluster (`8f02cf3`). Last lane commit 17 Nov (`81cd2ea`) |
 | `Atharva_ICRN`, `Ishwar_ICRN` | Never checked in. Units went back to Campus Cluster after the 16 Nov 18:00Z deadline; the unclaimed 7B/8B ones became `Anushka_ICRN` allotment 2. Queues empty |
-| Experiments complete | Exp 1–6, 8, 9, 10, 11, 15, 28, 32 |
-| Experiments in progress | Exp 7, 13, 14, 16 |
+| Experiments complete | Exp 1–15, 18, 19, 22, 26, 28, 30–36, and the ToolQA pilot (coordinator: "finished and analysed", `bd2b725`) |
+| Experiments in progress | ToolQA full run: 8 of 32 conditions done, 24 left, no one running it |
+| Stopped or waiting for a decision | Exp 16 (gate `INCOMPLETE`, `903b097`); Exp 17, 20, 21, 23–25, 27 not run |
 | E15 human labels | Annotator 1: 200 / 200 (114 Faithful, 48 Partial, 38 Unfaithful), in PR #5, not yet in `shashwat_runs`; annotator 2: 200 / 200 (106 Faithful, 48 Partial, 46 Unfaithful), on branch `e15-annotator2-labels` (`c1b426f`), not yet in `shashwat_runs`. The two annotators labelled on different pages with separately written rubrics |
-| PR #3 | Open, waiting for Shashwat's review |
+| PRs #3, #4, #5, #6 | All open (checked on GitHub 28 Nov) |
 
 ## 4. Infrastructure and how to run things
 
@@ -186,21 +188,29 @@ scripts are `examples/exp*.py`, outputs `runs/analysis/exp*.{csv,md}`.
 | 4 | MetaTool scores | done | `exp4_metatool_scores` |
 | 5 | Atom harm: does the rebuild score predict harm? (weakly: ρ ≈ −0.07 to −0.10 on BFCL) | done | `exp5_atom_harm` |
 | 6 | Budget-matched VGC vs baselines, direct paired tests | done | `exp6_budget_matched` |
-| 7 | `vgc_kind` with tool descriptions at τ 0.3 / 0.6 / 0.7 | in progress (CC) | `exp7_kind_sweep` |
+| 7 | `vgc_kind` with tool descriptions at τ 0.3 / 0.6 / 0.7 | done | `exp7_kind_sweep` |
 | 8 | Light baselines at r = 0.9: last-k, LLMLingua-2, Selective-Context | done | `exp8_11_points` |
 | 9 | EASYTOOL rewrite + last-k (r = 0.75, 0.5) | done | `exp8_11_points` |
 | 10 | Retrieval k = 3/20/40 (BM25, dense) on MetaTool | done (all 30 units) | `exp8_11_points` |
 | 11 | Per-kind removal `drop_*` on larger models | done (Llama 70B `drop_optional_property` landed 17 Nov, `88c766e`) | `exp8_11_points` |
-| 13 | `vgc_kind_b` + every optional property deleted | in progress (CC); tables include Llama 70B since `a4bc03f` | `exp13_dropopt_stack` |
-| 14 | Random deletion matched to `vgc_keepstruct` (BFCL) | in progress (CC) | `exp14_random_ns` |
+| 13 | `vgc_kind_b` + every optional property deleted | done; tables include Llama 70B since `a4bc03f` | `exp13_dropopt_stack` |
+| 14 | Random deletion matched to `vgc_keepstruct` (BFCL) | done | `exp14_random_ns` |
 | 15 | Clean-name rebuild: scoring, then `vgc_cn@0.8/0.5` | all 10 `vgc_cn` units done on CC, all five models (`b8c8ae4` … `5f30dd2`) | `exp15_clean_names` (clean-name vs noisy-name VGC scores) |
-| 16 | VGC-CEE pilot: harm scoring, build, `vgccee@s`, then a pass/fail gate | scoring fixed 16 Nov; `ceescore_*` units landing on CC (e.g. `ceescore_llama_rotbench_noisy_s0`, `e989536`); no gate verdict yet | `exp16_gate.py` prints `GATE: PASS/FAIL/INCOMPLETE` |
-| 17–25 | Follow-ups, only if the Exp 16 gate passes | not in the pool | |
-| 26, 27 | Held-out catalogue; CPU analysis | not in the pool | |
+| 16 | VGC-CEE pilot: harm scoring, build, `vgccee@s`, then a pass/fail gate | stopped at the gate: `GATE: INCOMPLETE` (`903b097`, 19 Nov): 38 of 40 pairs, 0 significantly worse, no cell beats both arms; missing Qwen 7B noisy RoTBench at 0.33. Whether to finish it is an open decision (section 6.1) | `exp16_gate.{csv,txt}` |
+| 18, 19 | VGC-CEE rule-only conditions vs kind-aware VGC, 5 models | done (`43c6719`) | `exp18_19_rule_only` |
+| 22 | Retrieval front-end + kind-aware VGC on MetaTool | done (`d5fdd03`) | `exp22_kindaware` |
+| 17, 20, 21, 23–25 | Follow-ups | not run, waiting for a decision (`bd2b725`) | |
+| 26 | Held-out catalogue (BFCL v3 live, 600 tasks, 775 tools), Qwen 7B and Llama 8B | done (`b96743e`) | `exp26_heldout`, `exp26_adapt.csv` |
+| 27 | CPU analysis | not run, waiting for a decision | |
 | 28 | Bandit replay | done | `exp28_bandit_replay` |
 | 30 | What VGC deletes by kind, 4 datasets × 5 models × 5 τ (no model calls) | done | `exp30_kind_by_tau` |
 | 31 | Tokens per prompt and per tool, tools that grow (no model calls) | done | `exp31_sizes` |
 | 32 | Familiarity (RQ3): each model writes a tool's description from its name, judged against the real one; Spearman ρ against compressibility | done 17 Nov on CC (5 models + `exp32stats`, `909685f`) | `exp32_familiarity` (+ per-tool `exp32_familiarity_tools.csv`) |
+| 33 | Iterative greedy deletion with re-scoring (Dilek's comment 4), BFCL, 7B/8B | done; does not help (`69b35d7`) | `exp33_greedy` |
+| 34 | Verifier-guided compression: VGC's check picks each description's LLMLingua-2 rate | done (`ce867c9`) | `exp34_compress` |
+| 35 | VGC-Adapt replay | done (`dd7bd4a`) | `exp35_adaptive` |
+| 36 | VGC-Adapt with a label-free probe, mechanism table, Pareto frontiers | done (`ad73156`) | `exp36_*` (`exp36_pareto.csv` is the frontier) |
+| ToolQA | End to end, few-shot ReAct agent, 800 easy questions, 8 conditions × 2 models × 2 catalogues | pilot done, gate passes (`61ff7b1`); full run 8 of 32 conditions (section 6.1) | `exp_toolqa_react` (pilot; the full run replaces it) |
 
 Exp 12 and 29 don't appear in the repo; ask the coordinator if they exist. Paper-plan experiments still referenced:
 E18 random control, E20 cross-model transfer, E12 kind-aware VGC, E15/E15b judge validation, E21 larger models, E24
@@ -210,49 +220,89 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 ### 6.1 Needs people
 
+- [ ] **ToolQA full run: 24 of 32 conditions left, no owner.** Campus Cluster is stopped (27 Nov), so it has to run on
+      someone's own machine: about 13,000 episodes, roughly 50–60 condition-hours (about half with two Ollama servers
+      per 80 GB GPU), at least 24 GB GPU memory per model. The `Anushka_ICRN` slice (16 GiB) is too small. Setup, run,
+      commit and analysis steps are in `HANDOFF.md` §2 on `shashwat_runs` (`bd2b725`). Keep to them:
+      - Ollama 0.40.8 with the pinned model digests; record the GPU in the commit message.
+      - Conditions in priority order: `vgc_kind_b`, `vgc@0.5`, `no_desc`, `random@s` (these four answer the main
+        question), then `vgc_text@0.8`, `last@s`.
+      - Runs resume from the committed `.rows.tmp` files. Never run two processes on one condition file, and do not
+        analyse partial files (they cover only the first domains).
+      - If Campus Cluster is used again, clear the stale `tqf_*` claims first (`bd2b725` §4).
+
+      | model | cat | none | vgc@0.8 | vgc_kind_b | vgc@0.5 | no_desc | random@s | vgc_text@0.8 | last@s |
+      |---|---|---|---|---|---|---|---|---|---|
+      | qwen2.5:7b | A | done | done | 629 | 392 | 334 | 58 | pilot | pilot |
+      | qwen2.5:7b | B | done | done | 499 | 308 | 39 | 381 | pilot | pilot |
+      | llama3.1:8b | A | done | done | 526 | 480 | 11 | 316 | pilot | pilot |
+      | llama3.1:8b | B | done | done | 506 | 396 | 79 | 367 | pilot | pilot |
+
+      (Numbers are rows in `.rows.tmp` out of 800; "pilot" is the 80 pilot rows only.)
+- [x] **Decide on the ToolQA downstream experiment**: run (plan `docs/toolqa_plan.md`). Pilot done, gate passes for
+      both models on both catalogues (`61ff7b1`); full run started on Campus Cluster and stopped at 8 of 32 (`bd2b725`).
+- [ ] **Coordinator's open decisions** (Shashwat, `bd2b725` §3):
+      - Exp 16 (the contrastive check, stopped at its gate): run it or not, and with which gate option. It is the
+        remaining attempt on MetaTool, where VGC is not on the accuracy-against-savings frontier.
+      - Exp 17, 20, 21, 23–25 and 27; a second held-out catalogue; which VGC-Adapt variant is the default.
+- [ ] **Reconcile the two `HANDOFF.md` files.** PR #4 adds this one; `shashwat_runs` added its own in `bd2b725`, so
+      merging PR #4 will conflict. Keep one file (for example, fold the ToolQA handoff in here as a section).
 - [ ] **E15: merge PR #5** (annotator 1's labels into `shashwat_runs`).
 - [x] **E15: annotator 2 labels all 200 alone** (Ishwar, on a separate page, 21 Nov; `c1b426f`).
-- [ ] **E15: open the PR for `e15-annotator2-labels` and merge it after PR #5.**
+- [ ] **E15: merge [PR #6](https://github.com/ShashwatGPT/CS546_Project/pull/6) after PR #5** (opened 21 Nov).
 - [ ] **E15: compare the two labelling pages' 0/1/2 definitions** before reading κ (they were written separately).
 - [x] **E15: compute agreement**: `examples/e15_agreement.py` → `runs/analysis/e15_agreement.{csv,md}` (`78af9c1`,
       on `e15-annotator2-labels`). All 200: annotator κ 0.51 [0.41, 0.60], weighted 0.60; each annotator vs the judge
       (label 2 vs score ≥ 0.8) κ 0.50 and 0.56. Text atoms (LLM judge): annotator κ 0.35, vs judge 0.44 and 0.50.
       Value atoms (rule judges): annotator κ 0.78, vs judge 0.62 and 0.67.
-- [ ] **PR #3: Shashwat to review, then merge when the pool is idle** (a worker whose `examples/` differ fails
-      `check_environment.py`).
-- [ ] **PR #4: review and merge** this file.
-- [ ] **Decide on the ToolQA downstream experiment** (run it or keep it as future work; if run, who owns it).
-      Plan: `docs/toolqa_plan.md` ([live doc](https://claude.ai/artifact/1miUDoEgxuTy2KhvJU29xY)). It would reverse
-      the "no fourth benchmark" line in `TODOs.md`; pilot first (about 5–13 GPU-hours), full run 45–130.
+- [ ] **PR #3: Shashwat to review, then merge.** The "pool idle" condition now holds (Campus Cluster stopped 27 Nov).
+      PR #3 is 347 commits behind `shashwat_runs`; reconcile with Exp 3 when merging (section 6.3).
+- [ ] **PR #4: review and merge** this file (after the reconciling above).
 - [ ] **Commit or link the AnalysisVGC 10.3 plan.** Exp 1–32 and VGC-CEE are defined there; it isn't in the repo.
-- [ ] **Update `lanes/ALLOTMENT.md`** (coordinator): its log stops at allotment 1.
+- [ ] **Update `lanes/ALLOTMENT.md`** (coordinator): its log still stops at allotment 1 (last change `7678593`).
 
 ### 6.2 Lanes
 
-- [ ] **Keep `Anushka_ICRN` alive while units can still come**; after a container restart run `bash ~/cs546/restart.sh`.
-- [ ] **Allotment 3, if sent.** Candidates: the 14 `vgccee@s` evaluations (Exp 16) and
-      7B/8B VGC-CEE scoring shards (`1e9cde4`). The worker starts queued units by itself. (Exp 15's 7B/8B units were
-      run on Campus Cluster instead.)
+- [x] ~~Allotment 3~~: sent 19 Nov (`72167fd`), taken back the same day to run on Campus Cluster (`8f02cf3`). No lane
+      units are queued, and the remaining work (ToolQA) needs more GPU memory than the ICRN slice has.
+- [ ] **Decide whether to retire the ICRN lanes** (all three). Atharva's and Ishwar's never checked in.
 
-### 6.3 Analysis once units land
+### 6.3 Analysis
 
 - [x] Write an analysis script for Exp 15: `examples/exp15_clean_names.py` (`a4bc03f`).
 - [x] Rerun the Exp 11 analysis with the last Llama 70B cells (`a4bc03f`: "Missing: none").
-- [ ] Run `exp16_gate.py` and record the verdict here.
+- [x] Run `exp16_gate.py` and record the verdict: `GATE: INCOMPLETE` (`903b097`; see section 5).
 - [x] Run the Exp 32 analysis: `runs/analysis/exp32_familiarity.*` (`909685f`).
+- [ ] **ToolQA, once all 32 files have 800 rows:** `python3 examples/exp_toolqa.py react`, commit
+      `runs/analysis/exp_toolqa_react.{md,csv}`. Report against `none` and against `random@s` and `last@s` at the
+      matched saving, labelled "matched by construction" (`examples/build_toolqa.py`), not interpolated.
+- [ ] **Confidence intervals on the frontier table** (`exp36_pareto.csv`), so "on the frontier" claims carry
+      uncertainty (no GPU).
+- [ ] **RoTBench: check the "None" answers for a scoring artefact** (no GPU).
+- [ ] **Ablation: the rule-only selector against the verifier** (no GPU).
 - [ ] Rerun `rotbench_noise.py`, `third_turn_failures.py` and `summarize_vgc.py` so their tables include new conditions.
 - [ ] Reconcile `runs/baselines/rotbench_noisy_by_level.csv` (PR #3) with Exp 3 (`runs/analysis/exp3_noisy_by_level.*`).
 
 ### 6.4 Write-up (no compute needed)
 
+- [ ] **Dilek's comments on the proposal** (`bd2b725` §3): 1, 2, 3 and 5 are writing changes still to be made in the
+      report. Comment 4 is Exp 33 (done; it does not help), comment 6 is covered by the controls and Exp 26, comment 7
+      is ToolQA (the full run above).
+- [ ] **State where VGC is on the accuracy-against-savings frontier**: on it for BFCL, RoTBench and noisy RoTBench, not
+      on MetaTool (`exp36_pareto.csv`).
+- [ ] **ToolQA caveat:** in the pilot even `no_desc` did not lose detectably (the 7 worked examples show how each tool
+      is called). The full `no_desc` and `random@s` results decide whether ToolQA shows anything specific to VGC.
 - [ ] **Reword the RQ2 headline in README.md** to match Exp 6 (mostly ties; 5 significant wins, 3 on BFCL and 2 on
       noisy RoTBench; 13 significant losses, all on MetaTool, 11 of them text-only VGC).
 - [ ] **Add Exp 5 to RQ1/RQ2:** ρ ≈ −0.07 to −0.10 on BFCL (significant for Llama 8B and 70B), −0.44 on MetaTool for
       Llama 70B only, no effect on RoTBench.
-- [ ] **Interpret the analysis tables** (one or two sentences each): Exp 1–4, 7–11, 13, 14, 15, 28, 30, 31, 32.
-- [ ] **Write the cluster experiments into README.md and PLAN.md** (E11–E24, the 14B/32B/70B models, the AnalysisVGC round).
-- [ ] **Bring TODOs.md up to date** with the AnalysisVGC round, VGC-CEE and the lanes, or point it here.
-- [ ] **Add the E15 results** once agreement is computed.
+- [ ] **Interpret the analysis tables** (one or two sentences each): Exp 1–4, 7–11, 13–16, 18, 19, 22, 26, 28, 30–36,
+      and ToolQA.
+- [ ] **Write the cluster experiments into README.md and PLAN.md** (E11–E24, the 14B/32B/70B models, the AnalysisVGC
+      round, Exp 33–36, ToolQA).
+- [ ] **Bring TODOs.md up to date** with the AnalysisVGC round, VGC-CEE and the lanes, or point it here. (TODOs.md
+      still says "no fourth benchmark"; ToolQA reverses that.)
+- [ ] **Add the E15 results** (agreement computed, `78af9c1`) once PRs #5 and #6 are merged.
 
 ### 6.5 Method and engineering (README "To do"; not scheduled)
 
@@ -270,6 +320,8 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 - [ ] Commit the E15 labelling page's source with the agreement script, so the annotation setup is reproducible.
 - [ ] Optional: delete `~/ollama` on the `Anushka_ICRN` container (12 GB, an unused Ollama 0.40.16 from first setup).
+- [ ] Leave `runs/vgc/judge_agreement.json` alone on Campus Cluster: it has an uncommitted change not from the
+      coordinator's session (`bd2b725` §4).
 
 ## 7. Known issues and gotchas
 
@@ -302,15 +354,23 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 - Where is the AnalysisVGC 10.3 plan, and what are Exp 12 and 29?
 - Will Atharva's and Ishwar's lanes come back, or are they retired?
-- What is the Campus Cluster pool's current count of units left? (Only `campuscluster_pool.py status` on the cluster knows.)
+- Who runs the 24 remaining ToolQA conditions, and on which machine?
+- Is the ToolQA paper's ReAct GPT-3.5 figure (about 37% on easy questions, from a third-party leaderboard) right? Not yet checked against the paper (`bd2b725`).
 
 ## 10. Change log (newest first)
 
 | Date (UTC) | What | Where |
 |---|---|---|
+| 2026-11-28 | Task list updated from the coordinator's handoff: ToolQA full run is the main open task; Exp 7, 13, 14, 18, 19, 22, 26, 33–36 marked done; Exp 16 gate `INCOMPLETE`; PR #6 listed | this file |
+| 2026-11-27 | Campus Cluster runs stopped; 990 of 1,014 units done; ToolQA full run 8 of 32 conditions; coordinator's `HANDOFF.md` on `shashwat_runs` | `bd2b725` |
+| 2026-11-27 | ToolQA few-shot pilot: gate passes for both models on both catalogues | `61ff7b1` |
+| 2026-11-25–26 | Exp 26 (held-out catalogue), 33 (greedy), 34 (verifier-guided LLMLingua-2), 35–36 (VGC-Adapt, Pareto frontiers) built, run and analysed | `56ef915` … `ce867c9` |
+| 2026-11-21 | PR #6 opened for `e15-annotator2-labels` | PR #6 |
 | 2026-11-21 | ToolQA experiment plan proposed (awaiting team decision) | `docs/toolqa_plan.md` |
 | 2026-11-21 | E15 agreement script and results (annotator κ 0.51; text atoms 0.35, value atoms 0.78) | `78af9c1` |
 | 2026-11-21 | E15: annotator 2 (Ishwar) finished 200/200 on a separate blind page; labels on branch `e15-annotator2-labels` | `c1b426f` |
+| 2026-11-20 | Exp 18–19 (VGC-CEE rule-only) and Exp 22 (retrieval + kind-aware VGC) analyses | `43c6719`, `d5fdd03` |
+| 2026-11-19 | Exp 16 gate: `INCOMPLETE` (38 of 40 pairs); allotment 3 sent to and taken back from `Anushka_ICRN` | `903b097`, `72167fd`, `8f02cf3` |
 | 2026-11-17 | Exp 16 VGC-CEE scoring units landing on Campus Cluster | `e989536` |
 | 2026-11-17 | Exp 32 complete on Campus Cluster: familiarity for all 5 models, then `exp32stats` and its analysis (68 of 75 intervals exclude 0) | `4d577f5` … `1215b5b`, `909685f` |
 | 2026-11-17 | Exp 15 analysis script (clean-name vs noisy-name VGC scores); Exp 11 complete; Exp 13 with Llama 70B | `a4bc03f` |
