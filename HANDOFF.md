@@ -127,7 +127,7 @@ merge: PR #2).
 | `Anushka_ICRN` lane | 14 units done (allotments 1 and 2), none failed. Allotment 3 (four Exp 16 evaluations) was sent 19 Nov (`72167fd`) and taken back the same day to run on Campus Cluster (`8f02cf3`). Last lane commit 17 Nov (`81cd2ea`) |
 | `Atharva_ICRN`, `Ishwar_ICRN` | Never checked in. Units went back to Campus Cluster after the 16 Nov 18:00Z deadline; the unclaimed 7B/8B ones became `Anushka_ICRN` allotment 2. Queues empty |
 | Experiments complete | Exp 1–15, 18, 19, 22, 26, 28, 30–36, and the ToolQA pilot (coordinator: "finished and analysed", `bd2b725`) |
-| Experiments in progress | ToolQA full run: 8 of 32 conditions done, 24 left, no one running it |
+| Experiments in progress | ToolQA full run: 8 of 32 conditions done; the other 24 queued on Campus Cluster by Anushka (28 Nov, section 6.1) |
 | Stopped or waiting for a decision | Exp 16 (gate `INCOMPLETE`, `903b097`); Exp 17, 20, 21, 23–25, 27 not run |
 | E15 human labels | Annotator 1: 200 / 200 (114 Faithful, 48 Partial, 38 Unfaithful), in PR #5, not yet in `shashwat_runs`; annotator 2: 200 / 200 (106 Faithful, 48 Partial, 46 Unfaithful), on branch `e15-annotator2-labels` (`c1b426f`), not yet in `shashwat_runs`. The two annotators labelled on different pages with separately written rubrics |
 | PRs #3, #4, #5, #6 | All open (checked on GitHub 28 Nov) |
@@ -220,10 +220,15 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 ### 6.1 Needs people
 
-- [ ] **ToolQA full run: 24 of 32 conditions left, no owner.** Campus Cluster is stopped (27 Nov), so it has to run on
-      someone's own machine: about 13,000 episodes, roughly 50–60 condition-hours (about half with two Ollama servers
-      per 80 GB GPU), at least 24 GB GPU memory per model. The `Anushka_ICRN` slice (16 GiB) is too small. Setup, run,
-      commit and analysis steps are in `HANDOFF.md` §2 on `shashwat_runs` (`bd2b725`). Keep to them:
+- [ ] **ToolQA full run: 24 of 32 conditions left. Owner: Anushka** (taken over from Shashwat on 28 Nov, at his
+      request; his Campus Cluster pool stopped on 27 Nov). Queued 28 Nov on Campus Cluster under `ag175-ic`, partition
+      `secondary`: a one-time prep job (tables and embeddings, checked against the committed `prep.json`), then one
+      job per condition that starts only if prep passes. It is a separate setup from Shashwat's pool: Anushka's own
+      scratch copies of Ollama 0.40.8 (checksum and both model digests checked against
+      `environment.lock.campuscluster.json`), the ToolQA corpus and the venv (Python 3.12.15). Nothing has run yet;
+      results will be committed to `shashwat_runs` as conditions finish. About 13,000 episodes, roughly 50–60
+      condition-hours. Do not restart the `vgc-pool` `tqf_*` units meanwhile (two runners on one condition file).
+      Setup, run, commit and analysis steps are in `HANDOFF.md` §2 on `shashwat_runs` (`bd2b725`). Keep to them:
       - Ollama 0.40.8 with the pinned model digests; record the GPU in the commit message.
       - Conditions in priority order: `vgc_kind_b`, `vgc@0.5`, `no_desc`, `random@s` (these four answer the main
         question), then `vgc_text@0.8`, `last@s`.
@@ -354,13 +359,13 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 - Where is the AnalysisVGC 10.3 plan, and what are Exp 12 and 29?
 - Will Atharva's and Ishwar's lanes come back, or are they retired?
-- Who runs the 24 remaining ToolQA conditions, and on which machine?
 - Is the ToolQA paper's ReAct GPT-3.5 figure (about 37% on easy questions, from a third-party leaderboard) right? Not yet checked against the paper (`bd2b725`).
 
 ## 10. Change log (newest first)
 
 | Date (UTC) | What | Where |
 |---|---|---|
+| 2026-11-28 | ToolQA full run taken over by Anushka: 24 conditions queued on Campus Cluster (`ag175-ic`, `secondary`) | section 6.1 |
 | 2026-11-28 | Task list updated from the coordinator's handoff: ToolQA full run is the main open task; Exp 7, 13, 14, 18, 19, 22, 26, 33–36 marked done; Exp 16 gate `INCOMPLETE`; PR #6 listed | this file |
 | 2026-11-27 | Campus Cluster runs stopped; 990 of 1,014 units done; ToolQA full run 8 of 32 conditions; coordinator's `HANDOFF.md` on `shashwat_runs` | `bd2b725` |
 | 2026-11-27 | ToolQA few-shot pilot: gate passes for both models on both catalogues | `61ff7b1` |
