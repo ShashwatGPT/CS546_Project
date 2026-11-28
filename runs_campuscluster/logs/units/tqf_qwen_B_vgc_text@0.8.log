@@ -1,0 +1,3 @@
+=== 2026-11-28 14:53:59 unit tqf_qwen_B_vgc_text@0.8 on ccc0324, job 12807720 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc_text@0.8: success=0.290 match=0.346 finished=0.736 steps=5.84 schema_tokens=3693 n=800
+=== 2026-11-28 15:34:13 unit tqf_qwen_B_vgc_text@0.8 stopped (exit 0): vgc_text@0.8.jsonl 800 rows, vgc_text@0.8.rows.tmp 0 rows
