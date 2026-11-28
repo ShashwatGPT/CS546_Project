@@ -1,2 +1,5 @@
 === 2026-11-27 16:21:23 unit tqf_qwen_B_no_desc on ccc0423, job 12778311 (secondary), NVIDIA H100 80GB HBM3
 === 2026-11-27 17:49:31 unit tqf_qwen_B_no_desc on ccc0424, job 12778316 (secondary), NVIDIA H100 80GB HBM3
+=== 2026-11-28 14:03:20 unit tqf_qwen_B_no_desc on ccc0324, job 12807712 (secondary), NVIDIA RTX A6000
+qwen2.5:7b-instruct-q8_0 toolqa_B/no_desc: success=0.190 match=0.245 finished=0.619 steps=6.75 schema_tokens=2233 n=800
+=== 2026-11-28 14:45:42 unit tqf_qwen_B_no_desc stopped (exit 0): no_desc.jsonl 800 rows, no_desc.rows.tmp 0 rows
