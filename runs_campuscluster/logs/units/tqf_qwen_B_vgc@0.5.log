@@ -1,1 +1,4 @@
 === 2026-11-27 16:20:12 unit tqf_qwen_B_vgc@0.5 on ccc0421, job 12778336 (secondary), NVIDIA H100 80GB HBM3
+=== 2026-11-28 13:42:39 unit tqf_qwen_B_vgc@0.5 on ccc0351, job 12807708 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc@0.5: success=0.223 match=0.268 finished=0.604 steps=6.91 schema_tokens=2796 n=800
+=== 2026-11-28 14:33:17 unit tqf_qwen_B_vgc@0.5 stopped (exit 0): vgc@0.5.jsonl 800 rows, vgc@0.5.rows.tmp 0 rows
