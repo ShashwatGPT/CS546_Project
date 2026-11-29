@@ -1,0 +1,3 @@
+=== 2026-11-29 03:07:45 unit tqf_qwen_B_vgc@0.9 on ccc0351, job 12818641 (secondary), NVIDIA A100 80GB PCIe
+qwen2.5:7b-instruct-q8_0 toolqa_B/vgc@0.9: success=0.302 match=0.354 finished=0.713 steps=6.02 schema_tokens=3749 n=800
+=== 2026-11-29 04:29:44 unit tqf_qwen_B_vgc@0.9 stopped (exit 0): vgc@0.9.jsonl 800 rows, vgc@0.9.rows.tmp 0 rows
