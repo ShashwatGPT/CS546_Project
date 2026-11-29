@@ -1,8 +1,8 @@
 # HANDOFF: the single source of information for CS546 VGC
 
-**As of 28 Nov 2026 (evening).** Latest `shashwat_runs` commit seen: `94ef250` (ToolQA full run analysis). Sections
+**As of 29 Nov 2026.** Latest `shashwat_runs` commit seen: `f5d52b2` (ToolQA τ 0.9 added to the analysis). Sections
 2.2, 2.3, 3, 5, 6, 9 and 10 were rechecked against it; sections 4, 7 and 8 are as of 17 Nov (`909685f`).
-Last updated by: Anushka's Claude Code session (ToolQA full run finished and analysed).
+Last updated by: Anushka's Claude Code session (ToolQA τ curve: vgc@0.9 runs added).
 
 This file is the one place a person or an AI agent reads first to pick up this project: what it is, where everything
 lives, what is running, what is left, and what has gone wrong before. It links out for detail instead of copying it.
@@ -210,7 +210,7 @@ scripts are `examples/exp*.py`, outputs `runs/analysis/exp*.{csv,md}`.
 | 34 | Verifier-guided compression: VGC's check picks each description's LLMLingua-2 rate | done (`ce867c9`) | `exp34_compress` |
 | 35 | VGC-Adapt replay | done (`dd7bd4a`) | `exp35_adaptive` |
 | 36 | VGC-Adapt with a label-free probe, mechanism table, Pareto frontiers | done (`ad73156`) | `exp36_*` (`exp36_pareto.csv` is the frontier) |
-| ToolQA | End to end, few-shot ReAct agent, 800 easy questions, 8 conditions × 2 models × 2 catalogues | done: pilot (`61ff7b1`), full run all 32 conditions × 800 questions (`ae28ba9` … `17c74b0`), analysis `94ef250` | `exp_toolqa_react` (full run) |
+| ToolQA | End to end, few-shot ReAct agent, 800 easy questions, 8 conditions × 2 models × 2 catalogues | done: pilot (`61ff7b1`), full run all 32 conditions × 800 questions (`ae28ba9` … `17c74b0`), analysis `94ef250`; τ curve: vgc@0.9 for Qwen A, Qwen B, Llama B (`fa037ec` … `f5d52b2`) | `exp_toolqa_react` (full run) |
 
 Exp 12 and 29 don't appear in the repo; ask the coordinator if they exist. Paper-plan experiments still referenced:
 E18 random control, E20 cross-model transfer, E12 kind-aware VGC, E15/E15b judge validation, E21 larger models, E24
@@ -291,7 +291,9 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 - [ ] **Write up ToolQA** (`94ef250`, table in section 6.1). Descriptions matter in the full run (`no_desc` loses
       significantly in 3 of 4 pairs, unlike the pilot). VGC at τ 0.8 keeps accuracy, but so do `random@s` and `last@s`
       at the same saving: ToolQA does not separate VGC from random deletion at these savings (1–17%). `vgc@0.5`
-      (26–35% saving) loses significantly for Qwen.
+      (26–35% saving) loses significantly for Qwen. τ curve (`f5d52b2`): with 13 tools most τ collapse (0.95 = 0.9,
+      0.7 = 0.8 in every catalogue; Llama A 0.95–0.7 all = 0.8), so ToolQA has three distinct points: τ 0.9 (5–13%
+      saving, Δ +0.4 to +3.0, none significant), τ 0.8 and τ 0.5.
 - [ ] **Reword the RQ2 headline in README.md** to match Exp 6 (mostly ties; 5 significant wins, 3 on BFCL and 2 on
       noisy RoTBench; 13 significant losses, all on MetaTool, 11 of them text-only VGC).
 - [ ] **Add Exp 5 to RQ1/RQ2:** ρ ≈ −0.07 to −0.10 on BFCL (significant for Llama 8B and 70B), −0.44 on MetaTool for
@@ -360,6 +362,7 @@ EASYTOOL/Selective-Context, E22 retrieval (see [TODOs.md](TODOs.md) §3b for sta
 
 | Date (UTC) | What | Where |
 |---|---|---|
+| 2026-11-29 | ToolQA τ curve: catalogues gain vgc@0.95/0.9/0.7 (only vgc@0.9 is new, 3 cells); 3 runs × 800 on A100, analysis rerun; no condition significant, conclusions unchanged | `fa037ec` … `f5d52b2` |
 | 2026-11-28 | ToolQA full run finished (all 32 conditions × 800) and analysed; pushed to `shashwat_runs` | `ae28ba9` … `94ef250` |
 | 2026-11-28 | ToolQA full run taken over by Anushka: 24 conditions queued on Campus Cluster (`ag175-ic`, `secondary`) | section 6.1 |
 | 2026-11-28 | Task list updated from the coordinator's handoff: ToolQA full run is the main open task; Exp 7, 13, 14, 18, 19, 22, 26, 33–36 marked done; Exp 16 gate `INCOMPLETE`; PR #6 listed | this file |
