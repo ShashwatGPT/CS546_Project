@@ -1199,6 +1199,711 @@
     }
    }
   ],
+  "vgc@0.95": [
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "Retrieve the agenda entries most related to a keyword query. The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights"
+       ],
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ],
+       "description": "The graph data to load; only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "List the neighbours of a node in a graph. In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph. In AuthorNet the edge between two authors holds the papers they wrote together and how many there are.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "The Python code. It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string",
+       "description": "The answer only, with no explanation and no unit unless the question asks for one, e.g. '21:43' or '2021'."
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   }
+  ],
+  "vgc@0.9": [
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "Retrieve the agenda entries most related to a keyword query. The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights"
+       ],
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ],
+       "description": "The graph data to load; only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "List the neighbours of a node in a graph. In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph. In AuthorNet the edge between two authors holds the papers they wrote together and how many there are.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "The Python code. It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string",
+       "description": "The answer only, with no explanation and no unit unless the question asks for one, e.g. '21:43' or '2021'."
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   }
+  ],
+  "vgc@0.7": [
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "Retrieve the agenda entries most related to a keyword query. The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights"
+       ],
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ],
+       "description": "The graph data to load; only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "List the neighbours of a node in a graph. In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph. In AuthorNet the edge between two authors holds the papers they wrote together and how many there are.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "The Python code. It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string",
+       "description": "The answer only, with no explanation and no unit unless the question asks for one, e.g. '21:43' or '2021'."
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   }
+  ],
   "vgc_kind_b": [
    {
     "name": "Calculate",
@@ -1955,6 +2660,9 @@
   "vgc@0.8": 2084,
   "vgc@0.5": 1599,
   "vgc_text@0.8": 2149,
+  "vgc@0.95": 2084,
+  "vgc@0.9": 2084,
+  "vgc@0.7": 2084,
   "vgc_kind_b": 2149,
   "last@s": 2081,
   "random@s": 2100

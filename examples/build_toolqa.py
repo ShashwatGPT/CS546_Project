@@ -4,7 +4,7 @@ Catalogue A is ToolQA's 13 tools; catalogue B adds the 12 BFCL distractors (data
 each, eight conditions:
 
     none, no_desc
-    vgc@0.8, vgc@0.5, vgc_text@0.8   from the stored tables: the ToolQA tools' in runs_toolqa/vgc/<model> (scored with
+    vgc@0.8, vgc@0.5, vgc_text@0.8   from the stored tables (also vgc@0.95, vgc@0.9, vgc@0.7: the tau curve): the ToolQA tools' in runs_toolqa/vgc/<model> (scored with
                                      VGC_DATA_ROOT=data_toolqa), the distractors' in runs/vgc/<model> (the BFCL runs)
     vgc_kind_b                       descriptions at tau 0.8, parameter descriptions at 0.9, nothing else
     last@s                           every description cut to its last share r of tokens, r on a 0.02 grid chosen so
@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs_toolqa")
 MAIN = ROOT / "runs"
 DATA = ROOT / "data_toolqa/toolqa"
-TABLED = ("vgc@0.8", "vgc@0.5", "vgc_text@0.8")
+TABLED = ("vgc@0.8", "vgc@0.5", "vgc_text@0.8", "vgc@0.95", "vgc@0.9", "vgc@0.7")
 TARGET = "vgc@0.8"
 
 
