@@ -52,102 +52,141 @@ Rebuilding is directional (a parameter description can rebuild its enum, not alw
 \textbf{Information loss (planned, Exp 40, Eq.\ 6).} $I(u)=-\sum_{t\in u}\log p_M(t\mid\Sigma\setminus u,\text{ preceding tokens of }u)$ and $L(S)=\sum_{u\in S}I(u)$ for a deleted set $S$. A GPT-2 proxy runs on CPU; the target model's own surprisal needs one forward pass per model.
 
 \clearpage
-\section*{Worked example: Graph-VGC on one tool (illustrative, not run)}
-\noindent\textbf{Status.} Every number on this page is invented for the example. No output in \texttt{runs/} uses this schema, and the Exp~42/47 outputs do not exist yet. Scores, token counts and harms below are illustrative; the constraints and the procedures are the ones in \texttt{examples/solve\_exp42.py}.
+\definecolor{okblue}{HTML}{0072B2}
+\definecolor{okorange}{HTML}{E69F00}
+\definecolor{okgreen}{HTML}{009E73}
+\definecolor{okred}{HTML}{D55E00}
+\definecolor{oksky}{HTML}{56B4E9}
+\definecolor{okpurple}{HTML}{CC79A7}
+\definecolor{okgrey}{HTML}{888888}
+\newcommand{\facebadge}[1]{\begin{tikzpicture}[scale=0.9]\fill[#1] (0,0) circle (0.5); \fill[white] (-0.18,0.12) circle (0.07); \fill[white] (0.18,0.12) circle (0.07); \draw[white, line width=1.2pt] (-0.2,-0.14) to[out=-45,in=-135] (0.2,-0.14);\end{tikzpicture}}
+\newcommand{\cardbar}[4]{\node[fill=#1, text=#2, rounded corners=2pt, minimum width=4.6cm, minimum height=0.7cm, font=\small] at (#3) {#4};}
+\newcommand{\cardthrown}[2]{\node[draw=okgrey, dashed, text=okgrey, rounded corners=2pt, minimum width=4.6cm, minimum height=0.7cm, font=\small] at (#1) {#2 (thrown away)};}
 
-\subsection*{The sample tool}
-\begin{verbatim}
-book_flight: "Book a flight between two cities"           <- a1 (D0, description)
-  origin:          string, "departure city"               <- a2
-  destination:     string, "arrival city"                 <- a3
-  date:            string, "travel date, YYYY-MM-DD"      <- a4
-  cabin_class:     enum {economy, business}, optional     <- a5 (enum)
-  seat_preference: string, "window or aisle", optional    <- a6
-  required: [origin, destination, date]
-\end{verbatim}
-\textbf{Protected, never a candidate (fixed to keep):} the tool name, the property keys, the types and the required list. These are 20 of the 66 illustrative schema tokens. Atom a5 is an enum, so the kind rule locks it ($x_5=1$).
+\section*{Graph-VGC as a story (illustrative, not run)}
+{\Large\noindent\textbf{The big idea:} throw away as many pieces of a tool's instructions as we safely can. Keep any piece that another piece depends on.}
 
-\begin{center}\small
-\begin{tabular}{llllrrr}
-\toprule
-Atom & Field & Kind & Deletable & $s$ (illus.) & own tokens & harm $r$ (illus.) \\
-\midrule
-a1 & tool description (D0) & desc & yes & 0.9 & 14 & 0.10 \\
-a2 & origin description & desc & yes & 0.8 & 6 & 0.05 \\
-a3 & destination description & desc & yes & 0.8 & 6 & 0.05 \\
-a4 & date description & desc & yes & 0.6 & 8 & 0.20 \\
-a5 & cabin\_class enum & enum & no (locked) & 1.0 & 5 & --- \\
-a6 & seat\_preference description & desc & yes (assumed, VGC-Adapt case) & 0.6 & 7 & 0.02 \\
-\bottomrule
-\end{tabular}
-\end{center}
-The code's cost is $h_u = r_u + \mu\cdot\text{own}_u\cdot(1-s_u+0.05)$ with $\mu=10^{-3}$. Here $h = (0.102,\,0.052,\,0.052,\,0.204,\,0.023)$ for a1, a2, a3, a4, a6.
+\noindent Everything here is an invented example. The numbers are made up, nothing has been run yet, and the maths is in the box at the end of this section.
 
-\subsection*{Support graph (42a rule)}
-An edge $v\to u$ means $u$ rebuilt with $v$ present is faithful, and without $v$ it is not. The 42a rule keeps an edge when the drop exceeds 0.2 in at least 2 of 3 samples. Weights below are the mean drop (illustrative).
+\subsection*{Step 1: the tool card}
 \begin{center}
-\begin{tikzpicture}[>=stealth, every node/.style={draw, rounded corners, font=\footnotesize, align=center, inner sep=3pt, minimum width=2.6cm}]
-  \node (a1) at (0,1.6) {a1: D0 description\\$s=0.9$, own 14};
-  \node (a2) at (-2.6,-0.2) {a2: origin\\$s=0.8$, own 6};
-  \node (a3) at (2.6,-0.2) {a3: destination\\$s=0.8$, own 6};
-  \node[fill=gray!12] (a4) at (6.2,1.6) {a4: date\\$s=0.6$, own 8};
-  \node[fill=gray!25] (a5) at (6.2,0) {a5: cabin\_class enum\\locked, own 5};
-  \node (a6) at (6.2,-1.6) {a6: seat\_pref.\\$s=0.6$, own 7};
-  \draw[->, thick] (a1) -- node[above left, draw=none, fill=none] {$w=0.42$ (3/3)} (a2);
-  \draw[->, thick] (a1) -- node[above right, draw=none, fill=none] {$w=0.35$ (2/3)} (a3);
+\begin{tikzpicture}[font=\normalsize]
+\draw[line width=1.5pt, rounded corners=8pt, fill=gray!6] (0,0) rectangle (11,14.2);
+\node[fill=okgreen, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,13.0) {\textbf{Name:} \texttt{book\_flight}\\[2pt]\small must keep};
+\node[fill=okgreen, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,11.4) {\textbf{Required fields:} origin, destination, date\\[2pt]\small must keep (the names stay)};
+\node[fill=okblue, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,9.8) {\textbf{Tool description:} ``Book a flight between two cities''\\[2pt]\small can be thrown away $\cdot$ 14 tokens};
+\node[fill=okblue, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,8.2) {\textbf{origin:} ``departure city''\\[2pt]\small can be thrown away $\cdot$ 6 tokens};
+\node[fill=okblue, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,6.6) {\textbf{destination:} ``arrival city''\\[2pt]\small can be thrown away $\cdot$ 6 tokens};
+\node[fill=okblue, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,5.0) {\textbf{date:} ``travel date, YYYY-MM-DD''\\[2pt]\small can be thrown away $\cdot$ 8 tokens};
+\node[fill=okorange, text=black, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,3.4) {\textbf{cabin\_class:} economy or business\\[2pt]\small optional extra $\cdot$ 5 tokens};
+\node[fill=okorange, text=black, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,1.8) {\textbf{seat\_preference:} ``window or aisle''\\[2pt]\small optional extra $\cdot$ 7 tokens};
 \end{tikzpicture}
 \end{center}
-\noindent D0 supports origin and destination. The date atom has no incoming or outgoing edge: it supports nothing and is rebuilt from the prior. \textbf{Intuition:} deleting origin is safe only if D0 is kept.
+\noindent\textbf{\textcolor{okgreen}{Green}} = must keep. \textbf{\textcolor{okblue}{Blue}} = can be thrown away. \textbf{\textcolor{okorange}{Orange}} = optional extra. A \emph{token} is a small piece of a word that the model reads. The name and required fields (20 tokens) always stay. The whole card is 66 tokens.
 
-\subsection*{The ILP (exact constraints from \texttt{solve\_exp42.py})}
-Binary $x_u$, with $1$ = keep. Eq.\ 2 and the code's Lagrangian form:
-\begin{align*}
-\max\;&\sum_{u}\bigl(\text{own}_u-\lambda\,h_u\bigr)(1-x_u) &&\text{(Eq.\ 2 with harm priced by }\lambda\text{)}\\
-\text{s.t.}\;&(1-x_u)\le\sum_{v\in S(u)}x_v \quad\text{for } u \text{ with } S(u)\neq\varnothing &&\text{(Eq.\ 3: a dropped atom needs a kept supporter)}\\
-&x_u=1 \quad\text{for every non-deletable } u &&\text{(locked: protected and enum)}\\
-&(1-x_i)\le(1-x_j) \quad\text{for } j \text{ nested in } i &&\text{(nesting; none in this sample)}
-\end{align*}
-Atoms with no supporter have no Eq.\ 3 row: they are rebuilt from the prior, as the code's \texttt{elif p.sup[i]} does. $\lambda$ is bisected so that the dataset saves the target share of schema tokens. This differs from the paper's harm budget $H$: the code uses $\lambda$, and the explainer follows the code.
-
-\textbf{Solution at the 30\% target.} The breakpoints from the table are: a4 is deleted only if $\lambda<8/0.204\approx39$; a1 is deleted only if $\lambda<14/0.102\approx137$; a6 is deleted only if $\lambda<304$. Deleting a2 and a3 (which requires keeping a1) never wins: a1 alone always beats a2 plus a3. For $39<\lambda<137$ the optimum is $\{$a1, a6$\}$. At $\lambda=60$ this deletes D0 and seat\_preference: saves $21/66=31.8\%$ (target 30\%), raw harm $0.10+0.02=0.12$. Origin, destination, date and the enum stay. The 30\% target is met, not hit exactly, because the step function jumps.
-
-\subsection*{Chu--Liu/Edmonds (graph\_arb, Eq.\ 1)}
-The code builds a graph with root $R$: an edge $R\to u$ of weight own$_u$ (keep), an edge $R\to u$ of weight 0 if $u$ is deletable, has score $\ge0.8$ and no supporter, and an edge $v\to u$ of weight 0 for each supporter $v$. Here: $R\to$a1 (0); a1$\to$a2 (0); a1$\to$a3 (0); $R\to$a4 (8); $R\to$a6 (7); $R\to$a5 (5). a4 and a6 score below 0.8, so they can only be kept.
-\begin{itemize}\itemsep0pt
-\item \textbf{Uncapped minimum arborescence:} weight 20; deleted $\{$a1, a2, a3$\}$. a2 is rebuilt from a1, which is itself rebuilt from the prior, so the chain has \textbf{depth 2} (chains allowed). It saves $26/66=39.4\%$ but breaks Eq.\ 3 for a2 and a3, since their supporter a1 is deleted.
-\item \textbf{As run (\texttt{solve\_arb} with its default \texttt{cap=1}, which \texttt{main()} calls):} each violating atom is repaired by keeping the cheapest of itself and its deleted supporters. a2 (own 6) and a3 (own 6) are kept, leaving $\{$a1$\}$: saves $14/66=21.2\%$, harm 0.10.
-\end{itemize}
-The arborescence ignores $\lambda$ and harm; it sees only scores and tokens. On this sample it is 9.4 points below the ILP (31.8\%).
-
-\subsection*{Beam search, $k=2$ (\texttt{solve\_beam}, same $\lambda=60$)}
-Weights $w_u=\text{own}_u-\lambda h_u$: a1 7.88, a2 2.88, a3 2.88, a4 $-4.24$, a6 5.62. Each step adds one feasible atom to each kept set and keeps the two best.
-\begin{center}\small
-\begin{tabular}{llll}
-\toprule
-Step & Kept (value) & Discarded & Best so far \\
-\midrule
-1 & \{a1\} (7.88), \{a6\} (5.62) & a2, a3, a4 & \{a1\} 7.88 \\
-2 & \{a1,a6\} (13.50), \{a2,a6\} (8.50) & \{a1,a4\}, \{a3,a6\}, \{a4,a6\} & \{a1,a6\} 13.50 \\
-3 & \{a2,a3,a6\} (11.38), \{a1,a4,a6\} (9.26) & \{a2,a4,a6\}; \{a1,a2,a6\} infeasible & \{a1,a6\} 13.50 \\
-4 & \{a2,a3,a4,a6\} (7.14) & \{a1,a4,a6\} has no feasible extension & \{a1,a6\} 13.50 \\
-\bottomrule
-\end{tabular}
+\subsection*{Step 2: who helps whom}
+\begin{center}
+\begin{tikzpicture}[>=stealth, line width=3pt, font=\large]
+\node[circle, fill=okblue, text=white, minimum size=3.2cm, align=center, font=\large\bfseries] at (4,4) {Tool\\description};
+\node[circle, fill=oksky, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (0.8,0) {origin};
+\node[circle, fill=oksky, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (7.2,0) {destination};
+\node[circle, fill=gray!30, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (4,-3) {date};
+\draw[->, okgreen] (3.0,2.75) -- (1.48,0.86);
+\draw[->, okgreen] (4.99,2.75) -- (6.52,0.86);
+\node[font=\normalsize\bfseries, text=okgreen] at (1.2,2.6) {helps a lot};
+\node[font=\normalsize\bfseries, text=okgreen] at (6.9,2.6) {helps a bit};
+\node[font=\normalsize, text=black, align=center, text width=7cm] at (4,-5.2) {The date has no helper arrow and is too risky to drop, so it stays.};
+\end{tikzpicture}
 \end{center}
-Beam $k=2$ returns $\{$a1, a6$\}$, the same as the ILP optimum at $\lambda=60$. On this sample $k=1$ also returns it, so the sample does not separate the widths. Width $k\ge$ the number of supporters is exact on this sample only; it is not a general guarantee.
+\noindent\textbf{Caption:} If the description stays, the model can rebuild the origin field on its own, so origin can go.
 
-\subsection*{Solver summary}
-\begin{center}\small
-\begin{tabular}{p{3.6cm}p{2.6cm}p{4.6cm}p{4.6cm}}
-\toprule
-Problem solved & Guarantee & Expected result (status) & Repo location \\
-\midrule
-Per-tool ILP, Eqs.\ 2--4 (branch-and-bound, PuLP CBC fallback) & exact for the stated objective & planned: Exp 42b, no output in \texttt{runs/} yet & \texttt{examples/solve\_exp42.py} (\texttt{solve\_exact}, \texttt{solve\_pulp}) \\
-Chu--Liu/Edmonds arborescence, Eq.\ 1 (\texttt{graph\_arb}) & exact min arborescence; approximate after the \texttt{cap=1} repair & planned: the condition is coded in Exp 42b; no output yet & \texttt{solve\_exp42.py} (\texttt{edmonds}, \texttt{solve\_arb}) \\
-Beam search, $B\in\{1,2,4,8,16\}$ & approximate; exact on this sample only & planned: Exp 47, compared against the exact optimum; no output yet & \texttt{solve\_exp42.py} (\texttt{solve\_beam}) \\
-Support edges (42a) & measured rule: drop $>0.2$ in $\ge2$ of 3 samples & planned: Exp 42a scoring; no output yet & \texttt{examples/score\_exp42\_edges.py} \\
-\bottomrule
-\end{tabular}
+\subsection*{Step 3: the solver plays a game}
+\noindent\textbf{Budget:} you may throw away 30\% of the tokens, which is about 20 of 66.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[fill=gray!15, rounded corners=3pt] (0,0) rectangle (15,0.9);
+\fill[okorange] (0,0) rectangle (4.5,0.9);
+\node[font=\bfseries] at (2.25,0.45) {30\%};
+\node[font=\bfseries] at (10.5,0.45) {the rest must stay};
+\end{tikzpicture}
 \end{center}
+
+\begin{center}
+\begin{tikzpicture}[font=\small, line width=1pt]
+% Panel 1: start
+\draw[rounded corners=6pt, fill=gray!5] (0,0) rectangle (5.4,7.4);
+\node[font=\bfseries] at (2.7,7.0) {1. Start: keep all};
+\cardbar{okblue}{white}{2.7,6.0}{tool description $\cdot$ 14};
+\cardbar{okblue}{white}{2.7,5.1}{origin $\cdot$ 6};
+\cardbar{okblue}{white}{2.7,4.2}{destination $\cdot$ 6};
+\cardbar{okblue}{white}{2.7,3.3}{date $\cdot$ 8};
+\cardbar{okorange}{black}{2.7,2.4}{cabin class $\cdot$ 5};
+\cardbar{okorange}{black}{2.7,1.5}{seat preference $\cdot$ 7};
+\node[font=\bfseries] at (2.7,0.5) {saved 0 of 66};
+% Panel 2: best
+\draw[rounded corners=6pt, fill=gray!5] (5.8,0) rectangle (11.2,7.4);
+\node[font=\bfseries] at (8.5,7.0) {2. Best choice};
+\cardthrown{8.5,6.0}{tool description $\cdot$ 14};
+\cardbar{okblue}{white}{8.5,5.1}{origin $\cdot$ 6};
+\cardbar{okblue}{white}{8.5,4.2}{destination $\cdot$ 6};
+\cardbar{okblue}{white}{8.5,3.3}{date $\cdot$ 8};
+\cardbar{okorange}{black}{8.5,2.4}{cabin class $\cdot$ 5};
+\cardthrown{8.5,1.5}{seat preference $\cdot$ 7};
+\node[font=\bfseries, text width=5cm, align=center] at (8.5,0.5) {saved 21 of 66 (32\%)};
+% Panel 3: bad
+\draw[rounded corners=6pt, fill=gray!5] (11.6,0) rectangle (17.0,7.4);
+\node[font=\bfseries] at (14.3,7.0) {3. Bad choice};
+\cardthrown{14.3,6.0}{tool description $\cdot$ 14};
+\cardthrown{14.3,5.1}{origin $\cdot$ 6};
+\cardthrown{14.3,4.2}{destination $\cdot$ 6};
+\cardbar{okblue}{white}{14.3,3.3}{date $\cdot$ 8};
+\cardbar{okorange}{black}{14.3,2.4}{cabin class $\cdot$ 5};
+\cardbar{okorange}{black}{14.3,1.5}{seat preference $\cdot$ 7};
+\node[font=\bfseries, text width=5cm, align=center] at (14.3,0.5) {saved 26 but breaks 2 arrows};
+\node[text=okred] at (16.55,5.1) {\Large\bfseries X};
+\node[text=okred] at (16.55,4.2) {\Large\bfseries X};
+\end{tikzpicture}
+\end{center}
+\noindent The solver wants the biggest saving that breaks no arrow. In panel 2, the description and seat preference go, and the origin and destination keep their helper. In panel 3 the origin and destination lose their helper (red X): that is not allowed, and it is also over budget.
+
+\subsection*{Step 4: three helpers, three promises}
+\begin{center}
+\begin{minipage}[t]{0.31\linewidth}\centering
+\facebadge{okblue}\\[4pt]
+{\large\bfseries\textcolor{okblue}{Exact planner (ILP)}}\\
+Tries every combination and picks the best one.\\[3pt]
+\textbf{Promise:} always the best (for the rules we wrote).\\[3pt]
+\textbf{What to expect:} the best answer every time, but slow on huge tools, so it needs a time limit.\\[3pt]
+\textit{Result: planned (Exp 42b).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering
+\facebadge{okgreen}\\[4pt]
+{\large\bfseries\textcolor{okgreen}{Tree builder (Chu--Liu)}}\\
+Builds a family tree of who-helps-whom and cuts branches.\\[3pt]
+\textbf{Promise:} the best tree.\\[3pt]
+\textbf{What to expect:} fast. The first tree can break arrows, so it must be repaired: in our story it saves 21\%, not 32\%.\\[3pt]
+\textit{Result: planned (Exp 42b).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering
+\facebadge{okpurple}\\[4pt]
+{\large\bfseries\textcolor{okpurple}{Greedy walker (beam)}}\\
+Walks down the list in order and keeps its best few paths.\\[3pt]
+\textbf{Promise:} good enough, not always the best.\\[3pt]
+\textbf{What to expect:} with 2 paths it finds the best choice in our story. Exp 47 compares widths 1 to 16 with the exact answer.\\[3pt]
+\textit{Result: planned (Exp 47).}
+\end{minipage}
+\end{center}
+
+\noindent\fbox{\begin{minipage}{0.96\linewidth}\small\textbf{Results placeholder (planned).} No run exists yet for Exp 42a, 42b or 47. A table of real saving and harm numbers will go here once those runs finish. Until then, every number on these pages is illustrative.\end{minipage}}
+
+\subsection*{For the maths (optional)}
+\noindent\fbox{\begin{minipage}{0.96\linewidth}\small
+\textbf{ILP (exact planner).} $x_u=1$ means keep. Maximise $\sum_u(\text{own}_u-\lambda h_u)(1-x_u)$ subject to: $(1-x_u)\le\sum_{v\in S(u)}x_v$ for every piece $u$ that has helpers ($S(u)$ is its helper set); and $x_u=1$ for every locked piece (name, required fields, enum). Here $h_u=r_u+10^{-3}\,\text{own}_u(1-s_u+0.05)$. $\lambda$ is set so the saving hits the target. At $\lambda=60$ the best set is $\{$\texttt{a1}, \texttt{a6}$\}$: saving $21/66=31.8\%$, raw harm $0.12$.\\[3pt]
+\textbf{Helper edges.} Kept when the drop is above 0.2 in at least 2 of 3 samples. Weights: a1$\to$a2 $0.42$ (3 of 3), a1$\to$a3 $0.35$ (2 of 3).\\[3pt]
+\textbf{Tree (Chu--Liu/Edmonds).} Root $R$. Keep-edge $R\to u$ costs own$_u$; rebuild edges cost $0$. The uncapped tree deletes \texttt{a1,a2,a3}: depth 2, saving $26/66=39.4\%$, but it breaks Eq.~3. The code's default \texttt{cap=1} repair keeps \texttt{a2} and \texttt{a3}: saving $14/66=21.2\%$.\\[3pt]
+\textbf{Beam, $k=2$.} Each step keeps the 2 best feasible sets. It ends at $\{$\texttt{a1},\texttt{a6}$\}$, the same as the ILP. On this sample $k=1$ also finds it.\\[3pt]
+\textbf{Code.} \texttt{examples/solve\_exp42.py}: \texttt{solve\_exact}, \texttt{solve\_pulp}, \texttt{solve\_arb}, \texttt{solve\_beam}; edges from \texttt{examples/score\_exp42\_edges.py}.
+\end{minipage}}
 \clearpage
 
 \section*{2. Pipeline}
