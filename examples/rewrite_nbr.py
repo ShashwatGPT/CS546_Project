@@ -57,6 +57,7 @@ def main(argv=None):
     ap.add_argument("--model", required=True)
     ap.add_argument("--base-url", default=os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434"))
     ap.add_argument("--workers", type=int, default=HYPERPARAMETERS.eval_workers)
+    ap.add_argument("--limit", type=int, help="first N tools only (smoke test)")
     args = ap.parse_args(argv)
     nb = json.loads((ROOT / "runs/analysis/exp43_neighbours.json").read_text())["neighbours"]
     tools = {k: v for k, v in unique_tools(["metatool"]).items()}
@@ -64,7 +65,7 @@ def main(argv=None):
     path = RUNS / "vgc" / slug(args.model) / "nbr_rewrite.jsonl"
     repair_tail(path)
     done = {r["fingerprint"] for r in read_lines(path)}
-    todo = [(k, v) for k, v in tools.items() if k not in done]
+    todo = [(k, v) for k, v in tools.items() if k not in done][:args.limit]
     print(f"nbr_rewrite with {args.model}: {len(done)} done, {len(todo)} to go", flush=True)
     client = OllamaChatClient(args.model, args.base_url, num_ctx=NUM_CTX, max_tokens=512, timeout=600.0)
     lock = Lock()
