@@ -1,0 +1,57 @@
+\begin{added}
+\section{Baselines in detail}\label{app:baselines}
+All baselines run on the interlingua schema (Figure~\ref{fig:interlingua}) and use Steps 1 and 5 of Figure~\ref{fig:method}; they replace Steps 2--4 (rebuild, judge, gate) with a fixed rule, so they need no model call except EASYTOOL. Only description text (tool and parameter descriptions) is edited; names, keys, types, required fields, enums and defaults are never touched. $r$ is the share of each description's tokens kept ($r=0.5$ in Table~\ref{tab:main}). The running example is the \texttt{get\_weather} tool of Figure~\ref{fig:interlingua}: a required \texttt{city} (``Name of the city'') and an optional \texttt{unit} (enum \texttt{[c, f]}, default \texttt{c}), with the tool description ``Current weather for a city. Returns temperature and conditions.'' Each diagram shows the final interlingua in the same colours: dashed boxes are deleted atoms, and ``rewritten'' marks edited text.
+
+\paragraph{First-$k$ and last-$k$ truncation.} Each description is cut to its first (or last) $r$ of tokens, counted with the target model's tokenizer. With $r=0.5$, first-$k$ keeps ``Current weather for a city.'' and last-$k$ keeps ``Returns temperature and conditions.''; ``Name of the city'' becomes ``Name of'' or ``the city''. The rule is blind to content, which makes it a useful floor.
+\input{panels/firstk.tex}
+\input{panels/lastk.tex}
+
+\paragraph{LLMLingua-2.} A trained token classifier \citep{pan2024llmlingua2} scores every token of a description and keeps the $r$ it rates most necessary, in their original order. It replaces Steps 2--4 with a model-independent learned score: the same tokens go for every target model.
+\input{panels/llmlingua.tex}
+
+\paragraph{Selective-Context.} GPT-2 gives each word its self-information (surprisal), and the most informative words are kept, in order, up to $r$ of the tokens \citep{li2023compressing}. Predictable function words go first.
+\input{panels/selctx.tex}
+
+\paragraph{EASYTOOL rewrite.} The target model rewrites each tool's descriptions into concise instructions at temperature 0 \citep{yuan2025easytool}. It is the only baseline that can add words: it is smaller in total in every model$\times$dataset cell, but lengthens 14\% of individual tools by a few tokens.
+\input{panels/easytool.tex}
+
+\paragraph{No descriptions.} Every tool and parameter description is deleted, leaving names, keys, types, enums and defaults. It is the floor for description compression (38--74\% saved in Table~\ref{tab:main}).
+\input{panels/nodesc.tex}
+
+\paragraph{Random and lowest-score-first deletion (controls).} These keep Steps 1--3 of Figure~\ref{fig:method} and change only Step 4. Random deletion removes atoms drawn uniformly from the pool VGC may delete (3 seeds) until the token saving matches \texttt{vgc@}$\tau$; lowest-score-first removes the atoms with the lowest $s(u)$ first, the opposite of VGC's choice. Any gap at the same saving is due to the choice of atoms alone (Table~\ref{tab:controls}).
+\input{panels/random.tex}
+\input{panels/lowest.tex}
+
+\paragraph{Retrieval.} On MetaTool, BM25 or a dense embedding selects the top-$k$ tools for each query, and only those are sent instead of all 199. It acts before Step 1, on the inventory rather than inside a schema, so it can be stacked with VGC.
+\input{panels/retrieval.tex}
+
+\section{VGC variants in detail}\label{app:variants}
+All variants share Steps 1--3 of Figure~\ref{fig:method}: the same atoms and the same cached scores (Qwen3.5-4B judge unless noted), $\tau\in\{0.95, 0.9, 0.8, 0.7, 0.5\}$. Each paragraph names the step that changes and applies it to the example, whose illustrative scores are in Figure~\ref{fig:interlingua}: first sentence .62, second sentence .93, city description .97, optional property \texttt{unit} .55, enum .41, default .88.
+
+\paragraph{Plain VGC (\texttt{vgc@}$\tau$).} Step 4 deletes every atom of any kind with $s(u)\ge\tau$. At $\tau=0.8$ it removes the second sentence, the city description and the default: 3 of the 6 atoms survive.
+\input{panels/vgc.tex}
+
+\paragraph{Text-only VGC (\texttt{vgc\_text@}$\tau$).} Step 4 is restricted to description atoms, the same content the text baselines edit, so the comparison with them is like for like. The default (.88) now stays.
+\input{panels/vgctext.tex}
+
+\paragraph{Kind-aware VGC (\texttt{vgc\_kind}).} Step 4 never deletes enums, defaults or optional properties and uses one threshold per kind: tool descriptions at $\tau=0.8$, parameter descriptions at 0.9. The same two text atoms go (.93 $\ge$ .8, .97 $\ge$ .9) and all structure stays. This is the operating point we report: 16--18\% saved on BFCL for about one point.
+\input{panels/kind.tex}
+
+\paragraph{VGC-Adapt.} Adds one dataset-level decision before Step 4. On 50 unlabelled requests the uncompressed model's calls are checked for optional arguments whose values do not appear in the request; if more than half of at least five such fills are ungrounded, optional properties are removed (key and type kept). Otherwise kind-aware VGC is used unchanged.
+\input{panels/adapt.tex}
+
+\paragraph{Budget-matched VGC.} Step 4 deletes atoms in descending $s(u)$ until a baseline's token saving is reached, instead of at a fixed $\tau$. This gives exact pairs instead of interpolated ones (\S\ref{sec:verifier}).
+\input{panels/budget.tex}
+
+\paragraph{Iterative re-scoring (\S\ref{sec:ablations}).} Steps 2--4 are repeated: delete the best-scoring atom, re-score the rest on the reduced schema, and repeat while some atom still passes. The joint deletion set is thereby checked greedily (Appendix~\ref{app:b2}). It deletes slightly more on average and is no more accurate.
+\input{panels/iterative.tex}
+
+\paragraph{Stronger judges.} Only Step 3 changes: every atom is re-judged by Llama-3.3-70B (\texttt{vgc\_j70b}), or each score is the mean of three sampled judgements (\texttt{vgc\_k3}). Individual scores move; conclusions do not.
+\input{panels/judges.tex}
+
+\paragraph{Contrastive verifier (MetaTool).} Step 4 adds a second test: an atom passing $\tau$ is deleted only if, without it, the model still picks the right tool among the five most similar tools.
+\input{panels/contrast.tex}
+
+\paragraph{History-aware VGC (RoTBench, third turn).} Step 5 sends tools already called earlier in the conversation with their full schema; other tools are compressed as in plain VGC.
+\input{panels/history.tex}
+\end{added}
