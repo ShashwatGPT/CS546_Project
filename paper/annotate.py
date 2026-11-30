@@ -36,16 +36,16 @@ C = [
  ("add", None, "Contributions.", "New: contribution list for the 8-page draft. Every number in this draft comes from the committed analysis files on branch shashwat_runs (runs/analysis/)."),
  ("add", None, "Assumption.", "New, answers Dilek's comment on the recovery-test assumption."),
  ("add", None, "The 0.5 threshold was chosen on the four main datasets", "Caveat to keep: the probe threshold was set after seeing these datasets, then frozen (commit ad73156) for the held-out catalogue."),
- ("add", None, "wall-clock hours per model on one GPU", "Placeholder: verification wall-clock per model is not measured as such; needs a timing run or an estimate from the unit logs."),
- ("add", None, "GPU-hours across all accounts", "Placeholder: the sg129 pool used 41.6 h (IllinoisComputes) + 755.7 h (secondary); the ToolQA full run on Anushka's set-up is not counted yet."),
+ ("add", None, "measured at about 3 hours per model", "Filled 2026-11-30 from the unit logs: held-out scoring (hoscore) took 3.1 h for Llama 8B on one H100 (00:49-03:53, 2026-11-26) for 11,349 atoms; the 16 h figure for all benchmarks is an estimate from that rate."),
+ ("add", None, "about 818 GPU-hours", "Filled 2026-11-30 from sacct (GPUs x elapsed, since 2026-10-01): sg129 vgc-pool 41.6 h IllinoisComputes + 755.7 h secondary; ag175 ToolQA full run 20.5 h secondary. cs498 jobs of the same user are a different project and are excluded."),
  ("add", None, "VGC-Adapt is the uncompressed accuracy plus its mean paired change.", "VGC-Adapt row: from runs/analysis/exp36_pareto.csv; its MetaTool row equals kind-aware VGC because MetaTool has no optional properties."),
- ("add", None, "verify against the ToolQA paper", "Placeholder: the 37% figure is from a third-party leaderboard; check against Table 3 of Zhuang et al. (2023) before submission."),
+ ("add", None, "comparable to ReAct with GPT-3.5 in the ToolQA paper", "Checked 2026-11-30 against arXiv 2306.13304v1, Table 3 (easy): ReAct (GPT-3.5) 36.8 average (Flight 48, Coffee 81, Agenda 24, Yelp 64, DBLP 23, SciREX 2, GSM8K 23, Airbnb 29); ReAct (GPT-3) 43.1."),
  ("add", None, "Why the best method changes by", "New section: summarises AnalysisVGC Sections 10.1 and 11 (hypotheses H1-H5 checked by Exp 1-5)."),
  ("add", None, "Atoms are scored one at a time; the jointly", "New Limitations section (required by ACL, not counted in the 8 pages)."),
  ("add", None, "References", "The proposal's reference list appeared twice with different formatting and had six incomplete, uncited entries (MemSkill, ReasoningBank, SkillCraft, SkillNet, SkillOS, Recursive Language Models) and a stray character after the ToolQA entry. It is regenerated from one BibTeX file with only cited works."),
  ("add", None, "The interlingua schema: one representation for every source format.", "New (Shashwat, 2026-11-30): Table 1 now shows the interlingua schema, one colour per component, instead of one row per benchmark. The per-benchmark statistics moved to Appendix D (Table 7) with the connectors."),
  ("add", None, "Connectors.", "New: 3-4 line summary of the dataset-to-interlingua connectors; the details per dataset are in Appendix D."),
- ("add", None, "appendix tables per model and dataset", "Placeholder: per-model tables to be generated from runs/baselines/summary.csv."),
+ ("add", None, "Per model and dataset: accuracy", "Filled 2026-11-30: generated from runs/baselines/summary.csv (8 conditions x 5 models x 4 datasets)."),
 ]
 COL = {"dilek": (0.80, 0.70, 1.0), "add": (0.70, 0.93, 0.74), "del": (1.0, 0.72, 0.72)}
 AUTH = {"dilek": DILEK, "add": "Revision note", "del": "Revision note"}
