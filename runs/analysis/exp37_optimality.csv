@@ -1,0 +1,7 @@
+model,tau,tools,vgc_infeasible_tools,vgc_infeasible_share,vgc_tokens_at_risk,vgc_deleted_tokens,greedy_deleted_tokens,optimum_deleted_tokens,tools_greedy_below_optimum,share_greedy_below_optimum,optimum_gain_over_greedy
+qwen2.5_7b-instruct-q8_0,0.95,659,170,0.258,1654,13458,11804,12012,36,0.0546,0.0176
+qwen2.5_7b-instruct-q8_0,0.8,730,207,0.2836,2453,21202,18749,19366,74,0.1014,0.0329
+qwen2.5_7b-instruct-q8_0,0.5,753,144,0.1912,1893,38829,36936,37629,60,0.0797,0.0188
+llama3.1_8b-instruct-q8_0,0.95,678,154,0.2271,1567,12853,11286,11627,53,0.0782,0.0302
+llama3.1_8b-instruct-q8_0,0.8,722,171,0.2368,2076,18074,15998,16674,87,0.1205,0.0423
+llama3.1_8b-instruct-q8_0,0.5,753,131,0.174,1687,35889,34202,34745,67,0.089,0.0159
