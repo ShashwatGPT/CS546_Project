@@ -170,6 +170,21 @@ for kind, q_, why in EXTRA2:
     k_ = "content" if kind == "content" else "style"
     pre = PINK if k_ == "content" else YEL
     C.append((k_, None, q_, pre + why))
+
+EXTRA3 = [
+ ("style","keeps 1.2 points of accuracy for 19.0% saved","protection sweep numbers from the stored summary; re-run."),
+ ("style","the saving is 1.4–4.4 times the saving at 0.8","τ sweep ratio from the stored summary; re-run."),
+ ("content","the threshold sets the operating point, not the rule","claim about τ depends on the scoring pipeline."),
+ ("style","MetaTool variants and their status","MetaTool variant numbers from the stored summary; re-run."),
+ ("style","VGC variants and checks: what each changes","ablation numbers; re-run."),
+ ("style","Agreement of the judges","agreement numbers on the scored atoms; re-run."),
+ ("content","Recommendation for multi-turn history","procedure: compress history with the same rule as the current turn."),
+ ("style","+3.5 points, Holm p = .018","history difference; re-run."),
+]
+for kind, q_, why in EXTRA3:
+    k_ = "content" if kind == "content" else "style"
+    pre = PINK if k_ == "content" else YEL
+    C.append((k_, None, q_, pre + why))
 for cap in re.findall(r"\\caption\{(.*?)\}\\label", open(HERE_PATH / "plots/appendix_pareto.tex").read()):
     head = cap[: cap.index(" (")] if " (" in cap else cap[:120]
     C.append(("style", None, head, YEL + "Pareto point values (points move when the pipeline changes); the figure is re-drawn."))
