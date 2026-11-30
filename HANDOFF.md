@@ -280,7 +280,7 @@ Check against the first unit and rescale.
 
 | Exp | What | Build (CPU) | Evaluate (GPU) | GPU-h 7B/8B | GPU-h, 5 models | Account |
 |---|---|---|---|---|---|---|
-| **43** (first) | MetaTool: neighbour-conditioned rewrite of each tool's distinguishing text, alone and after dense top-5/10; plus kind-aware VGC that never deletes a distinguishing atom | protect table: built (`examples/build_next.py --exp 43`); rewrite: `examples/build_exp43_rewrite.py --model $M` (**to write**; 199 short generations per model, the only GPU step of any build) | `--datasets metatool --conditions nbr_rewrite dense5_nbr_rewrite dense10_nbr_rewrite vgc_kind_b_protect` | ≈ 3.5 | ≈ 10 | Anushka or Ameya |
+| **43** (first) | MetaTool: neighbour-conditioned rewrite of each tool's distinguishing text, alone and after dense top-5/10; plus kind-aware VGC that never deletes a distinguishing atom | protect table: built (`examples/build_next.py --exp 43`); rewrite: `examples/rewrite_nbr.py --model $M` (199 short generations per model, the only GPU step of any build), then `build_next.py --exp 43r` | `--datasets metatool --conditions nbr_rewrite dense5_nbr_rewrite dense10_nbr_rewrite vgc_kind_b_protect` | ≈ 3.5 | ≈ 10 | Anushka or Ameya |
 | **44** | the Exp 39 criterion as a deletion rule (delete every atom that pins nothing the model's own calls use) | built (`examples/build_next.py --exp 44`) | `--datasets bfcl --conditions vgc_crit` (+ held-out catalogue for 7B/8B: `VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout`) | ≈ 2 | ≈ 4 | either |
 | **45** | within-family transfer: Qwen 14B's and 32B's compressed schemas on Qwen 7B, Llama 70B's on Llama 8B | built (`examples/build_next.py --exp 45`) | on Qwen 7B: `--datasets bfcl --conditions xq14_vgc08 xq14_kindb xq32_vgc08 xq32_kindb`; on Llama 8B: `xl70_vgc08 xl70_kindb` | ≈ 3 | ≈ 3 | either |
 | **49** | VGC-Adapt as a curve: parameter-description threshold 0.95, 0.9, 0.8, 0.7, 0.5 with the probe's optional-property decision fixed per dataset | built (`examples/build_next.py --exp 49`) | `--datasets bfcl rotbench rotbench_noisy --conditions adapt_t095 adapt_t09 adapt_t08 adapt_t07 adapt_t05` | ≈ 11 | ≈ 32 | either |
@@ -299,7 +299,9 @@ Check against the first unit and rescale.
   (Exp 44, all 5), `xq14_* / xq32_* / xl70_*` (Exp 45, on Qwen 7B and Llama 8B) and `adapt_t*` (Exp 49, all 5), by
   `examples/build_next.py`, in `runs/vgc/<model>/compressed_tools_extra*.json`. The condition names are registered in
   `vgc/baselines.py`. These units only need `run_baselines.py`.
-- `build_exp43_rewrite.py`: to write (GPU generation step, small).
+- Exp 43 rewrite: `python3 examples/rewrite_nbr.py --model $M` (GPU, 199 short generations, minutes), then
+  `.venv-baselines/bin/python examples/build_next.py --exp 43r --model $M` (CPU), then evaluate
+  `--datasets metatool --conditions nbr_rewrite dense5_nbr_rewrite dense10_nbr_rewrite vgc_kind_b_protect`.
 - `score_exp42_edges.py`, `solve_exp42.py`: to write next; 42a reuses `score_vgc.py`'s regenerate/judge with a hide
   set of two atoms (`ToolSchemaAtomizer.mask` already accepts several atoms).
 

@@ -3,6 +3,8 @@ from stored scores, stored rows and the schemas themselves; only evaluating the 
 
     --exp 43   vgc_kind_b_protect (MetaTool): kind-aware VGC, except that no description atom that distinguishes the tool
                from its 5 nearest neighbours is deleted (distinctiveness >= 0.5, as in examples/exp43_step0.py)
+    --exp 43r  nbr_rewrite (MetaTool): each description replaced by the target model's neighbour-conditioned rewrite
+               (runs/vgc/<model>/nbr_rewrite.jsonl, from examples/rewrite_nbr.py, the only GPU step)
     --exp 44   vgc_crit (BFCL): delete every atom that pins nothing the model's own uncompressed calls use
                (Exp 39's label-free criterion, examples/exp39_structure.py), enums/defaults/optional properties included
     --exp 45   within-family transfer, written into the smaller model's folder: xq14_vgc08 / xq14_kindb (Qwen 14B's
@@ -48,7 +50,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / os.environ.get("VGC_DATA_ROOT", "data")
 RUNS = ROOT / os.environ.get("VGC_RUNS_ROOT", "runs")
 STRUCT = ("enum", "enum_value", "default", "optional_property")
-EXP_DATASETS = {"43": ("metatool",), "44": ("bfcl",), "45": ("bfcl",), "49": ("bfcl", "rotbench", "rotbench_noisy")}
+EXP_DATASETS = {"43": ("metatool",), "43r": ("metatool",), "44": ("bfcl",), "45": ("bfcl",), "49": ("bfcl", "rotbench", "rotbench_noisy")}
 TRANSFER = {"qwen2.5:7b-instruct-q8_0": (("xq14", "qwen2.5:14b-instruct-q8_0"), ("xq32", "qwen2.5:32b-instruct-q8_0")),
             "llama3.1:8b-instruct-q8_0": (("xl70", "llama3.3:70b-instruct-q4_K_M"),)}
 SWEEP = (0.95, 0.9, 0.8, 0.7, 0.5)
@@ -148,7 +150,18 @@ def table_49(model, tools, tasks, atomizer):
     return out
 
 
-BUILDERS = {"43": table_43, "44": table_44, "45": table_45, "49": table_49}
+def table_43r(model, tools, tasks, atomizer):
+    rows = {r["fingerprint"]: r for r in read_lines(RUNS / "vgc" / slug(model) / "nbr_rewrite.jsonl")}
+    if not rows:
+        raise SystemExit("no nbr_rewrite.jsonl yet: run examples/rewrite_nbr.py --model <m> first (GPU)")
+    out = {"nbr_rewrite": {}}
+    for fp, (tool, _) in tools.items():
+        if fp in rows:
+            out["nbr_rewrite"][fp] = {**tool, "description": rows[fp]["rewrite"]}
+    return out
+
+
+BUILDERS = {"43": table_43, "43r": table_43r, "44": table_44, "45": table_45, "49": table_49}
 
 
 def main(argv=None):

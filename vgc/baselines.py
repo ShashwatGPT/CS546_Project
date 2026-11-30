@@ -46,7 +46,7 @@ NEXT_KINDS = ("vgc_kind_d03", "vgc_kind_d06", "vgc_kind_d07", "vgc_kind_b_dropop
               "vgc_kind_b_slimopt", "vgc_kind_b_rmopt", "vgc_kind_b_fmt", "vgc_kind_b_short",
               # AnalysisVGC 10c / HANDOFF 3c (examples/build_next.py): Exp 43 protect, Exp 44 criterion, Exp 45
               # within-family transfer, Exp 49 VGC-Adapt curve
-              "vgc_kind_b_protect", "vgc_crit", "xq14_vgc08", "xq14_kindb", "xq32_vgc08", "xq32_kindb",
+              "vgc_kind_b_protect", "nbr_rewrite", "vgc_crit", "xq14_vgc08", "xq14_kindb", "xq32_vgc08", "xq32_kindb",
               "xl70_vgc08", "xl70_kindb", "adapt_t095", "adapt_t09", "adapt_t08", "adapt_t07", "adapt_t05")
 STRUCT_KINDS = frozenset({"enum", "enum_value", "default"})
 # E24: `easytool`, descriptions rewritten by the target model (a fingerprint table, examples/build_tier1.py), and

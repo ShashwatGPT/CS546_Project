@@ -1,0 +1,1399 @@
+{
+"method": "TF-IDF (1-2 grams, English stop words) cosine of descriptions, examples/exp43_step0.py",
+"k": 5,
+"neighbours": {
+"ABCmouse": [
+"Agones",
+"CourseTool",
+"MemoryTool",
+"SEOTool",
+"EarthquakeTool"
+],
+"AI2sql": [
+"SSH",
+"fundsdbsearch",
+"speak",
+"ChatOCR",
+"abc_to_audio"
+],
+"AbleStyle": [
+"hadith",
+"RoboAd",
+"AusSurfReport",
+"tailor_erp",
+"ph_ai_news_query"
+],
+"Agones": [
+"keyplays_football",
+"ABCmouse",
+"themeparkhipster",
+"TalentOrg",
+"SEOTool"
+],
+"Algorithma": [
+"timeport",
+"deployscript",
+"Checkers",
+"rephrase",
+"buildbetter"
+],
+"ApexMap": [
+"locator",
+"champdex",
+"MapTool",
+"what_to_watch",
+"hdbcarpark"
+],
+"AppyPieAIAppBuilder": [
+"calculator",
+"RoboAd",
+"CarYardBard",
+"ChatOCR",
+"hackit_web_scanner"
+],
+"ArtCollection": [
+"assetOvi",
+"MixerBox_WebSearchG_web_search",
+"recipe_retrieval",
+"total_query_meta_search_engine",
+"internetSearch"
+],
+"AusPetrolPrices": [
+"AusSurfReport",
+"hadith",
+"Broadway",
+"mini_habits",
+"Tax_Calculator"
+],
+"AusSurfReport": [
+"AusPetrolPrices",
+"SASpeedCameras",
+"AbleStyle",
+"AI2sql",
+"Algorithma"
+],
+"AutoInfra1": [
+"SSH",
+"talkfpl",
+"AbleStyle",
+"ABCmouse",
+"Algorithma"
+],
+"Bohita": [
+"MemeTool",
+"webhooks",
+"MixerBox_Translate_AI_language_tutor",
+"SceneXplain",
+"create_qr_code"
+],
+"BookTool": [
+"MediaTool",
+"RoboAd",
+"social_media_muse",
+"internetSearch",
+"hackit_web_scanner"
+],
+"Broadway": [
+"what_to_watch",
+"Substack_IQ",
+"MixerBox_WebSearchG_web_search",
+"mini_habits",
+"wpinteract"
+],
+"C3_Glide": [
+"blockatlas",
+"hadith",
+"keyplays_football",
+"Magnetis",
+"LarkBaseImporter"
+],
+"CTCP": [
+"AppyPieAIAppBuilder",
+"Review",
+"universal",
+"seoanalysis",
+"Substack_IQ"
+],
+"CarYardBard": [
+"RoboAd",
+"hdbcarpark",
+"hackit_web_scanner",
+"copilot",
+"AppyPieAIAppBuilder"
+],
+"CharityTool": [
+"brandfetch",
+"chatspot",
+"find_agency",
+"CourseTool",
+"website_performance_insights"
+],
+"ChartTool": [
+"webhooks",
+"Checkers",
+"uberchord",
+"DataRetrievalTool",
+"Creaticode_Extension_of_MIT_Scratch"
+],
+"ChatOCR": [
+"MyWritingCompanion",
+"create_qr_code",
+"AppyPieAIAppBuilder",
+"WordCloud",
+"AI2sql"
+],
+"Checkers": [
+"Sudoku",
+"GameTool",
+"CribbageScorer",
+"Chess",
+"webhooks"
+],
+"Chess": [
+"Checkers",
+"Sudoku",
+"Horoscopes_by_Inner_Self",
+"search",
+"ShoppingAssistant"
+],
+"CompanyInfoTool": [
+"LawTool",
+"clearbit_integration",
+"jini",
+"NewsTool",
+"KalendarAI"
+],
+"CourseTool": [
+"ABCmouse",
+"heygen",
+"MemoryTool",
+"CharityTool",
+"speak"
+],
+"CranePumpsManuals": [
+"word_counter",
+"Visla",
+"Magnetis",
+"calculator",
+"MapTool"
+],
+"Creaticode_Extension_of_MIT_Scratch": [
+"ChartTool",
+"webhooks",
+"assetOvi",
+"WordCloud",
+"ShoppingAssistant"
+],
+"CreditYelp": [
+"sakenowa",
+"Glowing",
+"clearbit_integration",
+"FinanceTool",
+"ai_council"
+],
+"CribbageScorer": [
+"magi_codex",
+"Checkers",
+"GameTool",
+"RestaurantBookingTool",
+"Sudoku"
+],
+"DataRetrievalTool": [
+"EarthquakeTool",
+"jini",
+"timemachine",
+"cloudflare_radar",
+"PDF_Exporter"
+],
+"DietTool": [
+"recipe_retrieval",
+"local",
+"SEOTool",
+"socialsearch",
+"DataRetrievalTool"
+],
+"Discount": [
+"Man_of_Many",
+"universal",
+"Review",
+"ProductSearch",
+"local"
+],
+"Dr_Thoths_Tarot": [
+"Review",
+"MediaTool",
+"bramework",
+"LarkBaseImporter",
+"FinanceTool"
+],
+"EarthquakeTool": [
+"timemachine",
+"jini",
+"cloudflare_radar",
+"FinanceTool",
+"DataRetrievalTool"
+],
+"EmailByNylas": [
+"hacktrack",
+"dover_outreach",
+"ExchangeTool",
+"LarkBaseImporter",
+"blockatlas"
+],
+"ExchangeTool": [
+"EmailByNylas",
+"speechki_tts_plugin",
+"RestaurantBookingTool",
+"ResearchFinder",
+"CribbageScorer"
+],
+"Figlet": [
+"ChatOCR",
+"create_qr_code",
+"AppyPieAIAppBuilder",
+"brandfetch",
+"WordCloud"
+],
+"FinanceTool": [
+"cloudflare_radar",
+"GifApi",
+"EarthquakeTool",
+"timemachine",
+"ProductComparison"
+],
+"GameTool": [
+"keywordexplorer",
+"assetOvi",
+"Checkers",
+"CribbageScorer",
+"Sudoku"
+],
+"GifApi": [
+"FinanceTool",
+"search",
+"MixerBox_WebSearchG_web_search",
+"internetSearch",
+"RoboAd"
+],
+"GiftTool": [
+"copywriter",
+"WeatherTool",
+"HousePurchasingTool",
+"HouseRentingTool",
+"MediaModifyTool"
+],
+"Glowing": [
+"copywriter",
+"clinq",
+"mini_habits",
+"CreditYelp",
+"NotesTool"
+],
+"Google_Ads_Shopping_Microsoft_Ads_pay_per_click": [
+"competitorppcads",
+"video_highlight",
+"fundsdbsearch",
+"PDF&URLTool",
+"MixerBox_WebSearchG_web_search"
+],
+"Horoscopes_by_Inner_Self": [
+"mini_habits",
+"Chess",
+"wpinteract",
+"ProductSearch",
+"Glowing"
+],
+"HousePurchasingTool": [
+"HouseRentingTool",
+"WeatherTool",
+"URLTool",
+"DataRetrievalTool",
+"GiftTool"
+],
+"HouseRentingTool": [
+"HousePurchasingTool",
+"WeatherTool",
+"URLTool",
+"DataRetrievalTool",
+"GiftTool"
+],
+"ImageSearch": [
+"WebRewind",
+"ShoppingAssistant",
+"NASATool",
+"SuperchargeMyEV",
+"exportchat"
+],
+"IndoorPlants": [
+"WeatherTool",
+"GameTool",
+"sakenowa",
+"HouseRentingTool",
+"HousePurchasingTool"
+],
+"JobTool": [
+"dover_outreach",
+"ResumeTool",
+"keywordexplorer",
+"hubbubworld_hubbub_1",
+"NewsTool"
+],
+"KalendarAI": [
+"qreator",
+"photorealistic",
+"ai_council",
+"CompanyInfoTool",
+"copywriter"
+],
+"LarkBaseImporter": [
+"dart",
+"blockatlas",
+"EmailByNylas",
+"hacktrack",
+"Sudoku"
+],
+"LawTool": [
+"CompanyInfoTool",
+"universal",
+"MixerBox_WebSearchG_web_search",
+"MemoryTool",
+"total_query_meta_search_engine"
+],
+"Magnetis": [
+"blockatlas",
+"C3_Glide",
+"CranePumpsManuals",
+"hadith",
+"LarkBaseImporter"
+],
+"Man_of_Many": [
+"WeatherTool",
+"Discount",
+"MusicTool",
+"keyplays_football",
+"FinanceTool"
+],
+"MapTool": [
+"ApexMap",
+"MixerBox_WebSearchG_web_search",
+"ResearchHelper",
+"SuperchargeMyEV",
+"qreator"
+],
+"MediaModifyTool": [
+"TripTool",
+"NASATool",
+"GiftTool",
+"video_highlight",
+"stellarexplorer"
+],
+"MediaTool": [
+"BookTool",
+"PodcastTool",
+"SummarizeAnything_pr",
+"what_to_watch",
+"web_scraper"
+],
+"MemeTool": [
+"lsongai",
+"create_qr_code",
+"WordCloud",
+"storybird_stories",
+"WebsiteTool"
+],
+"MemoryTool": [
+"LawTool",
+"Checkers",
+"tailor_erp",
+"MemeTool",
+"form"
+],
+"MixerBox_Translate_AI_language_tutor": [
+"speak",
+"storybird_stories",
+"Bohita",
+"webhooks",
+"AI2sql"
+],
+"MixerBox_WebSearchG_web_search": [
+"internetSearch",
+"total_query_meta_search_engine",
+"PodcastTool",
+"GifApi",
+"Substack_IQ"
+],
+"MusicTool": [
+"abc_to_audio",
+"smarttsicketsai",
+"jini",
+"Now",
+"lsongai"
+],
+"MyWritingCompanion": [
+"ChatOCR",
+"TalentOrg",
+"PolishTool",
+"MediaTool",
+"PodcastTool"
+],
+"NASATool": [
+"stellarexplorer",
+"socialsearch",
+"MediaModifyTool",
+"recipe_retrieval",
+"MixerBox_WebSearchG_web_search"
+],
+"NewsTool": [
+"WebRewind",
+"smarttsicketsai",
+"EarthquakeTool",
+"TalentOrg",
+"themeparkhipster"
+],
+"NotesTool": [
+"mbti",
+"dart",
+"clinq",
+"Glowing",
+"locator"
+],
+"Now": [
+"MusicTool",
+"MixerBox_WebSearchG_web_search",
+"total_query_meta_search_engine",
+"internetSearch",
+"keywordexplorer"
+],
+"PDF&URLTool": [
+"VideoSummarizeTool",
+"PDF_Exporter",
+"ad4mat",
+"WeatherTool",
+"SummarizeAnything_pr"
+],
+"PDF_Exporter": [
+"chat_with_workspace",
+"exportchat",
+"DataRetrievalTool",
+"TicTacToe",
+"champdex"
+],
+"Planfit": [
+"RoboAd",
+"hackit_web_scanner",
+"video_highlight",
+"internetSearch",
+"speak"
+],
+"PodcastTool": [
+"MixerBox_WebSearchG_web_search",
+"MediaTool",
+"Substack_IQ",
+"metaphor_search_api",
+"Review"
+],
+"PolishTool": [
+"lsongai",
+"RoboAd",
+"hackit_web_scanner",
+"form",
+"internetSearch"
+],
+"ProductComparison": [
+"talkfpl",
+"kraftful",
+"FinanceTool",
+"aiAgents",
+"decision_journal"
+],
+"ProductSearch": [
+"WebRewind",
+"RepoTool",
+"BookTool",
+"social_media_muse",
+"Discount"
+],
+"Puzzle_Constructor": [
+"tailor_erp",
+"word_sneak",
+"MemeTool",
+"word_counter",
+"RestaurantBookingTool"
+],
+"QuiverQuantitative": [
+"clearbit_integration",
+"Visla",
+"chatspot",
+"LarkBaseImporter",
+"blockatlas"
+],
+"RepoTool": [
+"ProductSearch",
+"dart",
+"web_requests",
+"LawTool",
+"qreator"
+],
+"ResearchFinder": [
+"ResearchHelper",
+"RestaurantBookingTool",
+"CribbageScorer",
+"HouseRentingTool",
+"HousePurchasingTool"
+],
+"ResearchHelper": [
+"ResearchFinder",
+"exportchat",
+"MapTool",
+"WebRewind",
+"timemachine"
+],
+"RestaurantBookingTool": [
+"ResearchFinder",
+"CribbageScorer",
+"HousePurchasingTool",
+"HouseRentingTool",
+"SEOTool"
+],
+"ResumeTool": [
+"WebsiteTool",
+"MemeTool",
+"search",
+"JobTool",
+"create_qr_code"
+],
+"Review": [
+"Substack_IQ",
+"SummarizeAnything_pr",
+"PodcastTool",
+"web_scraper",
+"haulingbuddies"
+],
+"RoboAd": [
+"CarYardBard",
+"hackit_web_scanner",
+"ph_ai_news_query",
+"internetSearch",
+"speak"
+],
+"SASpeedCameras": [
+"AusSurfReport",
+"CarYardBard",
+"AbleStyle",
+"AI2sql",
+"Algorithma"
+],
+"SEOTool": [
+"socialsearch",
+"keywordexplorer",
+"lsongai",
+"DietTool",
+"PodcastTool"
+],
+"SSH": [
+"AI2sql",
+"speak",
+"AutoInfra1",
+"decision_journal",
+"BookTool"
+],
+"SceneXplain": [
+"rephrase",
+"stellarexplorer",
+"Bohita",
+"WordCloud",
+"video_highlight"
+],
+"ShoppingAssistant": [
+"qreator",
+"create_qr_code",
+"ImageSearch",
+"LarkBaseImporter",
+"universal"
+],
+"StrologyTool": [
+"local",
+"DietTool",
+"AbleStyle",
+"ABCmouse",
+"Algorithma"
+],
+"Substack_IQ": [
+"Review",
+"PodcastTool",
+"MixerBox_WebSearchG_web_search",
+"Broadway",
+"mini_habits"
+],
+"Sudoku": [
+"Checkers",
+"ChatOCR",
+"create_qr_code",
+"AppyPieAIAppBuilder",
+"WordCloud"
+],
+"SummarizeAnything_pr": [
+"video_highlight",
+"universal",
+"VideoSummarizeTool",
+"Review",
+"MediaTool"
+],
+"SuperchargeMyEV": [
+"WebRewind",
+"exportchat",
+"ProductSearch",
+"ImageSearch",
+"MapTool"
+],
+"TalentOrg": [
+"themeparkhipster",
+"MyWritingCompanion",
+"NewsTool",
+"find_agency",
+"Agones"
+],
+"Talkface_IELTS_Prep": [
+"Man_of_Many",
+"WeatherTool",
+"Sudoku",
+"blockatlas",
+"seoanalysis"
+],
+"Tax_Calculator": [
+"CarYardBard",
+"competitorppcads",
+"AppyPieAIAppBuilder",
+"mbti",
+"Broadway"
+],
+"TicTacToe": [
+"PDF_Exporter",
+"Broadway",
+"Checkers",
+"word_sneak",
+"crafty_clues"
+],
+"TripAdviceTool": [
+"TripTool",
+"timeport",
+"URLTool",
+"ABCmouse",
+"WeatherTool"
+],
+"TripTool": [
+"TripAdviceTool",
+"ProductComparison",
+"MediaModifyTool",
+"kraftful",
+"storybird_stories"
+],
+"URLTool": [
+"chatspot",
+"WeatherTool",
+"HousePurchasingTool",
+"HouseRentingTool",
+"create_qr_code"
+],
+"VideoSummarizeTool": [
+"video_highlight",
+"SummarizeAnything_pr",
+"PDF&URLTool",
+"heygen",
+"Visla"
+],
+"Visla": [
+"MemeTool",
+"VideoSummarizeTool",
+"CranePumpsManuals",
+"heygen",
+"QuiverQuantitative"
+],
+"WeatherTool": [
+"HousePurchasingTool",
+"HouseRentingTool",
+"Man_of_Many",
+"URLTool",
+"GiftTool"
+],
+"WebRewind": [
+"social_media_muse",
+"NewsTool",
+"SuperchargeMyEV",
+"exportchat",
+"competitorppcads"
+],
+"WebsiteTool": [
+"ResumeTool",
+"MemeTool",
+"wpinteract",
+"webhooks",
+"PodcastTool"
+],
+"WordCloud": [
+"create_qr_code",
+"MemeTool",
+"ChatOCR",
+"AppyPieAIAppBuilder",
+"AI2sql"
+],
+"Zapier": [
+"video_highlight",
+"deployscript",
+"timeport",
+"jini",
+"lsongai"
+],
+"abc_to_audio": [
+"MusicTool",
+"AI2sql",
+"smarttsicketsai",
+"jini",
+"lsongai"
+],
+"ad4mat": [
+"cloudflare_radar",
+"PDF&URLTool",
+"MixerBox_WebSearchG_web_search",
+"ndricks_sports_api",
+"VideoSummarizeTool"
+],
+"aiAgents": [
+"ProductComparison",
+"total_query_meta_search_engine",
+"AbleStyle",
+"ABCmouse",
+"Algorithma"
+],
+"ai_council": [
+"sakenowa",
+"timemachine",
+"KalendarAI",
+"ph_ai_news_query",
+"cloudflare_radar"
+],
+"airqualityforeast": [
+"qreator",
+"shimmer_daily",
+"create_qr_code",
+"metaphor_search_api",
+"C3_Glide"
+],
+"assetOvi": [
+"GameTool",
+"ArtCollection",
+"MixerBox_WebSearchG_web_search",
+"SummarizeAnything_pr",
+"Creaticode_Extension_of_MIT_Scratch"
+],
+"blockatlas": [
+"C3_Glide",
+"noteable",
+"MixerBox_WebSearchG_web_search",
+"hadith",
+"Magnetis"
+],
+"bramework": [
+"chatspot",
+"FinanceTool",
+"SEOTool",
+"keywordexplorer",
+"seoanalysis"
+],
+"brandfetch": [
+"chatspot",
+"CharityTool",
+"Figlet",
+"clinq",
+"LarkBaseImporter"
+],
+"buildbetter": [
+"chat_with_workspace",
+"clinq",
+"DataRetrievalTool",
+"champdex",
+"BookTool"
+],
+"calculator": [
+"AppyPieAIAppBuilder",
+"diceroller",
+"Tax_Calculator",
+"CranePumpsManuals",
+"PolishTool"
+],
+"champdex": [
+"ApexMap",
+"chat_with_workspace",
+"PDF_Exporter",
+"webhooks",
+"buildbetter"
+],
+"chat_with_workspace": [
+"champdex",
+"PDF_Exporter",
+"webhooks",
+"buildbetter",
+"DataRetrievalTool"
+],
+"chatspot": [
+"brandfetch",
+"URLTool",
+"ph_ai_news_query",
+"video_highlight",
+"CharityTool"
+],
+"clearbit_integration": [
+"chatspot",
+"CompanyInfoTool",
+"QuiverQuantitative",
+"WebRewind",
+"universal"
+],
+"clinical_trial_radar": [
+"locator",
+"korea_subway",
+"Visla",
+"what_to_watch",
+"NewsTool"
+],
+"clinq": [
+"MemeTool",
+"Glowing",
+"buildbetter",
+"Substack_IQ",
+"brandfetch"
+],
+"cloudflare_radar": [
+"FinanceTool",
+"EarthquakeTool",
+"timemachine",
+"jini",
+"DataRetrievalTool"
+],
+"competitorppcads": [
+"Google_Ads_Shopping_Microsoft_Ads_pay_per_click",
+"seoanalysis",
+"website_performance_insights",
+"WebRewind",
+"Tax_Calculator"
+],
+"copilot": [
+"CarYardBard",
+"hdbcarpark",
+"TripTool",
+"AbleStyle",
+"Algorithma"
+],
+"copywriter": [
+"GiftTool",
+"create_qr_code",
+"Glowing",
+"web_scraper",
+"URLTool"
+],
+"crafty_clues": [
+"word_sneak",
+"word_counter",
+"Checkers",
+"locator",
+"Puzzle_Constructor"
+],
+"create_qr_code": [
+"qreator",
+"ShoppingAssistant",
+"WordCloud",
+"MemeTool",
+"ChatOCR"
+],
+"dart": [
+"NotesTool",
+"LarkBaseImporter",
+"RepoTool",
+"ABCmouse",
+"Algorithma"
+],
+"decision_journal": [
+"ProductComparison",
+"SSH",
+"ABCmouse",
+"AI2sql",
+"Algorithma"
+],
+"deployscript": [
+"Algorithma",
+"shimmer_daily",
+"internetSearch",
+"hackit_web_scanner",
+"recipe_retrieval"
+],
+"dev": [
+"wpinteract",
+"ABCmouse",
+"AbleStyle",
+"AI2sql",
+"Algorithma"
+],
+"diceroller": [
+"calculator",
+"AppyPieAIAppBuilder",
+"haulingbuddies",
+"internetSearch",
+"Creaticode_Extension_of_MIT_Scratch"
+],
+"dover_outreach": [
+"EmailByNylas",
+"JobTool",
+"qreator",
+"photorealistic",
+"hacktrack"
+],
+"exportchat": [
+"word_sneak",
+"PDF_Exporter",
+"WebRewind",
+"SuperchargeMyEV",
+"ResearchHelper"
+],
+"find_agency": [
+"placid",
+"search",
+"TalentOrg",
+"themeparkhipster",
+"chatspot"
+],
+"form": [
+"RoboAd",
+"hackit_web_scanner",
+"internetSearch",
+"speak",
+"lsongai"
+],
+"fundsdbsearch": [
+"AI2sql",
+"speak",
+"tailor_erp",
+"rephrase",
+"uk_politics"
+],
+"hackit_web_scanner": [
+"internetSearch",
+"RoboAd",
+"speak",
+"lsongai",
+"CarYardBard"
+],
+"hacktrack": [
+"EmailByNylas",
+"dover_outreach",
+"LarkBaseImporter",
+"RestaurantBookingTool",
+"ResearchFinder"
+],
+"hadith": [
+"seoanalysis",
+"AbleStyle",
+"magi_codex",
+"blockatlas",
+"kraftful"
+],
+"haulingbuddies": [
+"what_to_watch",
+"internetSearch",
+"Review",
+"MixerBox_WebSearchG_web_search",
+"social_media_muse"
+],
+"hdbcarpark": [
+"CarYardBard",
+"copilot",
+"themeparkhipster",
+"ApexMap",
+"sakenowa"
+],
+"heygen": [
+"talkfpl",
+"VideoSummarizeTool",
+"CourseTool",
+"Visla",
+"ph_ai_news_query"
+],
+"hubbubworld_hubbub_1": [
+"tira",
+"JobTool",
+"AbleStyle",
+"ABCmouse",
+"Algorithma"
+],
+"internetSearch": [
+"hackit_web_scanner",
+"MixerBox_WebSearchG_web_search",
+"total_query_meta_search_engine",
+"RoboAd",
+"lsongai"
+],
+"jini": [
+"EarthquakeTool",
+"lsongai",
+"MusicTool",
+"timemachine",
+"DataRetrievalTool"
+],
+"keyplays_football": [
+"Agones",
+"Man_of_Many",
+"WeatherTool",
+"C3_Glide",
+"internetSearch"
+],
+"keywordexplorer": [
+"SEOTool",
+"GameTool",
+"lsongai",
+"seoanalysis",
+"Now"
+],
+"korea_subway": [
+"clinical_trial_radar",
+"ABCmouse",
+"AbleStyle",
+"AI2sql",
+"Algorithma"
+],
+"kraftful": [
+"website_performance_insights",
+"ProductComparison",
+"TripTool",
+"hadith",
+"Planfit"
+],
+"local": [
+"StrologyTool",
+"DietTool",
+"Discount",
+"competitorppcads",
+"VideoSummarizeTool"
+],
+"locator": [
+"what_to_watch",
+"ApexMap",
+"stellarexplorer",
+"timemachine",
+"clinical_trial_radar"
+],
+"lsongai": [
+"RoboAd",
+"MemeTool",
+"jini",
+"hackit_web_scanner",
+"PolishTool"
+],
+"magi_codex": [
+"CribbageScorer",
+"hadith",
+"blockatlas",
+"kraftful",
+"Man_of_Many"
+],
+"mbti": [
+"NotesTool",
+"Tax_Calculator",
+"rephrase",
+"blockatlas",
+"fundsdbsearch"
+],
+"metaphor_search_api": [
+"MixerBox_WebSearchG_web_search",
+"PodcastTool",
+"GifApi",
+"airqualityforeast",
+"BookTool"
+],
+"mini_habits": [
+"Broadway",
+"Substack_IQ",
+"Glowing",
+"Horoscopes_by_Inner_Self",
+"AusPetrolPrices"
+],
+"ndricks_sports_api": [
+"smarttsicketsai",
+"ad4mat",
+"MixerBox_WebSearchG_web_search",
+"WeatherTool",
+"GameTool"
+],
+"noteable": [
+"blockatlas",
+"AI2sql",
+"MemeTool",
+"LarkBaseImporter",
+"video_highlight"
+],
+"ph_ai_news_query": [
+"RoboAd",
+"chatspot",
+"internetSearch",
+"lsongai",
+"web_requests"
+],
+"photorealistic": [
+"qreator",
+"dover_outreach",
+"universal",
+"KalendarAI",
+"MapTool"
+],
+"placid": [
+"find_agency",
+"reflect_notes",
+"search",
+"RoboAd",
+"ph_ai_news_query"
+],
+"portfoliopilot": [
+"social_media_muse",
+"ph_ai_news_query",
+"blockatlas",
+"what_to_watch",
+"BookTool"
+],
+"qreator": [
+"create_qr_code",
+"universal",
+"ShoppingAssistant",
+"photorealistic",
+"dover_outreach"
+],
+"recipe_retrieval": [
+"DietTool",
+"shimmer_daily",
+"NASATool",
+"ArtCollection",
+"assetOvi"
+],
+"reflect_notes": [
+"placid",
+"ABCmouse",
+"AbleStyle",
+"AI2sql",
+"Algorithma"
+],
+"rephrase": [
+"timemachine",
+"timeport",
+"SceneXplain",
+"EarthquakeTool",
+"mbti"
+],
+"sakenowa": [
+"CreditYelp",
+"WeatherTool",
+"ai_council",
+"timemachine",
+"hdbcarpark"
+],
+"search": [
+"GifApi",
+"placid",
+"FinanceTool",
+"find_agency",
+"WebsiteTool"
+],
+"seoanalysis": [
+"competitorppcads",
+"hadith",
+"website_performance_insights",
+"WebRewind",
+"SEOTool"
+],
+"shimmer_daily": [
+"airqualityforeast",
+"social_media_muse",
+"recipe_retrieval",
+"deployscript",
+"what_to_watch"
+],
+"smarttsicketsai": [
+"MusicTool",
+"NewsTool",
+"ndricks_sports_api",
+"abc_to_audio",
+"jini"
+],
+"social_media_muse": [
+"WebRewind",
+"BookTool",
+"what_to_watch",
+"shimmer_daily",
+"ProductSearch"
+],
+"socialsearch": [
+"NASATool",
+"SEOTool",
+"MediaTool",
+"MixerBox_WebSearchG_web_search",
+"lsongai"
+],
+"speak": [
+"RoboAd",
+"MixerBox_Translate_AI_language_tutor",
+"hackit_web_scanner",
+"AI2sql",
+"internetSearch"
+],
+"speechki_tts_plugin": [
+"ExchangeTool",
+"copywriter",
+"SummarizeAnything_pr",
+"Sudoku",
+"ChatOCR"
+],
+"stellarexplorer": [
+"NASATool",
+"locator",
+"SceneXplain",
+"shimmer_daily",
+"MediaModifyTool"
+],
+"storybird_stories": [
+"MemeTool",
+"lsongai",
+"MixerBox_Translate_AI_language_tutor",
+"create_qr_code",
+"WordCloud"
+],
+"tailor_erp": [
+"Puzzle_Constructor",
+"MemoryTool",
+"talkfpl",
+"RestaurantBookingTool",
+"AbleStyle"
+],
+"talkfpl": [
+"ProductComparison",
+"heygen",
+"AutoInfra1",
+"tailor_erp",
+"ph_ai_news_query"
+],
+"themeparkhipster": [
+"hdbcarpark",
+"TalentOrg",
+"NewsTool",
+"find_agency",
+"Agones"
+],
+"timemachine": [
+"EarthquakeTool",
+"cloudflare_radar",
+"jini",
+"FinanceTool",
+"timeport"
+],
+"timeport": [
+"timemachine",
+"Algorithma",
+"EarthquakeTool",
+"TripAdviceTool",
+"rephrase"
+],
+"tira": [
+"hubbubworld_hubbub_1",
+"Discount",
+"Review",
+"video_highlight",
+"ShoppingAssistant"
+],
+"total_query_meta_search_engine": [
+"MixerBox_WebSearchG_web_search",
+"internetSearch",
+"Now",
+"PodcastTool",
+"aiAgents"
+],
+"uberchord": [
+"ChartTool",
+"ABCmouse",
+"AbleStyle",
+"AI2sql",
+"Algorithma"
+],
+"uk_politics": [
+"MixerBox_WebSearchG_web_search",
+"SummarizeAnything_pr",
+"fundsdbsearch",
+"total_query_meta_search_engine",
+"internetSearch"
+],
+"universal": [
+"qreator",
+"SummarizeAnything_pr",
+"LawTool",
+"create_qr_code",
+"Discount"
+],
+"video_highlight": [
+"SummarizeAnything_pr",
+"VideoSummarizeTool",
+"chatspot",
+"Planfit",
+"jini"
+],
+"web_requests": [
+"internetSearch",
+"RoboAd",
+"ph_ai_news_query",
+"hackit_web_scanner",
+"create_qr_code"
+],
+"web_scraper": [
+"create_qr_code",
+"copywriter",
+"MediaTool",
+"PodcastTool",
+"Review"
+],
+"webhooks": [
+"WebsiteTool",
+"Checkers",
+"chat_with_workspace",
+"Bohita",
+"ChartTool"
+],
+"website_performance_insights": [
+"kraftful",
+"competitorppcads",
+"seoanalysis",
+"WebRewind",
+"SEOTool"
+],
+"what_to_watch": [
+"locator",
+"Broadway",
+"MediaTool",
+"MixerBox_WebSearchG_web_search",
+"ApexMap"
+],
+"word_counter": [
+"word_sneak",
+"CranePumpsManuals",
+"timeport",
+"Puzzle_Constructor",
+"crafty_clues"
+],
+"word_sneak": [
+"crafty_clues",
+"exportchat",
+"word_counter",
+"Puzzle_Constructor",
+"Checkers"
+],
+"wpinteract": [
+"WebsiteTool",
+"PodcastTool",
+"dev",
+"Broadway",
+"Substack_IQ"
+]
+}
+}
