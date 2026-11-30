@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.9cm]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xcolor}
+\definecolor{done}{RGB}{220,240,225}
+\definecolor{plan}{RGB}{120,120,120}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\title{\textbf{Graph-VGC, its alternatives, and how we measure them}\\[2pt]\large Explainer for the VGC Proposal Revisions (not part of the paper)}
+\author{Shashwat Gupta and co-authors\\[-2pt]\small Status as of 2026-11-30; items marked \emph{planned} have not been run}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{1. Formulation}
+\textbf{Atoms and the per-atom score.} A tool schema $\Sigma_k$ is cut by a deterministic JSON walker into atoms $\mathcal U_k$ (a description sentence, a parameter description, an enum or one enum value, a default, or an optional property). Tool names, keys, types and required flags are never candidates. Each atom $u$ is hidden with every other atom present; the target model $M$ regenerates it closed-book, $\hat u = M(\Sigma_k\setminus\{u\})$, and a judge $J$ scores the reconstruction,
+\[
+s(u)=J(\hat u,u)\in[0,1],
+\]
+with exact match for enums and defaults and a 4B semantic judge for text. Scores are cached per (model, tool), so one scoring pass serves every threshold.
+
+\textbf{VGC (implemented, run).} Delete $u$ iff $s(u)\ge\tau$. Kind-aware VGC never deletes enums, defaults or optional properties and uses one threshold per kind (tool descriptions $\tau{=}0.8$, parameter descriptions $0.9$). The compressed schema is $\Sigma^{\rm comp}_k(\tau)=\Sigma_k\setminus\{u:s(u)\ge\tau\}$.
+
+\textbf{VGC-Adapt (implemented, run).} Kind-aware thresholds plus one dataset-level decision made by a label-free probe. The probe sends 50 unlabelled requests; a fill of an optional property is \emph{ungrounded} when its value does not appear in the request. If more than half of at least five fills are ungrounded, all optional properties are removed (key and type included). Otherwise they are kept.
+
+\textbf{Graph-VGC (planned, Exp 42).} Replace the per-atom threshold by a choice over a support graph. A directed edge $v\to u$ exists when $M$ rebuilds $u$ with $v$ present but not without it (measured with replication). One binary variable $x_u\in\{0,1\}$ keeps atom $u$ ($x_u=0$: deleted). The ILP is
+\[\begin{aligned}
+&\max_{x}\ \sum_u t(u)\,(1-x_u) &&\text{(Eq.\ 2: tokens saved)}\\
+&\text{s.t.}\ \ (1-x_u)\le r_u+\textstyle\sum_{v\in S(u)}x_v\ \ \forall u &&\text{(Eq.\ 3: support)}\\
+&\textstyle\sum_u h_u\,(1-x_u)\le H,\quad x_u=1 \text{ if } u \text{ pins a value} &&\text{(Eq.\ 4: harm budget)}
+\end{aligned}\]
+Here $r_u\in\{0,1\}$ says whether $u$ is rebuildable from the prior, $S(u)$ is the set of supporters of $u$, $t(u)$ its tokens, and $h_u$ its expected harm if dropped (Exp~5's per-atom estimate, or its kind's cost per token).
+Eq.~4 bounds expected harm, not tokens. A token budget $B$ is the same problem read the other way: fix a saving $B$ and optimise the harm (or the information loss below) along the solution path. A tool has 7 atoms on average on BFCL and 9.6 on RoTBench, so each instance is solved exactly.
+
+\textbf{Arborescence (planned).} Add a root $R$ for the protected contract and the model's prior, and choose a rooted arborescence $T$:
+\[\min_{T\ \text{rooted at}\ R}\ \sum_{(v\to u)\in T} w(v,u)\qquad \text{(Eq.\ 1)}\]
+with $w(R,u)=t(u)$ if $u$ is kept, $w(v,u)=0$ for a support edge, and $w(R,u)=0$ if $u$ is rebuilt from $R$ alone.
+Rebuilding is directional (a parameter description can rebuild its enum, not always the reverse), so the undirected MST becomes a directed minimum arborescence, solved exactly by Chu--Liu/Edmonds.
+
+\textbf{Beam search (planned, Exp 47).} Keep the $B$ best partial keep/delete assignments per atom in score order. On the Exp~37 pilot edges every tool has two choices (delete the top atom or keep it), so any beam width $B\ge 2$ is exact by construction; the test needs the Exp~42a graph.
+
+\textbf{Niceness (planned, MetaTool, Eq.\ 5).} Per description span, keep$=\alpha\cdot\text{distinct}+(1-\alpha)(1-\text{rebuild})$: a rebuildable span shared with neighbours is nice (drop it); the most distinguishing span is never dropped.
+
+\textbf{Information loss (planned, Exp 40, Eq.\ 6).} $I(u)=-\sum_{t\in u}\log p_M(t\mid\Sigma\setminus u,\text{ preceding tokens of }u)$ and $L(S)=\sum_{u\in S}I(u)$ for a deleted set $S$. A GPT-2 proxy runs on CPU; the target model's own surprisal needs one forward pass per model.
+
+\section*{2. Pipeline}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,minimum width=2.45cm,minimum height=0.95cm,font=\footnotesize,fill=done},
+  pl/.style={box,fill=white,draw=plan,dashed,text=plan},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box] (sch) at (0,0) {Schema\\$\Sigma_k$};
+\node[box] (atm) at (3.2,0) {Atoms $\mathcal U_k$\\(JSON walker)};
+\node[box] (reg) at (6.4,0) {Regenerate $\hat u$\\(model $M$, closed-book)};
+\node[box] (jud) at (9.6,0) {Judge $J$\\(4B; exact for enums)};
+\node[box] (sco) at (12.8,0) {Scores $s(u)$\\(cached per tool)};
+\node[pl] (edg) at (12.8,-2.4) {Support edges $v\!\to\!u$\\(Exp 42a)};
+\node[draw,rounded corners=2pt,align=center,minimum width=2.45cm,minimum height=1.3cm,font=\footnotesize,fill=done] (sol) at (9.6,-2.4) {Solver at budget $B$ / $H$\\[1pt]\textbf{done:} threshold $\tau$, kind-aware\\[0pt]\textcolor{plan}{planned: ILP, arborescence, beam}};
+\node[box] (cmp) at (6.4,-2.4) {Compressed schema\\$\Sigma^{\rm comp}_k$};
+\node[box] (mod) at (3.2,-2.4) {Model $M$\\(tool calls)};
+\node[box] (met) at (0,-2.4) {Metric\\accuracy, tokens saved};
+\draw[arr] (sch)--(atm); \draw[arr] (atm)--(reg); \draw[arr] (reg)--(jud); \draw[arr] (jud)--(sco);
+\draw[arr,plan,dashed] (sco)--(edg);
+\draw[arr] (sco)--(sol);
+\draw[arr] (edg)--(sol);
+\draw[arr] (sol)--(cmp); \draw[arr] (cmp)--(mod); \draw[arr] (mod)--(met);
+\end{tikzpicture}
+\end{center}
+\noindent\footnotesize Green = implemented and run; dashed grey = planned (not run). A regeneration and a judge call per text atom; pair scoring (Exp~42a) adds two calls per scored pair.\normalsize
+
+\section*{3. Retrieve + ILP (ToolQA) and the MetaTool variants}
+\textbf{Retrieve then ILP (ToolQA).} \emph{Done:} the MetaTool retrieval step (Exp 48, step 1; 1000 queries, dense top-$k$) shows that after retrieval no stored arm is lossless. The best oracle over the stored arms saves 4--15\% of the retrieved tokens (25--41\% at $k{=}10$; Qwen-7B dense top-10: 33.5\%, \texttt{runs/analysis/exp48\_bound.csv}). The few-shot ToolQA agent without an ILP runs for 7B and 8B: $n=800$ per cell (Section 6.7). \emph{Planned:} Exp 48b, an ILP over the top-$k$ retrieved schemas of ToolQA's 25-tool catalogue. The MetaTool part was dropped.
+
+\textbf{MetaTool variants.} \emph{Done:} VGC at $\tau{=}0.8$ changes selection accuracy by $-0.001$ to $-0.033$ across the five models (Table 1 of the paper); EASYTOOL changes it by $+0.026$ on Llama-8B and is within noise elsewhere; dense top-$k$ retrieval raises it (Qwen-7B: $+0.051$ at $k{=}5$, $+0.077$ at $k{=}10$, sign test $p\le.001$). Neighbour-conditioned rewrite on Qwen-7B: $+0.010$, $p=.39$ (not significant; \texttt{exp43\_49\_eval.md}). \emph{Planned:} the Llama-8B evaluation of the rewrite arm, niceness (Eq.\ 5), the graph/ILP on MetaTool (not run), and protect-structure (dropped: it saves $\le$0.5\% of MetaTool tokens).
+
+\section*{4. Metrics}
+\textbf{Statistics, checked against the runs.} Bootstrap 95\% intervals exist: percentile bootstrap with 2000 resamples for every accuracy (\texttt{vgc/stats.py: bootstrap\_ci}; columns \texttt{selection\_lo/hi}, \texttt{cf\_lo/hi}, \texttt{arguments\_lo/hi}), and a paired bootstrap with 10,000 resamples for every change $\Delta$ against \texttt{none} (\texttt{delta\_lo/hi}). Exact McNemar (two-sided binomial on the discordant pairs, equivalent to a sign test on gained/lost) is in \texttt{summary.csv} as \texttt{mcnemar\_p}; these p-values are \emph{uncorrected}. A sign-flip permutation test exists only in the E18 scripts (\texttt{examples/e18\_paired.py}). Holm correction is applied in those scripts, in the held-out (Exp 26) and ToolQA analyses, and in the history and new-condition analyses, but not in \texttt{summary.csv}.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{p{2.6cm}p{3.9cm}p{4.9cm}p{4.2cm}}\toprule
+Metric & Why, and the hypothesis & Observed (n; test) & Status\\\midrule
+MetaTool selection accuracy & Tests whether compression keeps the cues that separate 199 tools. H: VGC does not improve selection (its test ignores neighbours). & Qwen-7B none $0.587$ [0.556, 0.617]; VGC $\tau$0.8 $\Delta=-0.033$ (raw $p=.004$). $n=1000$; exact McNemar, bootstrap interval. & Done (5 models).\\
+BFCL argument accuracy & Checks argument fidelity, the main place VGC's rebuild test should bite. H: kind-aware keeps accuracy within about one point at 15--20\% saved. & Kind-aware $\Delta=-1.2$ at 19.0\% saved (mean of 5 models). VGC $\tau$0.8 $\Delta$ from $-0.032$ to $-0.087$; $n=600$. & Done.\\
+RoTBench content filling & Checks value formats and over-filling of optional arguments. H: removing optional properties raises accuracy. & Clean $n=175$: removing optional properties $\Delta=+0.03$ to $+0.11$ at 47--50\% saved; noisy $n=1225$: $+0.06$ to $+0.08$. Bootstrap intervals in \texttt{cf\_lo/hi}. & Done.\\
+Schema tokens saved & The cost side. Counted with each model's own tokenizer, relative to \texttt{none}; deterministic, no interval. H: 15--25\% saved at about one point. & VGC $\tau$0.8: BFCL 20--25\%, MetaTool 5--14\%, RoTBench 10--11\%, noisy RoTBench 8--10\%. & Done.\\
+ToolQA success & End-to-end few-shot ReAct agent on 13- and 25-tool catalogues; checks that compressed tool use still succeeds. H: no detectable loss at light savings. & 7B: VGC $\tau$0.8 $\Delta=+0.014$ (catalogue A) and $-0.001$ (B, Holm $p=1$); 8B: $-0.015$ and $-0.001$. $n=800$ per cell; Holm $p$ in \texttt{exp\_toolqa\_react.csv}. & Done for 7B/8B; 14B, 32B, 70B planned.\\\bottomrule
+\end{tabular}
+\end{table}
+\textbf{Correction of the thread reply.} The reply in thread a314ecf5 says ``bootstrap 95\% intervals and McNemar or sign-flip tests, Holm-corrected''. The intervals are bootstrap intervals, as stated. But Holm correction is not applied to the \texttt{summary.csv} p-values, and the sign-flip test appears only in the E18 analysis. Use: bootstrap intervals; exact McNemar; sign-flip where the E18 scripts run it; Holm correction in the named analyses.
+
+\end{document}
