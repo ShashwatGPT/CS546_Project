@@ -240,8 +240,8 @@ model, and rescale before submitting the rest.
 ## 3c. Requested 2026-11-30: the next experiments (AnalysisVGC Section 10c, Exp 42a–49)
 
 Shashwat asked (2026-11-30, 12:40 CST) for these to be started: everything that needs no GPU now, and the GPU runs on
-**Ameya's and Anushka's Campus Cluster accounts**. The sg129 session can only submit from sg129 (stopped since
-2026-11-27 on Shashwat's instruction), so the GPU parts below are for Ameya or Anushka to submit. Each row says what is
+**Ameya's and Anushka's Campus Cluster accounts**. The sg129 session can only submit from sg129, and only to the free scavenger partition (Shashwat, 2026-11-30), so the
+GPU parts below are mainly for Ameya's and Anushka's accounts. Each row says what is
 already done offline, what is ready to run, and what still needs a script.
 
 **Before starting any unit, claim it in `CLAIMED.md`** (same folder): who, which account, which unit, job ids;
@@ -293,9 +293,35 @@ Check against the first unit and rescale.
 **With section 3b** (ToolQA and Exp 26 on Qwen 14B/32B and Llama 70B): core ToolQA ≈ 95 + Exp 26 ≈ 60–85 gives
 **≈ 240–285 GPU-h in all**; with the full ToolQA set (≈ 265) **≈ 410–455 GPU-h**.
 
+### Running it in parallel (Shashwat, 2026-11-30: Ameya's and Anushka's allocations are ours to use freely)
+
+Split by model size so every GPU is full:
+
+| Where | What | How |
+|---|---|---|
+| **Anushka's account** | every 7B/8B unit: Exp 43, 44, 45, 49, the 42a shards, 42b, 47, 48b | **packed**: 4 lanes per GPU of ≥ 80 GB (H100, H200, GH200), 2 per 48 GB GPU, each lane with its own `ollama serve` on its own port (target 7B/8B + judge ≈ 15 GB), as `PACK=1` in `examples/campuscluster_worker.sbatch` does. One lane = one (model, condition list). |
+| **Ameya's account** | Qwen 14B, Qwen 32B, Llama 70B: the 3c rows for those models (43, 44, 49) and all of section 3b (ToolQA, Exp 26) | Qwen 14B 2 lanes per ≥ 80 GB GPU; Qwen 32B and Llama 70B one per GPU. Split each ToolQA condition into shards if the runner allows it. |
+| sg129 (Shashwat's session) | overflow 7B/8B units only | **scavenger partition only** (free, preemptible; the runners resume from partial files). Not IllinoisComputes or secondary. |
+
+Every unit goes in `CLAIMED.md` first, whichever account runs it.
+
+**Wall-clock estimate.** Packing makes the 7B/8B work about 2.5× cheaper in GPU time (4 lanes share one GPU, each a
+little slower), Qwen 14B about 1.6×. The core plan (3c + 3b with core ToolQA, ≈ 240–285 GPU-h unpacked) becomes
+**≈ 180–215 GPU-h of real GPU time**. Then, depending on how many GPUs the two accounts hold at once:
+
+| GPUs running at once (both accounts) | Core plan | With full ToolQA (≈ +170 GPU-h after packing) |
+|---|---|---|
+| 4 | ≈ 2–2.5 days | ≈ 3.5–4 days |
+| 8 | ≈ 1–1.5 days | ≈ 2–2.5 days |
+| 16 or more | ≈ 14–18 h (the chain 42a → 42b → 48b sets the floor) | ≈ 1–1.5 days |
+
+These add queue waits, and a few hours to write the 42a/42b scripts (CPU, this session), which only delay the 42 chain;
+everything else can start as soon as the tables are pushed. The longest single unit is one ToolQA condition on Llama
+70B (≈ 4–5 h): split it into shards to keep it off the critical path.
+
 ### Status of the build scripts (updated as they land)
 
-- **Built and committed (no GPU needed):** the tables for `vgc_kind_b_protect` (Exp 43, all 5 models), `vgc_crit`
+- **Being built now on CPU (pushed when finished; check `git log` for "Exp 43/44/45/49 tables"):** the tables for `vgc_kind_b_protect` (Exp 43, all 5 models), `vgc_crit`
   (Exp 44, all 5), `xq14_* / xq32_* / xl70_*` (Exp 45, on Qwen 7B and Llama 8B) and `adapt_t*` (Exp 49, all 5), by
   `examples/build_next.py`, in `runs/vgc/<model>/compressed_tools_extra*.json`. The condition names are registered in
   `vgc/baselines.py`. These units only need `run_baselines.py`.
