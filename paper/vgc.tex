@@ -19,6 +19,7 @@
 \usetikzlibrary{shapes.geometric}
 \usepackage{soul}
 \usepackage{colortbl}
+\usepackage{longtable}
 \definecolor{cName}{RGB}{214,214,214}
 \definecolor{cDesc}{RGB}{190,215,245}
 \definecolor{cDescS}{RGB}{225,238,252}
@@ -81,13 +82,15 @@ Rather than treating a component as redundant merely because its removal does no
 \paragraph{Verification and Minimization.} Prior work has developed methods for factuality checking \citep{min2023factscore,scire2024fenice,tang2024minicheck} and for systematically removing parts of inputs through hierarchical debugging \citep{zeller1999yesterday,misherghi2006hdd}. Our work combines these ideas with multiple judges and a tunable threshold to enable verified, per-atom schema compression.
 
 \section{Research Questions}
-We organize the study around three questions.
+We organize the study around three questions\add{, and answer twelve more that the results raise}.
 
 \paragraph{RQ1: Redundancy Across Schema Components.} Which components of a tool schema are the most redundant, i.e., those whose removal leaves accuracy unchanged?
 
 \paragraph{RQ2: Accuracy versus Compression.} How does accuracy change as compression becomes more aggressive (lower threshold $\tau$)? \del{We expect accuracy to decrease monotonically as aggression increases.} \add{Accuracy falls with $\tau$ on BFCL and MetaTool, but not everywhere: on RoTBench, removing optional properties raises content-filling accuracy (+2.9 to +11.4 points at 46--50\% of schema tokens saved, 9 of 10 model$\times$dataset cells), because the model stops inventing optional arguments.}
 
 \paragraph{RQ3: Compressibility and Pre-Training Familiarity.} For a fixed accuracy level $A$, is the token savings achievable for a tool related to the pre-training familiarity of its name \citep{dong2024generalization,lee2026adapt}? \add{We measure familiarity directly: the model writes the tool's description from its name alone and the judge scores it against the real one; we also hide the names (\texttt{tool\_k}).}
+
+\add{\paragraph{RQ4--RQ15.} Answered, with evidence, in Appendix~\ref{app:rq}. \textbf{RQ4} Does the verifier's choice of atoms beat chance at the same saving? \textbf{RQ5} Do the verifier's own settings matter? \textbf{RQ6} Which parts of a schema must never be deleted? \textbf{RQ7} Is redundancy specific to the model, and does VGC survive scale? \textbf{RQ8} How does VGC compare with prior methods and retrieval, and can a VGC variant reach the frontier? \textbf{RQ9} Is VGC robust to noisy names and multi-turn history? \textbf{RQ10} Does it generalise beyond the benchmarks it was tuned on? \textbf{RQ11} How far are current methods from the optimum? \textbf{RQ12} Where is the knee: how much can each dataset be compressed before accuracy breaks? \textbf{RQ13} At a given budget, which parts of a schema are safest to skip? \textbf{RQ14} Does a compressed schema transfer to another model of comparable size? \textbf{RQ15} Within a family, how much more aggressive can compression be as the model grows?}
 
 \section{The Approach}\label{sec:approach}
 We propose a high-fidelity regeneration based compression: a compression technique that deletes a piece of a tool schema if a model can do a closed-book regeneration \del{ian t} \add{of it} with a fidelity greater than a threshold (called Aggression, $\tau$), determined by the Judge $J$.
@@ -150,7 +153,7 @@ VGC-Adapt & .622 & 9.1\% & .948 & 15.7\% & .368 & 48.3\% & .272 & 46.5\%\\
 \label{tab:main}
 \end{table*}
 
-\subsection{Main comparison}
+\subsection{Main comparison}\label{sec:main}
 Table~\ref{tab:main} gives the averages. On BFCL, VGC saves 15--31\% of schema tokens and sits on the upper edge of the accuracy--saving curve, above first-$k$, LLMLingua-2 and Selective-Context at the same saving; deleting every description saves more (38--57\%) but costs 12--18 points. Kind-aware VGC is the practical operating point: 16--18\% saved for about one point (Qwen-7B .945 vs .957 uncompressed; Llama-8B .883 vs .895), 2--3 points above plain VGC on 7B/8B and 4--7 on the larger models. Against prior methods VGC wins on BFCL arguments for 7B/8B (EASYTOOL is 2.5--3.5 points lower, Selective-Context 6), a gap that closes at scale. On MetaTool it loses: first-$k$, last-$k$ and Selective-Context beat budget-matched VGC by 5--8 points, and EASYTOOL keeps .640 at 17\% saved.
 
 \subsection{Does the verifier choose well?}\label{sec:verifier}
@@ -173,14 +176,14 @@ Llama-70B & 3.3 & 4.1* & 4.8* & 4.8* & 6.2* & 7.0*\\\bottomrule
 
 \paragraph{Is the judge right?} Two annotators labelled 200 (atom, regeneration) pairs blind to the judge. They agree with each other at $\kappa=.51$ (70.5\% raw agreement) and with the judge at $\kappa=.50$ and $.56$. Agreement is high for enums and defaults ($\kappa$ .62--.67 against the judge) and moderate for text (.44--.50); the weakest kind is optional properties (.10--.27), which is one more reason to decide them by rule rather than by score. A 70B judge and a three-sample judge move individual scores but not the deletion sets enough to change any accuracy conclusion.
 
-\subsection{What is redundant, and what is fragile (RQ1)}
+\subsection{What is redundant, and what is fragile (RQ1)}\label{sec:redund}
 Parameter descriptions are the component VGC deletes most on BFCL and both RoTBench versions at every $\tau$ (52--58\% of deleted tokens on BFCL); tool descriptions are the most redundant, losing 71--95\% of their tokens on BFCL at $\tau$ 0.8--0.5. Enums and optional properties are rarely deleted (2--8\% of optional-property tokens). Redundant is not the same as safe: dropping every tool description costs BFCL nothing, but dropping every parameter description costs 8--13 points, every optional property 5--9, and every enum 3. This is why kind-aware VGC protects structure. Table~\ref{tab:kinds} gives the split by dataset: the top kind is the same for all five models in 17 of the 20 dataset$\times\tau$ cells.
 
 % tab:kinds moved to the appendix (8-page limit, 2026-11-30)
 
 \begin{figure*}[t]\centering\color{addc}
 \includegraphics[width=\textwidth]{plots/pareto_bfcl_all.pdf}
-\caption{\add{BFCL argument accuracy against schema tokens retained, per model. Filled circles: VGC variants; hollow squares: baselines; orange diamonds, thick line: VGC-Adapt (ours, best); grey: other conditions; dashed: Pareto frontier; star: uncompressed. VGC-Adapt and kind-aware VGC sit on or next to the frontier at 80--85\% retained for every model; below about 80\% retained no method is lossless. Retrieval and opaque-name probes are not plotted.}}
+\caption{\add{BFCL argument accuracy against schema tokens retained, per model. Shape: VGC variant (filled circle) or baseline (hollow square); colour: method; dashed staircase, ringed points: Pareto frontier; star: uncompressed. VGC-Adapt and kind-aware VGC sit on or next to the frontier at 80--85\% retained for every model; below about 80\% retained no method is lossless. Retrieval is not plotted.}}
 \label{fig:pareto-bfcl}\end{figure*}
 % The averaged frontier figure below was replaced by fig:pareto-bfcl (2026-11-30):
 % \begin{figure}[t]\centering
@@ -190,20 +193,51 @@ Parameter descriptions are the component VGC deletes most on BFCL and both RoTBe
 % \caption{Change in accuracy against schema tokens saved, mean over 5 models; one dot per condition (blue: VGC variants; grey: baselines, ablations and controls; orange diamond: VGC-Adapt). Dashed line: accuracy--saving frontier.}
 % \label{fig:frontier}\end{figure}
 
-\subsection{Accuracy against aggression (RQ2)}
+\subsection{Accuracy against aggression (RQ2)}\label{sec:aggr}
 On BFCL and MetaTool accuracy falls as $\tau$ decreases (Table~\ref{tab:main}). On RoTBench it does not: removing optional properties together with kind-aware VGC raises accuracy by 2.9--11.4 points at 46--50\% saved in 9 of 10 model$\times$dataset cells, because the model otherwise fills optional arguments the gold call does not have. VGC-Adapt uses exactly this signal: on RoTBench the tasks where the uncompressed model invented an optional value gain a net +.29 per task when optional properties are removed, the others $-$.02. \del{Figure~\ref{fig:pareto-bfcl} shows the frontier.} \add{Figure~\ref{fig:pareto-bfcl} shows the BFCL frontier for each model; Appendix~\ref{app:pareto} has one plot per model and dataset.} VGC-Adapt is on the mean accuracy--saving frontier on BFCL ($-$0.03 points at 15.7\%), RoTBench (+7.1 at 48.3\%) and noisy RoTBench (+6.9 at 46.5\%), and on each model's own frontier in 5 of 5 models on both RoTBench versions. On MetaTool, which has no parameters, the knob has nothing to act on and EASYTOOL and LLMLingua-2 hold the frontier.
 
-\subsection{Scale, noise and retrieval}
+\subsection{Scale, noise and retrieval}\label{sec:scale}
 \paragraph{Scale.} Llama-3.3-70B loses no more under VGC than Llama-3.1-8B. Qwen-14B and Qwen-32B lose more under plain VGC, and the extra loss comes from enums and optional properties: it disappears when they are kept (keepstruct or kind-aware VGC), which recovers 4--7 points. Larger models therefore make VGC's choice matter less, not its rule fail.
 \paragraph{Noisy schemas.} With corrupted names, \texttt{vgc@0.8} saves 8--10\% of tokens at no measurable cost on any model; at about 23\% saved VGC costs 1--3 points, beats first-$k$ on every model and is level with LLMLingua-2 and the prior methods. Its choice of atoms is no better than random there, consistent with the rebuild leaning on names; re-scoring the noisy atoms with clean names shown changes nothing ($-$.016 to +.002, none significant).
 \paragraph{Retrieval.} In the 199-tool MetaTool catalogue, sending only the top tools of a dense retriever saves about 95\% of tokens and raises accuracy on 7B/8B (level at scale). Kind-aware VGC on top of retrieval adds little and at scale costs 1--4 points even in its text-only form. VGC complements retrieval for argument fidelity; it does not replace it.
 
-\subsection{Familiarity and names (RQ3)}
+\subsection{Familiarity and names (RQ3)}\label{sec:fam}
 The target model writes each tool's description from its name alone and the judge scores it (1{,}257 tools per model). Familiarity correlates with compressibility on MetaTool (Spearman .46--.53, all five models), weakly on RoTBench (.09--.25) and BFCL ($-$.02 to .16), and does not predict which tools lose accuracy. Hiding the names (\texttt{tool\_k}) costs MetaTool 6--27 points uncompressed and makes VGC cost more on every model: 2.0--7.3 extra points on BFCL and 2.8--23.2 on MetaTool for the three large models (Holm $p\le.044$ in all 36 comparisons), more for familiar tools than unfamiliar ones. Part of what VGC deletes is rebuilt from the name (Table~\ref{tab:fam}).
 
 % tab:fam moved to the appendix (8-page limit, 2026-11-30)
 
-\begin{table}[t]
+% tab:toolqa moved to the appendix (8-page limit)
+
+\subsection{Generalisation}\label{sec:gen}
+\paragraph{Held-out catalogue.} On 600 BFCL-style tasks with tools never used to set any threshold, rule-only VGC keeps accuracy (+0.3 and $-$1.7 points at 16.5\% and 11.4\% saved, Qwen-7B and Llama-8B) where LLMLingua-2 and last-$k$ at similar saving lose 2--5 points, and the frozen VGC-Adapt probe keeps optional properties, the correct choice for this catalogue.
+
+\paragraph{End to end (ToolQA).} A few-shot ReAct agent with ToolQA's own worked examples answers 800 easy questions over 8 domains (Table~\ref{tab:toolqa}). Uncompressed success is 32--38\%, comparable to ReAct with GPT-3.5 in the ToolQA paper (36.8\% on easy questions; 43.1\% with GPT-3; \citealp{zhuang2023toolqa}, Table~3), which used ToolQA's original tools. VGC at $\tau$ 0.8--0.9 and kind-aware VGC change success by $-$1.8 to +3.0 points (Holm $p\ge.09$ in all 15 cells) at 1--17\% schema saving, so light compression is safe in a multi-step agent. Random deletion and last-$k$ at the same saving are equally safe, so ToolQA does not separate VGC's choice of atoms at these small savings; heavier compression costs Qwen 6.5--9.6 points. Uncompressed success varies widely by domain (Qwen-7B, 13 tools, of 100: Airbnb 74, Coffee 63, GSM8K 48, Yelp 45, DBLP 27, Agenda 24, Flights 24, SciREX 1), and failures are mostly wrong answers and the 12-call cap, not malformed calls: the agent is limited by reasoning and retrieval rather than by the schema. A zero-shot agent without worked examples reached only 9--23\% on an 80-question pilot and lost 7.5--18.8 points without descriptions, so how much a schema matters depends on how much else the prompt teaches about the tools.
+
+\subsection{Ablations and negative results}\label{sec:ablations}
+\paragraph{Iterative re-scoring.} Deleting the best atom, re-scoring the rest against the reduced schema and repeating (BFCL, 7B/8B, 753 tools) deletes slightly more than the independent rule (Qwen: 24.1\% vs 21.5\% of tokens at $\tau$ 0.8, 34.9\% vs 31.1\% at 0.5) and is not more accurate: $-$1.7 to +1.2 points at $\tau$ 0.95--0.7 (Holm $p\ge.44$) and 5.0--5.8 points worse at 0.5 ($p\le.0002$). Mutual recoverability between atoms is not what costs accuracy.
+\paragraph{Transfer.} Qwen loses 2--3 BFCL points on schemas compressed for Llama (none with text-only deletion); Llama loses nothing on Qwen's. Redundancy is model-specific, but only slightly.
+\paragraph{Behaviour-gated verifier.} Gating each atom on whether hiding it changes the model's own calls on synthetic requests was never significantly worse than budget-matched VGC (0 of 38 pairs; mean +0.9 points) but beat both VGC arms in no cell, failing its pre-registered gate.
+\paragraph{Other.} Keeping the schemas of tools already called in the conversation gives no reliable gain at any model size. Verifier-guided LLMLingua-2 (compress each description as far as the model can still rebuild it) ties LLMLingua-2 and does not beat it. On MetaTool, dense retrieval of the top tools saves 95\% of tokens and raises 7B/8B accuracy; VGC on top adds little.
+
+% Section "Why the best method changes by benchmark" moved to Appendix (8-page limit, 2026-11-30)
+\section{Discussion and Conclusion}
+\add{Appendix~\ref{app:why} explains why the best method changes by benchmark.} VGC's rebuild test measures argument redundancy, so it helps where the benchmark scores arguments (BFCL) and has little to offer for tool selection among near-duplicates (MetaTool), for value formats, or for noisy names, where rewrites, retrieval or block deletions do better. \paragraph{When to use VGC.} (i) Argument-heavy APIs with long parameter documentation (BFCL-like): use kind-aware VGC at $\tau\approx0.8$; expect 15--20\% fewer schema tokens for about a point. (ii) Schemas with many optional properties the model tends to fill: run the 50-request probe and remove optional properties when it fires. (iii) Large catalogues where the task is choosing a tool: retrieve first; compress the retrieved schemas lightly or not at all. (iv) Names that are opaque or corrupted: expect little from any compressor, VGC included. (v) Recompute scores for each new model; they transfer between models only approximately. Two practical rules follow: protect structure (enums, defaults, optional properties), and decide optional properties per dataset from the model's own over-filling, which a 50-request unlabelled probe does reliably. Future work: a selection-aware verifier for large catalogues and API models. \add{Verification (about 14 calls per BFCL tool) pays for itself after 76--98 calls of the tool.}
+
+\section*{Limitations}
+Atoms are scored one at a time; the jointly compressed schema is evaluated, but interactions are not modelled (the iterative variant did not help). Scores are certified only for the model they were computed on. The text judge is a 4B model; its agreement with two human annotators is moderate ($\kappa$ .50--.56). RoTBench clean has 175 tasks, so small differences there are within noise. All models are open models run locally with greedy decoding; API models were not evaluated. ToolQA uses only the easy split.
+
+\section*{Ethics Statement}
+Compression removes text a model is shown; a deleted constraint can lead to wrong tool calls. We report accuracy for every compressed schema and recommend protecting structure. All benchmarks are public; no personal data was used.
+\end{added}
+
+\bibliography{vgc}
+\bibliographystyle{acl_natbib}
+
+\appendix
+\section{Why the best method changes by benchmark}\label{app:why}
+No compressor wins everywhere, and the pattern is systematic. \textbf{BFCL} scores arguments, which depend on parameter descriptions, enums and optional properties; the rebuild test measures exactly this redundancy, so kind-aware VGC wins. \textbf{MetaTool} scores selection among 199 tools, which depends on the detail that separates near-duplicates and on catalogue size; rebuilding a description from the name says nothing about whether it still separates the tool from its neighbours, so dense retrieval, EASYTOOL and Selective-Context do better. \textbf{RoTBench} scores content filling, which depends on value formats at the ends of descriptions and on not filling extra optional arguments; last-$k$ keeps the formats and removing optional properties stops the over-filling, while plain VGC keeps exactly the unusual text and optional properties it cannot rebuild. \textbf{Noisy RoTBench} corrupts names, the cue the rebuild leans on, so VGC's choice is no better than random and every method is level. The common cause is that VGC asks a proxy question (can the model rewrite this text?) rather than the question that matters (does the model still make the same call without it?). VGC-Adapt closes the RoTBench gap with one label-free knob; selection remains open.
+
+\begin{table}[H]
 \centering\small\color{addc}
 \begin{tabular}{lrrrr}
 \toprule
@@ -224,35 +258,7 @@ No descriptions & $-$9.5* & $-$9.6* & $-$6.1* & $-$0.9\\
 \label{tab:toolqa}
 \end{table}
 
-\subsection{Generalisation}
-\paragraph{Held-out catalogue.} On 600 BFCL-style tasks with tools never used to set any threshold, rule-only VGC keeps accuracy (+0.3 and $-$1.7 points at 16.5\% and 11.4\% saved, Qwen-7B and Llama-8B) where LLMLingua-2 and last-$k$ at similar saving lose 2--5 points, and the frozen VGC-Adapt probe keeps optional properties, the correct choice for this catalogue.
-
-\paragraph{End to end (ToolQA).} A few-shot ReAct agent with ToolQA's own worked examples answers 800 easy questions over 8 domains (Table~\ref{tab:toolqa}). Uncompressed success is 32--38\%, comparable to ReAct with GPT-3.5 in the ToolQA paper (36.8\% on easy questions; 43.1\% with GPT-3; \citealp{zhuang2023toolqa}, Table~3), which used ToolQA's original tools. VGC at $\tau$ 0.8--0.9 and kind-aware VGC change success by $-$1.8 to +3.0 points (Holm $p\ge.09$ in all 15 cells) at 1--17\% schema saving, so light compression is safe in a multi-step agent. Random deletion and last-$k$ at the same saving are equally safe, so ToolQA does not separate VGC's choice of atoms at these small savings; heavier compression costs Qwen 6.5--9.6 points. Uncompressed success varies widely by domain (Qwen-7B, 13 tools, of 100: Airbnb 74, Coffee 63, GSM8K 48, Yelp 45, DBLP 27, Agenda 24, Flights 24, SciREX 1), and failures are mostly wrong answers and the 12-call cap, not malformed calls: the agent is limited by reasoning and retrieval rather than by the schema. A zero-shot agent without worked examples reached only 9--23\% on an 80-question pilot and lost 7.5--18.8 points without descriptions, so how much a schema matters depends on how much else the prompt teaches about the tools.
-
-\subsection{Ablations and negative results}\label{sec:ablations}
-\paragraph{Iterative re-scoring.} Deleting the best atom, re-scoring the rest against the reduced schema and repeating (BFCL, 7B/8B, 753 tools) deletes slightly more than the independent rule (Qwen: 24.1\% vs 21.5\% of tokens at $\tau$ 0.8, 34.9\% vs 31.1\% at 0.5) and is not more accurate: $-$1.7 to +1.2 points at $\tau$ 0.95--0.7 (Holm $p\ge.44$) and 5.0--5.8 points worse at 0.5 ($p\le.0002$). Mutual recoverability between atoms is not what costs accuracy.
-\paragraph{Transfer.} Qwen loses 2--3 BFCL points on schemas compressed for Llama (none with text-only deletion); Llama loses nothing on Qwen's. Redundancy is model-specific, but only slightly.
-\paragraph{Behaviour-gated verifier.} Gating each atom on whether hiding it changes the model's own calls on synthetic requests was never significantly worse than budget-matched VGC (0 of 38 pairs; mean +0.9 points) but beat both VGC arms in no cell, failing its pre-registered gate.
-\paragraph{Other.} Keeping the schemas of tools already called in the conversation gives no reliable gain at any model size. Verifier-guided LLMLingua-2 (compress each description as far as the model can still rebuild it) ties LLMLingua-2 and does not beat it. On MetaTool, dense retrieval of the top tools saves 95\% of tokens and raises 7B/8B accuracy; VGC on top adds little.
-
-\section{Why the best method changes by benchmark}
-No compressor wins everywhere, and the pattern is systematic. \textbf{BFCL} scores arguments, which depend on parameter descriptions, enums and optional properties; the rebuild test measures exactly this redundancy, so kind-aware VGC wins. \textbf{MetaTool} scores selection among 199 tools, which depends on the detail that separates near-duplicates and on catalogue size; rebuilding a description from the name says nothing about whether it still separates the tool from its neighbours, so dense retrieval, EASYTOOL and Selective-Context do better. \textbf{RoTBench} scores content filling, which depends on value formats at the ends of descriptions and on not filling extra optional arguments; last-$k$ keeps the formats and removing optional properties stops the over-filling, while plain VGC keeps exactly the unusual text and optional properties it cannot rebuild. \textbf{Noisy RoTBench} corrupts names, the cue the rebuild leans on, so VGC's choice is no better than random and every method is level. The common cause is that VGC asks a proxy question (can the model rewrite this text?) rather than the question that matters (does the model still make the same call without it?). VGC-Adapt closes the RoTBench gap with one label-free knob; selection remains open.
-
-\section{Discussion and Conclusion}
-VGC's rebuild test measures argument redundancy, so it helps where the benchmark scores arguments (BFCL) and has little to offer for tool selection among near-duplicates (MetaTool), for value formats, or for noisy names, where rewrites, retrieval or block deletions do better. \paragraph{When to use VGC.} (i) Argument-heavy APIs with long parameter documentation (BFCL-like): use kind-aware VGC at $\tau\approx0.8$; expect 15--20\% fewer schema tokens for about a point. (ii) Schemas with many optional properties the model tends to fill: run the 50-request probe and remove optional properties when it fires. (iii) Large catalogues where the task is choosing a tool: retrieve first; compress the retrieved schemas lightly or not at all. (iv) Names that are opaque or corrupted: expect little from any compressor, VGC included. (v) Recompute scores for each new model; they transfer between models only approximately. Two practical rules follow: protect structure (enums, defaults, optional properties), and decide optional properties per dataset from the model's own over-filling, which a 50-request unlabelled probe does reliably. Future work: a selection-aware verifier for large catalogues and API models. \add{Verification (about 14 calls per BFCL tool) pays for itself after 76--98 calls of the tool.}
-
-\section*{Limitations}
-Atoms are scored one at a time; the jointly compressed schema is evaluated, but interactions are not modelled (the iterative variant did not help). Scores are certified only for the model they were computed on. The text judge is a 4B model; its agreement with two human annotators is moderate ($\kappa$ .50--.56). RoTBench clean has 175 tasks, so small differences there are within noise. All models are open models run locally with greedy decoding; API models were not evaluated. ToolQA uses only the easy split.
-
-\section*{Ethics Statement}
-Compression removes text a model is shown; a deleted constraint can lead to wrong tool calls. We report accuracy for every compressed schema and recommend protecting structure. All benchmarks are public; no personal data was used.
-\end{added}
-
-\bibliography{vgc}
-\bibliographystyle{acl_natbib}
-
-\appendix
-\begin{table}[h]\centering\small\color{addc}
+\begin{table}[H]\centering\small\color{addc}
 \begin{tabular}{llrrr}\toprule
 Dataset & $\tau$ & tool desc. & param desc. & opt.\ prop.\\\midrule
 MetaTool & .8 & .82 (10\%) & -- & --\\
@@ -265,7 +271,7 @@ Noisy RoT. & .8 & .24 (17\%) & .39 (10\%) & .17 (5\%)\\\bottomrule
 \caption{Share of deleted tokens by kind (in brackets: share of that kind's own tokens removed), plain VGC, mean over 5 models.}
 \label{tab:kinds}\end{table}
 
-\begin{table}[h]\centering\small\color{addc}
+\begin{table}[H]\centering\small\color{addc}
 \begin{tabular}{lrrr}\toprule
 Spearman $\rho$ with & MetaTool & BFCL & RoTBench\\\midrule
 compressibility & .46 to .53 & $-$.02 to .16 & .09 to .25\\
@@ -275,6 +281,7 @@ drop at $\tau$=.8 & .05 to .16 & $-$.12 to $-$.02 & $-$.13 to .23\\\bottomrule
 \end{tabular}
 \caption{Familiarity (description written from the name, judged against the real one) against per-tool compressibility; range over 5 models.}
 \label{tab:fam}\end{table}
+
 
 \section{Algorithm}
 \begin{algorithm}[h]\small
@@ -374,9 +381,29 @@ All runs and analyses are in the project repository (branch \texttt{shashwat\_ru
 \input{appendix_fg.tex}
 
 \begin{added}
-\section{Pareto plots per model and dataset}\label{app:pareto}
-One plot per model and dataset, from the same per-condition results as the main comparison. x: schema tokens retained (100\% = uncompressed), starting just below the leftmost point; y: the dataset's main metric. Filled circles: VGC variants (VGC, kind-aware VGC, VGC text-only); hollow squares: baselines (EASYTOOL, LLMLingua-2, random deletion, Selective-Context); orange diamonds and thick line: VGC-Adapt, our best method; each method has the same colour in every plot; grey: every other baseline (hollow) and VGC variant (filled); dashed: the Pareto frontier of the points shown; the y axis spans the coloured series, and grey points below it are drawn as triangles on the axis. Retrieval (it changes the catalogue) and the opaque-name probes (a diagnostic) are left out. ToolQA was run on Qwen2.5-7B and Llama-3.1-8B only.
 \onecolumn
+\section{Answers to RQ4--RQ15}\label{app:rq}
+Each row gives the short answer and where the evidence is. Savings at matched accuracy are read from the measured points (interpolated where a method has no point at that saving).
+{\footnotesize\color{addc}
+\begin{longtable}{p{0.05\textwidth}p{0.19\textwidth}p{0.52\textwidth}p{0.17\textwidth}}
+\caption{Answers to RQ4--RQ15 (Section 3), with the section, table or figure that holds the evidence.}\label{tab:rq}\\\toprule
+RQ & Question & Short answer & Evidence\\\midrule\endhead
+RQ4 & Does the verifier's choice beat chance at the same saving? & On BFCL, for most models: VGC beats random deletion by 4.0--8.5 points (7B/8B) and 3.3--4.8 (Llama 70B), weakly on Qwen 14B, not on Qwen 32B; with structure kept it wins on all three large models (+1.8--5.3). Not on MetaTool or RoTBench, clean or noisy, and not on ToolQA. & \S\ref{sec:verifier}, Table~\ref{tab:controls}; \S\ref{sec:gen}, Table~\ref{tab:toolqa}\\
+RQ5 & Do the verifier's own settings matter? & No. A 70B judge, three sampled judgements and a contrastive check change no conclusion. The judge agrees with humans at $\kappa$ .50--.56, about as well as the two annotators agree with each other (.51); agreement is high on enums and defaults (.78 between annotators) and low on text (.35). A behaviour gate in place of the rebuild judge was never worse (0 of 38 pairs) but beat both budget-matched VGC arms in no cell. & \S\ref{sec:verifier}; \S\ref{sec:ablations}; Appendix~\ref{app:variants}\\
+RQ6 & Which parts of a schema must never be deleted? & Structure. Parameter descriptions (8--13 points if all go), optional properties (5--9) and enums (3) carry argument accuracy; tool descriptions cost nothing to drop. Protecting enums, defaults and optional properties (kind-aware VGC) gains 2--7 points over plain VGC. Exception: on RoTBench, removing optional properties helps, because the model stops inventing arguments. & \S\ref{sec:redund}, Table~\ref{tab:kinds}; \S\ref{sec:aggr}\\
+RQ7 & Is redundancy model-specific; does VGC survive scale? & Slightly specific; survives scale with structure kept. Qwen loses 2--3 points on Llama's schemas, Llama none on Qwen's. Llama 70B loses no more than 8B; Qwen 14B/32B's extra loss comes from structure and disappears when it is kept. & \S\ref{sec:scale}; \S\ref{sec:ablations} (Transfer)\\
+RQ8 & How does VGC compare with prior methods and retrieval; can a variant reach the frontier? & Wins on arguments, loses on selection. Better than EASYTOOL and Selective-Context on BFCL for 7B/8B; behind them by about 5 points on MetaTool, where retrieval dominates. VGC-Adapt is on the accuracy--saving frontier on BFCL, RoTBench and noisy RoTBench, not MetaTool; on ToolQA it is level within noise. Verifier-guided LLMLingua-2 ties LLMLingua-2. & Table~\ref{tab:main}; Figure~\ref{fig:pareto-bfcl}; \S\ref{sec:scale}; Appendix~\ref{app:pareto}\\
+RQ9 & Is VGC robust to noisy names and multi-turn history? & To noise, yes; history, no gain. Light VGC costs nothing on noisy schemas, and noise does not make compression lose more than on clean schemas (1 of 316 difference-of-difference cells significant). Keeping already-used tools' schemas helps at no model size. The third-turn loss is higher starting accuracy, not fragility. & \S\ref{sec:scale} (Noisy schemas); \S\ref{sec:ablations} (Other)\\
+RQ10 & Does it generalise beyond the benchmarks it was tuned on? & Yes, for light compression. Held-out catalogue of 600 unseen tasks: rule-only VGC $-$1.7 to +0.3 points at 11--17\% saved, where LLMLingua-2 and last-$k$ lose 2--5; the frozen probe picks the right setting. ToolQA end to end: no detectable loss at $\tau$ 0.8--0.9 (but no better than random at those small savings). & \S\ref{sec:gen}, Table~\ref{tab:toolqa}\\
+RQ11 & How far are current methods from the optimum? & Far, in choosing per tool. On the dependencies measured so far, plain VGC's deletion set is infeasible in 17--28\% of BFCL tools and greedy re-scoring stops short of the exact optimum in 5--12\%. Choosing one stored compression per tool could save 39--40\% of BFCL tokens at no accuracy loss, against 7--22\% for the best single method (an upper bound that uses the labels). & This appendix (Exp 37 pilots and oracle bounds, \texttt{runs/analysis/}); \S\ref{sec:ablations}\\
+RQ12 & Where is the knee: how far can each dataset be compressed before accuracy breaks? & Dataset-specific. BFCL is safe to 14--22\% of schema tokens saved and breaks at 21--32\%; MetaTool is safe to 7--34\% only with baselines and breaks at 28--45\%; RoTBench, clean and noisy, keeps improving to about 46--50\% saved and breaks only when every description goes (about 57\%). Budgets are the best of many conditions, so they are optimistic. & Figure~\ref{fig:pareto-bfcl}; Appendix~\ref{app:pareto} (Exp 38)\\
+RQ13 & At a given budget, which parts are safest to skip? & Answered for BFCL and RoTBench. BFCL: tool descriptions (free), then parameter descriptions (about 4 points per 10\% saved), optional properties (about 8), enums (about 13), defaults (about 14). RoTBench reverses it: optional properties help when removed, parameter descriptions are nearly free, tool descriptions cost most. Per-atom choice within a kind adds a little on BFCL for 7B/8B and Llama 70B only (RQ4). & \S\ref{sec:redund}, Table~\ref{tab:kinds}; \S\ref{sec:aggr} (Exp 38 kind cost)\\
+RQ14 & Does a compressed schema transfer to another model of comparable size? & Slightly model-specific, asymmetric. Between Qwen 7B and Llama 8B: Qwen loses 2--3 BFCL points on Llama's compressed schemas, Llama loses nothing on Qwen's, and text-only deletion transfers at no cost. Not measured: a comparable pair at the large end, or within a family. & \S\ref{sec:ablations} (Transfer)\\
+RQ15 & Within a family, how much more aggressive can compression be as the model grows? & More with kind-aware VGC, less with plain VGC. On BFCL, kind-aware VGC's safe budget and break point move right with size (Qwen 7B $\to$ 14B $\to$ 32B: safe 15.7 $\to$ 17.4 $\to$ 17.3\%, break 26 $\to$ 28 $\to$ 28\%; Llama 8B $\to$ 70B: safe 14.2 $\to$ 22.3\%, break 23.5 $\to$ 25.6\%). Plain VGC's break point moves left (Qwen 21.5 $\to$ 17.6 $\to$ 17.8\%; Llama 19.6 $\to$ 16.8\%), and plain VGC has no safe point on BFCL at any size: larger models tolerate more deleted text, not more deleted structure. RoTBench: no size trend (kind-aware safe to 46--50\% at every size). & Appendix~\ref{app:pareto} (Exp 38 by family)\\
+\bottomrule\end{longtable}}
+\clearpage
+\section{Pareto plots per model and dataset}\label{app:pareto}
+One plot per model and dataset, from the same per-condition results as the main comparison. x: schema tokens retained (100\% = uncompressed), starting just below the leftmost point; y: the dataset's main metric. Filled circles: VGC variants (VGC, kind-aware VGC, VGC text-only); hollow squares: baselines (EASYTOOL, LLMLingua-2, random deletion, Selective-Context); orange diamonds and thick line: VGC-Adapt, our best method; each method has the same colour in every plot; grey: every other baseline (hollow) and VGC variant (filled); dashed staircase and ringed points: the Pareto frontier over all points shown, including uncompressed; the y axis spans the coloured series and the frontier; grey points outside it are not drawn. VGC-Adapt is the label-free probe's choice. Retrieval (it changes the catalogue) and the opaque-name probes (a diagnostic) are left out. ToolQA was run on Qwen2.5-7B and Llama-3.1-8B only.
 \input{plots/appendix_pareto.tex}
 \end{added}
 
