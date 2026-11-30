@@ -101,7 +101,7 @@ Rebuilding is directional (a parameter description can rebuild its enum, not alw
 \noindent\textbf{Caption:} If the description stays, the model can rebuild the origin field on its own, so origin can go.
 
 \subsection*{Step 3: the solver plays a game}
-\noindent\textbf{Budget:} you may throw away 30\% of the tokens, which is about 20 of 66.
+\noindent\textbf{Budget:} you may throw away at most 19 of the 66 tokens (30\% of 66 is 19.8).
 \begin{center}
 \begin{tikzpicture}[font=\small]
 \draw[fill=gray!15, rounded corners=3pt] (0,0) rectangle (15,0.9);
@@ -126,13 +126,13 @@ Rebuilding is directional (a parameter description can rebuild its enum, not alw
 % Panel 2: best
 \draw[rounded corners=6pt, fill=gray!5] (5.8,0) rectangle (11.2,7.4);
 \node[font=\bfseries] at (8.5,7.0) {2. Best choice};
-\cardthrown{8.5,6.0}{tool description $\cdot$ 14};
-\cardbar{okblue}{white}{8.5,5.1}{origin $\cdot$ 6};
-\cardbar{okblue}{white}{8.5,4.2}{destination $\cdot$ 6};
+\cardbar{okblue}{white}{8.5,6.0}{tool description $\cdot$ 14};
+\cardthrown{8.5,5.1}{origin $\cdot$ 6};
+\cardthrown{8.5,4.2}{destination $\cdot$ 6};
 \cardbar{okblue}{white}{8.5,3.3}{date $\cdot$ 8};
 \cardbar{okorange}{black}{8.5,2.4}{cabin class $\cdot$ 5};
 \cardthrown{8.5,1.5}{seat preference $\cdot$ 7};
-\node[font=\bfseries, text width=5cm, align=center] at (8.5,0.5) {saved 21 of 66 (32\%)};
+\node[font=\bfseries, text width=5cm, align=center] at (8.5,0.5) {saved 19 of 66 (29\%)};
 % Panel 3: bad
 \draw[rounded corners=6pt, fill=gray!5] (11.6,0) rectangle (17.0,7.4);
 \node[font=\bfseries] at (14.3,7.0) {3. Bad choice};
@@ -142,12 +142,12 @@ Rebuilding is directional (a parameter description can rebuild its enum, not alw
 \cardbar{okblue}{white}{14.3,3.3}{date $\cdot$ 8};
 \cardbar{okorange}{black}{14.3,2.4}{cabin class $\cdot$ 5};
 \cardbar{okorange}{black}{14.3,1.5}{seat preference $\cdot$ 7};
-\node[font=\bfseries, text width=5cm, align=center] at (14.3,0.5) {saved 26 but breaks 2 arrows};
+\node[font=\bfseries, text width=5cm, align=center] at (14.3,0.5) {saved 26: over budget, breaks 2 arrows};
 \node[text=okred] at (16.55,5.1) {\Large\bfseries X};
 \node[text=okred] at (16.55,4.2) {\Large\bfseries X};
 \end{tikzpicture}
 \end{center}
-\noindent The solver wants the biggest saving that breaks no arrow. In panel 2, the description and seat preference go, and the origin and destination keep their helper. In panel 3 the origin and destination lose their helper (red X): that is not allowed, and it is also over budget.
+\noindent The solver wants the biggest saving that breaks no arrow and stays inside the budget. In panel 2 the origin, the destination and the seat preference go: 19 tokens, inside the limit. The description stays, so the origin and destination can still be rebuilt from it. In panel 3 the origin and destination lose their helper (red X): that is not allowed, and it is also over budget (26 tokens).
 
 \subsection*{Step 4: three helpers, three promises}
 \begin{center}
@@ -164,7 +164,7 @@ Tries every combination and picks the best one.\\[3pt]
 {\large\bfseries\textcolor{okgreen}{Tree builder (Chu--Liu)}}\\
 Builds a family tree of who-helps-whom and cuts branches.\\[3pt]
 \textbf{Promise:} the best tree.\\[3pt]
-\textbf{What to expect:} fast. The first tree can break arrows, so it must be repaired: in our story it saves 21\%, not 32\%.\\[3pt]
+\textbf{What to expect:} fast. The first tree can break arrows, so it must be repaired: in our story it saves 21\%, not 29\%.\\[3pt]
 \textit{Result: planned (Exp 42b).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.31\linewidth}\centering
@@ -172,7 +172,7 @@ Builds a family tree of who-helps-whom and cuts branches.\\[3pt]
 {\large\bfseries\textcolor{okpurple}{Greedy walker (beam)}}\\
 Walks down the list in order and keeps its best few paths.\\[3pt]
 \textbf{Promise:} good enough, not always the best.\\[3pt]
-\textbf{What to expect:} with 2 paths it finds the best choice in our story. Exp 47 compares widths 1 to 16 with the exact answer.\\[3pt]
+\textbf{What to expect:} with 2 paths it finds the same set as the exact planner before the budget cap. Exp 47 compares widths 1 to 16 with the exact answer.\\[3pt]
 \textit{Result: planned (Exp 47).}
 \end{minipage}
 \end{center}
@@ -181,10 +181,10 @@ Walks down the list in order and keeps its best few paths.\\[3pt]
 
 \subsection*{For the maths (optional)}
 \noindent\fbox{\begin{minipage}{0.96\linewidth}\small
-\textbf{ILP (exact planner).} $x_u=1$ means keep. Maximise $\sum_u(\text{own}_u-\lambda h_u)(1-x_u)$ subject to: $(1-x_u)\le\sum_{v\in S(u)}x_v$ for every piece $u$ that has helpers ($S(u)$ is its helper set); and $x_u=1$ for every locked piece (name, required fields, enum). Here $h_u=r_u+10^{-3}\,\text{own}_u(1-s_u+0.05)$. $\lambda$ is set so the saving hits the target. At $\lambda=60$ the best set is $\{$\texttt{a1}, \texttt{a6}$\}$: saving $21/66=31.8\%$, raw harm $0.12$.\\[3pt]
+\textbf{ILP (exact planner).} $x_u=1$ means keep. Maximise $\sum_u(\text{own}_u-\lambda h_u)(1-x_u)$ subject to: $(1-x_u)\le\sum_{v\in S(u)}x_v$ for every piece $u$ that has helpers ($S(u)$ is its helper set); and $x_u=1$ for every locked piece (name, required fields, enum). Here $h_u=r_u+10^{-3}\,\text{own}_u(1-s_u+0.05)$. $\lambda$ is set so the saving hits the target. The budget is a row $\sum_u\text{own}_u(1-x_u)\le 19.8$. Without it, at $\lambda=60$ the best set is $\{$\texttt{a1},\texttt{a6}$\}$, saving $21/66$, which is over budget. With the budget row the best set is $\{$\texttt{a2},\texttt{a3},\texttt{a6}$\}$: saving $19/66=28.8\%$, raw harm $0.12$. The code bisects $\lambda$ towards the target share rather than applying a hard cap, so it can overshoot (here to $31.8\%$).\\[3pt]
 \textbf{Helper edges.} Kept when the drop is above 0.2 in at least 2 of 3 samples. Weights: a1$\to$a2 $0.42$ (3 of 3), a1$\to$a3 $0.35$ (2 of 3).\\[3pt]
 \textbf{Tree (Chu--Liu/Edmonds).} Root $R$. Keep-edge $R\to u$ costs own$_u$; rebuild edges cost $0$. The uncapped tree deletes \texttt{a1,a2,a3}: depth 2, saving $26/66=39.4\%$, but it breaks Eq.~3. The code's default \texttt{cap=1} repair keeps \texttt{a2} and \texttt{a3}: saving $14/66=21.2\%$.\\[3pt]
-\textbf{Beam, $k=2$.} Each step keeps the 2 best feasible sets. It ends at $\{$\texttt{a1},\texttt{a6}$\}$, the same as the ILP. On this sample $k=1$ also finds it.\\[3pt]
+\textbf{Beam, $k=2$.} Each step keeps the 2 best feasible sets. It ends at $\{$\texttt{a1},\texttt{a6}$\}$, the same as the ILP without the budget row; the cap is applied afterwards. On this sample $k=1$ also finds it.\\[3pt]
 \textbf{Code.} \texttt{examples/solve\_exp42.py}: \texttt{solve\_exact}, \texttt{solve\_pulp}, \texttt{solve\_arb}, \texttt{solve\_beam}; edges from \texttt{examples/score\_exp42\_edges.py}.
 \end{minipage}}
 \clearpage
