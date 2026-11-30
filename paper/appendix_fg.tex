@@ -43,7 +43,7 @@ All variants share Steps 1--3 of Figure~\ref{fig:method}: the same atoms and the
 \paragraph{Budget-matched VGC.} Step 4 deletes atoms in descending $s(u)$ until a baseline's token saving is reached, instead of at a fixed $\tau$. This gives exact pairs instead of interpolated ones (\S\ref{sec:verifier}).
 \input{panels/budget.tex}
 
-\paragraph{Iterative re-scoring (\S\ref{sec:ablations}).} Steps 2--4 are repeated: delete the best-scoring atom, re-score the rest on the reduced schema, and repeat while some atom still passes. The joint deletion set is thereby checked greedily (Appendix~\ref{app:b2}). It deletes slightly more on average and is no more accurate.
+\paragraph{Iterative re-scoring (Appendix~\ref{app:negative}).} Steps 2--4 are repeated: delete the best-scoring atom, re-score the rest on the reduced schema, and repeat while some atom still passes. The joint deletion set is thereby checked greedily (Appendix~\ref{app:b2}). It deletes slightly more on average and is no more accurate.
 \input{panels/iterative.tex}
 
 \paragraph{Stronger judges.} Only Step 3 changes: every atom is re-judged by Llama-3.3-70B (\texttt{vgc\_j70b}), or each score is the mean of three sampled judgements (\texttt{vgc\_k3}). Individual scores move; conclusions do not.
