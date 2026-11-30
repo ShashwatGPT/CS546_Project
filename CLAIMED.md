@@ -23,3 +23,5 @@ condition set) as written in HANDOFF.md.
 
 | Claimed by | Account | Experiment / unit (as in HANDOFF.md) | Model | Status | Started (CST) | Job id(s) | Commit / notes |
 |---|---|---|---|---|---|---|---|
+| shashwat | ag175-ic (Anushka), IllinoisComputes-GPU or scavenger | 3c Exp 43 rewrite (rewrite_nbr) + Exp 44 vgc_crit + Exp 45 xq14/xq32 + Exp 49 adapt_t* (bfcl, rotbench, rotbench_noisy); 4 lanes on 1 GPU | qwen2.5:7b | running | 2026-11-30 | (job id below) | examples/next_lanes.sbatch |
+| shashwat | ajangam2-ic (Ameya), IllinoisComputes-GPU or scavenger | 3c Exp 43 rewrite (rewrite_nbr) + Exp 44 vgc_crit + Exp 45 xl70 + Exp 49 adapt_t* (bfcl, rotbench, rotbench_noisy); 4 lanes on 1 GPU | llama3.1:8b | running | 2026-11-30 | (job id below) | examples/next_lanes.sbatch |

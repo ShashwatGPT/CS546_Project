@@ -321,10 +321,14 @@ everything else can start as soon as the tables are pushed. The longest single u
 
 ### Status of the build scripts (updated as they land)
 
-- **Being built now on CPU (pushed when finished; check `git log` for "Exp 43/44/45/49 tables"):** the tables for `vgc_kind_b_protect` (Exp 43, all 5 models), `vgc_crit`
+- **Built and committed (no GPU needed):** the tables for `vgc_kind_b_protect` (Exp 43, all 5 models), `vgc_crit`
   (Exp 44, all 5), `xq14_* / xq32_* / xl70_*` (Exp 45, on Qwen 7B and Llama 8B) and `adapt_t*` (Exp 49, all 5), by
   `examples/build_next.py`, in `runs/vgc/<model>/compressed_tools_extra*.json`. The condition names are registered in
   `vgc/baselines.py`. These units only need `run_baselines.py`.
+- **Exp 43 protect arm dropped (2026-11-30):** `vgc_kind_b_protect` saves only 0–0.5% of MetaTool schema tokens on every
+  model (almost everything VGC deletes there is distinguishing text, Exp 43 step 0), so it would only re-measure `none`.
+- **Submitted from sg129 (2026-11-30)** with `examples/next_lanes.sbatch` (several models per GPU, own Ollama server per
+  lane; IllinoisComputes-GPU or scavenger, whichever starts first): see `CLAIMED.md` for job ids.
 - Exp 43 rewrite: `python3 examples/rewrite_nbr.py --model $M` (GPU, 199 short generations, minutes), then
   `.venv-baselines/bin/python examples/build_next.py --exp 43r --model $M` (CPU), then evaluate
   `--datasets metatool --conditions nbr_rewrite dense5_nbr_rewrite dense10_nbr_rewrite vgc_kind_b_protect`.
