@@ -62,7 +62,10 @@ def draw(state, scores=False, note=None):
     o += box(0.3, -2.95, 3.8, -3.35, "cName", "keep", r"\texttt{city: string} (required)", inner=r"\tiny")
     o += box(0.3, -3.65, 3.8, -4.95, "cPdesc", S["city"][0], esc(S["city"][1] or ""), label="parameter description", score=sc("city"))
     unit = S["unit"][0]
-    if unit == "del":   # optional property removed: key and type stay, its content goes
+    if unit == "rm":    # optional property removed entirely (rmopt): key and type go too
+        o.append(r"\draw[cOpt!90!black,dashed,line width=0.6pt] (4.05,-2.8) rectangle (7.85,-5.1);")
+        o.append(r"\node[font=\scriptsize\itshape,text=black!45,align=center] at (5.95,-3.95) {optional property \texttt{unit}\\removed entirely\\(key, type, enum, default)};")
+    elif unit == "del":   # optional property atom deleted: key and type stay, its content goes
         o.append(r"\draw[cOpt!90!black,dashed,line width=0.6pt] (4.05,-2.8) rectangle (7.85,-5.1);")
         o += box(4.2, -2.95, 7.7, -3.35, "cName", "keep", r"\texttt{unit: string} (optional)", inner=r"\tiny")
         o.append(r"\node[font=\scriptsize\itshape,text=black!45,align=center] at (5.95,-4.25) {enum and default\\deleted with the property};")
@@ -120,7 +123,7 @@ def main():
         "vgc": ({"s2": ("del", None), "city": ("del", None), "def": ("del", None)}, "Plain VGC, $\\tau=0.8$: every atom with $s\\ge0.8$ goes (sentence .93, city description .97, default .88)."),
         "vgctext": ({"s2": ("del", None), "city": ("del", None)}, "Text-only VGC, $\\tau=0.8$: only description atoms may go; the default (.88) stays."),
         "kind": ({"s2": ("del", None), "city": ("del", None)}, "Kind-aware VGC: tool descriptions at $\\tau=0.8$, parameter descriptions at 0.9; enums, defaults, optional properties never go."),
-        "adapt": ({"s2": ("del", None), "city": ("del", None), "unit": ("del", None)}, "VGC-Adapt, probe fires (the model invents \\texttt{unit} values): kind-aware VGC plus the optional property's content removed."),
+        "adapt": ({"s2": ("del", None), "city": ("del", None), "unit": ("rm", None)}, "VGC-Adapt, probe fires (the model invents \\texttt{unit} values): kind-aware VGC plus every optional property removed entirely, key and type too."),
         "budget": ({"city": ("del", None)}, "Budget-matched VGC: atoms go in descending $s$ until a baseline's saving is reached (here after the city description, .97)."),
         "iterative": ({"s2": ("del", None), "city": ("del", None)}, "Iterative re-scoring: after each deletion the rest are re-scored; here the default drops to .74 once the city description is gone, so it stays."),
         "judges": ({"s2": ("del", None), "city": ("del", None)}, "Stronger judge (70B, or mean of 3 samples): scores move, e.g.\\ the default to .79, so it stays at $\\tau=0.8$."),

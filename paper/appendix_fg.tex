@@ -37,7 +37,7 @@ All variants share Steps 1--3 of Figure~\ref{fig:method}: the same atoms and the
 \paragraph{Kind-aware VGC (\texttt{vgc\_kind}).} Step 4 never deletes enums, defaults or optional properties and uses one threshold per kind: tool descriptions at $\tau=0.8$, parameter descriptions at 0.9. The same two text atoms go (.93 $\ge$ .8, .97 $\ge$ .9) and all structure stays. This is the operating point we report: 16--18\% saved on BFCL for about one point.
 \input{panels/kind.tex}
 
-\paragraph{VGC-Adapt.} Adds one dataset-level decision before Step 4. On 50 unlabelled requests the uncompressed model's calls are checked for optional arguments whose values do not appear in the request; if more than half of at least five such fills are ungrounded, optional properties are removed (key and type kept). Otherwise kind-aware VGC is used unchanged.
+\paragraph{VGC-Adapt.} Adds one dataset-level decision before Step 4. On 50 unlabelled requests the uncompressed model's calls are checked for optional arguments whose values do not appear in the request; if more than half of at least five such fills are ungrounded, every optional property is removed entirely, key and type included (in the code, \texttt{vgc\_kind\_b\_rmopt}). This differs from deleting an optional-property atom, which leaves the bare key and type. Otherwise kind-aware VGC is used unchanged.
 \input{panels/adapt.tex}
 
 \paragraph{Budget-matched VGC.} Step 4 deletes atoms in descending $s(u)$ until a baseline's token saving is reached, instead of at a fixed $\tau$. This gives exact pairs instead of interpolated ones (\S\ref{sec:verifier}).
