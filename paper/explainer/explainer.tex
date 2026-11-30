@@ -51,6 +51,105 @@ Rebuilding is directional (a parameter description can rebuild its enum, not alw
 
 \textbf{Information loss (planned, Exp 40, Eq.\ 6).} $I(u)=-\sum_{t\in u}\log p_M(t\mid\Sigma\setminus u,\text{ preceding tokens of }u)$ and $L(S)=\sum_{u\in S}I(u)$ for a deleted set $S$. A GPT-2 proxy runs on CPU; the target model's own surprisal needs one forward pass per model.
 
+\clearpage
+\section*{Worked example: Graph-VGC on one tool (illustrative, not run)}
+\noindent\textbf{Status.} Every number on this page is invented for the example. No output in \texttt{runs/} uses this schema, and the Exp~42/47 outputs do not exist yet. Scores, token counts and harms below are illustrative; the constraints and the procedures are the ones in \texttt{examples/solve\_exp42.py}.
+
+\subsection*{The sample tool}
+\begin{verbatim}
+book_flight: "Book a flight between two cities"           <- a1 (D0, description)
+  origin:          string, "departure city"               <- a2
+  destination:     string, "arrival city"                 <- a3
+  date:            string, "travel date, YYYY-MM-DD"      <- a4
+  cabin_class:     enum {economy, business}, optional     <- a5 (enum)
+  seat_preference: string, "window or aisle", optional    <- a6
+  required: [origin, destination, date]
+\end{verbatim}
+\textbf{Protected, never a candidate (fixed to keep):} the tool name, the property keys, the types and the required list. These are 20 of the 66 illustrative schema tokens. Atom a5 is an enum, so the kind rule locks it ($x_5=1$).
+
+\begin{center}\small
+\begin{tabular}{llllrrr}
+\toprule
+Atom & Field & Kind & Deletable & $s$ (illus.) & own tokens & harm $r$ (illus.) \\
+\midrule
+a1 & tool description (D0) & desc & yes & 0.9 & 14 & 0.10 \\
+a2 & origin description & desc & yes & 0.8 & 6 & 0.05 \\
+a3 & destination description & desc & yes & 0.8 & 6 & 0.05 \\
+a4 & date description & desc & yes & 0.6 & 8 & 0.20 \\
+a5 & cabin\_class enum & enum & no (locked) & 1.0 & 5 & --- \\
+a6 & seat\_preference description & desc & yes (assumed, VGC-Adapt case) & 0.6 & 7 & 0.02 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The code's cost is $h_u = r_u + \mu\cdot\text{own}_u\cdot(1-s_u+0.05)$ with $\mu=10^{-3}$. Here $h = (0.102,\,0.052,\,0.052,\,0.204,\,0.023)$ for a1, a2, a3, a4, a6.
+
+\subsection*{Support graph (42a rule)}
+An edge $v\to u$ means $u$ rebuilt with $v$ present is faithful, and without $v$ it is not. The 42a rule keeps an edge when the drop exceeds 0.2 in at least 2 of 3 samples. Weights below are the mean drop (illustrative).
+\begin{center}
+\begin{tikzpicture}[>=stealth, every node/.style={draw, rounded corners, font=\footnotesize, align=center, inner sep=3pt, minimum width=2.6cm}]
+  \node (a1) at (0,1.6) {a1: D0 description\\$s=0.9$, own 14};
+  \node (a2) at (-2.6,-0.2) {a2: origin\\$s=0.8$, own 6};
+  \node (a3) at (2.6,-0.2) {a3: destination\\$s=0.8$, own 6};
+  \node[fill=gray!12] (a4) at (6.2,1.6) {a4: date\\$s=0.6$, own 8};
+  \node[fill=gray!25] (a5) at (6.2,0) {a5: cabin\_class enum\\locked, own 5};
+  \node (a6) at (6.2,-1.6) {a6: seat\_pref.\\$s=0.6$, own 7};
+  \draw[->, thick] (a1) -- node[above left, draw=none, fill=none] {$w=0.42$ (3/3)} (a2);
+  \draw[->, thick] (a1) -- node[above right, draw=none, fill=none] {$w=0.35$ (2/3)} (a3);
+\end{tikzpicture}
+\end{center}
+\noindent D0 supports origin and destination. The date atom has no incoming or outgoing edge: it supports nothing and is rebuilt from the prior. \textbf{Intuition:} deleting origin is safe only if D0 is kept.
+
+\subsection*{The ILP (exact constraints from \texttt{solve\_exp42.py})}
+Binary $x_u$, with $1$ = keep. Eq.\ 2 and the code's Lagrangian form:
+\begin{align*}
+\max\;&\sum_{u}\bigl(\text{own}_u-\lambda\,h_u\bigr)(1-x_u) &&\text{(Eq.\ 2 with harm priced by }\lambda\text{)}\\
+\text{s.t.}\;&(1-x_u)\le\sum_{v\in S(u)}x_v \quad\text{for } u \text{ with } S(u)\neq\varnothing &&\text{(Eq.\ 3: a dropped atom needs a kept supporter)}\\
+&x_u=1 \quad\text{for every non-deletable } u &&\text{(locked: protected and enum)}\\
+&(1-x_i)\le(1-x_j) \quad\text{for } j \text{ nested in } i &&\text{(nesting; none in this sample)}
+\end{align*}
+Atoms with no supporter have no Eq.\ 3 row: they are rebuilt from the prior, as the code's \texttt{elif p.sup[i]} does. $\lambda$ is bisected so that the dataset saves the target share of schema tokens. This differs from the paper's harm budget $H$: the code uses $\lambda$, and the explainer follows the code.
+
+\textbf{Solution at the 30\% target.} The breakpoints from the table are: a4 is deleted only if $\lambda<8/0.204\approx39$; a1 is deleted only if $\lambda<14/0.102\approx137$; a6 is deleted only if $\lambda<304$. Deleting a2 and a3 (which requires keeping a1) never wins: a1 alone always beats a2 plus a3. For $39<\lambda<137$ the optimum is $\{$a1, a6$\}$. At $\lambda=60$ this deletes D0 and seat\_preference: saves $21/66=31.8\%$ (target 30\%), raw harm $0.10+0.02=0.12$. Origin, destination, date and the enum stay. The 30\% target is met, not hit exactly, because the step function jumps.
+
+\subsection*{Chu--Liu/Edmonds (graph\_arb, Eq.\ 1)}
+The code builds a graph with root $R$: an edge $R\to u$ of weight own$_u$ (keep), an edge $R\to u$ of weight 0 if $u$ is deletable, has score $\ge0.8$ and no supporter, and an edge $v\to u$ of weight 0 for each supporter $v$. Here: $R\to$a1 (0); a1$\to$a2 (0); a1$\to$a3 (0); $R\to$a4 (8); $R\to$a6 (7); $R\to$a5 (5). a4 and a6 score below 0.8, so they can only be kept.
+\begin{itemize}\itemsep0pt
+\item \textbf{Uncapped minimum arborescence:} weight 20; deleted $\{$a1, a2, a3$\}$. a2 is rebuilt from a1, which is itself rebuilt from the prior, so the chain has \textbf{depth 2} (chains allowed). It saves $26/66=39.4\%$ but breaks Eq.\ 3 for a2 and a3, since their supporter a1 is deleted.
+\item \textbf{As run (\texttt{solve\_arb} with its default \texttt{cap=1}, which \texttt{main()} calls):} each violating atom is repaired by keeping the cheapest of itself and its deleted supporters. a2 (own 6) and a3 (own 6) are kept, leaving $\{$a1$\}$: saves $14/66=21.2\%$, harm 0.10.
+\end{itemize}
+The arborescence ignores $\lambda$ and harm; it sees only scores and tokens. On this sample it is 9.4 points below the ILP (31.8\%).
+
+\subsection*{Beam search, $k=2$ (\texttt{solve\_beam}, same $\lambda=60$)}
+Weights $w_u=\text{own}_u-\lambda h_u$: a1 7.88, a2 2.88, a3 2.88, a4 $-4.24$, a6 5.62. Each step adds one feasible atom to each kept set and keeps the two best.
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Step & Kept (value) & Discarded & Best so far \\
+\midrule
+1 & \{a1\} (7.88), \{a6\} (5.62) & a2, a3, a4 & \{a1\} 7.88 \\
+2 & \{a1,a6\} (13.50), \{a2,a6\} (8.50) & \{a1,a4\}, \{a3,a6\}, \{a4,a6\} & \{a1,a6\} 13.50 \\
+3 & \{a2,a3,a6\} (11.38), \{a1,a4,a6\} (9.26) & \{a2,a4,a6\}; \{a1,a2,a6\} infeasible & \{a1,a6\} 13.50 \\
+4 & \{a2,a3,a4,a6\} (7.14) & \{a1,a4,a6\} has no feasible extension & \{a1,a6\} 13.50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Beam $k=2$ returns $\{$a1, a6$\}$, the same as the ILP optimum at $\lambda=60$. On this sample $k=1$ also returns it, so the sample does not separate the widths. Width $k\ge$ the number of supporters is exact on this sample only; it is not a general guarantee.
+
+\subsection*{Solver summary}
+\begin{center}\small
+\begin{tabular}{p{3.6cm}p{2.6cm}p{4.6cm}p{4.6cm}}
+\toprule
+Problem solved & Guarantee & Expected result (status) & Repo location \\
+\midrule
+Per-tool ILP, Eqs.\ 2--4 (branch-and-bound, PuLP CBC fallback) & exact for the stated objective & planned: Exp 42b, no output in \texttt{runs/} yet & \texttt{examples/solve\_exp42.py} (\texttt{solve\_exact}, \texttt{solve\_pulp}) \\
+Chu--Liu/Edmonds arborescence, Eq.\ 1 (\texttt{graph\_arb}) & exact min arborescence; approximate after the \texttt{cap=1} repair & planned: the condition is coded in Exp 42b; no output yet & \texttt{solve\_exp42.py} (\texttt{edmonds}, \texttt{solve\_arb}) \\
+Beam search, $B\in\{1,2,4,8,16\}$ & approximate; exact on this sample only & planned: Exp 47, compared against the exact optimum; no output yet & \texttt{solve\_exp42.py} (\texttt{solve\_beam}) \\
+Support edges (42a) & measured rule: drop $>0.2$ in $\ge2$ of 3 samples & planned: Exp 42a scoring; no output yet & \texttt{examples/score\_exp42\_edges.py} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+
 \section*{2. Pipeline}
 \begin{center}
 \resizebox{\textwidth}{!}{\begin{tikzpicture}[
