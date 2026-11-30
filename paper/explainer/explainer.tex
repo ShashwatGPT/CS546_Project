@@ -6,6 +6,7 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{xcolor}
@@ -59,9 +60,6 @@ Rebuilding is directional (a parameter description can rebuild its enum, not alw
 \definecolor{oksky}{HTML}{56B4E9}
 \definecolor{okpurple}{HTML}{CC79A7}
 \definecolor{okgrey}{HTML}{888888}
-\newcommand{\facebadge}[1]{\begin{tikzpicture}[scale=0.9]\fill[#1] (0,0) circle (0.5); \fill[white] (-0.18,0.12) circle (0.07); \fill[white] (0.18,0.12) circle (0.07); \draw[white, line width=1.2pt] (-0.2,-0.14) to[out=-45,in=-135] (0.2,-0.14);\end{tikzpicture}}
-\newcommand{\cardbar}[4]{\node[fill=#1, text=#2, rounded corners=2pt, minimum width=4.6cm, minimum height=0.7cm, font=\small] at (#3) {#4};}
-\newcommand{\cardthrown}[2]{\node[draw=okgrey, dashed, text=okgrey, rounded corners=2pt, minimum width=4.6cm, minimum height=0.7cm, font=\small] at (#1) {#2 (thrown away)};}
 
 \section*{Graph-VGC as a story (illustrative, not run)}
 {\Large\noindent\textbf{The big idea:} throw away as many pieces of a tool's instructions as we safely can. Keep any piece that another piece depends on.}
@@ -86,73 +84,25 @@ Rebuilding is directional (a parameter description can rebuild its enum, not alw
 
 \subsection*{Step 2: who helps whom}
 \begin{center}
-\begin{tikzpicture}[>=stealth, line width=3pt, font=\large]
-\node[circle, fill=okblue, text=white, minimum size=3.2cm, align=center, font=\large\bfseries] at (4,4) {Tool\\description};
-\node[circle, fill=oksky, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (0.8,0) {origin};
-\node[circle, fill=oksky, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (7.2,0) {destination};
-\node[circle, fill=gray!30, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (4,-3) {date};
-\draw[->, okgreen] (3.0,2.75) -- (1.48,0.86);
-\draw[->, okgreen] (4.99,2.75) -- (6.52,0.86);
-\node[font=\normalsize\bfseries, text=okgreen] at (1.2,2.6) {helps a lot};
-\node[font=\normalsize\bfseries, text=okgreen] at (6.9,2.6) {helps a bit};
-\node[font=\normalsize, text=black, align=center, text width=7cm] at (4,-5.2) {The date has no helper arrow and is too risky to drop, so it stays.};
-\end{tikzpicture}
+\includegraphics[width=9.5cm]{figs/fig_helpers.pdf}
 \end{center}
 \noindent\textbf{Caption:} If the description stays, the model can rebuild the origin field on its own, so origin can go.
 
 \subsection*{Step 3: the solver plays a game}
 \noindent\textbf{Budget:} you may throw away at most 19 of the 66 tokens (30\% of 66 is 19.8).
 \begin{center}
-\begin{tikzpicture}[font=\small]
-\draw[fill=gray!15, rounded corners=3pt] (0,0) rectangle (15,0.9);
-\fill[okorange] (0,0) rectangle (4.5,0.9);
-\node[font=\bfseries] at (2.25,0.45) {30\%};
-\node[font=\bfseries] at (10.5,0.45) {the rest must stay};
-\end{tikzpicture}
+\includegraphics[width=15cm]{figs/fig_budget_bar.pdf}
 \end{center}
 
 \begin{center}
-\begin{tikzpicture}[font=\small, line width=1pt]
-% Panel 1: start
-\draw[rounded corners=6pt, fill=gray!5] (0,0) rectangle (5.4,7.4);
-\node[font=\bfseries] at (2.7,7.0) {1. Start: keep all};
-\cardbar{okblue}{white}{2.7,6.0}{tool description $\cdot$ 14};
-\cardbar{okblue}{white}{2.7,5.1}{origin $\cdot$ 6};
-\cardbar{okblue}{white}{2.7,4.2}{destination $\cdot$ 6};
-\cardbar{okblue}{white}{2.7,3.3}{date $\cdot$ 8};
-\cardbar{okorange}{black}{2.7,2.4}{cabin class $\cdot$ 5};
-\cardbar{okorange}{black}{2.7,1.5}{seat preference $\cdot$ 7};
-\node[font=\bfseries] at (2.7,0.5) {saved 0 of 66};
-% Panel 2: best
-\draw[rounded corners=6pt, fill=gray!5] (5.8,0) rectangle (11.2,7.4);
-\node[font=\bfseries] at (8.5,7.0) {2. Best choice};
-\cardbar{okblue}{white}{8.5,6.0}{tool description $\cdot$ 14};
-\cardthrown{8.5,5.1}{origin $\cdot$ 6};
-\cardthrown{8.5,4.2}{destination $\cdot$ 6};
-\cardbar{okblue}{white}{8.5,3.3}{date $\cdot$ 8};
-\cardbar{okorange}{black}{8.5,2.4}{cabin class $\cdot$ 5};
-\cardthrown{8.5,1.5}{seat preference $\cdot$ 7};
-\node[font=\bfseries, text width=5cm, align=center] at (8.5,0.5) {saved 19 of 66 (29\%)};
-% Panel 3: bad
-\draw[rounded corners=6pt, fill=gray!5] (11.6,0) rectangle (17.0,7.4);
-\node[font=\bfseries] at (14.3,7.0) {3. Bad choice};
-\cardthrown{14.3,6.0}{tool description $\cdot$ 14};
-\cardthrown{14.3,5.1}{origin $\cdot$ 6};
-\cardthrown{14.3,4.2}{destination $\cdot$ 6};
-\cardbar{okblue}{white}{14.3,3.3}{date $\cdot$ 8};
-\cardbar{okorange}{black}{14.3,2.4}{cabin class $\cdot$ 5};
-\cardbar{okorange}{black}{14.3,1.5}{seat preference $\cdot$ 7};
-\node[font=\bfseries, text width=5cm, align=center] at (14.3,0.5) {saved 26: over budget, breaks 2 arrows};
-\node[text=okred] at (16.55,5.1) {\Large\bfseries X};
-\node[text=okred] at (16.55,4.2) {\Large\bfseries X};
-\end{tikzpicture}
+\includegraphics[width=17cm]{figs/fig_panels.pdf}
 \end{center}
 \noindent The solver wants the biggest saving that breaks no arrow and stays inside the budget. In panel 2 the origin, the destination and the seat preference go: 19 tokens, inside the limit. The description stays, so the origin and destination can still be rebuilt from it. In panel 3 the origin and destination lose their helper (red X): that is not allowed, and it is also over budget (26 tokens).
 
 \subsection*{Step 4: three helpers, three promises}
 \begin{center}
 \begin{minipage}[t]{0.31\linewidth}\centering
-\facebadge{okblue}\\[4pt]
+\includegraphics[width=0.9cm]{figs/face_blue.pdf}\\[4pt]
 {\large\bfseries\textcolor{okblue}{Exact planner (ILP)}}\\
 Tries every combination and picks the best one.\\[3pt]
 \textbf{Promise:} always the best (for the rules we wrote).\\[3pt]
@@ -160,7 +110,7 @@ Tries every combination and picks the best one.\\[3pt]
 \textit{Result: planned (Exp 42b).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.31\linewidth}\centering
-\facebadge{okgreen}\\[4pt]
+\includegraphics[width=0.9cm]{figs/face_green.pdf}\\[4pt]
 {\large\bfseries\textcolor{okgreen}{Tree builder (Chu--Liu)}}\\
 Builds a family tree of who-helps-whom and cuts branches.\\[3pt]
 \textbf{Promise:} the best tree.\\[3pt]
@@ -168,7 +118,7 @@ Builds a family tree of who-helps-whom and cuts branches.\\[3pt]
 \textit{Result: planned (Exp 42b).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.31\linewidth}\centering
-\facebadge{okpurple}\\[4pt]
+\includegraphics[width=0.9cm]{figs/face_purple.pdf}\\[4pt]
 {\large\bfseries\textcolor{okpurple}{Greedy walker (beam)}}\\
 Walks down the list in order and keeps its best few paths.\\[3pt]
 \textbf{Promise:} good enough, not always the best.\\[3pt]
@@ -191,26 +141,7 @@ Walks down the list in order and keeps its best few paths.\\[3pt]
 
 \section*{2. Pipeline}
 \begin{center}
-\resizebox{\textwidth}{!}{\begin{tikzpicture}[
-  box/.style={draw,rounded corners=2pt,align=center,minimum width=2.45cm,minimum height=0.95cm,font=\footnotesize,fill=done},
-  pl/.style={box,fill=white,draw=plan,dashed,text=plan},
-  arr/.style={-{Stealth[length=2.2mm]},thick}]
-\node[box] (sch) at (0,0) {Schema\\$\Sigma_k$};
-\node[box] (atm) at (3.2,0) {Atoms $\mathcal U_k$\\(JSON walker)};
-\node[box] (reg) at (6.4,0) {Regenerate $\hat u$\\(model $M$, closed-book)};
-\node[box] (jud) at (9.6,0) {Judge $J$\\(4B; exact for enums)};
-\node[box] (sco) at (12.8,0) {Scores $s(u)$\\(cached per tool)};
-\node[pl] (edg) at (12.8,-2.4) {Support edges $v\!\to\!u$\\(Exp 42a)};
-\node[draw,rounded corners=2pt,align=center,minimum width=2.45cm,minimum height=1.3cm,font=\footnotesize,fill=done] (sol) at (9.6,-2.4) {Solver at budget $B$ / $H$\\[1pt]\textbf{done:} threshold $\tau$, kind-aware\\[0pt]\textcolor{plan}{planned: ILP, arborescence, beam}};
-\node[box] (cmp) at (6.4,-2.4) {Compressed schema\\$\Sigma^{\rm comp}_k$};
-\node[box] (mod) at (3.2,-2.4) {Model $M$\\(tool calls)};
-\node[box] (met) at (0,-2.4) {Metric\\accuracy, tokens saved};
-\draw[arr] (sch)--(atm); \draw[arr] (atm)--(reg); \draw[arr] (reg)--(jud); \draw[arr] (jud)--(sco);
-\draw[arr,plan,dashed] (sco)--(edg);
-\draw[arr] (sco)--(sol);
-\draw[arr] (edg)--(sol);
-\draw[arr] (sol)--(cmp); \draw[arr] (cmp)--(mod); \draw[arr] (mod)--(met);
-\end{tikzpicture}}
+\includegraphics[width=\textwidth]{figs/fig_pipeline.pdf}
 \end{center}
 \noindent\footnotesize Green = implemented and run; dashed grey = planned (not run). A regeneration and a judge call per text atom; pair scoring (Exp~42a) adds two calls per scored pair.\normalsize
 
