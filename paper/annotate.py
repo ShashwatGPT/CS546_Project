@@ -43,6 +43,8 @@ C = [
  ("add", None, "Why the best method changes by", "New section: summarises AnalysisVGC Sections 10.1 and 11 (hypotheses H1-H5 checked by Exp 1-5)."),
  ("add", None, "Atoms are scored one at a time; the jointly", "New Limitations section (required by ACL, not counted in the 8 pages)."),
  ("add", None, "References", "The proposal's reference list appeared twice with different formatting and had six incomplete, uncited entries (MemSkill, ReasoningBank, SkillCraft, SkillNet, SkillOS, Recursive Language Models) and a stray character after the ToolQA entry. It is regenerated from one BibTeX file with only cited works."),
+ ("add", None, "The interlingua schema: one representation for every source format.", "New (Shashwat, 2026-11-30): Table 1 now shows the interlingua schema, one colour per component, instead of one row per benchmark. The per-benchmark statistics moved to Appendix D (Table 7) with the connectors."),
+ ("add", None, "Connectors.", "New: 3-4 line summary of the dataset-to-interlingua connectors; the details per dataset are in Appendix D."),
  ("add", None, "appendix tables per model and dataset", "Placeholder: per-model tables to be generated from runs/baselines/summary.csv."),
 ]
 COL = {"dilek": (0.80, 0.70, 1.0), "add": (0.70, 0.93, 0.74), "del": (1.0, 0.72, 0.72)}

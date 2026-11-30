@@ -17,6 +17,15 @@
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric}
 \usepackage{soul}
+\usepackage{colortbl}
+\definecolor{cName}{RGB}{214,214,214}
+\definecolor{cDesc}{RGB}{190,215,245}
+\definecolor{cPdesc}{RGB}{200,235,200}
+\definecolor{cEnum}{RGB}{250,215,160}
+\definecolor{cDef}{RGB}{245,200,220}
+\definecolor{cOpt}{RGB}{220,205,245}
+\definecolor{cPass}{RGB}{235,235,235}
+\newcommand{\comp}[2]{\colorbox{#1}{\strut #2}}
 \definecolor{addc}{RGB}{0,105,40}
 \setstcolor{red}
 \soulregister\citep7
@@ -92,7 +101,7 @@ which shrinks monotonically as $\tau$ decreases. Scores $s(u)$ are computed once
 
 \paragraph{Variants.} \emph{Text-only VGC} deletes only description text. \emph{Kind-aware VGC} never deletes enums, defaults or optional properties and uses one threshold per kind (tool descriptions at $\tau=0.8$, parameter descriptions at 0.9). \emph{VGC-Adapt} adds one knob per dataset, whether to remove optional properties, set by a label-free probe: on 50 unlabelled requests, the uncompressed model's calls are checked for optional arguments whose values do not appear in the request; if more than half of at least five such fills are ungrounded, optional properties are removed. The 0.5 threshold was chosen on the four main datasets and frozen before the held-out evaluation.
 
-\paragraph{Implementation.} Schemas are atomized by a deterministic JSON walker (Appendix~\ref{app:atom}). For each atom, the target model receives the schema with that atom replaced by a mask marker and is asked to write the masked content, with no tools and no retrieval; enums and defaults must come back as JSON values, text as free text. The semantic judge receives the original atom as the reference and the regeneration as the candidate and returns a score in $[0,1]$ with a short reason; an unparsable reply scores 0, so the atom is kept. A passing parent (a whole description) covers its children. Scores are cached per (model, tool fingerprint), so one pass serves every $\tau$, every variant and every benchmark that reuses the tool. The cost is at most two model calls per atom (the regeneration, and the judge for text atoms), once per model: about 61{,}000 atoms for Qwen-7B over the four benchmarks (most of them noisy RoTBench variants), \ph{wall-clock hours per model on one GPU}. This is a one-off, offline cost; at inference VGC adds nothing.
+\paragraph{Implementation.} Schemas are atomized by a deterministic JSON walker (Appendix~\ref{app:atom}). For each atom, the target model receives the schema with that atom replaced by a mask marker and is asked to write the masked content, with no tools and no retrieval; enums and defaults must come back as JSON values, text as free text. The semantic judge receives the original atom as the reference and the regeneration as the candidate and returns a score in $[0,1]$ with a short reason; an unparsable reply scores 0, so the atom is kept. A passing parent (a whole description) covers its children. Scores are cached per (model, tool fingerprint), so one pass serves every $\tau$, every variant and every benchmark that reuses the tool. The cost is at most two model calls per atom (the regeneration, and the judge for text atoms), once per model: about 61{,}000 atoms for Qwen-7B over the four benchmarks (most of them noisy RoTBench variants), \ph{wall-clock hours per model on one GPU}. This is a one-off, offline cost; at inference VGC adds nothing. \emph{Connectors.} Each source format has a forward connector into the interlingua schema and a reverse connector back: MetaTool's name-to-description map is wrapped, BFCL-style function dicts are used as they are, and RoTBench's tool array is parsed out of the system prompt and written back into it. ToolQA's tools, documented only in prose, were written as schemas once. Mapping back is identical for every uncompressed tool (8{,}074 tools; byte-exact for RoTBench prompts), so all savings and accuracy changes come from compression (Appendix~\ref{app:connectors}).
 \end{added}
 
 \section{\texorpdfstring{\del{Experimental Evaluation} \add{Experimental Setup}}{Experimental Setup}}\label{sec:setup}
@@ -101,20 +110,21 @@ We \del{will evaluate} \add{evaluate} on MetaTool \citep{huang2024metatool}, BFC
 \begin{added}
 \paragraph{Metrics and statistics.} MetaTool: tool-selection accuracy over 1{,}000 tasks with all 199 tools in the prompt. BFCL: argument accuracy over 600 tasks. RoTBench: content-filling accuracy over 175 tasks (1{,}225 for the noisy version). Savings are schema tokens relative to the uncompressed schema, counted with each model's own tokenizer. Every comparison is paired by task: exact McNemar or sign tests with Holm correction within each family of comparisons; matched-saving comparisons against baselines are interpolated along each baseline's curve unless a budget-matched run exists. Repeating identical prompts flips 1--3.5\% of RoTBench verdicts, so differences under 2--3 points there are within noise. Decoding is greedy (temperature 0). Total compute: \ph{GPU-hours across all accounts}.
 
-\paragraph{Data.} Table~\ref{tab:data} lists the benchmarks. Each unique tool is atomized and scored once per target model; tasks reuse the scored tools. In noisy RoTBench, tool and parameter names are corrupted, so each task carries its own variant of a tool.
+\paragraph{Interlingua schema.} Every benchmark's tool format is mapped into one representation, the interlingua schema (Table~\ref{tab:data}); atomizing, scoring, VGC and every baseline run only on it, and the result is mapped back to the source format. Its components and the atom kinds they become are fixed; the colours are used for the same components throughout. Per-benchmark statistics and the connectors are in Appendix~\ref{app:connectors}.
 
-\begin{table}[t]\centering\small\color{addc}
-\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
-Benchmark & tasks & tools & atoms/tool & tokens\\\midrule
-MetaTool & 1{,}000 & 199 & 1.5 & 6{,}139\\
-BFCL & 600 & 753 & 7.0 & 267\\
-RoTBench & 175 & 318 & 9.6 & 1{,}114\\
-Noisy RoTBench & 1{,}225 & 6{,}016 & 8.7 & 1{,}140\\
-Held-out & 600 & \ph{n} & \ph{n} & \ph{n}\\
-ToolQA (13 / 25 tools) & 800 & 13 / 25 & \ph{n} & 2{,}199 / 4{,}310\\\bottomrule
+\begin{table*}[t]\centering\small\color{addc}
+{\begin{tabular}{lll r}\toprule
+Interlingua-schema component & atom kind(s) & deletable & atoms\\\midrule
+\comp{cName}{tool name; parameter key, \texttt{type}, \texttt{required}} & -- & never & --\\
+\comp{cDesc}{tool description} & \texttt{description} (+ sentences) & yes & 7{,}646 (+2{,}726)\\
+\comp{cPdesc}{parameter description} & \texttt{param\_description} (+ sentences) & yes & 26{,}972 (+12{,}854)\\
+\comp{cEnum}{enum} & \texttt{enum} (+ \texttt{enum\_value}) & yes & 679 (+3{,}200)\\
+\comp{cDef}{default} & \texttt{default} & yes & 1{,}363\\
+\comp{cOpt}{optional property} & \texttt{optional\_property} & yes (key and type kept) & 16{,}954\\
+\comp{cPass}{other keywords (\texttt{format}, \texttt{maximum}, vendor fields)} & -- & passthrough & --\\\bottomrule
 \end{tabular}}
-\caption{Benchmarks. Atoms per tool for Qwen-7B's atomization; tokens: uncompressed schema tokens per prompt (mean over models; ToolQA: Qwen tokenizer). MetaTool sends all 199 tools with every request.}
-\label{tab:data}\end{table}
+\caption{The interlingua schema: one representation for every source format. Atom counts over the unique tools of all six sources (MetaTool, BFCL, RoTBench clean and noisy, the held-out catalogue, ToolQA; 8{,}074 tools); sentence and enum-value atoms are children of the counted parent.}
+\label{tab:data}\end{table*}
 \end{added}
 
 \begin{added}
@@ -323,6 +333,32 @@ We formally define a judge as a function $J:(\hat u,u)\mapsto s\in[0,1]$ which s
 \paragraph{Coverage judge.} For example lists, $J_{\mathrm{cov}}(E,\hat E)=|S(E)\cap S(\hat E)|/|S(E)|$ over distinct argument configurations, adapting recall and completeness from tool retrieval \citep{shi2025retrieval,hong2026islands}.
 
 \paragraph{Semantic judge.} For free text, an LLM verifier is given $u$ as the authoritative reference and $\hat u$ as the candidate and outputs a fidelity score $J_{\mathrm{sem}}(u,\hat u)\in[0,1]$, following work on information fidelity and grounded-claim verification \citep{raha2026cross,ye2026teaching}. A faithful reconstruction preserves conditions, scope, negation, quantities, units and parameter references. Because judge scores are model dependent \citep{bhat2026prompts}, we calibrate the judge against human-labeled reconstruction pairs. \add{Two annotators labelled 200 atoms (Faithful / Partial / Unfaithful). They agree with each other at Cohen's $\kappa=.51$ and with the judge at $\kappa=.50$ and $.56$ (Faithful against score $\ge0.8$); agreement is higher for enums and defaults (.62--.67) than for text atoms (.44--.50), and lowest for optional properties. Factuality metrics can misestimate system performance \citep{godbole2025verify}, which is why every threshold is also evaluated on task accuracy.}
+
+\begin{added}
+\section{Connectors: dataset schema $\leftrightarrow$ interlingua}\label{app:connectors}
+\begin{table}[h]\centering\small\color{addc}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
+Benchmark & tasks & tools & atoms/tool & tokens\\\midrule
+MetaTool & 1{,}000 & 199 & 1.5 & 6{,}139\\
+BFCL & 600 & 753 & 7.0 & 267\\
+RoTBench & 175 & 318 & 9.6 & 1{,}114\\
+Noisy RoTBench & 1{,}225 & 6{,}016 & 8.7 & 1{,}140\\
+Held-out & 600 & 775 & \ph{n} & \ph{n}\\
+ToolQA (13 / 25 tools) & 800 & 13 / 25 & \ph{n} & 2{,}199 / 4{,}310\\\bottomrule
+\end{tabular}}
+\caption{Benchmarks. Tokens: uncompressed schema tokens per prompt (mean over models; ToolQA: Qwen tokenizer). MetaTool sends all 199 tools with every request; in noisy RoTBench each task carries its own variant of a tool.}
+\label{tab:bench}\end{table}
+
+\paragraph{MetaTool.} Source: a map from tool name to its natural-language description. Forward: each entry becomes \texttt{\{name, description\}} with no parameters, so only the tool-description components are present (kind-aware VGC equals plain VGC there). Reverse: one JSON object per line in the prompt. Lossless as data; the prompt layout is ours.
+
+\paragraph{BFCL and the held-out catalogue.} Source: function dicts \texttt{\{name, description, parameters\}} with a JSON-Schema \texttt{parameters} object (\texttt{type} \texttt{"dict"}, nested \texttt{properties} and \texttt{items}). Forward and reverse are the identity, so every component of Table~\ref{tab:data} is present. BFCL also carries a vendor \texttt{optional} flag (30 keys), \texttt{format} (2) and \texttt{maximum} (1), which pass through untouched. The prompt renders the list as indented JSON.
+
+\paragraph{RoTBench, clean and noisy.} Source: a JSON array of tools embedded in the system prompt. Forward: the array is parsed out and the text before and after it kept as a frame. Reverse: frame + array + frame. All 175 clean and 1{,}225 noisy system prompts are rebuilt byte for byte. No enums or defaults occur.
+
+\paragraph{ToolQA.} Source: tools described in prose inside ToolQA's ReAct prompt. Forward: written by hand once as 13 JSON schemas and frozen before any scoring; descriptions, parameter descriptions and 5 enums. Reverse: not needed, since the agent reads the schemas.
+
+\paragraph{Contract and other formats.} A connector must be a pair of pure functions with reverse(forward($x$)) $= x$ on every tool (byte-exact when the source is text), produce a valid instance of the source format from any compressed schema, and pass through anything the interlingua does not model. OpenAI tool wrappers, Anthropic \texttt{input\_schema} and MCP \texttt{inputSchema} need only renaming; JSON-Schema \texttt{anyOf}/\texttt{oneOf}/\texttt{allOf} and \texttt{\$ref} need the atomizer to walk into each branch, which it does not do today.
+\end{added}
 
 \begin{added}
 \section{Experiment inventory}
