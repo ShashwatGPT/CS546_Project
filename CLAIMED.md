@@ -34,3 +34,4 @@ condition set) as written in HANDOFF.md.
 | shashwat | macpro (MacBook Pro M5 Pro, local Ollama) | 3c Exp 45 xq14_vgc08 xq14_kindb xq32_vgc08 xq32_kindb (bfcl) | qwen2.5:7b | running | 2026-11-30 09:45 | local | queued |
 | shashwat | macpro (MacBook Pro M5 Pro, local Ollama) | 3c Exp 42a edges + 42b solve + 47 + graph_ilp_h10/h20/h30 graph_arb eval (bfcl, then rotbench) | qwen2.5:7b | running | 2026-11-30 09:45 | local | queued |
 | shashwat | macpro (MacBook Pro M5 Pro, local Ollama) | 3c Exp 49 adapt_t095..t05 (bfcl, rotbench, rotbench_noisy) | qwen2.5:7b | running | 2026-11-30 09:45 | local | queued |
+| shashwat | macair (MacBook Air M2 16 GB, local Ollama 0.40.8 Metal, NUM_PARALLEL=2) | 3c Exp 42a edges + 42b solve + 47 + graph_ilp_h10/h20/h30 graph_arb eval (bfcl, then rotbench); judge qwen3.5:4b | llama3.1:8b | running | 2026-11-30 | 71533 | pilot (memory test) first; PID changes per shard |
