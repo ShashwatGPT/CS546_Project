@@ -10,6 +10,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{algorithm}
@@ -60,7 +61,7 @@ Prior work has measured the downstream effect of adding or removing broad inform
 Rather than treating a component as redundant merely because its removal does not immediately hurt downstream performance, we ask whether the information it contains is recoverable from the rest of the schema and the model's prior knowledge (Figure~\ref{fig:method}). The method \del{would be} \add{is} training-free and \del{can be} \add{is} applied as a preprocessing pass in an appropriate logic layer that assembles tool schemas before they are inserted into the model context.
 
 \begin{added}
-\paragraph{Contributions.} (1) A training-free, per-model compression rule that deletes a schema atom only if the target model can regenerate it; scores are computed once, so every threshold is free (\S\ref{sec:approach}). (2) A study on five open models (Qwen2.5-7B/14B/32B, Llama-3.1-8B, Llama-3.3-70B) and four benchmarks, with random and lowest-score-first deletion at matched savings as controls, a held-out catalogue and an end-to-end agent benchmark (\S\ref{sec:setup}). (3) Findings on what is redundant (parameter descriptions are deleted most, tool descriptions are the most redundant, structure is fragile), on accuracy against aggression (not monotone), and on familiarity (\S\ref{sec:results}). (4) VGC-Adapt, which keeps or removes optional properties according to a label-free probe of the model's own replies, and reaches the frontier on BFCL, RoTBench and noisy RoTBench. (5) Negative results reported in full: tool selection, iterative re-scoring, a behaviour-gated verifier and history-aware deletion.
+\paragraph{Contributions.} (1) A training-free, per-model compression rule that deletes a schema atom only if the target model can regenerate it; scores are computed once, so every threshold is free (\S\ref{sec:approach}). (2) A study on five open models (Qwen2.5-7B/14B/32B, Llama-3.1-8B, Llama-3.3-70B) and four benchmarks, with random and lowest-score-first deletion at matched savings as controls, a held-out catalogue and an end-to-end agent benchmark (\S\ref{sec:setup}). (3) Findings on what is redundant (parameter descriptions are deleted most, tool descriptions are the most redundant, structure is fragile), on accuracy against aggression (not monotone), and on familiarity (\S\ref{sec:results}). (4) VGC-Adapt, which keeps or removes optional properties according to a label-free probe of the model's own replies, and reaches the frontier on BFCL, RoTBench and noisy RoTBench. (5) Negative results reported in full: tool selection, iterative re-scoring, a behaviour-gated verifier and history-aware deletion. \add{The method has four practical properties. It is \emph{training-free}: it needs only the target model and a 4B judge, with no fine-tuning. The \emph{procedure transfers across model families} unchanged (Qwen and Llama, 7B--70B); the compressed schemas themselves transfer only in part (Qwen loses 2--3 points on Llama's schemas, Llama none on Qwen's, and text-only deletion transfers at no cost; \S\ref{sec:results}). It shows \emph{which parts of a schema can go, and how far}: on BFCL compression is lossless up to 14--22\% of schema tokens and breaks at 21--32\%, while on RoTBench accuracy rises up to about 48\% saved because optional properties invite over-filling (Appendix~\ref{app:pareto}). And it is \emph{cheap at query time}: verification runs once per model and tool (about 3 GPU-hours per model for an 11{,}349-atom catalogue) and the compressed schema is cached, so a query costs no extra model calls.}
 \end{added}
 
 \begin{figure}[t]
@@ -188,13 +189,20 @@ Noisy RoT. & .8 & .24 (17\%) & .39 (10\%) & .17 (5\%)\\\bottomrule
 \caption{Share of deleted tokens by kind (in brackets: share of that kind's own tokens removed), plain VGC, mean over 5 models.}
 \label{tab:kinds}\end{table}
 
-\begin{figure}[t]\centering
-\input{fig_frontier.tex}
-\caption{Change in accuracy against schema tokens saved, mean over 5 models; one dot per condition (blue: VGC variants; grey: baselines, ablations and controls; orange diamond: VGC-Adapt). Dashed line: accuracy--saving frontier.}
-\label{fig:frontier}\end{figure}
+\begin{figure*}[t]\centering\color{addc}
+\includegraphics[width=\textwidth]{plots/pareto_bfcl_all.pdf}
+\caption{\add{BFCL argument accuracy against schema tokens retained, per model. Dashed: Pareto frontier of the plotted conditions; uncompressed is the star at 100\%. VGC-Adapt (diamond) and kind-aware VGC (squares) sit on or next to the frontier at 80--85\% retained for every model; below about 80\% retained no method is lossless. Retrieval and opaque-name probes are not plotted.}}
+\label{fig:pareto-bfcl}\end{figure*}
+% The averaged frontier figure below was replaced by fig:pareto-bfcl (2026-11-30):
+% \begin{figure}[t]\centering
+% % replaced by the per-model figure (fig:pareto-bfcl); the averaged frontier is in plots/ via fig_frontier.tex
+% %\input{fig_frontier.tex}
+% 
+% \caption{Change in accuracy against schema tokens saved, mean over 5 models; one dot per condition (blue: VGC variants; grey: baselines, ablations and controls; orange diamond: VGC-Adapt). Dashed line: accuracy--saving frontier.}
+% \label{fig:frontier}\end{figure}
 
 \subsection{Accuracy against aggression (RQ2)}
-On BFCL and MetaTool accuracy falls as $\tau$ decreases (Table~\ref{tab:main}). On RoTBench it does not: removing optional properties together with kind-aware VGC raises accuracy by 2.9--11.4 points at 46--50\% saved in 9 of 10 model$\times$dataset cells, because the model otherwise fills optional arguments the gold call does not have. VGC-Adapt uses exactly this signal: on RoTBench the tasks where the uncompressed model invented an optional value gain a net +.29 per task when optional properties are removed, the others $-$.02. Figure~\ref{fig:frontier} shows the frontier. VGC-Adapt is on the mean accuracy--saving frontier on BFCL ($-$0.03 points at 15.7\%), RoTBench (+7.1 at 48.3\%) and noisy RoTBench (+6.9 at 46.5\%), and on each model's own frontier in 5 of 5 models on both RoTBench versions. On MetaTool, which has no parameters, the knob has nothing to act on and EASYTOOL and LLMLingua-2 hold the frontier.
+On BFCL and MetaTool accuracy falls as $\tau$ decreases (Table~\ref{tab:main}). On RoTBench it does not: removing optional properties together with kind-aware VGC raises accuracy by 2.9--11.4 points at 46--50\% saved in 9 of 10 model$\times$dataset cells, because the model otherwise fills optional arguments the gold call does not have. VGC-Adapt uses exactly this signal: on RoTBench the tasks where the uncompressed model invented an optional value gain a net +.29 per task when optional properties are removed, the others $-$.02. \del{Figure~\ref{fig:pareto-bfcl} shows the frontier.} \add{Figure~\ref{fig:pareto-bfcl} shows the BFCL frontier for each model; Appendix~\ref{app:pareto} has one plot per model and dataset.} VGC-Adapt is on the mean accuracy--saving frontier on BFCL ($-$0.03 points at 15.7\%), RoTBench (+7.1 at 48.3\%) and noisy RoTBench (+6.9 at 46.5\%), and on each model's own frontier in 5 of 5 models on both RoTBench versions. On MetaTool, which has no parameters, the knob has nothing to act on and EASYTOOL and LLMLingua-2 hold the frontier.
 
 \subsection{Scale, noise and retrieval}
 \paragraph{Scale.} Llama-3.3-70B loses no more under VGC than Llama-3.1-8B. Qwen-14B and Qwen-32B lose more under plain VGC, and the extra loss comes from enums and optional properties: it disappears when they are kept (keepstruct or kind-aware VGC), which recovers 4--7 points. Larger models therefore make VGC's choice matter less, not its rule fail.
@@ -360,5 +368,12 @@ All runs and analyses are in the project repository (branch \texttt{shashwat\_ru
 \end{added}
 
 \input{appendix_fg.tex}
+
+\begin{added}
+\section{Pareto plots per model and dataset}\label{app:pareto}
+One plot per model and dataset, from the same per-condition results as the main comparison. x: schema tokens retained (100\% = uncompressed), starting just below the leftmost point; y: the dataset's main metric. Coloured: VGC, kind-aware VGC, VGC-Adapt, EASYTOOL and LLMLingua-2; grey: every other baseline and VGC variant; dashed: the Pareto frontier of the points shown. Retrieval (it changes the catalogue) and the opaque-name probes (a diagnostic) are left out. ToolQA was run on Qwen2.5-7B and Llama-3.1-8B only.
+\clearpage
+\input{plots/appendix_pareto.tex}
+\end{added}
 
 \end{document}
