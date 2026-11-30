@@ -150,6 +150,26 @@ for kind, q_, why in EXTRA:
     k_ = "content" if kind == "content" else "style"
     pre = PINK if k_ == "content" else YEL
     C.append((k_, None, q_, pre + why))
+
+EXTRA2 = [
+ ("style","(Spearman .46–.53)","familiarity-compressibility correlation: depends on per-tool compressibility from the scores; re-run."),
+ ("style","Familiarity (description written from the name,","familiarity table: compressibility from the scores; re-run."),
+ ("content","Part of what VGC deletes is rebuilt","depends on the rebuild and its scores."),
+ ("content","Llama-3.3-70B loses no more under VGC than Llama-3.1-8B","scale claim depends on the scored pipeline."),
+ ("content","Qwen-14B and Qwen-32B lose more under plain VGC","scale claim depends on the scored pipeline."),
+ ("style","by 5–8 points at 14–29% saved","budget-matched difference; re-run."),
+ ("style","BFCL argument accuracy: VGC minus each","control table: VGC row values; re-run."),
+ ("style","Accuracy and schema-token saving, mean over the","main table: VGC rows; re-run."),
+ ("style","Share of deleted tokens by kind","kind shares come from the scored atoms; re-run."),
+ ("style","ToolQA, 800 easy questions, few-shot ReAct","ToolQA table: VGC rows; re-run."),
+ ("style","Per model and dataset: accuracy","per-model table: VGC rows; re-run."),
+ ("content","rebuild test measures argument redundancy","claim about what the rebuild measures depends on the judge."),
+ ("content","VGC on top adds little","retrieval-plus-VGC claim depends on the pipeline."),
+]
+for kind, q_, why in EXTRA2:
+    k_ = "content" if kind == "content" else "style"
+    pre = PINK if k_ == "content" else YEL
+    C.append((k_, None, q_, pre + why))
 for cap in re.findall(r"\\caption\{(.*?)\}\\label", open(HERE_PATH / "plots/appendix_pareto.tex").read()):
     head = cap[: cap.index(" (")] if " (" in cap else cap[:120]
     C.append(("style", None, head, YEL + "Pareto point values (points move when the pipeline changes); the figure is re-drawn."))
