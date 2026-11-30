@@ -5486,6 +5486,42 @@
       "errors": 0,
       "seconds": 810.0,
       "finished": "2026-11-30T17:32:44.134179+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "xq14_vgc08",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 773.3,
+      "finished": "2026-11-30T18:00:40.364616+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "xq14_kindb",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 843.8,
+      "finished": "2026-11-30T18:14:44.385317+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "xq32_vgc08",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 648.7,
+      "finished": "2026-11-30T18:25:33.107425+00:00"
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "xq32_kindb",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 471.9,
+      "finished": "2026-11-30T18:33:24.980012+00:00"
     }
   ],
   "server": {
@@ -5507,7 +5543,7 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "3bd4a0bec34ccc71e8d49152514a98179a85f2d8",
+    "git_commit": "53b9e9d5898cf71527207257cbd25e37518ed3f3",
     "git_dirty": false
   },
   "settings": {
