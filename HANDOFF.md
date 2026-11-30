@@ -160,6 +160,83 @@ comparison as matched by construction (`examples/build_toolqa.py`), not interpol
 - RoTBench: check the "None" answers for a scoring artefact.
 - Ablation: the rule-only selector against the verifier.
 
+## 3b. Requested 2026-11-30: ToolQA and the held-out catalogue on Qwen 14B, Qwen 32B and Llama 70B
+
+Shashwat asked (AnalysisVGC Tab 0.0, 11:13 CST) for the "not run" cells to be run on Campus Cluster **under
+Anushka's account**: ToolQA and the held-out catalogue (Exp 26) for the three larger models. They have only been run on
+Qwen 7B and Llama 8B. The sg129 session cannot submit under another account, so **Anushka (or her session) has to
+submit these**. Nothing below has been started. **Do not start until Shashwat confirms which set and the GPU-hour cap
+(estimates at the end).**
+
+### Models (same pins as the main grid, `environment.lock.campuscluster.json`)
+
+| key | Ollama tag | digest | GPU |
+|---|---|---|---|
+| q14 | `qwen2.5:14b-instruct-q8_0` | `985c5f25…` | ≥ 40 GB |
+| q32 | `qwen2.5:32b-instruct-q8_0` | `37829054…` | 80 GB (H100/A100-80) |
+| l70 | `llama3.3:70b-instruct-q4_K_M` | `a6eb4748…` | 80 GB (H100/A100-80) |
+
+Ollama 0.40.8, `OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1`. Judge `qwen3.5:4b-nvfp4` as in the lock. Record the GPU
+in every commit message. Token counts use the `qwen2.5` / `llama3.1` tokenizers (`tokenizer_label`), as in the main grid.
+
+### A. ToolQA (setup as in section 2; `TOOLQA_HOME` with the corpus already exists on Anushka's set-up)
+
+Per model `M`:
+
+```
+# 1. score the 13 ToolQA tools (minutes); the 12 BFCL distractors' scores already exist in runs/vgc/<M>
+export VGC_RUNS_ROOT=runs_toolqa VGC_DATA_ROOT=data_toolqa
+.venv-baselines/bin/python examples/score_vgc.py --phase regenerate --model $M --datasets bfcl
+.venv-baselines/bin/python examples/score_vgc.py --phase judge --model $M --judge-model qwen3.5:4b-nvfp4 --datasets bfcl
+.venv-baselines/bin/python examples/score_vgc.py --phase compress --model $M --datasets bfcl
+unset VGC_DATA_ROOT
+# 2. build the compressed catalogues (CPU, no model calls; random@s and last@s are matched to vgc@0.8 here)
+.venv-baselines/bin/python examples/build_toolqa.py --model $M
+# 3. run, one process per catalogue (A and B); resumes by itself
+.venv-baselines/bin/python examples/run_toolqa.py --agent react --model $M --catalogue A --questions all \
+    --conditions none vgc@0.8 vgc_kind_b random@s no_desc last@s vgc@0.5 vgc_text@0.8 vgc@0.9 vgc@0.95 vgc@0.7
+```
+
+The condition list is in priority order. **Core set** (answers "does it save tokens at comparable accuracy?"): the
+first four, `none vgc@0.8 vgc_kind_b random@s`. Analyse with `python3 examples/exp_toolqa.py react` (it picks up every
+model folder).
+
+### B. Held-out catalogue, Exp 26 (`VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout`)
+
+The text baselines (`data_heldout/baselines/`) are already built and do not depend on the model. Per model `M`:
+
+```
+export VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout
+# 1. score the held-out tools (the large item: 3-11 h per model for 7B/8B on one H100)
+.venv-baselines/bin/python examples/score_vgc.py --phase regenerate --model $M --datasets bfcl
+.venv-baselines/bin/python examples/score_vgc.py --phase judge --model $M --judge-model qwen3.5:4b-nvfp4 --datasets bfcl
+.venv-baselines/bin/python examples/score_vgc.py --phase compress --model $M --datasets bfcl
+.venv-baselines/bin/python examples/build_vgc.py --model $M --datasets bfcl
+.venv-baselines/bin/python examples/build_rule_only.py --with-base --datasets bfcl --models $M
+# 2. evaluate (one unit per condition, about 0.5 h each for 7B/8B)
+.venv-baselines/bin/python examples/run_baselines.py --model $M --datasets bfcl --conditions \
+    none first@0.5 last@0.5 llmlingua2@0.5 no_desc vgc@0.95 vgc@0.8 vgc@0.5 vgc_text@0.8 drop_optional_property \
+    vgc_kind_b vgc_kind_b_slimopt vgc_kind_b_rmopt vgc_kind_b_fmt vgc_kind_b_short
+```
+
+Analysis: `examples/exp26_heldout.py` has `MODELS` fixed to the two small models (line 36); add the three tags there
+before running it. The frozen VGC-Adapt probe is applied in that analysis, from the `none` rows.
+
+### GPU-hour estimate (rough; please check against a first unit)
+
+Scaled from the 7B/8B unit logs. Measured generation speed in `runs/baselines/summary.csv` puts Qwen 14B at about the
+same speed as 7B and Qwen 32B and Llama 70B at about 1.5× slower, so the factors are 1, 1.5 and 1.5.
+
+| set | units | GPU-hours |
+|---|---|---|
+| ToolQA core (4 conditions × 2 catalogues × 3 models) | 24 condition files + 3 scoring | about 95 (3 h per file at 7B/8B) |
+| ToolQA full (11 conditions × 2 × 3) | 66 files + 3 scoring | about 265 |
+| Exp 26 (scoring + 15 conditions × 3 models) | 3 scoring + 45 eval | about 60–85 (scoring 8–17 h per model is the big item) |
+| **Core ToolQA + Exp 26** | | **about 155–180** |
+
+The ToolQA files are the expensive part, not the 70B scoring. Run one condition first (`none` on catalogue A) per
+model, and rescale before submitting the rest.
+
 ## 4. Rules for this branch
 
 - **No keys or tokens** in any file or commit.
