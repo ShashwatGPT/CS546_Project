@@ -63,6 +63,7 @@ lane() {  # lane INDEX LINE
   IFS='|' read -r model datasets conds pre keep <<< "$2"
   local p=$(/usr/bin/python3 -c "import socket; s=socket.socket(); s.bind(('127.0.0.1', 0)); print(s.getsockname()[1])")
   export OLLAMA_HOST=127.0.0.1:$p OLLAMA_HOST_URL=http://127.0.0.1:$p
+  [[ "$pre" == *score_vgc* ]] && export OLLAMA_MAX_LOADED_MODELS=2   # target + judge, set before the server starts
   $OLLAMA_BIN serve > $L/ollama-$SLURM_JOB_ID.$i.log 2>&1 &
   local srv=$!
   for k in $(seq 90); do curl -s $OLLAMA_HOST_URL/api/version > /dev/null && break; sleep 1; done
@@ -75,7 +76,6 @@ lane() {  # lane INDEX LINE
     /usr/bin/python3 examples/rewrite_nbr.py --model "$model" >> $lg 2>&1
     MSG="Exp 43: neighbour-conditioned rewrites, $model" commit runs/vgc/$slug/nbr_rewrite.jsonl
   elif [ -n "$pre" ]; then
-    [[ "$pre" == *score_vgc* ]] && export OLLAMA_MAX_LOADED_MODELS=2   # target + judge
     M="$model" bash -c "$pre" >> $lg 2>&1
     log "lane $i: pre-step status $?"
     local kp=($(compgen -G "$keep" 2>/dev/null; for g in $keep; do compgen -G "$g"; done | sort -u))
