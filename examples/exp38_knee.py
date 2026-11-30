@@ -12,7 +12,8 @@ excluded, since they change the catalogue, the names or the model, not the schem
                 schema tokens saved (up to it, more saving is nearly free; after it, each further 10% costs more)
 Kind cost: for each drop_<kind> ablation, points lost per 10% of schema tokens saved (lower = safer to skip).
 
-Writes runs/analysis/exp38_knee.csv, exp38_kind_cost.csv and exp38_knee.md.
+Writes runs/analysis/exp38_knee.csv, exp38_knee_by_family.csv (the same budgets within plain VGC and within
+kind-aware VGC), exp38_kind_cost.csv and exp38_knee.md.
 """
 import csv
 from collections import defaultdict
@@ -63,6 +64,27 @@ def main():
         p = float(r["mcnemar_p"]) if r["mcnemar_p"] else 1.0
         by[(r["dataset"], r["model"])].append({"condition": c, "saved": float(r["schema_saved"]),
                                                "delta": 100 * float(r["delta_main"]), "p": p})
+    # same budgets restricted to one family of conditions: plain VGC (vgc@tau) and kind-aware VGC (vgc_kind*)
+    fam_rows = []
+    for (d, m), pts in sorted(by.items()):
+        for fam, pred in (("plain", lambda c: c.startswith("vgc@")), ("kind_aware", lambda c: c.startswith("vgc_kind")),
+                          ("all", lambda c: True)):
+            fp_ = [p for p in pts if p["saved"] > 0 and pred(p["condition"])]
+            if not fp_:
+                continue
+            safe = [p for p in fp_ if p["delta"] >= -1.0 and (p["p"] >= 0.05 or p["delta"] >= 0)]
+            sb = max(safe, key=lambda p: p["saved"]) if safe else None
+            fr = frontier(fp_ + [{"condition": "none", "saved": 0.0, "delta": 0.0, "p": 1.0}])
+            br = next((p for p in fr if p["delta"] < -3.0), None)
+            fam_rows.append({"dataset": d, "model": MODELS[m], "family": fam,
+                             "safe_budget_saved": round(100 * sb["saved"], 1) if sb else 0.0,
+                             "safe_condition": sb["condition"] if sb else "none",
+                             "break_saved": round(100 * br["saved"], 1) if br else "",
+                             "break_condition": br["condition"] if br else "",
+                             "max_saved_tried": round(100 * max(p["saved"] for p in fp_), 1)})
+    with open(OUT / "exp38_knee_by_family.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(fam_rows[0]))
+        w.writeheader(); w.writerows(fam_rows)
     knee_rows = []
     for (d, m), pts in sorted(by.items()):
         pts = [p for p in pts if p["saved"] > 0]
