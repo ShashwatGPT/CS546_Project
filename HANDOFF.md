@@ -284,9 +284,9 @@ Check against the first unit and rescale.
 | **44** | the Exp 39 criterion as a deletion rule (delete every atom that pins nothing the model's own calls use) | built (`examples/build_next.py --exp 44`) | `--datasets bfcl --conditions vgc_crit` (+ held-out catalogue for 7B/8B: `VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout`) | ≈ 2 | ≈ 4 | either |
 | **45** | within-family transfer: Qwen 14B's and 32B's compressed schemas on Qwen 7B, Llama 70B's on Llama 8B | built (`examples/build_next.py --exp 45`) | on Qwen 7B: `--datasets bfcl --conditions xq14_vgc08 xq14_kindb xq32_vgc08 xq32_kindb`; on Llama 8B: `xl70_vgc08 xl70_kindb` | ≈ 3 | ≈ 3 | either |
 | **49** | VGC-Adapt as a curve: parameter-description threshold 0.95, 0.9, 0.8, 0.7, 0.5 with the probe's optional-property decision fixed per dataset | built (`examples/build_next.py --exp 49`) | `--datasets bfcl rotbench rotbench_noisy --conditions adapt_t095 adapt_t09 adapt_t08 adapt_t07 adapt_t05` | ≈ 11 | ≈ 32 | either |
-| **42a** | Graph-VGC edges: pair re-scorings with 3 samples on BFCL (≈ 5,000 pairs per model) and RoTBench | — | `examples/score_exp42_edges.py --model $M --dataset bfcl --shard i/6` (**script still to write**) | ≈ 10–30 | 7B/8B only | Ameya (largest item) |
-| **42b** | ILP and arborescence on the 42a graph (CPU), then evaluation at matched saving with the E18 controls | `examples/solve_exp42.py` (**to write**, CPU) | `--datasets bfcl --conditions graph_ilp@H... graph_arb` (+ held-out) | ≈ 8 | 7B/8B only | either |
-| **47** | beam vs exact on the 42a graph (CPU); optional accuracy check on the largest tools | (CPU, after 42a) | 2 conditions × 2 models | ≈ 2 | — | either |
+| **42a** | Graph-VGC edges: pair re-scorings with up to 3 samples (stops after 2 agreeing) on BFCL (6,454 candidate pairs + ≈ 3,800 baselines per model) and RoTBench (2,465 + ≈ 1,400) | — | `python3 examples/score_exp42_edges.py --model $M --dataset bfcl --shard i/6` for i = 0..5 (then `--dataset rotbench`); resumable | ≈ 10–30 (H100); Mac ≈ 20–40 h per model for BFCL | 7B/8B only | **Macs** (Pro: Qwen 7B, Air: Llama 8B) |
+| **42b** | ILP and arborescence on the 42a graph (CPU), then evaluation at matched saving with the E18 controls | `python3 examples/solve_exp42.py --model $M --dataset bfcl` (CPU, minutes; needs a tokenizer as `build_next.py`) | `python3 examples/run_baselines.py --model $M --datasets bfcl --conditions graph_ilp_h10 graph_ilp_h20 graph_ilp_h30 graph_arb` | ≈ 8 (H100); Mac ≈ 2–4 h per model | 7B/8B only | **Macs** |
+| **47** | beam vs exact on the 42a graph (CPU); optional accuracy check on the largest tools | written by `solve_exp42.py` (`runs/analysis/exp47_beam.<model>.<dataset>.csv`) | accuracy check not scripted (only if beam ever differs from exact) | 0 | — | Macs (CPU) |
 | **48b** | retrieve-then-ILP on ToolQA's 25-tool catalogue (the MetaTool part is dropped, see 48 step 1) | after 42b | `examples/run_toolqa.py --catalogue B --conditions graph_ilp ...` | ≈ 12 | 7B/8B only | Anushka (has ToolQA set up) |
 | | **Subtotal, section 3c** | | | **≈ 52–72** | **≈ 83–103** | |
 
@@ -332,8 +332,13 @@ everything else can start as soon as the tables are pushed. The longest single u
 - Exp 43 rewrite: `python3 examples/rewrite_nbr.py --model $M` (GPU, 199 short generations, minutes), then
   `.venv-baselines/bin/python examples/build_next.py --exp 43r --model $M` (CPU), then evaluate
   `--datasets metatool --conditions nbr_rewrite dense5_nbr_rewrite dense10_nbr_rewrite vgc_kind_b_protect`.
-- `score_exp42_edges.py`, `solve_exp42.py`: to write next; 42a reuses `score_vgc.py`'s regenerate/judge with a hide
-  set of two atoms (`ToolSchemaAtomizer.mask` already accepts several atoms).
+- **Exp 42a/42b/47 scripts written (2026-11-30):** `examples/score_exp42_edges.py` (42a), `examples/solve_exp42.py`
+  (42b ILP + arborescence, Exp 47 beam vs exact), `examples/smoke_exp42.py` (no Ollama; run it first). Conditions
+  `graph_ilp_h10/h20/h30` (exact per-tool optimum at 10/20/30% of unique-tool schema tokens saved) and `graph_arb`
+  (Chu–Liu/Edmonds, depth-1 cap) are registered in `vgc/baselines.py`. On a Mac where `qwen3.5:4b-nvfp4` does not
+  load, pass `--judge-model qwen3.5:4b` to 42a (the baseline is re-measured inside 42a, so edges stay consistent).
+  Order per model: 42a BFCL shards 0–5 → `solve_exp42.py --dataset bfcl` → evaluate the 4 conditions; RoTBench after.
+  Try `--limit 5` on one shard first and rescale the time estimate from its log.
 
 ## 4. Rules for this branch
 
