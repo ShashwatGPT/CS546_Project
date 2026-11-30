@@ -1,0 +1,341 @@
+% Tracked revision of the CS546 proposal, grown into an 8-page ACL draft.
+% Black: proposal text kept. Dark green (\add): new or changed text. Red strikethrough (\del): deleted text.
+% Highlights and comments (Dilek's comments in purple; qualifying notes in light green / light red) are real PDF
+% annotations added after compiling (annotate.py), anchored to the quoted text.
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{soul}
+\definecolor{addc}{RGB}{0,105,40}
+\setstcolor{red}
+\soulregister\citep7
+\soulregister\citet7
+\soulregister\ref7
+\newcommand{\add}[1]{{\color{addc}#1}}
+\newcommand{\del}[1]{{\color{red}\st{#1}}}
+\newenvironment{added}{\color{addc}}{}
+\newcommand{\ph}[1]{\textless placeholder: #1\textgreater}
+
+\title{Verifier-Gated Compression of Tool Schemas: Delete Only What the Model Can Put Back}
+\author{Anushka Gupta$^*$ \and Atharva Bhatt$^*$ \and Ishwar Bappanawar$^*$ \and Shashwat Gupta$^*$ \\
+Department of Computer Science, University of Illinois Urbana-Champaign \\ $^*$Equal contribution.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+LLM agents resend the full schema of every available tool with each request, which adds token cost to every call and uses up the limited context window, a constraint that matters most for small models \citep{paramanayakam2025less}. Existing compressors rely on hand-designed rules \citep{xu2024concise,sakizli2026tscg} or on prompting an LLM to rewrite the documentation \citep{yuan2025easytool}. These approaches are heuristic, validated only through end-task accuracy, and give no principled way to determine which parts of a schema a given model finds redundant. We propose verifier-gated compression: \del{each schema component is hidden, the model regenerates it from the rest of the schema, and a judge scores the reconstruction. A component is deleted when its score reaches a threshold we call aggression.} \add{we cut each schema into atoms (a description sentence, a parameter description, an enum or enum value, a default, or an optional property; names, keys, types and required fields are never touched). Each atom is hidden on its own, with all others present, and the target model regenerates it closed-book from the rest of the schema, so the order does not matter. A judge scores the regeneration from 0 to 1 (exact match for enums and defaults, an LLM for text), and every atom scoring at least a threshold $\tau$ is deleted; lower $\tau$ deletes more.} The method needs no training. \add{On five open models (7B--70B) and four benchmarks, protecting enums, defaults and optional fields removes 16--18\% of BFCL schema tokens for about one point of argument accuracy, and the verifier's choice beats random deletion of the same tokens by 4--8.5 points on 7B/8B models. A label-free variant that decides optional properties per dataset is on the accuracy--saving frontier on three of four benchmarks; tool selection on MetaTool is the exception.} We study which components are most redundant, how accuracy changes with aggression, and whether the model's pre-training familiarity with a tool's name predicts how far its schema can be compressed \citep{dong2024generalization,lee2026adapt}.
+\end{abstract}
+
+\section{Introduction}
+For conversational agents, tool documentation competes with dialogue history and other task context for the same input window \citep{vijayvargiya2025efficient}. Prior works show that lengthy tool documentation consumes context and increases inference cost, while even small changes in wording can substantially alter tool-selection behavior \citep{xu2024concise,faghih2025tool}.
+
+Prior work has measured the downstream effect of adding or removing broad information fields from tool documentation \citep{lu2026docschisel}, but this does not tell us whether the information in a particular schema component is already recoverable by the model.
+
+Rather than treating a component as redundant merely because its removal does not immediately hurt downstream performance, we ask whether the information it contains is recoverable from the rest of the schema and the model's prior knowledge (Figure~\ref{fig:method}). The method \del{would be} \add{is} training-free and \del{can be} \add{is} applied as a preprocessing pass in an appropriate logic layer that assembles tool schemas before they are inserted into the model context.
+
+\begin{added}
+\paragraph{Contributions.} (1) A training-free, per-model compression rule that deletes a schema atom only if the target model can regenerate it; scores are computed once, so every threshold is free (\S\ref{sec:approach}). (2) A study on five open models (Qwen2.5-7B/14B/32B, Llama-3.1-8B, Llama-3.3-70B) and four benchmarks, with random and lowest-score-first deletion at matched savings as controls, a held-out catalogue and an end-to-end agent benchmark (\S\ref{sec:setup}). (3) Findings on what is redundant (parameter descriptions are deleted most, tool descriptions are the most redundant, structure is fragile), on accuracy against aggression (not monotone), and on familiarity (\S\ref{sec:results}). (4) VGC-Adapt, which keeps or removes optional properties according to a label-free probe of the model's own replies, and reaches the frontier on BFCL, RoTBench and noisy RoTBench. (5) Negative results reported in full: tool selection, iterative re-scoring, a behaviour-gated verifier and history-aware deletion.
+\end{added}
+
+\begin{figure}[t]
+\centering\small
+\fbox{\begin{minipage}{0.95\columnwidth}
+\textbf{1. Atomize} $\Sigma_k$ into atoms $u\in\mathcal{U}_k$ \hfill \textbf{420 tok}\\
+\texttt{create\_event(\dots)} \emph{name, keys: never touched}\\
+$u_1$ ``Use this tool to create\dots'' \quad $u_2$ ``Visibility is default, public, private.''\\
+$u_3$ ``Does not send invites.'' \quad $u_4$ 10 examples\\[2pt]
+\textbf{2. Hide} $u_2$, regenerate $\hat u_2=M(\Sigma_k^{-u_2})$ (closed book) $\Rightarrow$ ``visibility is default, public or private'', rebuilt from the enum.\\[2pt]
+\textbf{3. Judge fidelity} $s(u)=J(\hat u,u)\in[0,1]$. Text ($u_1$--$u_3$): compare $u$ and $\hat u$ for meaningful and faithful recovery with a semantic judge.\\[2pt]
+\textbf{4. Gate} each atom at $\tau=0.8$: $u_1$ .92 delete; $u_2$ .95 delete; $u_3$ .38 keep; $u_4$ .44 keep.\\[2pt]
+\textbf{5. Result} $u_1,u_2$ deleted; $u_3,u_4$ kept. 420 $\rightarrow$ 260 tokens, same behaviour.
+\end{minipage}}
+\caption{We measure the reconstruction fidelity of each schema component by hiding it and asking the model to reconstruct it from the remaining schema. A component is deleted only if its reconstruction is sufficiently faithful\add{. Atoms are scored independently. An iterative variant (delete the best atom, re-score the rest on the reduced schema, repeat) deletes slightly more and is no more accurate (\S\ref{sec:ablations}).}}
+\label{fig:method}
+\end{figure}
+
+\section{Related Work}
+\paragraph{Context and Tool-Schema Compression.} \citet{li2023compressing,jiang2023llmlingua,pan2024llmlingua2,jiang2024longllmlingua,mu2023gist,xu2024recomp,sakizli2026tscg,sakizli2026rag} compress LLM inputs through token pruning, learned representations, or rule-based tool-schema compression. However, these methods mainly optimize overall compression rather than the fidelity of each deleted unit. In contrast, we evaluate each deletion's fidelity using reconstruction.
+
+\paragraph{Tool Retrieval and Inventory Reduction.} \citet{gan2025ragmcp} reduces the \emph{number} of tools exposed via semantic retrieval. \citet{anthropic2025tooluse} does deferred loading, operating at inventory granularity rather than within a single tool's schema; our method is stackable on top of these approaches rather than competing with them.
+
+\paragraph{Sensitivity of Tool Use to Description Quality.} Tool selection is highly sensitive to wording, formatting, and naming, with description edits alone causing order-of-magnitude shifts in usage \citep{faghih2025tool} and naming affecting schema-misalignment errors \citep{dong2024generalization,lee2026adapt}. This motivates verifying schema compression\del{ and, to our knowledge, makes peakedness-based prediction of safe compressibility unexplored.}\add{. Several works optimize tool documentation for performance: EASYTOOL rewrites it into concise instructions \citep{yuan2025easytool}, DRAFT refines it from the model's own trial calls \citep{qu2025draft}, DocsChisel adapts it per agent \citep{lu2026docschisel}, \citet{lee2026adapt} adapt schemas to small models, and \citet{guo2026rewrite} learn to rewrite descriptions; \citet{hasan2026smelly} and \citet{wang2026docs} document quality problems in MCP tool descriptions. These rewrite the documentation and judge it by end-task accuracy; none asks which parts a given model can already recover, which is what we measure.}
+
+\paragraph{Verification and Minimization.} Prior work has developed methods for factuality checking \citep{min2023factscore,scire2024fenice,tang2024minicheck} and for systematically removing parts of inputs through hierarchical debugging \citep{zeller1999yesterday,misherghi2006hdd}. Our work combines these ideas with multiple judges and a tunable threshold to enable verified, per-atom schema compression.
+
+\section{Research Questions}
+We organize the study around three questions.
+
+\paragraph{RQ1: Redundancy Across Schema Components.} Which components of a tool schema are the most redundant, i.e., those whose removal leaves accuracy unchanged?
+
+\paragraph{RQ2: Accuracy versus Compression.} How does accuracy change as compression becomes more aggressive (lower threshold $\tau$)? \del{We expect accuracy to decrease monotonically as aggression increases.} \add{Accuracy falls with $\tau$ on BFCL and MetaTool, but not everywhere: on RoTBench, removing optional properties raises content-filling accuracy (+2.9 to +11.4 points at 46--50\% of schema tokens saved, 9 of 10 model$\times$dataset cells), because the model stops inventing optional arguments.}
+
+\paragraph{RQ3: Compressibility and Pre-Training Familiarity.} For a fixed accuracy level $A$, is the token savings achievable for a tool related to the pre-training familiarity of its name \citep{dong2024generalization,lee2026adapt}? \add{We measure familiarity directly: the model writes the tool's description from its name alone and the judge scores it against the real one; we also hide the names (\texttt{tool\_k}).}
+
+\section{The Approach}\label{sec:approach}
+We propose a high-fidelity regeneration based compression: a compression technique that deletes a piece of a tool schema if a model can do a closed-book regeneration \del{ian t} \add{of it} with a fidelity greater than a threshold (called Aggression, $\tau$), determined by the Judge $J$.
+
+We formalize common tool schemas and decide on the deletion granularity (i.e., \del{paritioning} \add{partitioning} into deletable units) of each schema component (called Atomization, Appendix~\ref{app:atom}). The formal definitions are provided below:
+
+\paragraph{Definition 1 (Schema, atoms).} \emph{Let $\mathcal{T}=\{T_1,\dots,T_K\}$ be an inventory of tools; each $T_k$ has schema $\Sigma_k$ (a nested JSON format). Let $\mathcal{N}(\Sigma_k)$ be its modifiable sub-parts. The mapping $\mathrm{Atomize}:\Sigma_k\mapsto\mathcal{U}_k\subseteq\mathcal{N}(\Sigma_k)$ determines the candidate deletable units $\mathcal{U}_k$, consisting of individual deletable units, atoms $u\in\mathcal{U}_k$.}
+
+\paragraph{Definition 2 (Closed-book regeneration).} \emph{For $u\in\mathcal{U}_k$, let $\Sigma_k^{-u}=\Sigma_k\setminus\{u\}$ be the tool schema remaining after the deletion of atom $u$. Model $M$, given $\Sigma_k^{-u}$ and no tool or external access, produces the regenerated unit $\hat u=M(\Sigma_k^{-u})$.}
+
+A judge $J:(\hat u,u)\mapsto s\in[0,1]$ scores reconstruction fidelity against ground truth and provides a score $s(u):=J(\hat u,u)$ (Appendix~\ref{app:judges}). For a chosen aggression $\tau\in[0,1]$, an atom $u$ is deleted if and only if $s(u)\ge\tau$ (lower $\tau\Rightarrow$ more aggressive pruning), giving the compressed schema
+\[\Sigma_k^{\mathrm{comp}}(\tau)=\Sigma_k\setminus\{u\in\mathcal{U}_k: s(u)\ge\tau\}\]
+which shrinks monotonically as $\tau$ decreases. Scores $s(u)$ are computed once per atom and performing a sweep on $\tau$ afterward is a free re-threshold of a fixed score table requiring no extra model calls.
+
+\begin{added}
+\paragraph{Assumption.} Passing the recovery test does not guarantee that the model behaves the same without the atom. We therefore never report recovery alone: every compressed schema is scored on task accuracy, and against random and lowest-score-first deletion of the same number of tokens (\S\ref{sec:verifier}).
+
+\paragraph{Variants.} \emph{Text-only VGC} deletes only description text. \emph{Kind-aware VGC} never deletes enums, defaults or optional properties and uses one threshold per kind (tool descriptions at $\tau=0.8$, parameter descriptions at 0.9). \emph{VGC-Adapt} adds one knob per dataset, whether to remove optional properties, set by a label-free probe: on 50 unlabelled requests, the uncompressed model's calls are checked for optional arguments whose values do not appear in the request; if more than half of at least five such fills are ungrounded, optional properties are removed. The 0.5 threshold was chosen on the four main datasets and frozen before the held-out evaluation.
+
+\paragraph{Implementation.} Schemas are atomized by a deterministic JSON walker (Appendix~\ref{app:atom}). For each atom, the target model receives the schema with that atom replaced by a mask marker and is asked to write the masked content, with no tools and no retrieval; enums and defaults must come back as JSON values, text as free text. The semantic judge receives the original atom as the reference and the regeneration as the candidate and returns a score in $[0,1]$ with a short reason; an unparsable reply scores 0, so the atom is kept. A passing parent (a whole description) covers its children. Scores are cached per (model, tool fingerprint), so one pass serves every $\tau$, every variant and every benchmark that reuses the tool. The cost is at most two model calls per atom (the regeneration, and the judge for text atoms), once per model: about 61{,}000 atoms for Qwen-7B over the four benchmarks (most of them noisy RoTBench variants), \ph{wall-clock hours per model on one GPU}. This is a one-off, offline cost; at inference VGC adds nothing.
+\end{added}
+
+\section{\texorpdfstring{\del{Experimental Evaluation} \add{Experimental Setup}}{Experimental Setup}}\label{sec:setup}
+We \del{will evaluate} \add{evaluate} on MetaTool \citep{huang2024metatool}, BFCL \citep{patil2025bfcl} and RoTBench \citep{ye2024rotbench} datasets on Qwen2.5-7B, Llama-3.1-8B\add{, Qwen2.5-14B, Qwen2.5-32B and Llama-3.3-70B (run locally with Ollama), with the noisy-name version of RoTBench and a held-out catalogue of 600 unseen BFCL-style tasks} \del{and GPT-4.1-mini}. MetaTool uses primarily natural-language tool descriptions, RoTBench uses structured schemas with typed and required parameters, and BFCL uses richer JSON-style function schemas with constraints such as enums. Sweeping $\tau$ we report selection accuracy, argument correctness and token savings against no compression, truncation (first-$k$ and last-$k$ tokens), and LLMLingua-2. \add{We also compare Selective-Context, the EASYTOOL rewrite, deleting every description, and two controls at matched savings: random and lowest-score-first deletion. The text judge is Qwen3.5-4B (Llama-3.3-70B as a check).} We additionally measure downstream task performance on tool-use benchmarks such as ToolQA \citep{zhuang2023toolqa}.
+
+\begin{added}
+\paragraph{Metrics and statistics.} MetaTool: tool-selection accuracy over 1{,}000 tasks with all 199 tools in the prompt. BFCL: argument accuracy over 600 tasks. RoTBench: content-filling accuracy over 175 tasks (1{,}225 for the noisy version). Savings are schema tokens relative to the uncompressed schema, counted with each model's own tokenizer. Every comparison is paired by task: exact McNemar or sign tests with Holm correction within each family of comparisons; matched-saving comparisons against baselines are interpolated along each baseline's curve unless a budget-matched run exists. Repeating identical prompts flips 1--3.5\% of RoTBench verdicts, so differences under 2--3 points there are within noise. Decoding is greedy (temperature 0). Total compute: \ph{GPU-hours across all accounts}.
+
+\paragraph{Data.} Table~\ref{tab:data} lists the benchmarks. Each unique tool is atomized and scored once per target model; tasks reuse the scored tools. In noisy RoTBench, tool and parameter names are corrupted, so each task carries its own variant of a tool.
+
+\begin{table}[t]\centering\small\color{addc}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
+Benchmark & tasks & tools & atoms/tool & tokens\\\midrule
+MetaTool & 1{,}000 & 199 & 1.5 & 6{,}139\\
+BFCL & 600 & 753 & 7.0 & 267\\
+RoTBench & 175 & 318 & 9.6 & 1{,}114\\
+Noisy RoTBench & 1{,}225 & 6{,}016 & 8.7 & 1{,}140\\
+Held-out & 600 & \ph{n} & \ph{n} & \ph{n}\\
+ToolQA (13 / 25 tools) & 800 & 13 / 25 & \ph{n} & 2{,}199 / 4{,}310\\\bottomrule
+\end{tabular}}
+\caption{Benchmarks. Atoms per tool for Qwen-7B's atomization; tokens: uncompressed schema tokens per prompt (mean over models; ToolQA: Qwen tokenizer). MetaTool sends all 199 tools with every request.}
+\label{tab:data}\end{table}
+\end{added}
+
+\begin{added}
+\section{Results}\label{sec:results}
+
+\begin{table*}[t]
+\centering\small\color{addc}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{MetaTool (selection)} & \multicolumn{2}{c}{BFCL (arguments)} & \multicolumn{2}{c}{RoTBench (CF)} & \multicolumn{2}{c}{Noisy RoTBench (CF)}\\
+Condition & acc. & saved & acc. & saved & acc. & saved & acc. & saved\\
+\midrule
+No compression & .641 & 0\% & .948 & 0\% & .297 & 0\% & .203 & 0\%\\
+First-$k$ ($r$=0.5) & .585 & 28.8\% & .869 & 11.4\% & .273 & 21.3\% & .168 & 21.1\%\\
+Last-$k$ ($r$=0.5) & .589 & 28.9\% & .933 & 13.3\% & .289 & 22.7\% & .187 & 22.5\%\\
+LLMLingua-2 ($r$=0.5) & .611 & 32.2\% & .913 & 13.2\% & .274 & 23.0\% & .183 & 22.7\%\\
+Selective-Context ($r$=0.5) & .599 & 28.1\% & .902 & 12.4\% & .266 & 21.0\% & .184 & 20.8\%\\
+EASYTOOL rewrite & .640 & 17.1\% & .930 & 5.9\% & .290 & 15.0\% & .195 & 14.8\%\\
+No descriptions & .450 & 73.6\% & .826 & 38.4\% & .266 & 57.6\% & .147 & 57.0\%\\
+\midrule
+VGC $\tau$=0.95 & .636 & 2.0\% & .902 & 16.3\% & .275 & 7.4\% & .201 & 6.3\%\\
+VGC $\tau$=0.8 & .623 & 9.1\% & .887 & 22.5\% & .269 & 10.5\% & .200 & 8.9\%\\
+VGC $\tau$=0.5 & .530 & 39.6\% & .863 & 31.7\% & .264 & 24.6\% & .183 & 22.8\%\\
+Kind-aware VGC & .621 & 9.1\% & .936 & 19.0\% & .279 & 7.3\% & .203 & 6.2\%\\
+VGC-Adapt & .622 & 9.1\% & .948 & 15.7\% & .368 & 48.3\% & .272 & 46.5\%\\
+\bottomrule
+\end{tabular}
+\caption{Accuracy and schema-token saving, mean over the five models. VGC-Adapt is the uncompressed accuracy plus its mean paired change. CF: content filling.}
+\label{tab:main}
+\end{table*}
+
+\subsection{Main comparison}
+Table~\ref{tab:main} gives the averages. On BFCL, VGC saves 15--31\% of schema tokens and sits on the upper edge of the accuracy--saving curve, above first-$k$, LLMLingua-2 and Selective-Context at the same saving; deleting every description saves more (38--57\%) but costs 12--18 points. Kind-aware VGC is the practical operating point: 16--18\% saved for about one point (Qwen-7B .945 vs .957 uncompressed; Llama-8B .883 vs .895), 2--3 points above plain VGC on 7B/8B and 4--7 on the larger models. Against prior methods VGC wins on BFCL arguments for 7B/8B (EASYTOOL is 2.5--3.5 points lower, Selective-Context 6), a gap that closes at scale. On MetaTool it loses: first-$k$, last-$k$ and Selective-Context beat budget-matched VGC by 5--8 points, and EASYTOOL keeps .640 at 17\% saved.
+
+\subsection{Does the verifier choose well?}\label{sec:verifier}
+The central question is whether \emph{which} atoms go matters. At the same saving on BFCL, deleting what the model can rebuild beats random deletion of atoms from the same pool by 4.0--8.5 points and lowest-score-first deletion by 7.7--13.7 points on 7B/8B, and beats them by 3.3--4.8 and 4.8--7.0 points on Llama-3.3-70B (Table~\ref{tab:controls}). The advantage fades on stronger Qwen models (significant on 14B only at $\tau=0.5$; within $\pm$.012 of random on 32B), where plain VGC deletes many enums and optional properties; with structure kept in both arms, VGC beats random on all three large models by 1.8--5.3 points (Holm $p\le.007$). On MetaTool and on RoTBench, clean or noisy, the choice does not matter. Strengthening the verifier changes no conclusion: re-judging every atom with Llama-3.3-70B, averaging three sampled judgements, or adding a contrastive check against the five most similar tools.
+
+\begin{table}[t]\centering\small\color{addc}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{vs.\ random} & \multicolumn{3}{c}{vs.\ lowest-first}\\
+$\tau$ & .95 & .8 & .5 & .95 & .8 & .5\\\midrule
+Qwen-7B & 4.0* & 5.4* & 6.8* & 7.7* & 9.8* & 10.8*\\
+Llama-8B & 4.7* & 4.9* & 8.5* & 10.7* & 10.2* & 13.7*\\
+Qwen-14B & 0.6 & 2.6 & 3.9 & 2.7 & 4.0 & 6.2*\\
+Qwen-32B & $-$0.1 & 0.8 & 1.0 & 0.0 & 0.3 & 1.2\\
+Llama-70B & 3.3 & 4.1* & 4.8* & 4.8* & 6.2* & 7.0*\\\bottomrule
+\end{tabular}
+\caption{BFCL argument accuracy: VGC minus each control at the same saving (points; random pooled over 3 seeds). * Holm $p<.05$. Savings 15--33\%.}
+\label{tab:controls}\end{table}
+
+\paragraph{Budget-matched pairs.} Interpolation can flatter a method that has points at different savings, so we also ran VGC with deletion in score order up to each baseline's saving (``budget-matched''). The BFCL reading holds; on MetaTool first-$k$, last-$k$ and Selective-Context beat budget-matched VGC by 5--8 points at 14--29\% saved, confirming the selection weakness directly rather than by interpolation.
+
+\paragraph{Is the judge right?} Two annotators labelled 200 (atom, regeneration) pairs blind to the judge. They agree with each other at $\kappa=.51$ (70.5\% raw agreement) and with the judge at $\kappa=.50$ and $.56$. Agreement is high for enums and defaults ($\kappa$ .62--.67 against the judge) and moderate for text (.44--.50); the weakest kind is optional properties (.10--.27), which is one more reason to decide them by rule rather than by score. A 70B judge and a three-sample judge move individual scores but not the deletion sets enough to change any accuracy conclusion.
+
+\subsection{What is redundant, and what is fragile (RQ1)}
+Parameter descriptions are the component VGC deletes most on BFCL and both RoTBench versions at every $\tau$ (52--58\% of deleted tokens on BFCL); tool descriptions are the most redundant, losing 71--95\% of their tokens on BFCL at $\tau$ 0.8--0.5. Enums and optional properties are rarely deleted (2--8\% of optional-property tokens). Redundant is not the same as safe: dropping every tool description costs BFCL nothing, but dropping every parameter description costs 8--13 points, every optional property 5--9, and every enum 3. This is why kind-aware VGC protects structure. Table~\ref{tab:kinds} gives the split by dataset: the top kind is the same for all five models in 17 of the 20 dataset$\times\tau$ cells.
+
+\begin{table}[t]\centering\small\color{addc}
+\begin{tabular}{llrrr}\toprule
+Dataset & $\tau$ & tool desc. & param desc. & opt.\ prop.\\\midrule
+MetaTool & .8 & .82 (10\%) & -- & --\\
+BFCL & .95 & .26 (38\%) & .57 (35\%) & .01 (2\%)\\
+BFCL & .8 & .35 (71\%) & .52 (43\%) & .01 (2\%)\\
+BFCL & .5 & .34 (95\%) & .58 (69\%) & .03 (8\%)\\
+RoTBench & .8 & .30 (25\%) & .32 (10\%) & .20 (5\%)\\
+Noisy RoT. & .8 & .24 (17\%) & .39 (10\%) & .17 (5\%)\\\bottomrule
+\end{tabular}
+\caption{Share of deleted tokens by kind (in brackets: share of that kind's own tokens removed), plain VGC, mean over 5 models.}
+\label{tab:kinds}\end{table}
+
+\begin{figure}[t]\centering
+\input{fig_frontier.tex}
+\caption{Change in accuracy against schema tokens saved, mean over 5 models; one dot per condition (blue: VGC variants; grey: baselines, ablations and controls; orange diamond: VGC-Adapt). Dashed line: accuracy--saving frontier.}
+\label{fig:frontier}\end{figure}
+
+\subsection{Accuracy against aggression (RQ2)}
+On BFCL and MetaTool accuracy falls as $\tau$ decreases (Table~\ref{tab:main}). On RoTBench it does not: removing optional properties together with kind-aware VGC raises accuracy by 2.9--11.4 points at 46--50\% saved in 9 of 10 model$\times$dataset cells, because the model otherwise fills optional arguments the gold call does not have. VGC-Adapt uses exactly this signal: on RoTBench the tasks where the uncompressed model invented an optional value gain a net +.29 per task when optional properties are removed, the others $-$.02. Figure~\ref{fig:frontier} shows the frontier. VGC-Adapt is on the mean accuracy--saving frontier on BFCL ($-$0.03 points at 15.7\%), RoTBench (+7.1 at 48.3\%) and noisy RoTBench (+6.9 at 46.5\%), and on each model's own frontier in 5 of 5 models on both RoTBench versions. On MetaTool, which has no parameters, the knob has nothing to act on and EASYTOOL and LLMLingua-2 hold the frontier.
+
+\subsection{Scale, noise and retrieval}
+\paragraph{Scale.} Llama-3.3-70B loses no more under VGC than Llama-3.1-8B. Qwen-14B and Qwen-32B lose more under plain VGC, and the extra loss comes from enums and optional properties: it disappears when they are kept (keepstruct or kind-aware VGC), which recovers 4--7 points. Larger models therefore make VGC's choice matter less, not its rule fail.
+\paragraph{Noisy schemas.} With corrupted names, \texttt{vgc@0.8} saves 8--10\% of tokens at no measurable cost on any model; at about 23\% saved VGC costs 1--3 points, beats first-$k$ on every model and is level with LLMLingua-2 and the prior methods. Its choice of atoms is no better than random there, consistent with the rebuild leaning on names; re-scoring the noisy atoms with clean names shown changes nothing ($-$.016 to +.002, none significant).
+\paragraph{Retrieval.} In the 199-tool MetaTool catalogue, sending only the top tools of a dense retriever saves about 95\% of tokens and raises accuracy on 7B/8B (level at scale). Kind-aware VGC on top of retrieval adds little and at scale costs 1--4 points even in its text-only form. VGC complements retrieval for argument fidelity; it does not replace it.
+
+\subsection{Familiarity and names (RQ3)}
+The target model writes each tool's description from its name alone and the judge scores it (1{,}257 tools per model). Familiarity correlates with compressibility on MetaTool (Spearman .46--.53, all five models), weakly on RoTBench (.09--.25) and BFCL ($-$.02 to .16), and does not predict which tools lose accuracy. Hiding the names (\texttt{tool\_k}) costs MetaTool 6--27 points uncompressed and makes VGC cost more on every model: 2.0--7.3 extra points on BFCL and 2.8--23.2 on MetaTool for the three large models (Holm $p\le.044$ in all 36 comparisons), more for familiar tools than unfamiliar ones. Part of what VGC deletes is rebuilt from the name (Table~\ref{tab:fam}).
+
+\begin{table}[t]\centering\small\color{addc}
+\begin{tabular}{lrrr}\toprule
+Spearman $\rho$ with & MetaTool & BFCL & RoTBench\\\midrule
+compressibility & .46 to .53 & $-$.02 to .16 & .09 to .25\\
+mean atom score & .52 to .60 & .10 to .24 & .22 to .37\\
+saved at $\tau$=.8 & .30 to .38 & .04 to .18 & .23 to .36\\
+drop at $\tau$=.8 & .05 to .16 & $-$.12 to $-$.02 & $-$.13 to .23\\\bottomrule
+\end{tabular}
+\caption{Familiarity (description written from the name, judged against the real one) against per-tool compressibility; range over 5 models.}
+\label{tab:fam}\end{table}
+
+\begin{table}[t]
+\centering\small\color{addc}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Qwen-7B} & \multicolumn{2}{c}{Llama-8B}\\
+Condition & 13 & 25 & 13 & 25\\
+\midrule
+None (success) & .383 & .341 & .347 & .320\\
+Kind-aware VGC & +1.8 & $-$0.7 & $-$0.3 & $-$1.8\\
+VGC $\tau$=0.9 & +3.0 & +1.3 & = & +0.4\\
+VGC $\tau$=0.8 & +1.4 & $-$0.1 & $-$1.5 & $-$0.1\\
+Random (matched) & +0.7 & $-$0.9 & $-$1.1 & $-$0.3\\
+Last-$k$ (matched) & +0.9 & $-$3.1 & $-$0.6 & $-$2.2\\
+VGC $\tau$=0.5 & $-$6.5* & $-$7.4* & $-$3.4 & +1.8\\
+No descriptions & $-$9.5* & $-$9.6* & $-$6.1* & $-$0.9\\
+\bottomrule
+\end{tabular}
+\caption{ToolQA, 800 easy questions, few-shot ReAct agent, catalogues of 13 and 25 tools: change in success (points) against no compression. * Holm $p<.001$. ``='': same catalogue as $\tau$=0.8.}
+\label{tab:toolqa}
+\end{table}
+
+\subsection{Generalisation}
+\paragraph{Held-out catalogue.} On 600 BFCL-style tasks with tools never used to set any threshold, rule-only VGC keeps accuracy (+0.3 and $-$1.7 points at 16.5\% and 11.4\% saved, Qwen-7B and Llama-8B) where LLMLingua-2 and last-$k$ at similar saving lose 2--5 points, and the frozen VGC-Adapt probe keeps optional properties, the correct choice for this catalogue.
+
+\paragraph{End to end (ToolQA).} A few-shot ReAct agent with ToolQA's own worked examples answers 800 easy questions over 8 domains (Table~\ref{tab:toolqa}). Uncompressed success is 32--38\%, comparable to the reported 37\% of GPT-3.5 with ReAct \ph{verify against the ToolQA paper}. VGC at $\tau$ 0.8--0.9 and kind-aware VGC change success by $-$1.8 to +3.0 points (Holm $p\ge.09$ in all 15 cells) at 1--17\% schema saving, so light compression is safe in a multi-step agent. Random deletion and last-$k$ at the same saving are equally safe, so ToolQA does not separate VGC's choice of atoms at these small savings; heavier compression costs Qwen 6.5--9.6 points. Uncompressed success varies widely by domain (Qwen-7B, 13 tools, of 100: Airbnb 74, Coffee 63, GSM8K 48, Yelp 45, DBLP 27, Agenda 24, Flights 24, SciREX 1), and failures are mostly wrong answers and the 12-call cap, not malformed calls: the agent is limited by reasoning and retrieval rather than by the schema. A zero-shot agent without worked examples reached only 9--23\% on an 80-question pilot and lost 7.5--18.8 points without descriptions, so how much a schema matters depends on how much else the prompt teaches about the tools.
+
+\subsection{Ablations and negative results}\label{sec:ablations}
+\paragraph{Iterative re-scoring.} Deleting the best atom, re-scoring the rest against the reduced schema and repeating (BFCL, 7B/8B, 753 tools) deletes slightly more than the independent rule (Qwen: 24.1\% vs 21.5\% of tokens at $\tau$ 0.8, 34.9\% vs 31.1\% at 0.5) and is not more accurate: $-$1.7 to +1.2 points at $\tau$ 0.95--0.7 (Holm $p\ge.44$) and 5.0--5.8 points worse at 0.5 ($p\le.0002$). Mutual recoverability between atoms is not what costs accuracy.
+\paragraph{Transfer.} Qwen loses 2--3 BFCL points on schemas compressed for Llama (none with text-only deletion); Llama loses nothing on Qwen's. Redundancy is model-specific, but only slightly.
+\paragraph{Behaviour-gated verifier.} Gating each atom on whether hiding it changes the model's own calls on synthetic requests was never significantly worse than budget-matched VGC (0 of 38 pairs; mean +0.9 points) but beat both VGC arms in no cell, failing its pre-registered gate.
+\paragraph{Other.} Keeping the schemas of tools already called in the conversation gives no reliable gain at any model size. Verifier-guided LLMLingua-2 (compress each description as far as the model can still rebuild it) ties LLMLingua-2 and does not beat it. On MetaTool, dense retrieval of the top tools saves 95\% of tokens and raises 7B/8B accuracy; VGC on top adds little.
+
+\section{Why the best method changes by benchmark}
+No compressor wins everywhere, and the pattern is systematic. \textbf{BFCL} scores arguments, which depend on parameter descriptions, enums and optional properties; the rebuild test measures exactly this redundancy, so kind-aware VGC wins. \textbf{MetaTool} scores selection among 199 tools, which depends on the detail that separates near-duplicates and on catalogue size; rebuilding a description from the name says nothing about whether it still separates the tool from its neighbours, so dense retrieval, EASYTOOL and Selective-Context do better. \textbf{RoTBench} scores content filling, which depends on value formats at the ends of descriptions and on not filling extra optional arguments; last-$k$ keeps the formats and removing optional properties stops the over-filling, while plain VGC keeps exactly the unusual text and optional properties it cannot rebuild. \textbf{Noisy RoTBench} corrupts names, the cue the rebuild leans on, so VGC's choice is no better than random and every method is level. The common cause is that VGC asks a proxy question (can the model rewrite this text?) rather than the question that matters (does the model still make the same call without it?). VGC-Adapt closes the RoTBench gap with one label-free knob; selection remains open.
+
+\section{Discussion and Conclusion}
+VGC's rebuild test measures argument redundancy, so it helps where the benchmark scores arguments (BFCL) and has little to offer for tool selection among near-duplicates (MetaTool), for value formats, or for noisy names, where rewrites, retrieval or block deletions do better. \paragraph{When to use VGC.} (i) Argument-heavy APIs with long parameter documentation (BFCL-like): use kind-aware VGC at $\tau\approx0.8$; expect 15--20\% fewer schema tokens for about a point. (ii) Schemas with many optional properties the model tends to fill: run the 50-request probe and remove optional properties when it fires. (iii) Large catalogues where the task is choosing a tool: retrieve first; compress the retrieved schemas lightly or not at all. (iv) Names that are opaque or corrupted: expect little from any compressor, VGC included. (v) Recompute scores for each new model; they transfer between models only approximately. Two practical rules follow: protect structure (enums, defaults, optional properties), and decide optional properties per dataset from the model's own over-filling, which a 50-request unlabelled probe does reliably. Compression is a per-model property: scores transfer imperfectly and lean on the tool's name. Future work: a selection-aware verifier for large catalogues, cost accounting of the one-off verification pass (\ph{verifier calls per tool and break-even queries}), and API models.
+
+\section*{Limitations}
+Atoms are scored one at a time; the jointly compressed schema is evaluated, but interactions are not modelled (the iterative variant did not help). Scores are certified only for the model they were computed on. The text judge is a 4B model; its agreement with two human annotators is moderate ($\kappa$ .50--.56). RoTBench clean has 175 tasks, so small differences there are within noise. All models are open models run locally with greedy decoding; API models were not evaluated. ToolQA uses only the easy split.
+
+\section*{Ethics Statement}
+Compression removes text a model is shown; a deleted constraint can lead to wrong tool calls. We report accuracy for every compressed schema and recommend protecting structure. All benchmarks are public; no personal data was used.
+\end{added}
+
+\bibliography{vgc}
+\bibliographystyle{acl_natbib}
+
+\appendix
+\section{Algorithm}
+\begin{algorithm}[h]\small
+\caption{Judged scoring of a tool's atoms}
+\begin{algorithmic}
+\REQUIRE schema $\Sigma_k$, atoms $\mathcal{U}_k=\mathrm{Atomize}(\Sigma_k)$, model $M$, judge $J$
+\FOR{$u\in\mathcal{U}_k$}
+\STATE $\hat u\leftarrow M(\Sigma_k\setminus\{u\})$ \COMMENT{closed-book, no tool access}
+\STATE $s(u)\leftarrow J(\hat u,u)$
+\ENDFOR
+\ENSURE score table $s:\mathcal{U}_k\to[0,1]$
+\end{algorithmic}
+\end{algorithm}
+\begin{algorithm}[h]\small
+\caption{Compression at aggression $\tau$}
+\begin{algorithmic}
+\REQUIRE score table $s$ for $T_k$ (Alg.~1), threshold $\tau$
+\STATE $\Sigma_k^{\mathrm{comp}}\leftarrow\Sigma_k$
+\FOR{$u\in\mathcal{U}_k$}
+\IF{$s(u)\ge\tau$} \STATE $\Sigma_k^{\mathrm{comp}}\leftarrow\Sigma_k^{\mathrm{comp}}\setminus\{u\}$ \ENDIF
+\ENDFOR
+\ENSURE $\Sigma_k^{\mathrm{comp}}$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{\texorpdfstring{\del{Peakedness} \add{Familiarity} (secondary signal).}{Familiarity (secondary signal).}} \del{Peakedness is defined in Dong et al. (2024) as a sampling-consistency statistic over repeated LLM generations; Lee et al. (2026a) apply it only to a tool's name, for schema renaming. We adopt their hyperparameters unchanged, using it only as a covariate: does a familiar name predict a more compressible schema?} \add{The target model writes each tool's description from its name alone, and the judge scores it against the real description (0--1). This replaces the peakedness statistic of \citet{dong2024generalization}; it measures the same question, whether a familiar name predicts a more compressible schema, directly. Results: \S\ref{sec:results}.}
+
+\paragraph{\add{Limitations of the scoring.}} (i) Independent ablation. Atoms are scored one at a time (Algorithm~1), so interaction effects are not captured; a compressed schema is guaranteed safe atom-by-atom, not jointly, so we also evaluate the jointly compressed schema\add{, and an iterative variant that re-scores after each deletion (it did not improve accuracy)}. (ii) Model- and threshold-specificity. $s(u)$, and hence $\Sigma_k^{\mathrm{comp}}(\tau)$ and any $\tau^\star$, are certified only for the $M$ they were computed on, and are not assumed to transfer without re-verification.
+
+\section{Atomization}\label{app:atom}
+Atomization is a \emph{partitioning} problem, and the only edit we ever apply is \emph{deletion}. This appendix states the partition (\S\ref{app:b1}), gives the partition scheme for each schema component together with the sibling that plausibly duplicates it (\del{\S??}\add{\S\ref{app:b1}}), and works a deletion trace through one tool, including the case where two cells are each individually removable but not jointly removable (\S\ref{app:b2}).
+
+\subsection{Partitioning into atoms}\label{app:b1}
+A schema $\Sigma_k$ is a nested JSON document, and atomization cuts its modifiable content into a set of disjoint, individually addressable cells, so that every deletable piece of content belongs to exactly one cell, $\mathcal{N}(\Sigma_k)=\mathcal{P}_k\uplus\mathcal{U}_k$. The protected cells $\mathcal{P}_k$ are the call contract: the tool name, the property keys, \texttt{type}, \texttt{required} and provider flags. Removing any of them changes what a syntactically valid call looks like, so they are never candidates. The deletable cells $\mathcal{U}_k$ are everything else, namely free text, enumerations, defaults, examples, advisory annotations and optional property subtrees. Partitioning matters rather than simply listing candidates, because cells must not overlap: if two candidates shared the same span, each could pass its own test while deleting both removed the information twice over.
+
+The only operator we apply is removal of one cell, $\Sigma_k^{-u}=\Sigma_k\setminus\{u\}$. Deletion keeps the reference unique, since the residual is exactly $u$ and the judge compares the reconstruction against one unambiguous target, whereas a rewrite admits many acceptable paraphrases. Deletion also cannot inject content, and it keeps savings attributable to one identified cell.
+
+Granularity follows the structure of the document. Level-0 cells are whole components and level-1 cells are the units inside them, so a description may be deleted entirely or sentence by sentence, and an enumeration may lose one literal or the whole keyword. We test coarse-to-fine, as in hierarchical delta debugging \citep{misherghi2006hdd}: when a level-0 cell is deletable its children need no test. Descriptions are cut at sentences; enumerations, defaults and constraint keywords are cut whole; optional properties are cut as entire subtrees.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llc}\toprule
+Cell & What is deleted & Level\\\midrule
+Description sentence & one sentence & 1\\
+Whole description & every sentence of it & 0\\
+Parameter description & one parameter's text & 0/1\\
+\texttt{enum} & keyword and values & 0\\
+One enum value & a single literal & 1\\
+One example & one item of \texttt{input\_examples} & 1\\
+Example subset & $k$ items of the list & 1\\
+Parameter & e.g.\ \texttt{maxLength}, \texttt{minimum} & 0\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Worked deletion trace and the joint-deletion problem}\label{app:b2}
+Scores below are illustrative rather than measured, and use $\tau=0.8$ on the \texttt{create\_event} tool of Figure~\ref{fig:method}: $u_1$ ``Use this tool to create a new event\dots'' (.92, delete), $u_2$ ``Visibility must be one of default, public or private'' (.95, delete), $u_3$ ``Does not send invitations'' (.38, keep), $u_4$ 8 of 10 examples (.88, delete), $u_5$ the enum (.93, delete; recoverable from $u_2$). For a candidate deletion set $D\subseteq\mathcal{U}_k$, the property we actually want is that every deleted cell is recoverable from what remains after the whole set is removed: $\forall u\in D: J(M(\Sigma_k\setminus D),u)\ge\tau$. The per-atom table is the special case $|D|=1$. \add{The iterative variant of \S\ref{sec:ablations} is a greedy approximation of this joint test.}
+
+\section{Reconstruction Judges}\label{app:judges}
+We formally define a judge as a function $J:(\hat u,u)\mapsto s\in[0,1]$ which scores reconstruction fidelity against ground truth. Since faithful reconstructions need not reproduce an atom lexically, we use three reconstruction judges namely exact, coverage, and semantic. \add{In our benchmarks no schema has example lists, so only the exact and semantic judges are used; the coverage judge is kept for schemas that carry \texttt{input\_examples}.}
+
+\paragraph{Exact judge.} For atoms with a structured representation (enumerations, defaults, constraint values), $u$ and $\hat u$ are normalized and compared; for set-valued atoms order is ignored: $J_{\mathrm{exact}}(u,\hat u)=\mathbf{1}[\mathrm{set}(u)=\mathrm{set}(\hat u)]$.
+
+\paragraph{Coverage judge.} For example lists, $J_{\mathrm{cov}}(E,\hat E)=|S(E)\cap S(\hat E)|/|S(E)|$ over distinct argument configurations, adapting recall and completeness from tool retrieval \citep{shi2025retrieval,hong2026islands}.
+
+\paragraph{Semantic judge.} For free text, an LLM verifier is given $u$ as the authoritative reference and $\hat u$ as the candidate and outputs a fidelity score $J_{\mathrm{sem}}(u,\hat u)\in[0,1]$, following work on information fidelity and grounded-claim verification \citep{raha2026cross,ye2026teaching}. A faithful reconstruction preserves conditions, scope, negation, quantities, units and parameter references. Because judge scores are model dependent \citep{bhat2026prompts}, we calibrate the judge against human-labeled reconstruction pairs. \add{Two annotators labelled 200 atoms (Faithful / Partial / Unfaithful). They agree with each other at Cohen's $\kappa=.51$ and with the judge at $\kappa=.50$ and $.56$ (Faithful against score $\ge0.8$); agreement is higher for enums and defaults (.62--.67) than for text atoms (.44--.50), and lowest for optional properties. Factuality metrics can misestimate system performance \citep{godbole2025verify}, which is why every threshold is also evaluated on task accuracy.}
+
+\begin{added}
+\section{Experiment inventory}
+All runs and analyses are in the project repository (branch \texttt{shashwat\_runs}, \texttt{runs/analysis/}): main comparison on 5 models $\times$ 4 datasets; random and lowest-score-first controls (3 seeds); kind ablations; kind-aware VGC $\tau$ sweep; budget-matched VGC; 70B judge; three-sample judge; contrastive verifier; transfer; opaque names; history-aware VGC; retrieval; behaviour-gated verifier; iterative re-scoring; verifier-guided LLMLingua-2; VGC-Adapt; held-out catalogue; ToolQA. Per-model tables: \ph{appendix tables per model and dataset}.
+\end{added}
+
+\end{document}
