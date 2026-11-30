@@ -51,16 +51,7 @@ Rather than treating a component as redundant merely because its removal does no
 
 \begin{figure}[t]
 \centering\small
-\fbox{\begin{minipage}{0.95\columnwidth}
-\textbf{1. Atomize} $\Sigma_k$ into atoms $u\in\mathcal{U}_k$ \hfill \textbf{420 tok}\\
-\texttt{create\_event(\dots)} \emph{name, keys: never touched}\\
-$u_1$ ``Use this tool to create\dots'' \quad $u_2$ ``Visibility is default, public, private.''\\
-$u_3$ ``Does not send invites.'' \quad $u_4$ 10 examples\\[2pt]
-\textbf{2. Hide} $u_2$, regenerate $\hat u_2=M(\Sigma_k^{-u_2})$ (closed book) $\Rightarrow$ ``visibility is default, public or private'', rebuilt from the enum.\\[2pt]
-\textbf{3. Judge fidelity} $s(u)=J(\hat u,u)\in[0,1]$. Text ($u_1$--$u_3$): compare $u$ and $\hat u$ for meaningful and faithful recovery with a semantic judge.\\[2pt]
-\textbf{4. Gate} each atom at $\tau=0.8$: $u_1$ .92 delete; $u_2$ .95 delete; $u_3$ .38 keep; $u_4$ .44 keep.\\[2pt]
-\textbf{5. Result} $u_1,u_2$ deleted; $u_3,u_4$ kept. 420 $\rightarrow$ 260 tokens, same behaviour.
-\end{minipage}}
+\includegraphics[page=1,trim=303 395 70 218,clip,width=\columnwidth]{orig_proposal.pdf}
 \caption{We measure the reconstruction fidelity of each schema component by hiding it and asking the model to reconstruct it from the remaining schema. A component is deleted only if its reconstruction is sufficiently faithful\add{. Atoms are scored independently. An iterative variant (delete the best atom, re-score the rest on the reduced schema, repeat) deletes slightly more and is no more accurate (\S\ref{sec:ablations}).}}
 \label{fig:method}
 \end{figure}
