@@ -1,0 +1,7 @@
+model,tau,tools,tools_with_dependency,share_tools,sunk_pairs,passing_rescored,share_sunk,rose,below_rescored,top_sunk_kinds
+qwen2.5_7b-instruct-q8_0,0.95,659,170,0.258,189,865,0.2185,177,1793,param_description 121; param_description_sentence 36; description 13
+qwen2.5_7b-instruct-q8_0,0.8,730,207,0.2836,245,1399,0.1751,226,1483,param_description 152; param_description_sentence 51; description 21
+qwen2.5_7b-instruct-q8_0,0.5,753,144,0.1912,172,2949,0.0583,0,0,param_description 92; param_description_sentence 51; enum_value 12
+llama3.1_8b-instruct-q8_0,0.95,678,154,0.2271,180,1005,0.1791,130,1667,param_description 100; param_description_sentence 50; description 12
+llama3.1_8b-instruct-q8_0,0.8,722,171,0.2368,212,1388,0.1527,150,1394,param_description 108; param_description_sentence 55; description 31
+llama3.1_8b-instruct-q8_0,0.5,753,131,0.174,146,2843,0.0514,0,0,param_description 76; param_description_sentence 38; enum_value 9
