@@ -194,6 +194,20 @@ def main(argv=None):
                                  len(tokenizer.encode(system)) + len(tokenizer.encode(user)) + sum(len(tokenizer.encode(x)) for _, x in task.history)]
             counts[d][c] = rows
             print(f"{args.model} {d} {c}: saves {100 * (1 - sum(r[0] for r in rows.values()) / none):.2f}% of schema tokens", flush=True)
+            if args.exp == "43r":   # the same table after dense top-k retrieval (dense<k>_nbr_rewrite), MetaTool only
+                import dataclasses
+                rank = json.loads((RUNS / "text_baselines" / "dense_retrieval.json").read_text())["ranking"]
+                for k in (5, 10):
+                    rk = {}
+                    for task in tasks[d]:
+                        sub = [t for n in rank[task.id][:k] for t in task.tools if t["name"] == n]
+                        view = dataclasses.replace(task, tools=tuple(sub))
+                        comp = [by_fp.get(ToolSchema(t).fingerprint(), t) for t in sub]
+                        system, user = messages(view, comp)
+                        rk[task.id] = [len(tokenizer.encode(tool_block(view, comp))),
+                                       len(tokenizer.encode(system)) + len(tokenizer.encode(user)) + sum(len(tokenizer.encode(x)) for _, x in view.history)]
+                    counts[d][f"dense{k}_{c}"] = rk
+                    print(f"{args.model} {d} dense{k}_{c}: saves {100 * (1 - sum(r[0] for r in rk.values()) / none):.2f}% of schema tokens", flush=True)
     if args.dry_run:
         return 0
     with (folder / ".build.lock.tmp").open("a") as lock:
