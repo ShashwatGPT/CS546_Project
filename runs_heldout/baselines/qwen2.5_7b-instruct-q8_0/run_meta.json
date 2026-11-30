@@ -224,6 +224,15 @@
         "partition": "secondary",
         "gpu": "NVIDIA H100 80GB HBM3"
       }
+    },
+    {
+      "dataset": "bfcl",
+      "condition": "vgc_crit",
+      "tasks": 600,
+      "new_tasks": 600,
+      "errors": 0,
+      "seconds": 850.6,
+      "finished": "2026-11-30T17:47:37.267062+00:00"
     }
   ],
   "server": {
@@ -241,11 +250,11 @@
       "quantization_level": "Q8_0"
     },
     "machine": {
-      "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
-      "cpu": null,
-      "memory_bytes": null
+      "platform": "macOS-26.6.1-arm64-arm-64bit",
+      "cpu": "Apple M5 Pro",
+      "memory_bytes": "25769803776"
     },
-    "git_commit": "08fa542213023c3dbb5c659a1a699f2914dcabfb",
+    "git_commit": "59805c41739cb76f44eb33d5ea9f1fc995ecc31b",
     "git_dirty": false
   },
   "settings": {
@@ -260,6 +269,6 @@
     },
     "workers": 4,
     "tokenizer": "qwen2.5",
-    "server_settings": "ollama serve: OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=2, f16 KV cache (Campus Cluster, NVIDIA H100 80GB HBM3)"
+    "server_settings": null
   }
 }
