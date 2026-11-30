@@ -1,0 +1,421 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.9cm]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xcolor}
+\definecolor{done}{RGB}{220,240,225}
+\definecolor{plan}{RGB}{120,120,120}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\title{\textbf{Graph-VGC, its alternatives, and how we measure them}\\[2pt]\large Explainer for the VGC Proposal Revisions (not part of the paper), version 2}
+\author{Shashwat Gupta and co-authors\\[-2pt]\small Status as of 2026-11-30; items marked \emph{planned} have not been run}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{1. Formulation}
+\textbf{Atoms and the per-atom score.} A tool schema $\Sigma_k$ is cut by a deterministic JSON walker into atoms $\mathcal U_k$ (a description sentence, a parameter description, an enum or one enum value, a default, or an optional property). Tool names, keys, types and required flags are never candidates. Each atom $u$ is hidden with every other atom present; the target model $M$ regenerates it closed-book, $\hat u = M(\Sigma_k\setminus\{u\})$, and a judge $J$ scores the reconstruction,
+\[
+s(u)=J(\hat u,u)\in[0,1],
+\]
+with exact match for enums and defaults and a 4B semantic judge for text. Scores are cached per (model, tool), so one scoring pass serves every threshold.
+
+\textbf{VGC (implemented, run).} Delete $u$ iff $s(u)\ge\tau$. Kind-aware VGC never deletes enums, defaults or optional properties and uses one threshold per kind (tool descriptions $\tau{=}0.8$, parameter descriptions $0.9$). The compressed schema is $\Sigma^{\rm comp}_k(\tau)=\Sigma_k\setminus\{u:s(u)\ge\tau\}$.
+
+\textbf{VGC-Adapt (implemented, run).} Kind-aware thresholds plus one dataset-level decision made by a label-free probe. The probe sends 50 unlabelled requests; a fill of an optional property is \emph{ungrounded} when its value does not appear in the request. If more than half of at least five fills are ungrounded, all optional properties are removed (key and type included). Otherwise they are kept.
+
+\textbf{Graph-VGC (planned, Exp 42).} Replace the per-atom threshold by a choice over a support graph. A directed edge $v\to u$ exists when $M$ rebuilds $u$ with $v$ present but not without it (measured with replication). One binary variable $x_u\in\{0,1\}$ keeps atom $u$ ($x_u=0$: deleted). The ILP is
+\[\begin{aligned}
+&\max_{x}\ \sum_u t(u)\,(1-x_u) &&\text{(Eq.\ 2: tokens saved)}\\
+&\text{s.t.}\ \ (1-x_u)\le r_u+\textstyle\sum_{v\in S(u)}x_v\ \ \forall u &&\text{(Eq.\ 3: support)}\\
+&\textstyle\sum_u h_u\,(1-x_u)\le H,\quad x_u=1 \text{ if } u \text{ pins a value} &&\text{(Eq.\ 4: harm budget)}
+\end{aligned}\]
+Here $r_u\in\{0,1\}$ says whether $u$ is rebuildable from the prior, $S(u)$ is the set of supporters of $u$, $t(u)$ its tokens, and $h_u$ its expected harm if dropped (Exp~5's per-atom estimate, or its kind's cost per token).
+Eq.~4 bounds expected harm, not tokens. A token budget $B$ is the same problem read the other way: fix a saving $B$ and optimise the harm (or the information loss below) along the solution path. A tool has 7 atoms on average on BFCL and 9.6 on RoTBench, so each instance is solved exactly.
+
+\textbf{Arborescence (planned).} Add a root $R$ for the protected contract and the model's prior, and choose a rooted arborescence $T$:
+\[\min_{T\ \text{rooted at}\ R}\ \sum_{(v\to u)\in T} w(v,u)\qquad \text{(Eq.\ 1)}\]
+with $w(R,u)=t(u)$ if $u$ is kept, $w(v,u)=0$ for a support edge, and $w(R,u)=0$ if $u$ is rebuilt from $R$ alone.
+Rebuilding is directional (a parameter description can rebuild its enum, not always the reverse), so the undirected MST becomes a directed minimum arborescence, solved exactly by Chu--Liu/Edmonds.
+
+\textbf{Beam search (planned, Exp 47).} Keep the $B$ best partial keep/delete assignments per atom in score order. On the Exp~37 pilot edges every tool has two choices (delete the top atom or keep it), so any beam width $B\ge 2$ is exact by construction; the test needs the Exp~42a graph.
+
+\textbf{Niceness (planned, MetaTool, Eq.\ 5).} Per description span, keep$=\alpha\cdot\text{distinct}+(1-\alpha)(1-\text{rebuild})$: a rebuildable span shared with neighbours is nice (drop it); the most distinguishing span is never dropped.
+
+\textbf{Information loss (planned, Exp 40, Eq.\ 6).} $I(u)=-\sum_{t\in u}\log p_M(t\mid\Sigma\setminus u,\text{ preceding tokens of }u)$ and $L(S)=\sum_{u\in S}I(u)$ for a deleted set $S$. A GPT-2 proxy runs on CPU; the target model's own surprisal needs one forward pass per model.
+
+\clearpage
+\definecolor{okblue}{HTML}{0072B2}
+\definecolor{okorange}{HTML}{E69F00}
+\definecolor{okgreen}{HTML}{009E73}
+\definecolor{okred}{HTML}{D55E00}
+\definecolor{oksky}{HTML}{56B4E9}
+\definecolor{okpurple}{HTML}{CC79A7}
+\definecolor{okgrey}{HTML}{888888}
+\newcommand{\facebadge}[1]{\begin{tikzpicture}[scale=0.9]\fill[#1] (0,0) circle (0.5); \fill[white] (-0.18,0.12) circle (0.07); \fill[white] (0.18,0.12) circle (0.07); \draw[white, line width=1.2pt] (-0.2,-0.14) to[out=-45,in=-135] (0.2,-0.14);\end{tikzpicture}}
+\newcommand{\cardbar}[4]{\node[fill=#1, text=#2, rounded corners=2pt, minimum width=4.6cm, minimum height=0.7cm, font=\small] at (#3) {#4};}
+\newcommand{\cardthrown}[2]{\node[draw=okgrey, dashed, text=okgrey, rounded corners=2pt, minimum width=4.6cm, minimum height=0.7cm, font=\small] at (#1) {#2 (thrown away)};}
+
+\section*{Graph-VGC as a story (illustrative, not run)}
+{\Large\noindent\textbf{The big idea:} throw away as many pieces of a tool's instructions as we safely can. Keep any piece that another piece depends on.}
+
+\noindent Everything here is an invented example. The numbers are made up, nothing has been run yet, and the maths is in the box at the end of this section.
+
+\subsection*{Step 1: the tool card}
+\begin{center}
+\begin{tikzpicture}[font=\normalsize]
+\draw[line width=1.5pt, rounded corners=8pt, fill=gray!6] (0,0) rectangle (11,14.2);
+\node[fill=okgreen, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,13.0) {\textbf{Name:} \texttt{book\_flight}\\[2pt]\small must keep};
+\node[fill=okgreen, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,11.4) {\textbf{Required fields:} origin, destination, date\\[2pt]\small must keep (the names stay)};
+\node[fill=okblue, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,9.8) {\textbf{Tool description:} ``Book a flight between two cities''\\[2pt]\small can be thrown away $\cdot$ 14 tokens};
+\node[fill=okblue, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,8.2) {\textbf{origin:} ``departure city''\\[2pt]\small can be thrown away $\cdot$ 6 tokens};
+\node[fill=okblue, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,6.6) {\textbf{destination:} ``arrival city''\\[2pt]\small can be thrown away $\cdot$ 6 tokens};
+\node[fill=okblue, text=white, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,5.0) {\textbf{date:} ``travel date, YYYY-MM-DD''\\[2pt]\small can be thrown away $\cdot$ 8 tokens};
+\node[fill=okorange, text=black, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,3.4) {\textbf{cabin\_class:} economy or business\\[2pt]\small optional extra $\cdot$ 5 tokens};
+\node[fill=okorange, text=black, rounded corners=4pt, text width=9.2cm, align=center, minimum height=1.2cm] at (5.5,1.8) {\textbf{seat\_preference:} ``window or aisle''\\[2pt]\small optional extra $\cdot$ 7 tokens};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{\textcolor{okgreen}{Green}} = must keep. \textbf{\textcolor{okblue}{Blue}} = can be thrown away. \textbf{\textcolor{okorange}{Orange}} = optional extra. A \emph{token} is a small piece of a word that the model reads. The name and required fields (20 tokens) always stay. The whole card is 66 tokens.
+
+\subsection*{Step 2: who helps whom}
+\begin{center}
+\begin{tikzpicture}[>=stealth, line width=3pt, font=\large]
+\node[circle, fill=okblue, text=white, minimum size=3.2cm, align=center, font=\large\bfseries] at (4,4) {Tool\\description};
+\node[circle, fill=oksky, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (0.8,0) {origin};
+\node[circle, fill=oksky, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (7.2,0) {destination};
+\node[circle, fill=gray!30, text=black, minimum size=2.2cm, align=center, font=\large\bfseries] at (4,-3) {date};
+\draw[->, okgreen] (3.0,2.75) -- (1.48,0.86);
+\draw[->, okgreen] (4.99,2.75) -- (6.52,0.86);
+\node[font=\normalsize\bfseries, text=okgreen] at (1.2,2.6) {helps a lot};
+\node[font=\normalsize\bfseries, text=okgreen] at (6.9,2.6) {helps a bit};
+\node[font=\normalsize, text=black, align=center, text width=7cm] at (4,-5.2) {The date has no helper arrow and is too risky to drop, so it stays.};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Caption:} If the description stays, the model can rebuild the origin field on its own, so origin can go.
+
+\subsection*{Step 3: the solver plays a game}
+\noindent\textbf{Budget:} you may throw away at most 19 of the 66 tokens (30\% of 66 is 19.8).
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[fill=gray!15, rounded corners=3pt] (0,0) rectangle (15,0.9);
+\fill[okorange] (0,0) rectangle (4.5,0.9);
+\node[font=\bfseries] at (2.25,0.45) {30\%};
+\node[font=\bfseries] at (10.5,0.45) {the rest must stay};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[font=\small, line width=1pt]
+% Panel 1: start
+\draw[rounded corners=6pt, fill=gray!5] (0,0) rectangle (5.4,7.4);
+\node[font=\bfseries] at (2.7,7.0) {1. Start: keep all};
+\cardbar{okblue}{white}{2.7,6.0}{tool description $\cdot$ 14};
+\cardbar{okblue}{white}{2.7,5.1}{origin $\cdot$ 6};
+\cardbar{okblue}{white}{2.7,4.2}{destination $\cdot$ 6};
+\cardbar{okblue}{white}{2.7,3.3}{date $\cdot$ 8};
+\cardbar{okorange}{black}{2.7,2.4}{cabin class $\cdot$ 5};
+\cardbar{okorange}{black}{2.7,1.5}{seat preference $\cdot$ 7};
+\node[font=\bfseries] at (2.7,0.5) {saved 0 of 66};
+% Panel 2: best
+\draw[rounded corners=6pt, fill=gray!5] (5.8,0) rectangle (11.2,7.4);
+\node[font=\bfseries] at (8.5,7.0) {2. Best choice};
+\cardbar{okblue}{white}{8.5,6.0}{tool description $\cdot$ 14};
+\cardthrown{8.5,5.1}{origin $\cdot$ 6};
+\cardthrown{8.5,4.2}{destination $\cdot$ 6};
+\cardbar{okblue}{white}{8.5,3.3}{date $\cdot$ 8};
+\cardbar{okorange}{black}{8.5,2.4}{cabin class $\cdot$ 5};
+\cardthrown{8.5,1.5}{seat preference $\cdot$ 7};
+\node[font=\bfseries, text width=5cm, align=center] at (8.5,0.5) {saved 19 of 66 (29\%)};
+% Panel 3: bad
+\draw[rounded corners=6pt, fill=gray!5] (11.6,0) rectangle (17.0,7.4);
+\node[font=\bfseries] at (14.3,7.0) {3. Bad choice};
+\cardthrown{14.3,6.0}{tool description $\cdot$ 14};
+\cardthrown{14.3,5.1}{origin $\cdot$ 6};
+\cardthrown{14.3,4.2}{destination $\cdot$ 6};
+\cardbar{okblue}{white}{14.3,3.3}{date $\cdot$ 8};
+\cardbar{okorange}{black}{14.3,2.4}{cabin class $\cdot$ 5};
+\cardbar{okorange}{black}{14.3,1.5}{seat preference $\cdot$ 7};
+\node[font=\bfseries, text width=5cm, align=center] at (14.3,0.5) {saved 26: over budget, breaks 2 arrows};
+\node[text=okred] at (16.55,5.1) {\Large\bfseries X};
+\node[text=okred] at (16.55,4.2) {\Large\bfseries X};
+\end{tikzpicture}
+\end{center}
+\noindent The solver wants the biggest saving that breaks no arrow and stays inside the budget. In panel 2 the origin, the destination and the seat preference go: 19 tokens, inside the limit. The description stays, so the origin and destination can still be rebuilt from it. In panel 3 the origin and destination lose their helper (red X): that is not allowed, and it is also over budget (26 tokens).
+
+\subsection*{Step 4: three helpers, three promises}
+\begin{center}
+\begin{minipage}[t]{0.31\linewidth}\centering
+\facebadge{okblue}\\[4pt]
+{\large\bfseries\textcolor{okblue}{Exact planner (ILP)}}\\
+Tries every combination and picks the best one.\\[3pt]
+\textbf{Promise:} always the best (for the rules we wrote).\\[3pt]
+\textbf{What to expect:} the best answer every time, but slow on huge tools, so it needs a time limit.\\[3pt]
+\textit{Result: planned (Exp 42b).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering
+\facebadge{okgreen}\\[4pt]
+{\large\bfseries\textcolor{okgreen}{Tree builder (Chu--Liu)}}\\
+Builds a family tree of who-helps-whom and cuts branches.\\[3pt]
+\textbf{Promise:} the best tree.\\[3pt]
+\textbf{What to expect:} fast. The first tree can break arrows, so it must be repaired: in our story it saves 21\%, not 29\%.\\[3pt]
+\textit{Result: planned (Exp 42b).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering
+\facebadge{okpurple}\\[4pt]
+{\large\bfseries\textcolor{okpurple}{Greedy walker (beam)}}\\
+Walks down the list in order and keeps its best few paths.\\[3pt]
+\textbf{Promise:} good enough, not always the best.\\[3pt]
+\textbf{What to expect:} with 2 paths it finds the same set as the exact planner before the budget cap. Exp 47 compares widths 1 to 16 with the exact answer.\\[3pt]
+\textit{Result: planned (Exp 47).}
+\end{minipage}
+\end{center}
+
+\noindent\fbox{\begin{minipage}{0.96\linewidth}\small\textbf{Results placeholder (planned).} No run exists yet for Exp 42a, 42b or 47. A table of real saving and harm numbers will go here once those runs finish. Until then, every number on these pages is illustrative.\end{minipage}}
+
+\subsection*{For the maths (optional)}
+\noindent\fbox{\begin{minipage}{0.96\linewidth}\small
+\textbf{ILP (exact planner).} $x_u=1$ means keep. Maximise $\sum_u(\text{own}_u-\lambda h_u)(1-x_u)$ subject to: $(1-x_u)\le\sum_{v\in S(u)}x_v$ for every piece $u$ that has helpers ($S(u)$ is its helper set); and $x_u=1$ for every locked piece (name, required fields, enum). Here $h_u=r_u+10^{-3}\,\text{own}_u(1-s_u+0.05)$. $\lambda$ is set so the saving hits the target. The budget is a row $\sum_u\text{own}_u(1-x_u)\le 19.8$. Without it, at $\lambda=60$ the best set is $\{$\texttt{a1},\texttt{a6}$\}$, saving $21/66$, which is over budget. With the budget row the best set is $\{$\texttt{a2},\texttt{a3},\texttt{a6}$\}$: saving $19/66=28.8\%$, raw harm $0.12$. The code bisects $\lambda$ towards the target share rather than applying a hard cap, so it can overshoot (here to $31.8\%$).\\[3pt]
+\textbf{Helper edges.} Kept when the drop is above 0.2 in at least 2 of 3 samples. Weights: a1$\to$a2 $0.42$ (3 of 3), a1$\to$a3 $0.35$ (2 of 3).\\[3pt]
+\textbf{Tree (Chu--Liu/Edmonds).} Root $R$. Keep-edge $R\to u$ costs own$_u$; rebuild edges cost $0$. The uncapped tree deletes \texttt{a1,a2,a3}: depth 2, saving $26/66=39.4\%$, but it breaks Eq.~3. The code's default \texttt{cap=1} repair keeps \texttt{a2} and \texttt{a3}: saving $14/66=21.2\%$.\\[3pt]
+\textbf{Beam, $k=2$.} Each step keeps the 2 best feasible sets. It ends at $\{$\texttt{a1},\texttt{a6}$\}$, the same as the ILP without the budget row; the cap is applied afterwards. On this sample $k=1$ also finds it.\\[3pt]
+\textbf{Code.} \texttt{examples/solve\_exp42.py}: \texttt{solve\_exact}, \texttt{solve\_pulp}, \texttt{solve\_arb}, \texttt{solve\_beam}; edges from \texttt{examples/score\_exp42\_edges.py}.
+\end{minipage}}
+\clearpage
+
+\section*{2. Pipeline}
+\begin{center}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,minimum width=2.45cm,minimum height=0.95cm,font=\footnotesize,fill=done},
+  pl/.style={box,fill=white,draw=plan,dashed,text=plan},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box] (sch) at (0,0) {Schema\\$\Sigma_k$};
+\node[box] (atm) at (3.2,0) {Atoms $\mathcal U_k$\\(JSON walker)};
+\node[box] (reg) at (6.4,0) {Regenerate $\hat u$\\(model $M$, closed-book)};
+\node[box] (jud) at (9.6,0) {Judge $J$\\(4B; exact for enums)};
+\node[box] (sco) at (12.8,0) {Scores $s(u)$\\(cached per tool)};
+\node[pl] (edg) at (12.8,-2.4) {Support edges $v\!\to\!u$\\(Exp 42a)};
+\node[draw,rounded corners=2pt,align=center,minimum width=2.45cm,minimum height=1.3cm,font=\footnotesize,fill=done] (sol) at (9.6,-2.4) {Solver at budget $B$ / $H$\\[1pt]\textbf{done:} threshold $\tau$, kind-aware\\[0pt]\textcolor{plan}{planned: ILP, arborescence, beam}};
+\node[box] (cmp) at (6.4,-2.4) {Compressed schema\\$\Sigma^{\rm comp}_k$};
+\node[box] (mod) at (3.2,-2.4) {Model $M$\\(tool calls)};
+\node[box] (met) at (0,-2.4) {Metric\\accuracy, tokens saved};
+\draw[arr] (sch)--(atm); \draw[arr] (atm)--(reg); \draw[arr] (reg)--(jud); \draw[arr] (jud)--(sco);
+\draw[arr,plan,dashed] (sco)--(edg);
+\draw[arr] (sco)--(sol);
+\draw[arr] (edg)--(sol);
+\draw[arr] (sol)--(cmp); \draw[arr] (cmp)--(mod); \draw[arr] (mod)--(met);
+\end{tikzpicture}}
+\end{center}
+\noindent\footnotesize Green = implemented and run; dashed grey = planned (not run). A regeneration and a judge call per text atom; pair scoring (Exp~42a) adds two calls per scored pair.\normalsize
+
+\section*{3. Retrieve + ILP (ToolQA) and the MetaTool variants}
+\textbf{Retrieve then ILP (ToolQA).} \emph{Done:} the MetaTool retrieval step (Exp 48, step 1; 1000 queries, dense top-$k$) shows that after retrieval no stored arm is lossless. The best oracle over the stored arms saves 4--15\% of the retrieved tokens (25--41\% at $k{=}10$; Qwen-7B dense top-10: 33.5\%, \texttt{runs/analysis/exp48\_bound.csv}). The few-shot ToolQA agent without an ILP runs for 7B and 8B: $n=800$ per cell (Section 6.7). \emph{Planned:} Exp 48b, an ILP over the top-$k$ retrieved schemas of ToolQA's 25-tool catalogue. The MetaTool part was dropped.
+
+\textbf{MetaTool variants.} \emph{Done:} VGC at $\tau{=}0.8$ changes selection accuracy by $-0.001$ to $-0.033$ across the five models (Table 1 of the paper); EASYTOOL changes it by $+0.026$ on Llama-8B and is within noise elsewhere; dense top-$k$ retrieval raises it (Qwen-7B: $+0.051$ at $k{=}5$, $+0.077$ at $k{=}10$, sign test $p\le.001$). Neighbour-conditioned rewrite on Qwen-7B: $+0.010$, $p=.39$ (not significant; \texttt{exp43\_49\_eval.md}). \emph{Planned:} the Llama-8B evaluation of the rewrite arm, niceness (Eq.\ 5), the graph/ILP on MetaTool (not run), and protect-structure (dropped: it saves $\le$0.5\% of MetaTool tokens).
+
+\section*{4. Metrics}
+\textbf{Statistics, checked against the runs.} Bootstrap 95\% intervals exist: percentile bootstrap with 2000 resamples for every accuracy (\texttt{vgc/stats.py: bootstrap\_ci}; columns \texttt{selection\_lo/hi}, \texttt{cf\_lo/hi}, \texttt{arguments\_lo/hi}), and a paired bootstrap with 10,000 resamples for every change $\Delta$ against \texttt{none} (\texttt{delta\_lo/hi}). Exact McNemar (two-sided binomial on the discordant pairs, equivalent to a sign test on gained/lost) is in \texttt{summary.csv} as \texttt{mcnemar\_p}; these p-values are \emph{uncorrected}. A sign-flip permutation test exists only in the E18 scripts (\texttt{examples/e18\_paired.py}). Holm correction is applied in those scripts, in the held-out (Exp 26) and ToolQA analyses, and in the history and new-condition analyses, but not in \texttt{summary.csv}.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{p{2.6cm}p{3.9cm}p{4.9cm}p{4.2cm}}\toprule
+Metric & Why, and the hypothesis & Observed (n; test) & Status\\\midrule
+MetaTool selection accuracy & Tests whether compression keeps the cues that separate 199 tools. H: VGC does not improve selection (its test ignores neighbours). & Qwen-7B none $0.587$ [0.556, 0.617]; VGC $\tau$0.8 $\Delta=-0.033$ (raw $p=.004$). $n=1000$; exact McNemar, bootstrap interval. & Done (5 models).\\
+BFCL argument accuracy & Checks argument fidelity, the main place VGC's rebuild test should bite. H: kind-aware keeps accuracy within about one point at 15--20\% saved. & Kind-aware $\Delta=-1.2$ at 19.0\% saved (mean of 5 models). VGC $\tau$0.8 $\Delta$ from $-0.032$ to $-0.087$; $n=600$. & Done.\\
+RoTBench content filling & Checks value formats and over-filling of optional arguments. H: removing optional properties raises accuracy. & Clean $n=175$: removing optional properties $\Delta=+0.03$ to $+0.11$ at 47--50\% saved; noisy $n=1225$: $+0.06$ to $+0.08$. Bootstrap intervals in \texttt{cf\_lo/hi}. & Done.\\
+Schema tokens saved & The cost side. Counted with each model's own tokenizer, relative to \texttt{none}; deterministic, no interval. H: 15--25\% saved at about one point. & VGC $\tau$0.8: BFCL 20--25\%, MetaTool 5--14\%, RoTBench 10--11\%, noisy RoTBench 8--10\%. & Done.\\
+ToolQA success & End-to-end few-shot ReAct agent on 13- and 25-tool catalogues; checks that compressed tool use still succeeds. H: no detectable loss at light savings. & 7B: VGC $\tau$0.8 $\Delta=+0.014$ (catalogue A) and $-0.001$ (B, Holm $p=1$); 8B: $-0.015$ and $-0.001$. $n=800$ per cell; Holm $p$ in \texttt{exp\_toolqa\_react.csv}. & Done for 7B/8B; 14B, 32B, 70B planned.\\\bottomrule
+\end{tabular}
+\end{table}
+\textbf{Correction of the thread reply.} The reply in thread a314ecf5 says ``bootstrap 95\% intervals and McNemar or sign-flip tests, Holm-corrected''. The intervals are bootstrap intervals, as stated. But Holm correction is not applied to the \texttt{summary.csv} p-values, and the sign-flip test appears only in the E18 analysis. Use: bootstrap intervals; exact McNemar; sign-flip where the E18 scripts run it; Holm correction in the named analyses.
+
+\clearpage
+\section{Common pipeline (exact)}\label{sec:common}
+\subsection{Atomisation}
+\textbf{Procedure.} A deterministic JSON walker (\texttt{vgc/tool\_atomizer.py}) visits each tool. Per schema node it creates: a description atom (\texttt{description}, split into \texttt{description\_sentence} children at sentence ends, with the abbreviation list in \texttt{config}); an \texttt{enum} atom with one \texttt{enum\_value} child per value (only when there are more than one value); a \texttt{default} atom; and for each property not in the parent's \texttt{required} list an \texttt{optional\_property} atom whose own description, enum and default are its children.
+\textbf{Protected (never an atom).} The tool name, every property key, every \texttt{type}, the \texttt{required} list, and required properties themselves. A required property's description, enum and default are atoms, its key and type are not. The docstring names no separate provider flags, so none are protected beyond these.
+\textbf{Inputs/outputs.} In: a tool schema (JSON). Out: a list of \texttt{Atom(path, kind, level, parent, span)}; sibling atoms never overlap, so a deletion set is reduced to its coarsest members.
+\textbf{Hyperparameters.} Sentence-abbreviation list (\texttt{e.g}, \texttt{i.e}, \texttt{vs}, \ldots); none of them is a tuning parameter.
+\textbf{Where.} \texttt{vgc/tool\_atomizer.py}, \texttt{vgc/core.py}. \textbf{Status:} done for all five benchmarks; the same walker produces the 11,349 held-out atoms.
+
+\subsection{Closed-book regeneration (the rebuild)}
+\textbf{Procedure.} For each atom $u$ of a tool, the masked schema $\Sigma_k\setminus\{u\}$ is shown: $u$ is replaced by a marker \texttt{[MASK:\{kind\}]}, and a text atom keeps its first $\lceil 0.15\,n\rceil$ words ($n$ its word count, at least one) before the marker. The prompt (\texttt{vgc/prompts.py}) gives the tool definition as JSON, names the location of the piece (for example \texttt{`parameters.properties.unit.enum[1]`}), describes the kind, and asks for the reply in a fixed shape: plain text for descriptions, a JSON list for enums, a JSON value for values and defaults, and a JSON object (with the fields it can infer) for optional properties. The model may not call tools or browse. Decoding is greedy: temperature $0$, at most 2,048 tokens (\texttt{local\_max\_tokens}), on Ollama 0.40.8.
+\textbf{Maths.} $\hat u=M(\Sigma_k\setminus\{u\})$, the closed-book reconstruction.
+\textbf{Inputs/outputs.} In: masked schema, atom, kind. Out: a reconstruction $\hat u$ (text, list, value or object), stored with its usage in \texttt{runs/vgc/<model>/regenerations.jsonl}; an unparsable reply is retried once and then counted as a failure.
+\textbf{Status:} done for the five models on all five benchmarks.
+
+\subsection{Judge and the score matrix}
+\textbf{Procedure.} \texttt{FidelityJudge} dispatches each atom (\texttt{vgc/judges.py}):
+\begin{itemize}\itemsep1pt
+\item text atoms (descriptions and sentences): a semantic judge, the 4B model \texttt{qwen3.5:4b} (\texttt{local\_judge\_model}, reasoning effort \texttt{none}, greedy). The prompt gives the original text as reference and $\hat u$ as candidate, as untrusted data, and asks for \texttt{\{"score": s, "reason": ...\}} with $s\in[0,1]$; identical text scores 1 without a call;
+\item enums and defaults: an exact judge. An enum is an unordered set equality; a default is JSON equality (booleans are not numbers);
+\item optional properties: a deterministic coverage judge, not an exact match: the \texttt{type} earns no credit, each other field of the reference counts equally, a missing or wrong field scores 0 for that field, and extra fields are penalised.
+\end{itemize}
+\textbf{Failure rule.} An unparsable or out-of-range judge reply scores 0, so the atom is kept (conservative); the count is stored as \texttt{judge\_failures}.
+\textbf{Maths.} $s(u)=J(\hat u,u)\in[0,1]$ (the paper's Section~3 definition).
+\textbf{Caching.} Scores are stored per (model, tool fingerprint) in \texttt{runs/vgc/<model>/scores.jsonl}, one row per tool with its atoms, scores, judgements and usage. One pass serves every $\tau$, every variant and every benchmark that reuses the tool. The score matrix is therefore $S\in[0,1]^{\text{tools}\times\text{atoms}}$ per model.
+\textbf{Cost.} At most two model calls per atom (regeneration and, for text atoms, the judge); about 61,000 atoms for Qwen-7B over the four benchmarks (most are noisy RoTBench variants), about 3 hours per model for the 11,349 held-out atoms on one H100 (paper, Section~6).
+\textbf{Status:} done. Variants of the judge (70B, three-sample) are in Section~\ref{sec:variants}.
+
+\section{VGC variants, one by one}\label{sec:variants}
+Every variant below is a rule on the same score matrix (or on other score tables), so each one can be checked against stored data. For each: procedure, maths, inputs and outputs, hyperparameters, repository location, status and the result from \texttt{runs/}. Savings and accuracy changes in the results are means over the stored models (\texttt{n} in the table of Section~\ref{sec:metrics}).
+
+\subsection{Plain VGC}
+\textbf{Procedure.} Delete atom $u$ iff $s(u)\ge\tau$. Passing atoms are reduced to the coarsest ones: if a whole description passes, its sentences are not deleted separately (a passing parent covers its children). If every child of a parent passes but the parent does not, the child with the lowest score is kept (\texttt{spare\_weakest\_child}), so that some trace of the parent remains.
+\textbf{Maths.} $\Sigma^{\rm comp}_k(\tau)=\Sigma_k\setminus\{u\in\mathcal U_k: s(u)\ge\tau\}$ (coarsest, with the spare rule). The grid is $\tau\in\{0.95,0.9,0.8,0.7,0.5\}$ for evaluation.
+\textbf{Inputs/outputs.} In: $S$, $\tau$. Out: a compressed schema per tool, \texttt{runs/vgc/<model>/compressed\_tools\_extra*.json}, and token counts.
+\textbf{Hyperparameters.} $\tau$ only.
+\textbf{Where.} \texttt{vgc/core.py} (\texttt{deletions\_at}), \texttt{examples/score\_vgc.py} (compress phase), \texttt{examples/build\_tier1.py}.
+\textbf{Status:} done. \textbf{Result (mean over five models):} saving and accuracy change at $\tau$ 0.8 are 9.1\%/$-1.8$ (MetaTool), 22.5\%/$-6.1$ (BFCL), 10.5\%/$-2.9$ (RoTBench), 8.9\%/$-0.3$ (noisy RoTBench).
+
+\subsection{Text-only VGC}
+\textbf{Procedure.} Plain VGC restricted to free-text atoms (\texttt{VGC\_TEXT\_KINDS}: description, description sentence, parameter description, parameter sentence). Enums, defaults and optional properties are untouched.
+\textbf{Maths.} As plain VGC with the eligibility set $E=\{u: \text{kind}(u)\in\text{text kinds}\}$.
+\textbf{Where.} \texttt{vgc/baselines.py} (\texttt{vgc\_text@$\tau$}), \texttt{examples/run\_baselines.py}. \textbf{Status:} done (MetaTool stored for 3 models, the rest for 5). \textbf{Result:} at $\tau$ 0.8, BFCL 21.6\%/$-2.3$, RoTBench 8.9\%/$-1.7$, noisy 7.6\%/$-0.2$. The transfer result (Section~\ref{sec:variants}) shows that its deletion sets transfer between Qwen and Llama at no cost.
+
+\subsection{Kind-aware VGC (A and B)}
+\textbf{Procedure.} Enums, enum values, defaults and optional properties are never deleted. Free-text atoms use one threshold per kind, and the same coarsest and spare rules apply. Two settings are stored: \textbf{A}, descriptions $0.5$ and parameter descriptions $0.9$; \textbf{B}, descriptions $0.8$ and parameter descriptions $0.9$.
+\textbf{Maths.} $\Sigma^{\rm comp}=\Sigma_k\setminus\{u: \text{kind}(u)\in\{\text{desc}\}\wedge s(u)\ge\tau_d\}\setminus\{u:\text{kind}(u)\in\{\text{param}\}\wedge s(u)\ge\tau_p\}$, with $(\tau_d,\tau_p)=(0.8,0.9)$ for B and $(0.5,0.9)$ for A (\texttt{KIND\_TAUS} in \texttt{examples/build\_tier1.py}).
+\textbf{Where.} \texttt{examples/build\_tier1.py}, condition names \texttt{vgc\_kind\_a}, \texttt{vgc\_kind\_b}. \textbf{Status:} done. \textbf{Result:} B: BFCL 19.0\%/$-1.2$, RoTBench 7.3\%/$-1.8$, noisy 6.2\%/$+0.0$, MetaTool 9.1\%/$-1.9$. A: descriptions at 0.5 lose much more on MetaTool (39.6\%/$-11.2$).
+
+\subsection{Kind ablations: protect sets}
+\textbf{Procedure.} Four protect sets, each with the rule of plain VGC on the unprotected kinds:
+\begin{itemize}\itemsep1pt
+\item none: plain VGC (\texttt{vgc@$\tau$}); enums, defaults and optional properties are deletable;
+\item structure kept: \texttt{vgc\_keepstruct@$\tau$}; enum, enum value and default are never deleted (\texttt{STRUCT\_KINDS}); optional properties stay deletable (their content, key and type are then kept by the rule);
+\item enums only, and enums with defaults: \emph{not stored} (planned);
+\item all structure: kind-aware B (\texttt{vgc\_kind\_b}), which also never deletes optional properties and uses per-kind thresholds.
+\end{itemize}
+\textbf{Maths.} The protected set $P$ removes atoms from the eligible set: $E=\mathcal U_k\setminus P$, then the plain rule on $E$.
+\textbf{Result.} At $\tau$ 0.8 on BFCL: none 22.5\%/$-6.1$; structure kept (enum, value, default) 21.7\%/$-2.3$; all structure (kind-aware B) 19.0\%/$-1.2$. On RoTBench: none 10.5\%/$-2.9$; kind-aware B 7.3\%/$-1.8$. \textbf{Status:} done for the two stored sets; enums-only and enums-with-defaults planned.
+\textbf{Kind drops (RQ1 ablation).} \texttt{drop\_<kind>} deletes every atom of one kind with no threshold. On BFCL: dropping parameter descriptions 27.0\%/$-12.0$; enums 2.4\%/$-3.1$; defaults 0.7\%/$-1.0$; optional properties 11.7\%/$-9.0$. On RoTBench, dropping optional properties gives 28.2\%/$+1.0$. Done (\texttt{vgc/baselines.py}).
+
+\subsection{Budget-matched VGC}
+\textbf{Procedure.} Delete atoms in score order (highest first) until the dataset's schema saving is $s$. Text-only: description atoms in score order (\texttt{vgcs\_text@$s$}). Kind-aware: order by score minus the kind's kind-aware threshold (\texttt{vgcs\_kind\_b@$s$}). Each tool starts at the step nearest its own target, then single steps until the dataset's saving is within 0.1 pp; achieved savings must be within 0.5 pp.
+\textbf{Savings $s$:} RoTBench and noisy RoTBench $0.11/0.22/0.33$, MetaTool $0.14/0.29$, BFCL $0.07/0.13$.
+\textbf{Where.} \texttt{examples/build\_next\_round.py} (\texttt{match\_dataset}). \textbf{Status:} done for MetaTool at $s=0.29$ (five models); other savings are in the same script.
+\textbf{Result (MetaTool, $s=0.29$):} text-only 29.0\%/$-10.1$; kind-aware 29.0\%/$-7.4$. The paper's statement that first-$k$, last-$k$ and Selective-Context beat budget-matched VGC by 5--8 points at 14--29\% saved refers to this comparison.
+
+\subsection{Iterative re-scoring}
+\textbf{Procedure.} Delete the highest-scoring atom, re-score the remaining atoms against the reduced schema with the same model and judge, and repeat until no atom scores at least 0.5. Compared with plain VGC at the same $\tau$ grid, paired by task, with Holm correction.
+\textbf{Maths.} Greedy on re-scored values $s^{(t)}(u)$ at each step $t$.
+\textbf{Where.} \texttt{examples/exp33\_greedy.py}; table \texttt{vgc\_greedy@$\tau$}. \textbf{Status:} done for BFCL (two models stored).
+\textbf{Result (BFCL, two models):} at $\tau$ 0.8, 22.3\%/$-3.9$ (greedy) against plain VGC 22.5\%/$-6.1$ averaged over five models. The paper's Section~6.8 gives the matched comparison: deletes slightly more, not more accurate.
+
+\subsection{Behaviour-gated verifier (VGC-CEE)}
+\textbf{Procedure.} For each tool the target model writes $Q$ synthetic user requests from the full schema, and answers each with the full schema: those parsed calls are the reference. Hiding a set $D$ and replaying the same requests gives the harm of $D$, the share of requests whose parsed call differs (exact match, no judge). Harm is estimated per atom by adaptive group testing over the eligible atoms (the kind-aware kinds): test the whole eligible set; if no call changes, every atom inside has harm 0; otherwise split in two and test each half, down to single atoms. Coarse atoms are tested first; the sentences of a coarse atom with harm $>0$ are tested separately. The deletion order is lowest harm per token first, under VGC's parent and child rules, matched to the saving $s$.
+\textbf{Maths.} $h(D)=\frac{1}{Q}\sum_q \mathbf 1[\text{call}_q(\Sigma\setminus D)\neq \text{call}_q(\Sigma)]$.
+\textbf{Where.} \texttt{vgc/cee.py}, \texttt{examples/score\_cee.py}, \texttt{examples/build\_cee.py}, \texttt{examples/build\_rule\_only.py}. Named \texttt{vgccee@$s$} (rule-only) and VGC-CEE (behavioural) in the plots.
+\textbf{Status:} the gate is \emph{incomplete}: \texttt{runs/analysis/exp16\_gate.txt} has 38 rows, 2 pairs missing (RoTBench noisy, Qwen-7B), 0 significantly worse, and no cell where it beats both budget-matched arms. The paper's ``0 of 38 pairs'' refers to the stored rows; the two missing pairs must be completed before the claim is final.
+
+\subsection{Contrastive check (MetaTool)}
+\textbf{Procedure.} For each tool, up to $Q$ of its MetaTool queries are asked with the tool's schema missing one atom and the five most similar tools intact (BM25 over name and description words, $k_1=1.5$, $b=0.75$). An atom passes only if every query is answered correctly. A query the model gets wrong even with the full schema is uninformative, so the atom is kept. Only atoms VGC could delete at the lowest $\tau$ are tested.
+\textbf{Where.} \texttt{examples/score\_contrast.py}; table \texttt{vgc\_contrast@$\tau$}. \textbf{Status:} done for two models.
+\textbf{Result (two models):} at $\tau$ 0.8, MetaTool 3.6\%/$-0.5$.
+
+\subsection{70B judge and three-sample judge}
+\textbf{70B judge.} The same atoms and regenerations re-judged by \texttt{llama3.3:70b-instruct-q4\_K\_M}; only Step~3 changes (\texttt{scores\_j70b.jsonl}, \texttt{examples/e15b\_judge.py}; table \texttt{vgc\_j70b@$\tau$}).
+\textbf{Three-sample judge.} Each atom judged three times at temperature $0.7$ with seeds $1$--$3$, scores averaged (\texttt{examples/e11\_k3.py}, \texttt{score\_vgc.py --samples 3}; table \texttt{vgc\_k3@$\tau$}).
+\textbf{Status and result.} Done for two models only. At $\tau$ 0.8: 70B judge MetaTool 21.7\%/$-2.4$, BFCL 26.2\%/$-5.5$, RoTBench 17.2\%/$-4.6$; three-sample MetaTool 4.9\%/$-1.7$, BFCL 18.8\%/$-3.3$, RoTBench 9.0\%/$-2.0$. The paper's Section~6.2 reads these as ``move individual scores, not the conclusions''.
+
+\subsection{Transfer across models}
+\textbf{Procedure.} The deletion set computed from a donor model's scores is applied to a recipient: Qwen-14B and Qwen-32B deletion sets to Qwen-7B (\texttt{xq14\_*}, \texttt{xq32\_*}), Llama-70B to Llama-8B (\texttt{xl70\_*}). Variants: \texttt{vgc08} (plain $\tau$ 0.8) and \texttt{kindb} (kind-aware B).
+\textbf{Maths.} $\Sigma^{\rm comp}_{\rm recip}=\Sigma^{\rm comp}_{\rm donor}(\tau)$ (the same atom identities).
+\textbf{Where.} \texttt{examples/build\_next.py --exp 45}; evaluation \texttt{run\_baselines.py}. \textbf{Status:} done on BFCL for Qwen-7B and Llama-8B (\texttt{runs/analysis/exp43\_49\_eval.md}). The HANDOFF still lists Exp~45 as pending; the stored rows say it ran.
+\textbf{Result (BFCL, Qwen-7B, none 0.957):} $\texttt{xq14\_vgc08}$ $\Delta=-0.078$ at 24.6\% saved; $\texttt{xq14\_kindb}$ $\Delta=-0.022$ at 20.8\%; $\texttt{xq32\_kindb}$ $\Delta=-0.020$ at 20.9\%; the matched plain $\tau$ 0.8 is $-0.032$ at 21.5\%. Llama-8B (none 0.895): $\texttt{xl70\_vgc08}$ $-0.047$ at 22.1\%; $\texttt{xl70\_kindb}$ $-0.023$ at 18.4\%.
+
+\subsection{Rule-only VGC on the held-out catalogue}
+\textbf{Procedure.} Kind-aware B, with no behavioural check or re-judging, applied to a catalogue never used to set any threshold: BFCL v3 \texttt{live\_simple} and \texttt{live\_multiple}, 600 tasks.
+\textbf{Result (Exp 26, \texttt{runs/analysis/exp26\_heldout.md}, Holm $p$):} Qwen-7B (none 0.758): kind-aware B $+0.003$ at 16.5\% saved, Holm $p=1$; plain $\tau$ 0.8 $-0.065$ at 25.6\%, $p<.001$. Llama-8B (none 0.693): kind-aware B $-0.017$ at 11.4\% saved, $p=0.58$; plain $\tau$ 0.8 $-0.075$ at 20.8\%. \textbf{Status:} done for two models.
+
+\subsection{VGC-Adapt (kind-aware thresholds plus the probe)}
+\textbf{Procedure.} Two decisions per dataset. (i) The kind-aware rule (Section~\ref{sec:variants}, kind-aware B) for everything else. (ii) The label-free probe, which sends 50 unlabelled requests to the target model and checks every optional-property value the model fills. A fill is \emph{ungrounded} when its value does not appear in the request. Optional properties are removed entirely (key and type included) when more than half of at least five fills are ungrounded; the 0.5 cut-off and the five-fill minimum were chosen on the four main datasets, which is why the BFCL and RoTBench gains are partly tuned. The held-out catalogue, never used for tuning, keeps optional properties, which is the correct decision there.
+\textbf{Maths.} $\text{remove}(d)\iff \frac{\#\{\text{ungrounded fills}\}}{\#\{\text{fills}\}}>0.5\ \wedge\ \#\{\text{ungrounded}\}\ge 5$.
+\textbf{Where.} \texttt{runs/analysis/exp36\_probe.csv} (decisions and $\Delta$), \texttt{examples/exp36\_probe.py}.
+\textbf{Status:} done. \textbf{Probe numbers (5 models each, \texttt{exp36\_probe.csv}):} RoTBench 60--75\% of optional fills ungrounded, the probe removes them, accuracy change $+0.03$ to $+0.11$ at 42--50\% saved (the probe's own savings); noisy RoTBench 63--75\%, $+0.06$ to $+0.07$ at 40--45\%; BFCL 26--34\% ungrounded, below the cut-off, so kept, change $-0.01$ to $0.00$ at 15--17\%; MetaTool has no optional fills.
+\textbf{Threshold curve (Exp 49, Llama-8B, BFCL, none 0.895).} Descriptions at $\min(0.8,t)$, parameters at $t$: $t=0.95$ $-0.018$ at 16.3\%; $t=0.9$ $-0.020$ at 16.4\%; $t=0.8$ $-0.028$ at 18.6\%; $t=0.7$ $-0.027$ at 18.6\%; $t=0.5$ $-0.047$ at 29.3\%. On RoTBench (Llama-8B, none 0.223): $+0.046$ to $+0.057$ at 50--60\% saved for $t\in\{0.95,0.9\}$.
+
+\subsection{Structure kept}
+Covered in Section~\ref{sec:variants} (protect sets): \texttt{vgc\_keepstruct@$\tau$}, the structure-protected variant.
+
+\section{Graph-VGC (planned)}\label{sec:graph}
+\textbf{Status: planned.} No output for any of the following exists in \texttt{runs/} (no \texttt{exp42\_*}, no \texttt{exp47\_*}); the scripts exist and have been smoke-tested only.
+
+\subsection{Support edges (Exp 42a)}
+\textbf{Procedure.} A directed edge $v\to u$ exists when the model rebuilds $u$ with $v$ present but not without it, measured with replication. Candidates: an atom $u$ whose independent score is at least $0.5$ (only atoms some threshold could delete need a cover), and $v$ from four families (same parameter, sibling sentence or value, parent--child across description levels, and the first greedy sink of Exp 33). For each candidate pair: rebuild $u$ with $u$ masked alone (baseline) and with $u$ and $v$ masked; each rebuild is judged as in Section~5; $\text{drop}_k=\text{base}_k-\text{pair}_k$. Sampling: temperature $0.7$ for the rebuild, seeds $1$--$3$; the judge is greedy. The edge holds when $\text{drop}_k>\delta=0.2$ in at least 2 of 3 samples; after two agreeing samples the third is skipped.
+\textbf{Scale (planned).} About 6,300 pairs per model on BFCL and 2,500 on RoTBench (clean), plus about 3,800 and 1,400 baselines.
+\textbf{Where.} \texttt{examples/score\_exp42\_edges.py}; smoke test \texttt{examples/smoke\_exp42.py}.
+
+\subsection{The per-tool ILP (Exp 42b) and what Eq.~4 constrains}
+\textbf{Variables and objective.} One keep variable $x_u\in\{0,1\}$ per atom. Eq.~2: $\max\sum_u \text{own}(u)(1-x_u)$, the tokens saved, where $\text{own}(u)$ is $u$'s tokens minus the tokens of atoms nested inside it (so nested atoms are not counted twice).
+\textbf{Eq.~3 (support).} $(1-x_u)\le r_u+\sum_{v\in S(u)}x_v$: a dropped atom must be rebuildable from the prior ($r_u=1$ when its independent score is at least $0.5$ and $S(u)=\emptyset$) or from a kept supporter $v$, with $S(u)$ the edges of 42a.
+\textbf{Eq.~4 (what it actually constrains).} The code does not bound a fixed harm budget. It maximises $\text{own}(u)(1-x_u)-\lambda\, h_u(1-x_u)$ with a rebuild-risk term $\mu\cdot\text{tokens}(u)\cdot(1-s(u)+0.05)$, $\mu=10^{-3}$, so that a large enough $\lambda$ deletes nothing. The harm $h_u$ is Exp~5's per-atom estimate where it exists (\texttt{exp39\_atoms.csv}), else the mean harm per character of the atom's kind times its length, else $0$; a negative harm counts as $0$. Locked atoms (Exp~39: atoms that pin a value the model uses) have $x_u=1$. So Eq.~4 as written in the paper is a Lagrangian penalty on expected harm, and the budget $H$ is implied by $\lambda$.
+\textbf{Dataset-level $\lambda$.} Each tool maximises own-tokens minus $\lambda\cdot$harm; $\lambda$ is bisected so that the dataset saves a target share of its schema tokens (10\%, 20\%, 30\%; conditions \texttt{graph\_ilp\_h10/20/30}). The saving curve over $\lambda$ is the solution path (\texttt{exp42\_knee.*.csv}).
+\textbf{Solver.} Exact branch and bound per tool (BFCL tools have at most 21 atoms; most RoTBench tools under 30). PuLP is used for tools above \texttt{--bb-max} or when branch and bound hits its node cap; otherwise the tool falls back to beam width 16 and is flagged as not exact.
+\textbf{Where.} \texttt{examples/solve\_exp42.py}. \textbf{Status:} planned.
+
+\subsection{Arborescence (Eq.~1)}
+\textbf{Procedure.} Root $R$ stands for the protected contract and the model's prior. Each leaf atom hangs off $R$ at the cost of its tokens (kept), or off $R$ for free if its score is at least $0.8$ (\texttt{--arb-score}, plain VGC's default) and no measured edge says it needs a supporter, or off a supporter for free (a 42a edge). Mutually supporting atoms form a cycle, which Chu--Liu/Edmonds breaks by keeping the cheapest member. Chains are allowed and their depth is reported; the script does not cap depth at one. Locked atoms and atoms with nested atoms are kept.
+\textbf{Maths.} Eq.~1 of the explainer's Section~1.
+\textbf{Status:} planned (\texttt{graph\_arb}).
+
+\subsection{Beam search against the exact optimum (Exp 47)}
+\textbf{Procedure.} At the $\lambda$ of the 20\% condition, beam search over deletion sets with width $B\in\{1,2,4,8,16\}$ against the exact optimum, reporting atom count and depth (\texttt{runs/analysis/exp47\_beam.csv}).
+\textbf{Offline check (from the pilot edges).} Every tool has two choices (delete the top atom or keep it), so any $B\ge2$ is exact by construction on those edges. The real test needs the 42a graph.
+\textbf{Status:} planned.
+
+\subsection{What changes against greedy}
+Greedy VGC (plain VGC) decides each atom on its own score. Graph-VGC decides the set: the cost of dropping one atom depends on whether its supporter is kept, and the budget is shared across the tool (or the dataset through $\lambda$). The paper's RQ11 measures the gap on the stored data: greedy plain VGC is infeasible (its deletion set fails a support check) for 17--28\% of BFCL tools, and falls short of the exact optimum for 5--12\% of tools (\texttt{runs/analysis/exp37\_optimality.csv}; for $\tau$ 0.8 the greedy set is below the optimum for 7--12\% of tools, Qwen-7B and Llama-8B).
+
+\section{Baselines}\label{sec:baselines}
+All baselines edit the same free text (tool and parameter descriptions) and keep the call contract, so they compete with VGC on the same content. Savings are matched by a common token count (the Qwen2.5-7B-Instruct tokenizer for truncation, each model's own tokenizer for the rest).
+\begin{itemize}\itemsep1pt
+\item \textbf{Random deletion} (\texttt{random@s}, matched). Uniform random deletion of the atoms VGC may delete, until the saving matches VGC's. Three seeds (0, 1, 2); the table reports seed 0. Done.
+\item \textbf{Lowest-score-first} (\texttt{inverse@$\tau$}, matched). Delete the atoms with the lowest score first, the opposite of VGC's order. Done.
+\item \textbf{First-$k$ / last-$k$} (\texttt{first@$r$}, \texttt{last@$r$}, $r\in\{0.75,0.5,0.25\}$). Keep the first (last) $r$ of each description's tokens; a field compressed to nothing loses its \texttt{description} key. Done.
+\item \textbf{LLMLingua-2} (\texttt{llmlingua2@$r$}). Token classifier \texttt{microsoft/llmlingua-2-xlm-roberta-large-meetingbank} keeps the share $r$ of tokens. Done.
+\item \textbf{Selective-Context} (\texttt{selective\_context@$r$}). GPT-2 (\texttt{openai-community/gpt2}) gives each word its self-information; the words with most self-information are kept, in order, until the share $r$ of tokens. The log-probabilities are GPT-2's, not the target model's. Done.
+\item \textbf{EASYTOOL rewrite} (\texttt{easytool}; \texttt{easytool\_last@$r$}). The target model rewrites each tool's descriptions concisely (greedy, 2,048 tokens); \texttt{easytool\_last} then truncates. Done.
+\item \textbf{Delete all descriptions} (\texttt{no\_desc}): the lower bound of description compression. Done.
+\item \textbf{Dense retrieval} (\texttt{dense$k$}, $k\in\{5,10,20,40\}$). \texttt{BAAI/bge-small-en-v1.5} embeds each tool as ``name: description''; the top-$k$ tools are sent, the rest are not. Done for MetaTool, $k\in\{3,5,10,20,40\}$ in the token tables.
+\item \textbf{BM25 top-$k$} (\texttt{bm25top$k$}, $k_1{=}1.5$, $b{=}0.75$). Same, with BM25 over name and description words. Done.
+\item \textbf{Opaque names} (E16, \texttt{opaque\_*}). Tool names replaced by \texttt{tool\_<k>} in the schemas and the gold; \texttt{opaque\_scrub} also in the descriptions. Done.
+\item \textbf{Name-rewrite} (\texttt{nbr\_rewrite}, Exp~43). Each MetaTool description rewritten by the target model, given its five nearest neighbours, keeping only what distinguishes it (\texttt{examples/rewrite\_nbr.py}, greedy). Done for Qwen-7B (\texttt{exp43\_49\_eval.md}): $+0.010$ at 18.9\% saved, $p=0.39$. Llama-8B: pending (\texttt{exp43\_49\_eval.md}, pending list).
+\end{itemize}
+
+\section{Setups}\label{sec:setups}
+\begin{itemize}\itemsep1pt
+\item \textbf{MetaTool}: 199 tools in the prompt, 1,000 tasks; metric: tool-selection accuracy.
+\item \textbf{BFCL}: 600 tasks, 753 tools in the compressed catalogue; metric: argument accuracy with BFCL's AST matching rules (\texttt{vgc/benchmarks.py}, \texttt{bfcl\_arguments}).
+\item \textbf{RoTBench, clean}: 175 tasks, 318 tools; metric: content-filling accuracy. \textbf{Noisy RoTBench}: 1,225 tasks, 6,016 tools, names corrupted; the same metric.
+\item \textbf{Held-out catalogue}: 600 BFCL v3 tasks (\texttt{live\_simple}, \texttt{live\_multiple}), 775 tools, 11,349 atoms (paper, Table~8); never used to set any threshold.
+\item \textbf{ToolQA}: 800 easy questions over 8 domains; a few-shot ReAct agent with ToolQA's own demonstrations; two catalogues, 13 tools (A) and 25 tools (B); uncompressed success 32--38\% (paper, Table~5); $n=800$ per cell in \texttt{runs/analysis/exp\_toolqa\_react.csv}, Holm correction across conditions. The zero-shot run (\texttt{exp\_toolqa.csv}, $n=80$) fails its gate and is not used.
+\item \textbf{Models and tokenizers}: Qwen2.5-7B (\texttt{qwen2.5:7b-instruct-q8\_0}), Llama-3.1-8B (\texttt{llama3.1:8b-instruct-q8\_0}), Qwen2.5-14B and 32B (\texttt{-q8\_0}), Llama-3.3-70B (\texttt{-q4\_K\_M}). Schema tokens are counted with \texttt{Qwen/Qwen2.5-7B-Instruct} (Qwen family) and \texttt{unsloth/Meta-Llama-3.1-8B-Instruct} (Llama family); truncation always uses the Qwen tokenizer.
+\item \textbf{Serving}: Ollama 0.40.8 (pinned in \texttt{environment.lock.campuscluster.json}), \texttt{OLLAMA\_NUM\_PARALLEL=4}, \texttt{OLLAMA\_FLASH\_ATTENTION=1}, context 8,192 tokens (every prompt is checked to fit). Decoding is greedy (temperature 0, seed 0); maximum output 64 tokens for MetaTool and 512 for BFCL and RoTBench; regeneration 2,048.
+\item \textbf{Judge}: \texttt{qwen3.5:4b} (\texttt{config}; the lock pins \texttt{qwen3.5:4b-nvfp4}), reasoning effort \texttt{none}, greedy JSON scoring.
+\end{itemize}
+
+\section{Metrics and tests (as checked)}\label{sec:metrics}
+\textbf{Statistics.} Verified against the code and the stored rows (Section~1 of this explainer):
+\begin{itemize}\itemsep1pt
+\item \textbf{Bootstrap intervals exist.} Percentile bootstrap of accuracy with 2,000 resamples (\texttt{vgc/stats.py: bootstrap\_ci}; \texttt{selection\_lo/hi}, \texttt{cf\_lo/hi}, \texttt{arguments\_lo/hi}); paired percentile bootstrap of $\Delta$ with 10,000 resamples (\texttt{paired\_delta\_ci}; \texttt{delta\_lo/hi}).
+\item \textbf{Exact McNemar} (two-sided binomial on discordant pairs; identical to an exact sign test on gained vs lost): \texttt{summary.csv} \texttt{mcnemar\_p}, \emph{uncorrected}.
+\item \textbf{Sign-flip permutation} exists only in the E18 analysis (\texttt{examples/e18\_paired.py}).
+\item \textbf{Holm correction} is applied in E18, Exp~26, ToolQA, history (E14), and Exp~43--49; not in \texttt{summary.csv}.
+\item \textbf{Matched savings} against baselines are interpolated along each baseline's curve, unless a budget-matched run exists (paper, Section~5).
+\item \textbf{Noise}: repeating identical prompts flips 1--3.5\% of RoTBench verdicts, so differences under 2--3 points there are within noise (paper, Section~5).
+\end{itemize}
+\textbf{Results across variants.} The table below is generated from \texttt{runs/baselines/summary.csv} by \texttt{make\_tables.py} at build time. Each cell is a mean over the stored models: saving as a share of the schema tokens, and the mean accuracy change against \texttt{none} on the same tasks, in points. Rows marked with fewer than five models are means over those models only (MetaTool text-only: 3; the judge and contrastive rows: 2).
+\begin{table}[h]\centering\scriptsize
+\input{tables.tex}
+\caption{Savings and accuracy changes by variant and benchmark (means over the stored models).}
+\end{table}
+\textbf{History.} The history-aware variant (earlier turns uncompressed) saves less in all 60 stored cells (five models, RoTBench and noisy RoTBench, three $\tau$ values, two variants). One cell is significant after Holm correction: Qwen-7B, noisy RoTBench, text-only deletion at $\tau$ 0.8, $+3.5$ points, $p=.018$ (\texttt{runs/analysis/e14\_history\_all.csv}). The recommendation is to compress history with the same rule as the current turn.
+
+\end{document}
+

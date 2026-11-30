@@ -2,6 +2,8 @@
 Each entry: (kind, page or None, quote, comment). kind: dilek (purple), add (light green), del (light red).
 The quote is matched on the page's characters with whitespace and hyphens removed (pdfminer char boxes)."""
 import json, re, sys, unicodedata
+from pathlib import Path
+HERE_PATH = Path("/scratch/sg129/acl_draft")
 from pdfminer.high_level import extract_pages
 from pdfminer.layout import LTChar, LTTextContainer, LTTextLine
 from pypdf import PdfReader, PdfWriter
@@ -35,7 +37,7 @@ C = [
  # qualifying comments on additions (light green)
  ("add", None, "Contributions.", "New: contribution list for the 8-page draft. Every number in this draft comes from the committed analysis files on branch shashwat_runs (runs/analysis/)."),
  ("add", None, "Assumption.", "New, answers Dilek's comment on the recovery-test assumption."),
- ("add", None, "The 0.5 threshold was chosen on the four main datasets", "Caveat to keep: the probe threshold was set after seeing these datasets, then frozen (commit ad73156) for the held-out catalogue."),
+ ("add", None, "were chosen on the four main datasets", "Caveat to keep: the probe threshold was set after seeing these datasets, then frozen (commit ad73156) for the held-out catalogue."),
  ("add", None, "measured at about 3 hours per model", "Filled 2026-11-30 from the unit logs: held-out scoring (hoscore) took 3.1 h for Llama 8B on one H100 (00:49-03:53, 2026-11-26) for 11,349 atoms; the 16 h figure for all benchmarks is an estimate from that rate."),
  ("add", None, "about 818 GPU-hours", "Filled 2026-11-30 from sacct (GPUs x elapsed, since 2026-10-01): sg129 vgc-pool 41.6 h IllinoisComputes + 755.7 h secondary; ag175 ToolQA full run 20.5 h secondary. cs498 jobs of the same user are a different project and are excluded."),
  ("add", None, "VGC-Adapt is the uncompressed accuracy plus its mean paired change.", "VGC-Adapt row: from runs/analysis/exp36_pareto.csv; its MetaTool row equals kind-aware VGC because MetaTool has no optional properties."),
@@ -58,8 +60,8 @@ C += [
  ("add", None, "in the manner of corpus releases such as CISLR", "Added on request (Shashwat, 2026-11-30): CISLR (EMNLP 2022) cited for documenting how a released resource was built, here the held-out catalogue and the connectors."),
  ("add", None, "pays for itself after 76", "Filled 2026-11-30 (was a placeholder, Exp 27): Exp 46 in runs/analysis/exp46_cost.csv, from the stored rebuild and judge usage: kind-aware VGC's one-off verification pays for itself after 76-98 calls of a BFCL tool (113-142 counting the 4B judge). The sentence 'Compression is a per-model property...' was removed here (it repeated point (v)) to keep the main text within 8 pages."),
 ]
-C += [("ilp", pg, q, G + c) for pg, q, c in [(1, 'A component is deleted when its score reaches a threshold we call aggression.', "deletion is decided by the ILP at a token budget B (or loss bound), not by a score threshold; 'aggression' becomes the budget."), (1, 'how accuracy changes with aggression', 'Budget B replaces tau: report accuracy along the ILP solution path over B instead of over tau.'), (1, 'on accuracy against aggression (not monotone)', 'Budget B replaces tau: the finding is restated against B; the RoTBench non-monotonicity must be re-checked on the solution path.'), (None, 'with multiple judges and a tunable threshold to enable verified, per-atom schema compression.', 'the tunable knob becomes the budget B of the ILP; judges still set node weights and edges.'), (None, 'How does accuracy change as compression becomes more aggressive (lower threshold τ)?', 'Budget B replaces tau: RQ2 asks how accuracy changes as B shrinks.'), (None, 'Accuracy falls with τ on BFCL and MetaTool, but not everywhere', 'Budget B replaces tau: the RQ2 answer is re-measured along the budget path.'), (None, 'For a chosen aggression τ ∈ [0, 1], an atom u is deleted if and only if s(u) ≥ τ', "Definition 2's deletion rule is replaced by the ILP (Eq 2-4): delete the set D maximising tokens saved subject to the token budget and every deleted atom being recoverable from kept ones."), (None, 'so one pass serves every τ, every variant and every benchmark that reuses the tool.', 'the cached node/edge table serves every budget B (one ILP solve each), every variant and benchmark.'), (None, 'Sweeping τ we report selection accuracy, argument correctness and token savings', 'Budget B replaces tau: the evaluation sweeps budgets (the solution path), not tau.'), (None, 'significant on 14B only at τ = 0.5', 'Budget B replaces tau: control comparisons are made at matched budgets (exact savings) rather than at tau points.'), (None, 'VGC τ=0.95', 'Table 1 rows by tau become rows by budget (e.g. B = 85/78/68% of tokens retained), from the ILP solution path.'), (None, 'VGC τ=0.8', 'Table 1 row label: a budget B instead of tau = 0.8.'), (None, 'VGC τ=0.5', 'Table 1 row label: a budget B instead of tau = 0.5.'), (None, 'vs. random vs. lowest-first', "Table 2 columns by tau become columns by budget B (the ILP hits the controls' savings exactly)."), (None, 'at every τ (52–58% of deleted tokens on BFCL)', 'Budget B replaces tau: kind shares are reported per budget.'), (None, 'losing 71–95% of their tokens on BFCL at τ 0.8–0.5', 'Budget B replaces tau: reported at the matching budgets.'), (None, 'in 17 of the 20 dataset×τ cells', 'Budget B replaces tau: cells become dataset x budget.'), (None, 'On BFCL and MetaTool accuracy falls as τ decreases (Table 1).', 'Budget B replaces tau: accuracy is read along the budget path.'), (None, 'vgc@0.8 saves 8–10% of tokens at no measurable cost on any model', 'vgc@0.8 becomes the ILP at the same 8-10% budget (or the largest lossless budget).'), (None, 'with tools never used to set any threshold', "nothing is thresholded; the held-out claim becomes 'never used to choose B or any constraint'."), (11, 'VGC τ=0.9', 'Table 3 (ToolQA) rows by tau become rows by budget B.'), (11, 'VGC τ=0.8', 'Table 3 row label: budget instead of tau = 0.8.'), (11, 'VGC τ=0.5', 'Table 3 row label: budget instead of tau = 0.5.'), (None, 'same catalogue as τ=0.8.', "the '=' marker refers to a budget, not a tau."), (None, 'VGC at τ 0.8–0.9 and kind-aware VGC change success by', 'Budget B replaces tau: the ToolQA result is stated at the budgets matching these savings.'), (None, 'of tokens at τ 0.8, 34.9% vs 31.1% at 0.5) and is not more accurate', 'the iterative-greedy comparison is restated against the ILP at equal budget.'), (None, 'use kind-aware VGC at τ', 'the recommendation becomes a budget (about 80-85% of tokens retained) with kind constraints.'), (None, 'tool desc. param desc. opt. prop.', "the kinds table's tau column becomes a budget column."), (None, 'saved at τ=.8', 'familiarity rows at tau = .8 become rows at a fixed budget.'), (None, 'drop at τ=.8', 'familiarity rows at tau = .8 become rows at a fixed budget.'), (None, 'Require: score tables for Tk (Alg. 1), threshold τ', 'Algorithm 2 takes the node/edge tables and a budget B, and solves the ILP / arborescence instead of the per-atom test.'), (None, 'Model- and threshold-specificity.', 'becomes model- and budget-specificity: the solution for B is certified only for M.'), (None, 'are certified only for the M they were computed on', 'any chosen budget B* (not tau*) is certified only for M.'), (None, 'and use τ = 0.8 on the create_event tool of Figure 1', 'the worked trace would solve the ILP at a budget instead of thresholding at 0.8.'), (None, 'which is why every threshold is also evaluated on task accuracy.', 'every budget, not every threshold, is evaluated on task accuracy.'), (None, 'kind-aware VGC τ sweep; budget-matched VGC', 'the tau sweep and budget-matched VGC merge into one budget sweep of the ILP.'), (None, 'VGC τ=.8 VGC τ=.5', 'Table 7 columns by tau become columns by budget B.'), (None, 'until the token saving matches vgc@τ', "random deletion matches the ILP's saving at budget B instead of vgc@tau's."), (None, '(Qwen3.5-4B judge unless noted), τ', 'the tau grid {0.95..0.5} becomes a budget grid.'), (None, 'Plain VGC (vgc@τ).', 'plain VGC becomes the unconstrained ILP at budget B.'), (None, 'Plain VGC, τ = 0.8: every atom with s ≥ 0.8 goes', "the diagram's deleted set comes from the ILP solve at a budget, not from s >= 0.8."), (None, 'Text-only VGC (vgc_text@τ).', 'text-only VGC becomes the ILP with only description nodes deletable.'), (None, 'Text-only VGC, τ = 0.8: only description atoms may go', 'diagram label: a budget replaces tau = 0.8.'), (None, 'Kind-aware VGC: tool descriptions at τ = 0.8, parameter descriptions at 0.9', 'per-kind thresholds become per-kind edge thresholds / constraints in the ILP.'), (None, 'so it stays at τ = 0.8.', 'with the ILP a changed node score changes the solve, not a threshold test.'), (None, 'Contrastive check: the second sentence passes τ but is kept', 'the contrastive check becomes a keep-constraint on that node.')]]
-C += [("legend", 1, "Abstract", "Legend. PINK = content: sentences whose claims or procedure would change under a Graph-VGC/ILP swap. YELLOW = style: numbers and values the new runs will change while the sentence stays. No highlight = nothing will change. Green = added text; red = deleted text; purple = Dilek Hakkani-Tür's comments and our resolutions; margin notes as before.")]
+C += [("ilp", pg, q, G + c) for pg, q, c in [(1, 'A component is deleted when its score reaches a threshold we call aggression.', "deletion is decided by the ILP at a token budget B (or loss bound), not by a score threshold; 'aggression' becomes the budget."), (1, 'how accuracy changes with aggression', 'Budget B replaces tau: report accuracy along the ILP solution path over B instead of over tau.'), (1, 'on accuracy against aggression (not monotone)', 'Budget B replaces tau: the finding is restated against B; the RoTBench non-monotonicity must be re-checked on the solution path.'), (None, 'with multiple judges and a tunable threshold to enable verified, per-atom schema compression.', 'the tunable knob becomes the budget B of the ILP; judges still set node weights and edges.'), (None, 'How does accuracy change as compression becomes more aggressive (lower threshold τ)?', 'Budget B replaces tau: RQ2 asks how accuracy changes as B shrinks.'), (None, 'Accuracy falls with τ on BFCL and MetaTool, but not everywhere', 'Budget B replaces tau: the RQ2 answer is re-measured along the budget path.'), (None, 'For a chosen aggression τ ∈ [0, 1], an atom u is deleted if and only if s(u) ≥ τ', "Definition 2's deletion rule is replaced by the ILP (Eq 2-4): delete the set D maximising tokens saved subject to the token budget and every deleted atom being recoverable from kept ones."), (None, 'so one pass serves every τ, every variant and every benchmark that reuses the tool.', 'the cached node/edge table serves every budget B (one ILP solve each), every variant and benchmark.'), (None, 'Sweeping τ we report selection accuracy, argument correctness and token savings', 'Budget B replaces tau: the evaluation sweeps budgets (the solution path), not tau.'), (None, 'significant on 14B only at τ = 0.5', 'Budget B replaces tau: control comparisons are made at matched budgets (exact savings) rather than at tau points.'), (None, 'VGC τ=0.95', 'Table 1 rows by tau become rows by budget (e.g. B = 85/78/68% of tokens retained), from the ILP solution path.'), (None, 'VGC τ=0.8', 'Table 1 row label: a budget B instead of tau = 0.8.'), (None, 'VGC τ=0.5', 'Table 1 row label: a budget B instead of tau = 0.5.'), (None, 'vs. random vs. lowest-first', "Table 2 columns by tau become columns by budget B (the ILP hits the controls' savings exactly)."), (None, 'at every τ (52–58% of deleted tokens on BFCL)', 'Budget B replaces tau: kind shares are reported per budget.'), (None, 'losing 71–95% of their tokens on BFCL at τ 0.8–0.5', 'Budget B replaces tau: reported at the matching budgets.'), (None, 'in 17 of the 20 dataset×τ cells', 'Budget B replaces tau: cells become dataset x budget.'), (None, 'On BFCL and MetaTool accuracy falls as τ decreases (Table 1).', 'Budget B replaces tau: accuracy is read along the budget path.'), (None, 'vgc@0.8 saves 8–10% of tokens at no measurable cost on any model', 'vgc@0.8 becomes the ILP at the same 8-10% budget (or the largest lossless budget).'), (None, 'with tools never used to set any threshold', "nothing is thresholded; the held-out claim becomes 'never used to choose B or any constraint'."), (11, 'VGC τ=0.9', 'Table 3 (ToolQA) rows by tau become rows by budget B.'), (11, 'VGC τ=0.8', 'Table 3 row label: budget instead of tau = 0.8.'), (11, 'VGC τ=0.5', 'Table 3 row label: budget instead of tau = 0.5.'), (None, 'same catalogue as τ=0.8.', "the '=' marker refers to a budget, not a tau."), (None, 'VGC at τ 0.8–0.9 and kind-aware VGC change success by', 'Budget B replaces tau: the ToolQA result is stated at the budgets matching these savings.'), (None, 'of tokens at τ 0.8, 34.9% vs 31.1% at 0.5) and is not more accurate', 'the iterative-greedy comparison is restated against the ILP at equal budget.'), (None, 'use kind-aware VGC at τ', 'the recommendation becomes a budget (about 80-85% of tokens retained) with kind constraints.'), (None, 'tool desc. param desc. opt. prop.', "the kinds table's tau column becomes a budget column."), (None, 'saved at τ=.8', 'familiarity rows at tau = .8 become rows at a fixed budget.'), (None, 'drop at τ=.8', 'familiarity rows at tau = .8 become rows at a fixed budget.'), (None, 'Require: score tables for Tk (Alg. 1), threshold τ', 'Algorithm 2 takes the node/edge tables and a budget B, and solves the ILP / arborescence instead of the per-atom test.'), (None, 'Model- and threshold-specificity.', 'becomes model- and budget-specificity: the solution for B is certified only for M.'), (None, 'are certified only for the M they were computed on', 'any chosen budget B* (not tau*) is certified only for M.'), (None, 'and use τ = 0.8 on the create_event tool of Figure 1', 'the worked trace would solve the ILP at a budget instead of thresholding at 0.8.'), (None, 'which is why every threshold is also evaluated on task accuracy.', 'every budget, not every threshold, is evaluated on task accuracy.'), (None, 'budget-matched VGC; 70B judge', 'the tau sweep and budget-matched VGC merge into one budget sweep of the ILP.'), (None, 'VGC τ=.8 VGC τ=.5', 'Table 7 columns by tau become columns by budget B.'), (None, 'until the token saving matches vgc@τ', "random deletion matches the ILP's saving at budget B instead of vgc@tau's."), (None, '(Qwen3.5-4B judge unless noted), τ', 'the tau grid {0.95..0.5} becomes a budget grid.'), (None, 'Plain VGC (vgc@τ).', 'plain VGC becomes the unconstrained ILP at budget B.'), (None, 'Plain VGC, τ = 0.8: every atom with s ≥ 0.8 goes', "the diagram's deleted set comes from the ILP solve at a budget, not from s >= 0.8."), (None, 'Text-only VGC (vgc_text@τ).', 'text-only VGC becomes the ILP with only description nodes deletable.'), (None, 'Text-only VGC, τ = 0.8: only description atoms may go', 'diagram label: a budget replaces tau = 0.8.'), (None, 'Kind-aware VGC: tool descriptions at τ = 0.8, parameter descriptions at 0.9', 'per-kind thresholds become per-kind edge thresholds / constraints in the ILP.'), (None, 'so it stays at τ = 0.8.', 'with the ILP a changed node score changes the solve, not a threshold test.'), (None, 'Contrastive check: the second sentence passes τ but is kept', 'the contrastive check becomes a keep-constraint on that node.')]]
+C += [("legend", 1, "Abstract", "Legend. PINK = content: sentences whose claims or procedure would change under a Graph-VGC/ILP swap. YELLOW = style: numbers and values the new runs will change while the sentence stays. No highlight = nothing will change. Green = added text; red = deleted text; purple = Dilek Hakkani-Tür's comments and our resolutions; margin notes as before. Pink/yellow also cover the judge and the scoring pipeline, which change under a graph-based method.")]
 
 # Graph/ILP notes: pink for content, yellow for values; the sentence and its note text are unchanged otherwise
 G_CONTENT = "Content (changes under a Graph-VGC/ILP swap): "
@@ -73,6 +75,119 @@ for kind, pg_, q_, c_ in C:
     else:
         _out.append((kind, pg_, q_, c_))
 C = _out
+
+# ---- round 8: judge and scoring-pipeline highlights (pink = procedure/claim, yellow = number re-run) ----
+PINK = "Content: changes under a graph-based method (judge inputs, calls per atom, pair scoring). "
+YEL = "Value: re-run under a graph-based method. "
+EXTRA = [
+ ("content","For each atom, the target model receives the schema with that atom replaced by a mask marker","the judge's input and the regeneration prompt; a graph method changes which atoms are regenerated and how."),
+ ("content","enums and defaults must come back as JSON values, text as free text","the regeneration format used for scoring."),
+ ("content","The semantic judge receives the original atom as the reference and the regeneration as the candidate","judge inputs; a graph method scores pairs, so the reference and candidate change."),
+ ("content","returns a score in [0, 1] with a short reason; an unparsable reply scores 0, so the atom is kept","judge output and its failure rule."),
+ ("content","Scores are cached per (model, tool fingerprint), so one pass serves every","caching per tool: pair scores must be cached too, and the cache is built by the new pass."),
+ ("content","The cost is at most two model calls per atom","calls per atom change with pair re-scoring (two calls per scored pair)."),
+ ("content","runs once per model and tool","verification unit; pair scoring adds calls per tool."),
+ ("content","the compressed schema is cached, so a query costs no extra model calls","the cache is built by the scoring pass, which changes."),
+ ("content","judge is Qwen3.5-4B (Llama-3.3-70B as a check)","the judge model and the check are part of the pipeline."),
+ ("content","matched-saving comparisons against baselines are interpolated along each","matching procedure; an ILP reaches any saving exactly, so interpolation is replaced."),
+ ("content","Decoding is greedy","decoding of the regeneration and judge calls."),
+ ("content","Sweeping τ we report selection accuracy","a τ sweep is replaced by budget solves."),
+ ("content","The text judge is a 4B model","judge description."),
+ ("content","A 70B judge and a three-sample judge move individual scores but not the deletion sets enough to change any accuracy conclusion","judge robustness claim; depends on the scored atoms."),
+ ("content","We formally define a judge as a function","judge definition used by the scoring pipeline."),
+ ("content","Exact judge. For atoms with a structured representation","how the exact judge is applied."),
+ ("content","Semantic judge. For free text, an LLM verifier is given","how the semantic judge is applied."),
+ ("content","Because judge scores are model dependent","judge calibration against human pairs."),
+ ("content","we calibrate the judge against human-labeled reconstruction pairs","calibration procedure, rerun on new scored atoms."),
+ ("content","In our benchmarks no schema has example lists, so only the exact and semantic judges are used","which judges run."),
+ ("content","a score of at least 0.8 counts as Faithful","label threshold for the agreement study."),
+ ("content","Judged scoring of a tool","Algorithm 1 is the scoring pass a graph method replaces."),
+ ("content","closed-book, no tool access","the regeneration step of Algorithm 1."),
+ ("content","Only Step 3 changes: every","variant that re-judges atoms."),
+ ("content","the same atoms and the same cached scores","variants share the scoring pass."),
+ ("content","judge unless noted","judge used for every variant."),
+ ("content","τ∈{ 0.95, 0.9, 0.8, 0.7, 0.5}","the threshold grid."),
+ ("content","re-scoring the rest against the reduced schema","iterative scoring procedure."),
+ ("content","Interpolation can flatter a method","matching procedure."),
+ ("content","This gives exact","pairs from budget-matched deletion; the graph method changes the matching."),
+ ("content","Savings at matched accuracy are read from","how RQ answers are read off the points."),
+ ("content","interpolated where a method has no point at that saving","matching procedure."),
+ ("content","A 70B judge, three sampled judgements and a contrastive","RQ5 claim depends on the judge pipeline."),
+ ("content","On BFCL and MetaTool accuracy falls as","τ-dependent claim."),
+ ("content","Parameter descriptions are the component VGC deletes most","depends on which atoms are scored and deleted."),
+ ("content","with tools never used to set any threshold","held-out procedure: τ and scores are reused."),
+ ("content","use kind-aware VGC at","recommended τ and procedure."),
+ ("content","VGC-Adapt is on the accuracy","frontier claim; depends on the scored pipeline."),
+ ("content","Among the baselines we ran, VGC-Adapt","frontier claim; depends on the scored pipeline."),
+ ("content","Two annotators labelled 200 atoms","sample of the judge-agreement study."),
+ ("value","Two annotators labelled 200 atoms","n of the agreement study (re-run when scored atoms change)."),
+ ("value","at κ = .51 (70.5% raw","annotator agreement; re-run only if the human labels change."),
+ ("value","and with the judge at κ = .50 and","judge agreement on the scored atoms; re-run."),
+ ("value","κ .62–.67 against the judge","judge agreement per kind; re-run."),
+ ("value","(.10–.27)","judge agreement, optional properties; re-run."),
+ ("value","κ .50–.56, about as well","judge agreement; re-run."),
+ ("value","saves 8–10% of tokens","noisy-schema saving; re-run."),
+ ("value","VGC saves 15–31% of schema tokens","BFCL saving at τ; re-run."),
+ ("value","52–58% of deleted tokens","share of deleted tokens by kind; re-run."),
+ ("value","to +3.0 points","ToolQA change; re-run."),
+ ("value","16.5% and 11.4% saved","held-out saving; re-run."),
+ ("value","24.1% vs 21.5%","iterative re-scoring saving; re-run."),
+ ("value","beats random deletion by 4.0–8.5 points","matched-saving difference; re-run."),
+ ("value","Qwen loses 2–3 points","transfer difference; re-run."),
+ ("value","about 818 GPU-hours","total compute; re-run under the new pipeline."),
+ ("value","797 for the main run pool","compute split; re-run."),
+ ("value","about 61,000 atoms for Qwen-7B","atom count; pair scoring changes it."),
+ ("value","about 3 hours per model","scoring time; re-run."),
+ ("value","3 GPU-hours per model for an 11,349-atom catalogue","verification cost; re-run."),
+ ("value","flips 1–3.5% of RoTBench verdicts","judge noise; re-run."),
+ ("value","expect 15–20% fewer schema tokens","saving at the recommended τ; re-run."),
+ ("value","0 of 38 pairs","behaviour-gate count; re-run."),
+ ("value","Verification (about 14 calls","calls per BFCL tool; re-run with pair calls."),
+ ("value","sit on or next to the frontier at 80–85%","frontier position; re-run."),
+ ("value","Label-free probe by dataset","probe Δ and savings are VGC-Adapt numbers; re-run."),
+]
+for kind, q_, why in EXTRA:
+    k_ = "content" if kind == "content" else "style"
+    pre = PINK if k_ == "content" else YEL
+    C.append((k_, None, q_, pre + why))
+
+EXTRA2 = [
+ ("style","(Spearman .46–.53)","familiarity-compressibility correlation: depends on per-tool compressibility from the scores; re-run."),
+ ("style","Familiarity (description written from the name,","familiarity table: compressibility from the scores; re-run."),
+ ("content","Part of what VGC deletes is rebuilt","depends on the rebuild and its scores."),
+ ("content","Llama-3.3-70B loses no more under VGC than Llama-3.1-8B","scale claim depends on the scored pipeline."),
+ ("content","Qwen-14B and Qwen-32B lose more under plain VGC","scale claim depends on the scored pipeline."),
+ ("style","by 5–8 points at 14–29% saved","budget-matched difference; re-run."),
+ ("style","BFCL argument accuracy: VGC minus each","control table: VGC row values; re-run."),
+ ("style","Accuracy and schema-token saving, mean over the","main table: VGC rows; re-run."),
+ ("style","Share of deleted tokens by kind","kind shares come from the scored atoms; re-run."),
+ ("style","ToolQA, 800 easy questions, few-shot ReAct","ToolQA table: VGC rows; re-run."),
+ ("style","Per model and dataset: accuracy","per-model table: VGC rows; re-run."),
+ ("content","rebuild test measures argument redundancy","claim about what the rebuild measures depends on the judge."),
+ ("content","VGC on top adds little","retrieval-plus-VGC claim depends on the pipeline."),
+]
+for kind, q_, why in EXTRA2:
+    k_ = "content" if kind == "content" else "style"
+    pre = PINK if k_ == "content" else YEL
+    C.append((k_, None, q_, pre + why))
+
+EXTRA3 = [
+ ("style","keeps 1.2 points of accuracy for 19.0% saved","protection sweep numbers from the stored summary; re-run."),
+ ("style","the saving is 1.4–4.4 times the saving at 0.8","τ sweep ratio from the stored summary; re-run."),
+ ("content","the threshold sets the operating point, not the rule","claim about τ depends on the scoring pipeline."),
+ ("style","MetaTool variants and their status","MetaTool variant numbers from the stored summary; re-run."),
+ ("style","VGC variants and checks: what each changes","ablation numbers; re-run."),
+ ("style","Agreement of the judges","agreement numbers on the scored atoms; re-run."),
+ ("content","Recommendation for multi-turn history","procedure: compress history with the same rule as the current turn."),
+ ("style","+3.5 points, Holm p = .018","history difference; re-run."),
+]
+for kind, q_, why in EXTRA3:
+    k_ = "content" if kind == "content" else "style"
+    pre = PINK if k_ == "content" else YEL
+    C.append((k_, None, q_, pre + why))
+for cap in re.findall(r"\\caption\{(.*?)\}\\label", open(HERE_PATH / "plots/appendix_pareto.tex").read()):
+    head = cap[: cap.index(" (")] if " (" in cap else cap[:120]
+    C.append(("style", None, head, YEL + "Pareto point values (points move when the pipeline changes); the figure is re-drawn."))
 COL = {"dilek": (0.80, 0.70, 1.0), "add": (0.70, 0.93, 0.74), "del": (1.0, 0.72, 0.72), "ilp": (1.0, 0.96, 0.45),
        "style": (1.0, 0.96, 0.45), "content": (1.0, 0.72, 0.84), "legend": (0.86, 0.86, 0.86)}
 AUTH = {"dilek": DILEK, "add": "Revision note", "del": "Revision note", "ilp": "Graph/ILP swap",
