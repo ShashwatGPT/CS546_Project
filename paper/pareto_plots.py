@@ -120,9 +120,9 @@ def draw(ax, pts, title=None, fs=7, labels=False, callout=True):
         xa, ya = (x_of(adapt) - lo) / (102 - lo), (adapt["a"] - yl[0]) / (yl[1] - yl[0])
         w, h = (0.30 if fs < 8 else 0.2), 0.13
         best = None
-        for tx in (0.03, 0.15, 0.27, 0.39, 0.51, 0.63):
+        for tx in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6):
             for ty in (0.05, 0.2, 0.35, 0.5, 0.65):
-                n = sum(tx - 0.02 <= px <= tx + w + 0.02 and ty - 0.03 <= py <= ty + h + 0.03 for px, py in P)
+                n = sum(tx - 0.05 <= px <= tx + w + 0.05 and ty - 0.06 <= py <= ty + h + 0.06 for px, py in P)
                 d = ((tx + w / 2 - xa) ** 2 + (ty + h / 2 - ya) ** 2) ** 0.5
                 if d < 0.12:
                     continue
@@ -168,21 +168,45 @@ def style_legend(leg):
             t.set_fontweight("bold")
 
 
+NAME = {"VGC-CEE (rule-only)": "rule-only VGC", "VGC-CEE (behavioural)": "behaviour-gated VGC", "keepstruct": "VGC with structure kept",
+        "Kind ablation": "kind ablation", "Three-sample judge": "VGC with a three-sample judge", "70B judge": "VGC with the 70B judge",
+        "Transferred VGC": "transferred VGC", "Verifier-guided compression (Exp 34)": "verifier-guided LLMLingua-2",
+        "History-aware VGC": "history-aware VGC", "Contrastive verifier": "contrastive verifier", "none": "uncompressed"}
+
+
+TAU = "$\\tau$"
+
+
+def pname(p):
+    if p["m"] in STYLE:
+        n = STYLE[p["m"]][0].replace(" (ours, best)", "")
+        n = n[0].lower() + n[1:] if n.startswith(("Random", "Lowest", "No ", "Kind", "Iterative")) else n
+    else:
+        n = NAME.get(p["m"], p["m"])
+    t = op_label(p)
+    if t and p["m"] in STYLE:
+        kind = TAU if ("VGC" in p["m"] or "Greedy" in p["m"]) else "ratio"
+        n += f" ({kind} {t})"
+    return n
+
+
 def takeaway(pts, fr, adapt, metric):
     none = next(p for p in pts if p["m"] == "none")
-    fam = lambda p: STYLE.get(p["m"], (p["m"],))[0] if p["m"] != "none" else "uncompressed"
-    on = []
-    for p in fr:
-        if p["m"] != "none":
-            on.append(f"{fam(p)} ({100 * p['s']:.0f}\\% saved, {p['a']:.3f})")
+    on = [p for p in fr if p["m"] != "none"]
+    if len(on) > 4:   # the most informative: both ends of the frontier and two points in between
+        idx = sorted({0, len(on) // 3, (2 * len(on)) // 3, len(on) - 1})
+        on = [on[i] for i in idx]
+    pts_txt = [f"{pname(p)} at {100 * p['s']:.0f}\\% saved ({p['a']:.3f})" for p in on]
+    s = f"Uncompressed: {none['a']:.3f}. "
+    if pts_txt:
+        s += "The frontier runs through " + (", ".join(pts_txt[:-1]) + " and " + pts_txt[-1] if len(pts_txt) > 1 else pts_txt[0]) + ". "
     safe = [p for p in pts if p["m"] != "none" and p["a"] >= none["a"] - 0.01]
-    best = max(safe, key=lambda p: p["s"]) if safe else None
-    s = f"Uncompressed: {none['a']:.3f}. On the frontier: " + ("; ".join(on[:5]) + ("; \\dots" if len(on) > 5 else "") if on else "uncompressed only") + "."
-    if best is not None:
-        s += f" Largest saving within 1 point of uncompressed: {fam(best)} at {100 * best['s']:.0f}\\%."
+    if safe:
+        best = max(safe, key=lambda p: p["s"])
+        s += f"The largest saving within 1 point of uncompressed is {pname(best)} at {100 * best['s']:.0f}\\%. "
     if adapt is not None:
         d = 100 * (adapt["a"] - none["a"])
-        s += f" VGC-Adapt: {100 * adapt['s']:.0f}\\% saved, {d:+.1f} points" + (" (on the frontier)." if adapt in fr else ".")
+        s += f"VGC-Adapt saves {100 * adapt['s']:.0f}\\% at {d:+.1f} points".replace("at -", "at $-$") + (", on the frontier." if adapt in fr else ".")
     return s
 
 
@@ -212,14 +236,14 @@ def main():
             pts = points(f"{k}|{ds}", detailed=True)
             if not pts:
                 continue
-            fig, ax = plt.subplots(figsize=(7.0, 2.75))
+            fig, ax = plt.subplots(figsize=(7.0, 2.3))
             fr, adapt = draw(ax, pts, f"{dname} · {name}", fs=8, labels=True)
             ax.set_xlabel("schema tokens retained (%)", fontsize=8.5)
             ax.set_ylabel(metric, fontsize=8.5)
             hs = legend_handles({p["m"] for p in pts}, detailed=True)
-            fig.tight_layout(rect=(0, 0.2, 1, 1))
+            fig.tight_layout(rect=(0, 0.22, 1, 1))
             leg = fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, 0.0), fontsize=6.8, frameon=False,
-                             ncol=min(6, len(hs)), handlelength=2.0, columnspacing=0.9)
+                             ncol=min(7, len(hs)), handlelength=1.8, columnspacing=0.8)
             style_legend(leg)
             fn = f"pareto_{k}_{ds}.pdf"
             fig.savefig(out / fn, bbox_inches="tight")
@@ -227,7 +251,8 @@ def main():
             tex.append(f"\\begin{{figure}}[H]\\centering\\includegraphics[width=\\textwidth]{{plots/{fn}}}"
                        f"\\caption{{{dname}, {name}: {metric} against schema tokens retained; numbers next to points are the operating "
                        f"point ($\\tau$ or ratio). {takeaway(pts, fr, adapt, metric)}}}\\label{{fig:pareto-{k}-{ds}}}\\end{{figure}}")
-    (out / "appendix_pareto.tex").write_text("\n".join(tex) + "\n")
+    blocks = ["\n".join(tex[i:i + 3]) + "\n\\clearpage" for i in range(0, len(tex), 3)]   # three plots per page
+    (out / "appendix_pareto.tex").write_text("\n".join(blocks) + "\n")
     print("wrote", len(tex), "appendix plots")
 
 

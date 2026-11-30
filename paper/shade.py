@@ -11,7 +11,9 @@ from pypdf.generic import ArrayObject, DecodedStreamObject, NameObject
 
 FROZEN = ("Title", "Related Work", "Reconstruction Judges", "Connectors", "References", "Ethics Statement", "Atomization",
           "Partitioning into atoms")
-KEYWORD = ("Introduction", "Research Questions", "Experimental", "Baselines in detail")   # paragraph keyword rule
+KEYWORD = ("Introduction", "Research Questions", "Baselines in detail")
+# Setup: dataset and metric definitions stay white; only the lines with clauses that can change are shaded
+SETUP = re.compile(r"τ|Sweep|interpolat|GPU|hour|H100|A100|A6000|VGC|verif|threshold|budget|matched|scor|regenerat|rebuild|judge|cach|probe|aggress", re.I)   # paragraph keyword rule
 INTRO = re.compile(r"VGC|τ|threshold|aggression|\d+(\.\d+)?\s?%|Contributions|verifier|We propose|regenerat|rebuild|delet", re.I)
 KEY = re.compile(r"VGC|τ|threshold|aggress|verif|regenerat|rebuild|score|saving|saved|\d+(\.\d+)?\s?%|accuracy|frontier|probe|kind-aware|budget|vgc", re.I)
 HEAD = re.compile(r"^(\d+(\.\d+)?|[A-Z](\.\d+)?)\s+([A-Z][A-Za-z][^\n]{1,80})$")
@@ -96,6 +98,15 @@ def main():
                 yellow = True
             if judge:
                 yellow = False
+            if s.startswith("Experimental") and not p["head"]:
+                if t.startswith("Implementation."):
+                    yellow = True   # the scoring procedure: changes entirely
+                else:
+                    hit = [l for l in p["lines"] if SETUP.search(l.get_text())]
+                    white[s] = white.get(s, 0) + 1
+                    for l in hit:
+                        rects.append((l.x0 - 1.2, l.y0 - 0.8, l.x1 - l.x0 + 2.4, l.y1 - l.y0 + 1.6))
+                    continue
             if not yellow:
                 white[s] = white.get(s, 0) + 1
                 continue
