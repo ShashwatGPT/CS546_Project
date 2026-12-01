@@ -5612,6 +5612,51 @@
       "errors": 0,
       "seconds": 270.3,
       "finished": "2026-12-01T11:22:43.755377+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "adapt_t095",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2559.2,
+      "finished": "2026-12-01T12:05:30.923755+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "adapt_t09",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2559.0,
+      "finished": "2026-12-01T12:48:09.942049+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "adapt_t08",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2577.5,
+      "finished": "2026-12-01T13:31:07.485534+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "adapt_t07",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2581.5,
+      "finished": "2026-12-01T14:14:09.086314+00:00"
+    },
+    {
+      "dataset": "rotbench_noisy",
+      "condition": "adapt_t05",
+      "tasks": 1225,
+      "new_tasks": 1225,
+      "errors": 0,
+      "seconds": 2285.4,
+      "finished": "2026-12-01T14:52:14.542467+00:00"
     }
   ],
   "server": {
@@ -5633,7 +5678,7 @@
       "cpu": "Apple M5 Pro",
       "memory_bytes": "25769803776"
     },
-    "git_commit": "e975289f1b414ac397d8b24e43cdd1cf1ac5e50d",
+    "git_commit": "fbb4e9ddf27f69286b1fd2ad679d500f55d0ce09",
     "git_dirty": false
   },
   "settings": {
