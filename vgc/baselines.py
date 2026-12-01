@@ -48,8 +48,7 @@ NEXT_KINDS = ("vgc_kind_d03", "vgc_kind_d06", "vgc_kind_d07", "vgc_kind_b_dropop
               # within-family transfer, Exp 49 VGC-Adapt curve
               "vgc_kind_b_protect", "nbr_rewrite", "vgc_crit", "xq14_vgc08", "xq14_kindb", "xq32_vgc08", "xq32_kindb",
               "xl70_vgc08", "xl70_kindb", "adapt_t095", "adapt_t09", "adapt_t08", "adapt_t07", "adapt_t05",
-              # Exp 42b Graph-VGC (examples/solve_exp42.py): exact per-tool optimum at 10/20/30% saved, arborescence
-              "graph_ilp_h10", "graph_ilp_h20", "graph_ilp_h30", "graph_arb")
+              )
 STRUCT_KINDS = frozenset({"enum", "enum_value", "default"})
 # E24: `easytool`, descriptions rewritten by the target model (a fingerprint table, examples/build_tier1.py), and
 # `selective_context@r`, a text table like the other baselines (examples/build_selective_context.py).
