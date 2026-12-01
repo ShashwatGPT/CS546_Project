@@ -1,0 +1,6002 @@
+{
+ "model": "llama3.3:70b-instruct-q4_K_M",
+ "catalogue": "B",
+ "tools": [
+  "european_history.war_details",
+  "PythonInterpreter",
+  "RetrieveAgenda",
+  "Finish",
+  "NodeCheck",
+  "LoadGraph",
+  "SQLInterpreter",
+  "Calculate",
+  "calculate_area_under_curve",
+  "send_email",
+  "religious_history.get_papal_biography",
+  "get_stock_price",
+  "NeighbourCheck",
+  "sports_ranking",
+  "FilterDB",
+  "tourist_spot_info",
+  "hotel_booking.book",
+  "maps.route_times",
+  "hotel_bookings.book_room",
+  "guitar_price.find",
+  "RetrieveScirex",
+  "EdgeCheck",
+  "LoadDB",
+  "park_search.find",
+  "GetValue"
+ ],
+ "conditions": {
+  "none": [
+   {
+    "name": "european_history.war_details",
+    "description": "Get details of a specific historical European war.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string",
+       "description": "Name of the war"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "The Python code. It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "Retrieve the agenda entries most related to a keyword query. The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string",
+       "description": "The answer only, with no explanation and no unit unless the question asks for one, e.g. '21:43' or '2021'."
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "Return the attributes of a node in a graph. For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ],
+       "description": "The graph data to load; only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "description": "Calculate the area under a mathematical function within a given interval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "The mathematical function as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       },
+       "description": "An array that defines the interval to calculate the area under the curve from the start to the end point."
+      },
+      "method": {
+       "type": "string",
+       "description": "The numerical method to approximate the area under the curve. The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "description": "Send an email to the specified email address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string",
+       "description": "The email address to send to."
+      },
+      "subject": {
+       "type": "string",
+       "description": "The subject of the email."
+      },
+      "body": {
+       "type": "string",
+       "description": "The body content of the email."
+      },
+      "cc": {
+       "type": "string",
+       "description": "The email address to carbon copy. Default is ''."
+      },
+      "bcc": {
+       "type": "string",
+       "description": "The email address to blind carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string",
+       "description": "The papal name of the Pope."
+      },
+      "include_contributions": {
+       "type": "boolean",
+       "default": false,
+       "description": "Include main contributions of the Pope in the response if true."
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "description": "Retrieves the current stock price of the specified companies",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "The list of companies for which to retrieve the stock price."
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "List the neighbours of a node in a graph. In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "description": "Get the ranking of a team in a given sports league and season.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string",
+       "description": "The name of the team."
+      },
+      "league": {
+       "type": "string",
+       "description": "The name of the sports league."
+      },
+      "season": {
+       "type": "string",
+       "description": "The season for which ranking needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "description": "Retrieve information about a specific tourist spot.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "The name of the tourist spot you want to get information for."
+      },
+      "city": {
+       "type": "string",
+       "description": "The city where the tourist spot is located."
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "timing",
+         "attractions",
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city where the hotel is located."
+      },
+      "from_date": {
+       "type": "string",
+       "description": "The start date of the booking. The format is MM-DD-YYYY."
+      },
+      "to_date": {
+       "type": "string",
+       "description": "The end date of the booking. The format is MM-DD-YYYY."
+      },
+      "adults": {
+       "type": "integer",
+       "description": "The number of adults for the booking."
+      },
+      "children": {
+       "type": "integer",
+       "description": "The number of children for the booking."
+      },
+      "room_type": {
+       "type": "string",
+       "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'.",
+       "default": "Standard"
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "description": "Estimates the time it will take to travel from one location to another by a specific mode of transportation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "The string representation of the route."
+      },
+      "mode": {
+       "type": "string",
+       "description": "The mode of transportation (walk, bike, transit, drive).",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "description": "Book a hotel room based on specific criteria like location, room type, and check-in and check-out dates.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": "Check-in date for the hotel. Format - DD-MM-YYYY."
+      },
+      "no_of_nights": {
+       "type": "integer",
+       "description": "Number of nights for the stay."
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1.",
+       "default": 1
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "description": "Retrieve the price of a specific used guitar model based on its condition and location.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ],
+       "description": "The condition of the guitar."
+      },
+      "location": {
+       "type": "string",
+       "description": "The location where the guitar is being sold."
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph. In AuthorNet the edge between two authors holds the papers they wrote together and how many there are.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights",
+        "coffee",
+        "airbnb",
+        "yelp"
+       ],
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "description": "Search for parks based on facilities and location.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "List of facilities in the park."
+      },
+      "location": {
+       "type": "string",
+       "description": "Location or city where the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "no_desc": [
+   {
+    "name": "european_history.war_details",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ]
+      },
+      "node": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ]
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string"
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       }
+      },
+      "method": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "cc": {
+       "type": "string"
+      },
+      "bcc": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string"
+      },
+      "include_contributions": {
+       "type": "boolean",
+       "default": false
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ]
+      },
+      "node": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string"
+      },
+      "season": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string"
+      },
+      "city": {
+       "type": "string"
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "timing",
+         "attractions",
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "from_date": {
+       "type": "string"
+      },
+      "to_date": {
+       "type": "string"
+      },
+      "adults": {
+       "type": "integer"
+      },
+      "children": {
+       "type": "integer"
+      },
+      "room_type": {
+       "type": "string",
+       "default": "Standard"
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string"
+      },
+      "mode": {
+       "type": "string",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string"
+      },
+      "room_type": {
+       "type": "string"
+      },
+      "check_in_date": {
+       "type": "string"
+      },
+      "no_of_nights": {
+       "type": "integer"
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "default": 1
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string"
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ]
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ]
+      },
+      "node1": {
+       "type": "string"
+      },
+      "node2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights",
+        "coffee",
+        "airbnb",
+        "yelp"
+       ]
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "vgc@0.8": [
+   {
+    "name": "european_history.war_details",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "The mathematical function as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       },
+       "description": "An array that defines the interval to calculate the area under the curve from the start to the end point."
+      },
+      "method": {
+       "type": "string",
+       "description": "The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "cc": {
+       "type": "string"
+      },
+      "bcc": {
+       "type": "string",
+       "description": "The email address to blind carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string"
+      },
+      "include_contributions": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string"
+      },
+      "season": {
+       "type": "string",
+       "description": "The season for which ranking needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "The name of the tourist spot you want to get information for."
+      },
+      "city": {
+       "type": "string"
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "from_date": {
+       "type": "string"
+      },
+      "to_date": {
+       "type": "string"
+      },
+      "adults": {
+       "type": "integer"
+      },
+      "children": {
+       "type": "integer"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'."
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "The string representation of the route."
+      },
+      "mode": {
+       "type": "string",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": "Check-in date for the hotel. Format - DD-MM-YYYY."
+      },
+      "no_of_nights": {
+       "type": "integer"
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1."
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ]
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "location": {
+       "type": "string",
+       "description": "Location or city where the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "vgc@0.5": [
+   {
+    "name": "european_history.war_details",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string"
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       }
+      },
+      "method": {
+       "type": "string",
+       "description": "The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "cc": {
+       "type": "string"
+      },
+      "bcc": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string"
+      },
+      "include_contributions": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string"
+      },
+      "season": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string"
+      },
+      "city": {
+       "type": "string"
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "from_date": {
+       "type": "string"
+      },
+      "to_date": {
+       "type": "string"
+      },
+      "adults": {
+       "type": "integer"
+      },
+      "children": {
+       "type": "integer"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'."
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string"
+      },
+      "mode": {
+       "type": "string",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string"
+      },
+      "room_type": {
+       "type": "string"
+      },
+      "check_in_date": {
+       "type": "string"
+      },
+      "no_of_nights": {
+       "type": "integer"
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1."
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ]
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node1": {
+       "type": "string"
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "vgc_text@0.8": [
+   {
+    "name": "european_history.war_details",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ]
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ]
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "The mathematical function as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       },
+       "description": "An array that defines the interval to calculate the area under the curve from the start to the end point."
+      },
+      "method": {
+       "type": "string",
+       "description": "The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "cc": {
+       "type": "string",
+       "description": "The email address to carbon copy."
+      },
+      "bcc": {
+       "type": "string",
+       "description": "The email address to blind carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string"
+      },
+      "include_contributions": {
+       "type": "boolean",
+       "default": false
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ]
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string"
+      },
+      "season": {
+       "type": "string",
+       "description": "The season for which ranking needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "The name of the tourist spot you want to get information for."
+      },
+      "city": {
+       "type": "string"
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "timing",
+         "attractions",
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "from_date": {
+       "type": "string"
+      },
+      "to_date": {
+       "type": "string"
+      },
+      "adults": {
+       "type": "integer"
+      },
+      "children": {
+       "type": "integer"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'.",
+       "default": "Standard"
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "The string representation of the route."
+      },
+      "mode": {
+       "type": "string",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": "Check-in date for the hotel. Format - DD-MM-YYYY."
+      },
+      "no_of_nights": {
+       "type": "integer"
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1.",
+       "default": 1
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ]
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ]
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights",
+        "coffee",
+        "airbnb",
+        "yelp"
+       ],
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "location": {
+       "type": "string",
+       "description": "Location or city where the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "vgc@0.95": [
+   {
+    "name": "european_history.war_details",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "Retrieve the agenda entries most related to a keyword query. The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph data to load; only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "The mathematical function as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       },
+       "description": "An array that defines the interval to calculate the area under the curve from the start to the end point."
+      },
+      "method": {
+       "type": "string",
+       "description": "The numerical method to approximate the area under the curve. The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "description": "Send an email to the specified email address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "cc": {
+       "type": "string"
+      },
+      "bcc": {
+       "type": "string",
+       "description": "The email address to blind carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string"
+      },
+      "include_contributions": {
+       "type": "boolean",
+       "description": "Include main contributions of the Pope in the response if true."
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string"
+      },
+      "season": {
+       "type": "string",
+       "description": "The season for which ranking needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "The name of the tourist spot you want to get information for."
+      },
+      "city": {
+       "type": "string"
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "from_date": {
+       "type": "string"
+      },
+      "to_date": {
+       "type": "string"
+      },
+      "adults": {
+       "type": "integer"
+      },
+      "children": {
+       "type": "integer"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'."
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "description": "Estimates the time it will take to travel from one location to another by a specific mode of transportation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "The string representation of the route."
+      },
+      "mode": {
+       "type": "string",
+       "description": "The mode of transportation (walk, bike, transit, drive).",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": "Check-in date for the hotel. Format - DD-MM-YYYY."
+      },
+      "no_of_nights": {
+       "type": "integer"
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1."
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ]
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph. In AuthorNet the edge between two authors holds the papers they wrote together and how many there are.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "location": {
+       "type": "string",
+       "description": "Location or city where the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "vgc@0.9": [
+   {
+    "name": "european_history.war_details",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "Retrieve the agenda entries most related to a keyword query. The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph data to load; only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "The mathematical function as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       },
+       "description": "An array that defines the interval to calculate the area under the curve from the start to the end point."
+      },
+      "method": {
+       "type": "string",
+       "description": "The numerical method to approximate the area under the curve. The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "description": "Send an email to the specified email address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "cc": {
+       "type": "string"
+      },
+      "bcc": {
+       "type": "string",
+       "description": "The email address to blind carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string"
+      },
+      "include_contributions": {
+       "type": "boolean",
+       "description": "Include main contributions of the Pope in the response if true."
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string"
+      },
+      "season": {
+       "type": "string",
+       "description": "The season for which ranking needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "The name of the tourist spot you want to get information for."
+      },
+      "city": {
+       "type": "string"
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "from_date": {
+       "type": "string"
+      },
+      "to_date": {
+       "type": "string"
+      },
+      "adults": {
+       "type": "integer"
+      },
+      "children": {
+       "type": "integer"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'."
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "description": "Estimates the time it will take to travel from one location to another by a specific mode of transportation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "The string representation of the route."
+      },
+      "mode": {
+       "type": "string",
+       "description": "The mode of transportation (walk, bike, transit, drive).",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": "Check-in date for the hotel. Format - DD-MM-YYYY."
+      },
+      "no_of_nights": {
+       "type": "integer"
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1."
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ]
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph. In AuthorNet the edge between two authors holds the papers they wrote together and how many there are.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "location": {
+       "type": "string",
+       "description": "Location or city where the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "vgc@0.7": [
+   {
+    "name": "european_history.war_details",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "The mathematical function as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       },
+       "description": "An array that defines the interval to calculate the area under the curve from the start to the end point."
+      },
+      "method": {
+       "type": "string",
+       "description": "The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "cc": {
+       "type": "string"
+      },
+      "bcc": {
+       "type": "string",
+       "description": "The email address to blind carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string"
+      },
+      "include_contributions": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string"
+      },
+      "season": {
+       "type": "string",
+       "description": "The season for which ranking needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "The name of the tourist spot you want to get information for."
+      },
+      "city": {
+       "type": "string"
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "from_date": {
+       "type": "string"
+      },
+      "to_date": {
+       "type": "string"
+      },
+      "adults": {
+       "type": "integer"
+      },
+      "children": {
+       "type": "integer"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'."
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "The string representation of the route."
+      },
+      "mode": {
+       "type": "string",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": "Check-in date for the hotel. Format - DD-MM-YYYY."
+      },
+      "no_of_nights": {
+       "type": "integer"
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1."
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ]
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string"
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "location": {
+       "type": "string",
+       "description": "Location or city where the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "vgc_kind_b": [
+   {
+    "name": "european_history.war_details",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": "Run a short piece of Python code and return the value it stores in the variable ans. Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": "It must assign its result to a variable named ans, e.g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Return the final answer to the question and end the task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "Load the DBLP citation data so that NeighbourCheck, NodeCheck and EdgeCheck can read it. It holds two graphs: PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ],
+       "description": "The graph data to load; only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "The formula to evaluate, written with numbers, the operators + - * / and parentheses. The functions mean, sum, max, min, abs, round and sqrt are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "The mathematical function as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       },
+       "description": "An array that defines the interval to calculate the area under the curve from the start to the end point."
+      },
+      "method": {
+       "type": "string",
+       "description": "The numerical method to approximate the area under the curve. The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      },
+      "cc": {
+       "type": "string",
+       "description": "The email address to carbon copy."
+      },
+      "bcc": {
+       "type": "string",
+       "description": "The email address to blind carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string"
+      },
+      "include_contributions": {
+       "type": "boolean",
+       "default": false,
+       "description": "Include main contributions of the Pope in the response if true."
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "In PaperNet the neighbours of a paper are the papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, or the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string"
+      },
+      "season": {
+       "type": "string",
+       "description": "The season for which ranking needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "One condition or several separated by ', '. Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "The name of the tourist spot you want to get information for."
+      },
+      "city": {
+       "type": "string"
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "timing",
+         "attractions",
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "from_date": {
+       "type": "string"
+      },
+      "to_date": {
+       "type": "string"
+      },
+      "adults": {
+       "type": "integer"
+      },
+      "children": {
+       "type": "integer"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'.",
+       "default": "Standard"
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "The string representation of the route."
+      },
+      "mode": {
+       "type": "string",
+       "description": "The mode of transportation (walk, bike, transit, drive).",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": "Check-in date for the hotel. Format - DD-MM-YYYY."
+      },
+      "no_of_nights": {
+       "type": "integer"
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1.",
+       "default": 1
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ]
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the metric, method, dataset and task, e.g. 'Mean_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string",
+       "description": "The first node: a paper title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "Load one tabular database so that FilterDB and GetValue can read it, and return the names of its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights",
+        "coffee",
+        "airbnb",
+        "yelp"
+       ],
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "location": {
+       "type": "string",
+       "description": "Location or city where the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "last@s": [
+   {
+    "name": "european_history.war_details",
+    "description": "specific historical European war.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string",
+       "description": "the war"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "description": ". Use it for calculations that take several steps. The code cannot read files or use the network.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string",
+       "description": ".g. 'total = 3 * 11\\nans = total + 5'."
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": ", what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "task. Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string",
+       "description": ", e.g. '21:43' or '2021'."
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": ", exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "description": "PaperNet, whose nodes are papers, and AuthorNet, whose nodes are authors and whose edges are collaborations. Call this once before the other graph tools.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ],
+       "description": "only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string",
+       "description": "are available, e.g. '(-17)-(-7)' or 'mean(247.0, 253.0, 230.0)'."
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "description": "function within a given interval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       },
+       "description": "under the curve from the start to the end point."
+      },
+      "method": {
+       "type": "string",
+       "description": ". The default value is 'trapezoidal'."
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "description": "the specified email address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string",
+       "description": "to send to."
+      },
+      "subject": {
+       "type": "string",
+       "description": "the email."
+      },
+      "body": {
+       "type": "string",
+       "description": "of the email."
+      },
+      "cc": {
+       "type": "string",
+       "description": "copy. Default is ''."
+      },
+      "bcc": {
+       "type": "string",
+       "description": "carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "description": "of a Pope based on his papal name.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string",
+       "description": "of the Pope."
+      },
+      "include_contributions": {
+       "type": "boolean",
+       "default": false,
+       "description": "in the response if true."
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "description": "stock price of the specified companies",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "to retrieve the stock price."
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "papers linked to it by citation; in AuthorNet the neighbours of an author are the authors they have written with.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "the name of an author for AuthorNet, e.g. 'Chao Zhang'."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "description": "in a given sports league and season.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string",
+       "description": "the team."
+      },
+      "league": {
+       "type": "string",
+       "description": "the sports league."
+      },
+      "season": {
+       "type": "string",
+       "description": "needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": ": each call narrows the rows left by the calls before it, until LoadDB is called again. Values are compared as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": ".g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'. Column names are the ones LoadDB returns."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "description": "specific tourist spot.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "you want to get information for."
+      },
+      "city": {
+       "type": "string",
+       "description": "tourist spot is located."
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "timing",
+         "attractions",
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": ". For multiple details, separate them by comma.",
+       "default": "timing, attractions"
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "hotel is located."
+      },
+      "from_date": {
+       "type": "string",
+       "description": "The format is MM-DD-YYYY."
+      },
+      "to_date": {
+       "type": "string",
+       "description": "The format is MM-DD-YYYY."
+      },
+      "adults": {
+       "type": "integer",
+       "description": "for the booking."
+      },
+      "children": {
+       "type": "integer",
+       "description": "for the booking."
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Options are 'Standard', 'Deluxe', 'Suite'.",
+       "default": "Standard"
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "description": "one location to another by a specific mode of transportation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "of the route."
+      },
+      "mode": {
+       "type": "string",
+       "description": ", bike, transit, drive).",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "description": ", room type, and check-in and check-out dates.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "the hotel, e.g. Los Angeles, CA"
+      },
+      "room_type": {
+       "type": "string",
+       "description": ". king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": ". Format - DD-MM-YYYY."
+      },
+      "no_of_nights": {
+       "type": "integer",
+       "description": "for the stay."
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": ". Default is 1.",
+       "default": 1
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "description": "guitar model based on its condition and location.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ],
+       "description": "the guitar."
+      },
+      "location": {
+       "type": "string",
+       "description": "guitar is being sold."
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": ", so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "_IoU score of the FRRN method on Cityscapes dataset for Semantic_Segmentation task'."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Net the edge between two authors holds the papers they wrote together and how many there are.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string",
+       "description": "title or an author name."
+      },
+      "node2": {
+       "type": "string",
+       "description": "same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "description": "its columns. Call this before FilterDB or GetValue. Loading a database replaces the one loaded before and clears every filter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights",
+        "coffee",
+        "airbnb",
+        "yelp"
+       ],
+       "description": "(daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "description": "on facilities and location.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "in the park."
+      },
+      "location": {
+       "type": "string",
+       "description": "the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ],
+  "random@s": [
+   {
+    "name": "european_history.war_details",
+    "description": "Get details of a specific historical European war.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "war": {
+       "type": "string",
+       "description": "Name of the war"
+      }
+     },
+     "required": [
+      "war"
+     ]
+    }
+   },
+   {
+    "name": "PythonInterpreter",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "code": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveAgenda",
+    "description": "Retrieve the agenda entries most related to a keyword query. The agenda corpus holds short descriptions of personal events: who attends, what the event is, its date, start and end time, and its location. Returns the text of the three closest entries.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string",
+       "description": "A free-text query naming the person, the event and the date if known, e.g. \"Stephen's Opera performance\"."
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "Finish",
+    "description": "Call this once, when you know the answer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "answer"
+     ]
+    }
+   },
+   {
+    "name": "NodeCheck",
+    "description": "Return the attributes of a node in a graph. For a paper in PaperNet these include its title, authors, year, venue, number of citations, keywords and page range; for an author in AuthorNet they include the name and organisation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node": {
+       "type": "string",
+       "description": "The node: the full title of a paper for PaperNet, exactly as given, or the name of an author for AuthorNet."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "LoadGraph",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "dblp"
+       ],
+       "description": "The graph data to load; only 'dblp' is available."
+      }
+     },
+     "required": [
+      "graph_name"
+     ]
+    }
+   },
+   {
+    "name": "SQLInterpreter",
+    "description": "Run one SQL query on the tabular databases and return the rows it selects, one row per line as 'column: value' pairs. The tables are flights.flights_data, coffee.coffee_data, airbnb.airbnb_data and yelp.yelp_data, with the columns LoadDB returns. Every value is stored as text.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sql": {
+       "type": "string",
+       "description": "The SQL query, e.g. \"SELECT Volume FROM coffee.coffee_data WHERE Date = '2000-01-14';\"."
+      }
+     },
+     "required": [
+      "sql"
+     ]
+    }
+   },
+   {
+    "name": "Calculate",
+    "description": "Calculate a mathematical formula and return the numeric result. Use this tool for any arithmetic on values you have already read, such as a difference between two delays or the mean of a list of numbers. It does not look anything up.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "formula": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "formula"
+     ]
+    }
+   },
+   {
+    "name": "calculate_area_under_curve",
+    "description": "Calculate the area under a mathematical function within a given interval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "function": {
+       "type": "string",
+       "description": "The mathematical function as a string."
+      },
+      "interval": {
+       "type": "array",
+       "items": {
+        "type": "float"
+       }
+      },
+      "method": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "function",
+      "interval"
+     ]
+    }
+   },
+   {
+    "name": "send_email",
+    "description": "Send an email to the specified email address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "to": {
+       "type": "string",
+       "description": "The email address to send to."
+      },
+      "subject": {
+       "type": "string",
+       "description": "The subject of the email."
+      },
+      "body": {
+       "type": "string",
+       "description": "The body content of the email."
+      },
+      "cc": {
+       "type": "string",
+       "description": "The email address to carbon copy. Default is ''."
+      },
+      "bcc": {
+       "type": "string",
+       "description": "The email address to blind carbon copy. Default is ''."
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   },
+   {
+    "name": "religious_history.get_papal_biography",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "papal_name": {
+       "type": "string",
+       "description": "The papal name of the Pope."
+      },
+      "include_contributions": {
+       "type": "boolean",
+       "default": false,
+       "description": "Include main contributions of the Pope in the response if true."
+      }
+     },
+     "required": [
+      "papal_name",
+      "include_contributions"
+     ]
+    }
+   },
+   {
+    "name": "get_stock_price",
+    "description": "Retrieves the current stock price of the specified companies",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "company_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "The list of companies for which to retrieve the stock price."
+      }
+     },
+     "required": [
+      "company_names"
+     ]
+    }
+   },
+   {
+    "name": "NeighbourCheck",
+    "description": "List the neighbours of a node in a graph.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ]
+      },
+      "node": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "graph_name",
+      "node"
+     ]
+    }
+   },
+   {
+    "name": "sports_ranking",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string"
+      },
+      "league": {
+       "type": "string",
+       "description": "The name of the sports league."
+      },
+      "season": {
+       "type": "string",
+       "description": "The season for which ranking needs to be obtained."
+      }
+     },
+     "required": [
+      "team",
+      "league",
+      "season"
+     ]
+    }
+   },
+   {
+    "name": "FilterDB",
+    "description": "Filter the loaded database by one or more conditions on its columns and return how many rows remain. The filters add up: each call narrows the rows left by the calls before it, until LoadDB is called again.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "condition": {
+       "type": "string",
+       "description": "Each condition is a column name, a relation (=, >, <, >= or <=) and a value, with no spaces around the relation and no quotes, e.g. 'Flight_Number_Marketing_Airline=1575, FlightDate=2022-01-12, Origin=ATL, Dest=MCO'."
+      }
+     },
+     "required": [
+      "condition"
+     ]
+    }
+   },
+   {
+    "name": "tourist_spot_info",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "spot": {
+       "type": "string",
+       "description": "The name of the tourist spot you want to get information for."
+      },
+      "city": {
+       "type": "string",
+       "description": "The city where the tourist spot is located."
+      },
+      "details": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "tickets",
+         "accessibility",
+         "history"
+        ]
+       },
+       "description": "For multiple details, separate them by comma."
+      }
+     },
+     "required": [
+      "spot",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "hotel_booking.book",
+    "description": "Book a hotel room given the city, date, and the number of adults and children.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city where the hotel is located."
+      },
+      "from_date": {
+       "type": "string",
+       "description": "The start date of the booking. The format is MM-DD-YYYY."
+      },
+      "to_date": {
+       "type": "string",
+       "description": "The end date of the booking. The format is MM-DD-YYYY."
+      },
+      "adults": {
+       "type": "integer",
+       "description": "The number of adults for the booking."
+      },
+      "children": {
+       "type": "integer",
+       "description": "The number of children for the booking."
+      },
+      "room_type": {
+       "type": "string",
+       "default": "Standard"
+      }
+     },
+     "required": [
+      "city",
+      "from_date",
+      "to_date",
+      "adults",
+      "children"
+     ]
+    }
+   },
+   {
+    "name": "maps.route_times",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "The string representation of the route."
+      },
+      "mode": {
+       "type": "string",
+       "description": "The mode of transportation (walk, bike, transit, drive).",
+       "default": "walk"
+      }
+     },
+     "required": [
+      "route"
+     ]
+    }
+   },
+   {
+    "name": "hotel_bookings.book_room",
+    "description": "Book a hotel room based on specific criteria like location, room type, and check-in and check-out dates.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string"
+      },
+      "room_type": {
+       "type": "string",
+       "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc."
+      },
+      "check_in_date": {
+       "type": "string",
+       "description": "Check-in date for the hotel."
+      },
+      "no_of_nights": {
+       "type": "integer",
+       "description": "Number of nights for the stay."
+      },
+      "no_of_rooms": {
+       "type": "integer",
+       "description": "Number of rooms to book. Default is 1.",
+       "default": 1
+      }
+     },
+     "required": [
+      "location",
+      "room_type",
+      "check_in_date",
+      "no_of_nights"
+     ]
+    }
+   },
+   {
+    "name": "guitar_price.find",
+    "description": "Retrieve the price of a specific used guitar model based on its condition and location.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "model": {
+       "type": "string",
+       "description": "The model of the guitar."
+      },
+      "condition": {
+       "type": "string",
+       "enum": [
+        "Poor",
+        "Good",
+        "Excellent"
+       ],
+       "description": "The condition of the guitar."
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "model",
+      "condition",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "RetrieveScirex",
+    "description": "Retrieve the paragraphs of machine learning papers most related to a keyword query. The corpus holds sections of papers that report results, so it can answer what score a method reaches on a dataset for a task. Returns the text of the three closest paragraphs.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "keyword": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "keyword"
+     ]
+    }
+   },
+   {
+    "name": "EdgeCheck",
+    "description": "Return the attributes of the edge between two nodes of a graph. In AuthorNet the edge between two authors holds the papers they wrote together and how many there are.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "graph_name": {
+       "type": "string",
+       "enum": [
+        "PaperNet",
+        "AuthorNet"
+       ],
+       "description": "The graph to read: PaperNet or AuthorNet."
+      },
+      "node1": {
+       "type": "string"
+      },
+      "node2": {
+       "type": "string",
+       "description": "The second node, of the same kind as the first."
+      }
+     },
+     "required": [
+      "graph_name",
+      "node1",
+      "node2"
+     ]
+    }
+   },
+   {
+    "name": "LoadDB",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "db_name": {
+       "type": "string",
+       "enum": [
+        "flights",
+        "coffee",
+        "airbnb"
+       ],
+       "description": "The database to load: flights (US flights in 2022), coffee (daily coffee prices), airbnb (New York listings) or yelp (businesses)."
+      }
+     },
+     "required": [
+      "db_name"
+     ]
+    }
+   },
+   {
+    "name": "park_search.find",
+    "description": "Search for parks based on facilities and location.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "facilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "List of facilities in the park."
+      },
+      "location": {
+       "type": "string",
+       "description": "Location or city where the park is."
+      }
+     },
+     "required": [
+      "facilities",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "GetValue",
+    "description": "Return the value of one column in the rows of the loaded database that the filters have left. With one row left it returns that row's value; with several rows it returns their values separated by ', '.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "column_name": {
+       "type": "string",
+       "description": "The name of the column to read, exactly as LoadDB returns it, e.g. 'DepDelay'."
+      }
+     },
+     "required": [
+      "column_name"
+     ]
+    }
+   }
+  ]
+ },
+ "tokens": {
+  "none": 4286,
+  "no_desc": 2233,
+  "vgc@0.8": 3525,
+  "vgc@0.5": 2789,
+  "vgc_text@0.8": 3655,
+  "vgc@0.95": 3710,
+  "vgc@0.9": 3710,
+  "vgc@0.7": 3525,
+  "vgc_kind_b": 3769,
+  "last@s": 3506,
+  "random@s": 3530
+ },
+ "matching": {
+  "target_tokens": 3525,
+  "last_ratio": 0.54,
+  "random_atoms": 35,
+  "last_gap_tokens": -19,
+  "random_gap_tokens": 5
+ }
+}
