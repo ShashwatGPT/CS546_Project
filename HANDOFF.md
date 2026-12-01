@@ -1,4 +1,8 @@
-# Handoff: what is left to run (branch `shashwat_runs`)
+# Handoff: ToolQA runs (branch `shashwat_runs`)
+
+
+**Updated 2026-12-01.** This file now holds only the ToolQA runs. Everything else (MetaTool, graph/ILP and
+Chu–Liu runs, the held-out catalogue) was moved to the new experiments repo, `ShashwatGPT/CS546Project_Updates`.
 
 Written 2026-11-27, 18:00 CST, by the Campus Cluster session. **All Campus Cluster runs are stopped**: every `vgc-pool`
 job was cancelled at 17:56 CST and no new runs will be started from Campus Cluster. Whoever picks this up runs the
@@ -144,29 +148,14 @@ version is in the same files now, and the full run replaces it.
 Report the result against `none` and against `random@s` and `last@s` at the matched saving. Label the matched-saving
 comparison as matched by construction (`examples/build_toolqa.py`), not interpolated.
 
-## 3. Open decisions (Shashwat)
 
-- **MetaTool:** VGC is not on the accuracy-against-savings frontier there; it is on BFCL, RoTBench and noisy
-  RoTBench (`runs/analysis/exp36_pareto.csv`). The remaining attempt is Exp 16, the contrastive check, which stopped
-  at its gate. Run it or not, and with which gate option.
-- **Not run, waiting for a decision:** Exp 17, 20, 21, 23–25 and 27; a second held-out catalogue; which VGC-Adapt
-  variant is the default.
-- **Dilek's comments on the proposal:** 1, 2, 3 and 5 are writing changes, still to be made in the report. Comment 4
-  is Exp 33 (done; it does not help). Comment 6 is covered by the controls and Exp 26. Comment 7 is ToolQA, this run.
+## 3b. ToolQA on Qwen 14B, Qwen 32B and Llama 70B (requested 2026-11-30)
 
-### Offline work, no GPU
-
-- Confidence intervals on the frontier table (`exp36_pareto.csv`), so the "on the frontier" claims carry uncertainty.
-- RoTBench: check the "None" answers for a scoring artefact.
-- Ablation: the rule-only selector against the verifier.
-
-## 3b. Requested 2026-11-30: ToolQA and the held-out catalogue on Qwen 14B, Qwen 32B and Llama 70B
-
-Shashwat asked (AnalysisVGC Tab 0.0, 11:13 CST) for the "not run" cells to be run on Campus Cluster **under
-Anushka's account**: ToolQA and the held-out catalogue (Exp 26) for the three larger models. They have only been run on
-Qwen 7B and Llama 8B. The sg129 session cannot submit under another account, so **Anushka (or her session) has to
-submit these** (claim each unit in `CLAIMED.md` first). Nothing below has been started. **Do not start until Shashwat confirms which set and the GPU-hour cap
-(estimates at the end).**
+**Done 2026-12-01 (core set, sg129 jobs 12839387, 12839388, 12839389 on scavenger):** the 4 core conditions
+(`none vgc@0.8 vgc_kind_b random@s`) on catalogues A and B for Qwen 14B, Qwen 32B and Llama 70B: 24 files, 800 rows
+each, in `runs_toolqa/fewshot/<model>/toolqa_{A,B}/<condition>.jsonl`. Not yet committed when this line was first
+written; committed with this section. The rest of the 3b plan (the extra conditions, the held-out catalogue) is not
+in this handoff any more.
 
 ### Models (same pins as the main grid, `environment.lock.campuscluster.json`)
 
@@ -201,144 +190,6 @@ The condition list is in priority order. **Core set** (answers "does it save tok
 first four, `none vgc@0.8 vgc_kind_b random@s`. Analyse with `python3 examples/exp_toolqa.py react` (it picks up every
 model folder).
 
-### B. Held-out catalogue, Exp 26 (`VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout`)
-
-The text baselines (`data_heldout/baselines/`) are already built and do not depend on the model. Per model `M`:
-
-```
-export VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout
-# 1. score the held-out tools (the large item: 3-11 h per model for 7B/8B on one H100)
-.venv-baselines/bin/python examples/score_vgc.py --phase regenerate --model $M --datasets bfcl
-.venv-baselines/bin/python examples/score_vgc.py --phase judge --model $M --judge-model qwen3.5:4b-nvfp4 --datasets bfcl
-.venv-baselines/bin/python examples/score_vgc.py --phase compress --model $M --datasets bfcl
-.venv-baselines/bin/python examples/build_vgc.py --model $M --datasets bfcl
-.venv-baselines/bin/python examples/build_rule_only.py --with-base --datasets bfcl --models $M
-# 2. evaluate (one unit per condition, about 0.5 h each for 7B/8B)
-.venv-baselines/bin/python examples/run_baselines.py --model $M --datasets bfcl --conditions \
-    none first@0.5 last@0.5 llmlingua2@0.5 no_desc vgc@0.95 vgc@0.8 vgc@0.5 vgc_text@0.8 drop_optional_property \
-    vgc_kind_b vgc_kind_b_slimopt vgc_kind_b_rmopt vgc_kind_b_fmt vgc_kind_b_short
-```
-
-Analysis: `examples/exp26_heldout.py` has `MODELS` fixed to the two small models (line 36); add the three tags there
-before running it. The frozen VGC-Adapt probe is applied in that analysis, from the `none` rows.
-
-### GPU-hour estimate (rough; please check against a first unit)
-
-Scaled from the 7B/8B unit logs. Measured generation speed in `runs/baselines/summary.csv` puts Qwen 14B at about the
-same speed as 7B and Qwen 32B and Llama 70B at about 1.5× slower, so the factors are 1, 1.5 and 1.5.
-
-| set | units | GPU-hours |
-|---|---|---|
-| ToolQA core (4 conditions × 2 catalogues × 3 models) | 24 condition files + 3 scoring | about 95 (3 h per file at 7B/8B) |
-| ToolQA full (11 conditions × 2 × 3) | 66 files + 3 scoring | about 265 |
-| Exp 26 (scoring + 15 conditions × 3 models) | 3 scoring + 45 eval | about 60–85 (scoring 8–17 h per model is the big item) |
-| **Core ToolQA + Exp 26** | | **about 155–180** |
-
-The ToolQA files are the expensive part, not the 70B scoring. Run one condition first (`none` on catalogue A) per
-model, and rescale before submitting the rest.
-
-## 3c. Requested 2026-11-30: the next experiments (AnalysisVGC Section 10c, Exp 42a–49)
-
-Shashwat asked (2026-11-30, 12:40 CST) for these to be started: everything that needs no GPU now, and the GPU runs on
-**Ameya's and Anushka's Campus Cluster accounts**. The sg129 session can only submit from sg129, and only to the free scavenger partition (Shashwat, 2026-11-30), so the
-GPU parts below are mainly for Ameya's and Anushka's accounts. Each row says what is
-already done offline, what is ready to run, and what still needs a script.
-
-**Before starting any unit, claim it in `CLAIMED.md`** (same folder): who, which account, which unit, job ids;
-mark it `done` with the commit when pushed. A Claude session used by Shashwat writes `shashwat` even on Ameya's or
-Anushka's allocation; any other session asks its user who they are.
-
-**Order:** Exp 43 (MetaTool) first, then 44 and 45 (cheap, ready once built), then 49, then 42a → 42b → 47, then 48b.
-**Gates:** do not start a later item of a chain if the earlier one failed its gate (AnalysisVGC Tab 10c.2).
-
-### Setup (same as section 2 and 3b)
-
-Ollama 0.40.8 with the pinned digests (`environment.lock.campuscluster.json`), judge `qwen3.5:4b-nvfp4`,
-`OLLAMA_NUM_PARALLEL=4 OLLAMA_FLASH_ATTENTION=1`. Evaluation is always
-`.venv-baselines/bin/python examples/run_baselines.py --model $M --datasets <d> --conditions <c...>`; it reads new
-compressed tables from `runs/vgc/<model>/compressed_tools_extra*.json` (written by the build scripts below) and
-composes retrieval on top automatically (`dense5_<condition>`). Commit your own result files only, one batch per
-commit, no force-push; record the GPU in the commit message.
-
-### Already done offline (no GPU), committed
-
-| Exp | Result | File |
-|---|---|---|
-| 37d | label-free per-tool selector: does not beat the best single method | `runs/analysis/exp37d_selector.*` |
-| 38 | knee, safe budget, break point; per-kind cost per 10% saved | `runs/analysis/exp38_*` |
-| 39 | per-atom harm is predicted by "pins a value the model uses", not by kind | `runs/analysis/exp39_*` |
-| 41 | common-sense lens: name-derivable atoms are harmless, structural ones hurt | `runs/analysis/exp41_lens.csv` |
-| 43 step 0 | MetaTool descriptions share only 0.7% of text with neighbours; VGC deletes distinguishing text | `runs/analysis/exp43_step0.csv` |
-| 47 (pilot) | on the Exp 37 pilot edges beam ≥ 2 is exact by construction; needs the 42a graph | — |
-| 48 step 1 | after retrieval, the oracle over stored arms saves ≤ 2% of the catalogue: MetaTool part dropped | `runs/analysis/exp48_bound.csv` |
-
-### GPU runs
-
-GPU-hours are estimates scaled from the 7B/8B unit logs (a BFCL condition about 0.5 h, a MetaTool full-catalogue
-condition about 0.5 h, a ToolQA condition about 3 h on one H100); Qwen 32B and Llama 70B about 1.5×, Qwen 14B about 1×.
-Check against the first unit and rescale.
-
-| Exp | What | Build (CPU) | Evaluate (GPU) | GPU-h 7B/8B | GPU-h, 5 models | Account |
-|---|---|---|---|---|---|---|
-| **43** (first) | MetaTool: neighbour-conditioned rewrite of each tool's distinguishing text, alone and after dense top-5/10; plus kind-aware VGC that never deletes a distinguishing atom | protect table: built (`examples/build_next.py --exp 43`); rewrite: `examples/rewrite_nbr.py --model $M` (199 short generations per model, the only GPU step of any build), then `build_next.py --exp 43r` | `--datasets metatool --conditions nbr_rewrite dense5_nbr_rewrite dense10_nbr_rewrite vgc_kind_b_protect` | ≈ 3.5 | ≈ 10 | Anushka or Ameya |
-| **44** | the Exp 39 criterion as a deletion rule (delete every atom that pins nothing the model's own calls use) | built (`examples/build_next.py --exp 44`) | `--datasets bfcl --conditions vgc_crit` (+ held-out catalogue for 7B/8B: `VGC_DATA_ROOT=data_heldout VGC_RUNS_ROOT=runs_heldout`) | ≈ 2 | ≈ 4 | either |
-| **45** | within-family transfer: Qwen 14B's and 32B's compressed schemas on Qwen 7B, Llama 70B's on Llama 8B | built (`examples/build_next.py --exp 45`) | on Qwen 7B: `--datasets bfcl --conditions xq14_vgc08 xq14_kindb xq32_vgc08 xq32_kindb`; on Llama 8B: `xl70_vgc08 xl70_kindb` | ≈ 3 | ≈ 3 | either |
-| **49** | VGC-Adapt as a curve: parameter-description threshold 0.95, 0.9, 0.8, 0.7, 0.5 with the probe's optional-property decision fixed per dataset | built (`examples/build_next.py --exp 49`) | `--datasets bfcl rotbench rotbench_noisy --conditions adapt_t095 adapt_t09 adapt_t08 adapt_t07 adapt_t05` | ≈ 11 | ≈ 32 | either |
-| **42a** | Graph-VGC edges: pair re-scorings with up to 3 samples (stops after 2 agreeing) on BFCL (6,454 candidate pairs + ≈ 3,800 baselines per model) and RoTBench (2,465 + ≈ 1,400) | — | `python3 examples/score_exp42_edges.py --model $M --dataset bfcl --shard i/6` for i = 0..5 (then `--dataset rotbench`); resumable | ≈ 10–30 (H100); Mac ≈ 20–40 h per model for BFCL | 7B/8B only | **Macs** (Pro: Qwen 7B, Air: Llama 8B) |
-| **42b** | ILP and arborescence on the 42a graph (CPU), then evaluation at matched saving with the E18 controls | `python3 examples/solve_exp42.py --model $M --dataset bfcl` (CPU, minutes; needs a tokenizer as `build_next.py`) | `python3 examples/run_baselines.py --model $M --datasets bfcl --conditions graph_ilp_h10 graph_ilp_h20 graph_ilp_h30 graph_arb` | ≈ 8 (H100); Mac ≈ 2–4 h per model | 7B/8B only | **Macs** |
-| **47** | beam vs exact on the 42a graph (CPU); optional accuracy check on the largest tools | written by `solve_exp42.py` (`runs/analysis/exp47_beam.<model>.<dataset>.csv`) | accuracy check not scripted (only if beam ever differs from exact) | 0 | — | Macs (CPU) |
-| **48b** | retrieve-then-ILP on ToolQA's 25-tool catalogue (the MetaTool part is dropped, see 48 step 1) | after 42b | `examples/run_toolqa.py --catalogue B --conditions graph_ilp ...` | ≈ 12 | 7B/8B only | Anushka (has ToolQA set up) |
-| | **Subtotal, section 3c** | | | **≈ 52–72** | **≈ 83–103** | |
-
-**With section 3b** (ToolQA and Exp 26 on Qwen 14B/32B and Llama 70B): core ToolQA ≈ 95 + Exp 26 ≈ 60–85 gives
-**≈ 240–285 GPU-h in all**; with the full ToolQA set (≈ 265) **≈ 410–455 GPU-h**.
-
-### Running it in parallel (Shashwat, 2026-11-30: Ameya's and Anushka's allocations are ours to use freely)
-
-Split by model size so every GPU is full:
-
-| Where | What | How |
-|---|---|---|
-| **Anushka's account** | every 7B/8B unit: Exp 43, 44, 45, 49, the 42a shards, 42b, 47, 48b | **packed**: 4 lanes per GPU of ≥ 80 GB (H100, H200, GH200), 2 per 48 GB GPU, each lane with its own `ollama serve` on its own port (target 7B/8B + judge ≈ 15 GB), as `PACK=1` in `examples/campuscluster_worker.sbatch` does. One lane = one (model, condition list). |
-| **Ameya's account** | Qwen 14B, Qwen 32B, Llama 70B: the 3c rows for those models (43, 44, 49) and all of section 3b (ToolQA, Exp 26) | Qwen 14B 2 lanes per ≥ 80 GB GPU; Qwen 32B and Llama 70B one per GPU. Split each ToolQA condition into shards if the runner allows it. |
-| sg129 (Shashwat's session) | overflow 7B/8B units only | **scavenger partition only** (free, preemptible; the runners resume from partial files). Not IllinoisComputes or secondary. |
-
-Every unit goes in `CLAIMED.md` first, whichever account runs it.
-
-**Wall-clock estimate.** Packing makes the 7B/8B work about 2.5× cheaper in GPU time (4 lanes share one GPU, each a
-little slower), Qwen 14B about 1.6×. The core plan (3c + 3b with core ToolQA, ≈ 240–285 GPU-h unpacked) becomes
-**≈ 180–215 GPU-h of real GPU time**. Then, depending on how many GPUs the two accounts hold at once:
-
-| GPUs running at once (both accounts) | Core plan | With full ToolQA (≈ +170 GPU-h after packing) |
-|---|---|---|
-| 4 | ≈ 2–2.5 days | ≈ 3.5–4 days |
-| 8 | ≈ 1–1.5 days | ≈ 2–2.5 days |
-| 16 or more | ≈ 14–18 h (the chain 42a → 42b → 48b sets the floor) | ≈ 1–1.5 days |
-
-These add queue waits, and a few hours to write the 42a/42b scripts (CPU, this session), which only delay the 42 chain;
-everything else can start as soon as the tables are pushed. The longest single unit is one ToolQA condition on Llama
-70B (≈ 4–5 h): split it into shards to keep it off the critical path.
-
-### Status of the build scripts (updated as they land)
-
-- **Built and committed (no GPU needed):** the tables for `vgc_kind_b_protect` (Exp 43, all 5 models), `vgc_crit`
-  (Exp 44, all 5), `xq14_* / xq32_* / xl70_*` (Exp 45, on Qwen 7B and Llama 8B) and `adapt_t*` (Exp 49, all 5), by
-  `examples/build_next.py`, in `runs/vgc/<model>/compressed_tools_extra*.json`. The condition names are registered in
-  `vgc/baselines.py`. These units only need `run_baselines.py`.
-- **Exp 43 protect arm dropped (2026-11-30):** `vgc_kind_b_protect` saves only 0–0.5% of MetaTool schema tokens on every
-  model (almost everything VGC deletes there is distinguishing text, Exp 43 step 0), so it would only re-measure `none`.
-- **Submitted from sg129 (2026-11-30)** with `examples/next_lanes.sbatch` (several models per GPU, own Ollama server per
-  lane; IllinoisComputes-GPU or scavenger, whichever starts first): see `CLAIMED.md` for job ids.
-- Exp 43 rewrite: `python3 examples/rewrite_nbr.py --model $M` (GPU, 199 short generations, minutes), then
-  `.venv-baselines/bin/python examples/build_next.py --exp 43r --model $M` (CPU), then evaluate
-  `--datasets metatool --conditions nbr_rewrite dense5_nbr_rewrite dense10_nbr_rewrite vgc_kind_b_protect`.
-- **Exp 42a/42b/47 scripts written (2026-11-30):** `examples/score_exp42_edges.py` (42a), `examples/solve_exp42.py`
-  (42b ILP + arborescence, Exp 47 beam vs exact), `examples/smoke_exp42.py` (no Ollama; run it first). Conditions
-  `graph_ilp_h10/h20/h30` (exact per-tool optimum at 10/20/30% of unique-tool schema tokens saved) and `graph_arb`
-  (Chu–Liu/Edmonds, depth-1 cap) are registered in `vgc/baselines.py`. On a Mac where `qwen3.5:4b-nvfp4` does not
-  load, pass `--judge-model qwen3.5:4b` to 42a (the baseline is re-measured inside 42a, so edges stay consistent).
-  Order per model: 42a BFCL shards 0–5 → `solve_exp42.py --dataset bfcl` → evaluate the 4 conditions; RoTBench after.
-  Try `--limit 5` on one shard first and rescale the time estimate from its log.
 
 ## 4. Rules for this branch
 
