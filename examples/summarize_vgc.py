@@ -117,10 +117,19 @@ def cost(model, regenerations, scores):
             "tool_seconds_judge": sum(r["seconds"] for r in scores)}
 
 
+NOISY = "rotbench_noisy"  # perturbed tool names by design: reported on its own, never pooled into `all` (user, 2026-11-12)
+
+
+def is_clean(row) -> bool:
+    """A tool that appears in any clean dataset (a noisy tool the noise left unchanged counts in both groups)."""
+    return any(d != NOISY for d in row["datasets"])
+
+
 def correlations(model, rows):
+    """Spearman ρ per dataset; `all` pools the clean datasets only, rotbench_noisy has its own row."""
     out = []
     for dataset in ("all",) + DATASETS:
-        subset = [r for r in rows if dataset == "all" or dataset in r["datasets"]]
+        subset = [r for r in rows if (is_clean(r) if dataset == "all" else dataset in r["datasets"])]
         if len(subset) < 3:
             continue
         row = {"model": model, "dataset": dataset, "tools": len(subset)}
@@ -134,7 +143,7 @@ def correlations(model, rows):
     return out
 
 
-def terciles(model, rows, key="peakedness"):
+def terciles(model, rows, key="peakedness", tools="clean"):
     """Tools split into thirds by peakedness: mean compressibility and saving at each evaluated τ."""
     ordered = sorted(rows, key=lambda r: r[key])
     n = len(ordered)
@@ -142,7 +151,7 @@ def terciles(model, rows, key="peakedness"):
     for i, label in enumerate(("low", "middle", "high")):
         part = ordered[i * n // 3:(i + 1) * n // 3]
         if part:
-            out.append({"model": model, "tercile": label, "tools": len(part),
+            out.append({"model": model, "tool_set": tools, "tercile": label, "tools": len(part),
                         f"{key}_range": f"{part[0][key]:.2f}–{part[-1][key]:.2f}",
                         "mean_score": fmean(r["mean_score"] for r in part),
                         "compressibility": fmean(r["compressibility"] for r in part),
@@ -191,7 +200,8 @@ def main(argv=None):
             fixed_skipped.update({(model, d): n for d, n in skipped.items()})
         if rows:
             corr += correlations(model, rows)
-            thirds += terciles(model, rows)
+            thirds += terciles(model, [r for r in rows if is_clean(r)])
+            thirds += terciles(model, [r for r in rows if NOISY in r["datasets"]], tools=NOISY)
             per_tool += rows
     out = args.runs / "vgc"
     if per_tool:
@@ -213,8 +223,10 @@ def main(argv=None):
              "## RQ3 (secondary): name peakedness against grid compressibility", "",
              "Peakedness (N=32, t=0.4, α=0.2): share of sampled names within normalized edit distance α of the greedy "
              "name. Name agreement: share within α of the actual name. Compressibility: mean share of the schema "
-             "deleted over the τ grid. Spearman ρ per dataset.", "", stats.to_markdown(corr), "",
-             "### By peakedness tercile", "", stats.to_markdown(thirds), ""]
+             "deleted over the τ grid. Spearman ρ per dataset. `all` pools the clean datasets only; rotbench_noisy, whose "
+             "tool names are perturbed by design, is reported on its own row and never pooled.", "", stats.to_markdown(corr), "",
+             "### By peakedness tercile", "", "Clean tools and rotbench_noisy tools (`tool_set`) are split separately.", "",
+             stats.to_markdown(thirds), ""]
     (out / "summary.md").write_text("\n".join(parts), encoding="utf-8")
     print(f"Wrote {out / 'summary.md'}")
     return 0

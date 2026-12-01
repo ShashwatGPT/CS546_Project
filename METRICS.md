@@ -81,6 +81,25 @@ baseline at ratio 0). Positive means VGC is more accurate at that saving.
 **Pareto frontier** (`frontier`): conditions of any method (ablations excluded) not dominated in (schema saving,
 main metric) by another condition of the same model and dataset.
 
+**Noisy RoTBench by level and turn** (`examples/rotbench_noise.py`, `rotbench_noisy_by_level.csv`): Δ CF against
+`none` on the same subset (slight, medium, heavy, union, all × first, third, all turns), with the paired interval,
+McNemar p and Holm's correction per model, level and turn over the conditions.
+
+**Robustness to noisy schemas** (`rotbench_noise_robustness.csv`): a difference of differences. Every noisy task is a
+perturbed copy of one clean task (noisy index i is clean i mod N), so per clean task c,
+`did(c) = mean over c's noisy copies of (cf(cond) − cf(none)) − (cf_clean(cond, c) − cf_clean(none, c))`.
+Negative means the condition costs more on noisy schemas. The unit is the clean task, so the two copies at a level are
+not counted as independent. It has a paired bootstrap interval over clean tasks (10,000 resamples) and a two-sided
+sign-flip permutation p (10,000 flips), with Holm's correction per model and turn over the conditions at level `all`.
+`noise_cost` rows give `mean noisy cf(none) − clean cf(none)` per clean task: what the noise costs without compression.
+
+**Third-turn rates** (`examples/third_turn_failures.py`, `third_turn_rates.csv`): over the 23 main compressed
+conditions, P(lost | right under `none`) is the share of (task, condition) pairs that flip from right to wrong among
+the tasks right under `none`. P(gained | wrong) is the reverse. Both are given per turn, with the third-turn minus
+first-turn difference and a 95% bootstrap interval that resamples tasks within each turn (2,000 draws).
+`predicted_t3_delta` = −P(lost)₁ · acc₃ + P(gained)₁ · (1 − acc₃): the third-turn change expected from the first-turn
+rates and the third turn's accuracy under `none`.
+
 **Monotonicity** (`monotonicity`, RQ2's predicted decline): per method, from `none` in order of saving, Spearman ρ
 between saving and accuracy, the number of steps where accuracy rose, the largest rise, and whether any condition is
 significantly above `none` (its Δ interval excludes 0). A rise smaller than the Δ interval is noise.

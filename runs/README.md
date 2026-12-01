@@ -34,6 +34,7 @@ This folder holds every experiment result for the project. Part 1 is the short v
 | MetaTool | 1,000 queries (the first 300 plus 700 more, see Part 2.7) over one 199-tool catalog | 199 | tool-selection accuracy |
 | BFCL v3 | all 600 simple and multiple items (400 + 200, see Part 2.8) | 753 schemas | argument accuracy (AST match) |
 | RoTBench, Clean | 175: 105 first-turn and 70 third-turn tasks (see Part 2.9) | 318 schemas | content filling (CF), pooled and by turn; tool selection (TS) and parameter identification (PI) are also recorded |
+| RoTBench, noisy (`rotbench_noisy`) | 1,225: the slight, medium and heavy levels (two perturbed copies of each clean task) and union (one), both turns (see Part 2.10) | 5,718 more schemas | CF by level and turn, and against clean RoTBench |
 
 **Everything that was run:**
 
@@ -48,8 +49,9 @@ This folder holds every experiment result for the project. Part 1 is the short v
 | 7 | MetaTool to 1,000 queries | The 16 MetaTool conditions run on 700 more queries for tighter intervals | the 32 MetaTool files of families 1 and 3, now 1,000 rows each |
 | 8 | BFCL to all 600 items | 262 new schemas scored (families 2 and 6), then the 26 BFCL conditions run on 300 more items | the 52 BFCL files, now 600 rows each |
 | 9 | RoTBench third turn | The 24 RoTBench conditions run on 70 third-turn tasks (no new tools) | the 48 RoTBench files, now 175 rows each |
+| 10 | Noisy RoTBench | The 24 RoTBench conditions on the 1,225 noisy tasks, after scoring the 5,718 noisy schemas (families 2 and 6) | 48 result files, 1,225 rows each |
 
-As of 2026-10-26 02:33, all nine families are complete: 132 result files (32 MetaTool × 1,000 rows, 52 BFCL × 600, 48 RoTBench × 175), every task present, and no request errors. All results are pushed to `shashwat_baselines`.
+As of 2026-10-26 02:33, families 1–9 were complete: 132 result files (32 MetaTool × 1,000 rows, 52 BFCL × 600, 48 RoTBench × 175), every task present, and no request errors. All results are pushed to `shashwat_baselines`. Family 10 finished on Campus Cluster on 2026-10-29 at 10:37 (Part 2.10).
 
 ---
 
@@ -160,6 +162,28 @@ With 300 queries, MetaTool intervals were about ±0.05. `examples/extend_metatoo
 
 Every third-turn tool was already in the catalog (0 new descriptions, 0 new tools), so steps 2 and 3 only refreshed token counts. Results were pushed after each stage (`2ac7bff` tasks, `b7ca9c1` Qwen, `d0cee68` Llama). All 48 RoTBench files hold 175 rows with no request errors. `baselines/summary.md` reports RoTBench pooled and, under "RoTBench by turn", split by turn. On both turns, 11 gold answers have an empty action input, which RoTBench's rule scores as 0. This applies equally to every condition.
 
+### 10. Noisy RoTBench, n = 1,225 (2026-10-26 to 2026-10-29)
+
+`examples/extend_rotbench_noisy.py` adds RoTBench's slight, medium, heavy and union levels, first and third turn, as the separate dataset `rotbench_noisy`, so the clean results are unchanged. Ids are `rotbench_<level>_<i>` and `rotbench_t3_<level>_<i>`; the category starts with the level (`heavy/TG`, `heavy/turn3/TG`). Noisy index i is a perturbed copy of clean task i mod N (N = 105 first-turn, 70 third-turn). The query is identical, and this was checked for all 1,225 tasks. The noise renames tools and parameters, so the gold answers differ.
+
+How it was run:
+- **On the Mac** (`examples/run_rotbench_noisy.sh`, 2026-10-26 10:11–18:12): Qwen's `none`, first-k and last-k at every r, and LLMLingua-2 at r = 0.75 and 0.5 (9 files). It was stopped at the user's request.
+- **On Campus Cluster** (from 2026-10-28, by the user's decision): everything else. This was Qwen's other 2 baselines and Llama's 11, VGC scoring of the 5,718 noisy schemas (49,567 more atoms per model, 58,164 over 6,988 tools in all), peakedness of the noisy tools, the 13 VGC conditions per model, the failed-row rerun and the final check (`runs_campuscluster/README.md`, unit logs in `runs_campuscluster/logs/units/`).
+- **The final check** (2026-10-29 10:37): 48 files, 1,225 rows each.
+- **Failed rows:** 9 replies (2 Qwen, 7 Llama) fail the same way on every rerun, because the model repeats itself until Ollama aborts. They are kept and scored wrong, like the clean ones.
+
+How it was analysed: `examples/rotbench_noise.py` writes two files.
+- `baselines/rotbench_noisy_by_level.csv`: CF per level × turn against `none` on the same tasks. It has paired intervals and McNemar p-values, with Holm's correction per model, level and turn over the conditions.
+- `baselines/rotbench_noise_robustness.csv`: the change against `none` on noisy tasks minus the change on clean tasks, per clean task (copies averaged), with a sign-flip p-value and Holm's correction per model and turn. It also has `noise_cost` rows for what the noise costs without compression.
+
+The script reads every model and condition present, so it also covers the larger models and the later control conditions. The README gives the findings.
+
+Also from 2026-11-12:
+- `examples/third_turn_failures.py` writes `baselines/third_turn_rates.csv` and `baselines/third_turn_failures.csv` (the third-turn question, clean and noisy).
+- `examples/summarize_vgc.py` reports the noisy tools apart from the clean ones in `vgc/summary.md` (RQ3): `all` is the clean tools only, and the terciles carry a `tool_set` column.
+
+Setting: mixed, by the user's decision. The 7B/8B clean rows and 9 of Qwen's noisy files ran on the Mac; the rest of family 10 ran on several cluster GPU types (`run_meta.json`, `slurm`). The noisy atoms were judged by `qwen3.5:4b-nvfp4` on CUDA and the clean atoms by `qwen3.5:4b` on the Mac. VGC-family comparisons between clean and noisy therefore mix two builds of the judge.
+
 ### Scope decisions and their consequences
 
 These choices shape what the results can claim. Each was made by the user, on the date shown.
@@ -185,7 +209,7 @@ These choices shape what the results can claim. Each was made by the user, on th
 - **The history format is our choice.** Earlier assistant turns go in as assistant messages and tool results as `tool` messages, each rendered by the model's own Ollama chat template. RoTBench's own harness may format the history differently, so absolute third-turn scores are not directly comparable to the RoTBench paper. Comparisons between conditions are unaffected, because every condition uses the same format.
 - **Only the tool schemas in the system prompt are compressed.** The history, including earlier tool calls that name parameters, is left intact, so the model can recover some deleted parameter information from it. We expected this to make compression look safer on third-turn tasks. The result was the opposite: 44 of 46 compressed conditions are below no compression on the third turn, by about the same amount whatever the saving (see the README).
 - **Still low-power.** n = 175 narrows the RoTBench intervals by only about a quarter (√(105/175) ≈ 0.77). RoTBench conclusions remain weaker than BFCL's or MetaTool's.
-- **Robustness to noisy schemas is not studied.** Whether compression hurts more when tool names and parameters are already perturbed stays open; it is listed as future work.
+- **Robustness to noisy schemas was added later** (2026-10-26, family 10). The noisy levels were first left out here, then run as a separate dataset. Compression does not cost significantly more on noisy schemas (see the README).
 
 ### How the runs were driven
 
